@@ -4450,8 +4450,28 @@ function schedStatus(x,lbl){
     <div class="modal-actions"><button type="button" onclick="closeModal('quickModal')">Cancel</button><button class="p" type="button" onclick="submitQuick()">Add</button></div>
   </div>
 </div>
+<style id="v157-gesture-bar-fix">
+html, body {
+  background: #ffffff !important;
+}
+html:not(:has(#s-today.on)),
+html:not(:has(#s-today.on)) body {
+  background: #f4f6fb !important;
+}
+html:not(:has(#s-today.on)) main#scroll-panel {
+  background: transparent !important;
+}
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background: var(--bg) !important;
+}
+html[data-theme="dark"]:not(:has(#s-today.on)),
+html[data-theme="dark"]:not(:has(#s-today.on)) body {
+  background: var(--surface-low) !important;
+}
+</style>
 <script>
-/* v156: match both status bar and bottom gesture bar to the active page background */
+/* v157: keep root/body background & theme-color aligned with active view */
 (function(){
   function rgbToHex(c){
     var m = /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i.exec(String(c || '').trim());
@@ -4460,13 +4480,16 @@ function schedStatus(x,lbl){
   }
   function syncThemeColour(){
     try {
+      var isHome = !!document.querySelector('#s-today.on');
+      var dark = document.documentElement.dataset.theme === 'dark';
+      var hex = dark ? (isHome ? '#0e1222' : '#181b24') : (isHome ? '#ffffff' : '#f4f6fb');
       var root = document.documentElement;
       var scroller = document.getElementById('scroll-panel');
       var c = scroller ? getComputedStyle(scroller).backgroundColor : '';
       if (!c || c === 'rgba(0, 0, 0, 0)' || c === 'transparent') c = getComputedStyle(root).backgroundColor;
       if (!c || c === 'rgba(0, 0, 0, 0)' || c === 'transparent') c = getComputedStyle(document.body).backgroundColor;
-      var hex = rgbToHex(c);
-      if (!/^#[0-9a-f]{6}$/i.test(hex)) hex = '#ffffff';
+      var parsed = rgbToHex(c);
+      if (/^#[0-9a-f]{6}$/i.test(parsed)) hex = parsed;
       document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){
         m.removeAttribute('media');
         m.setAttribute('content', hex);

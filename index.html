@@ -4451,14 +4451,12 @@ function schedStatus(x,lbl){
   </div>
 </div>
 <script>
-/* v155: colour the phone's bottom gesture bar to match the active theme background */
+/* v155: lock theme-color to the main theme --bg so secondary pages do not shift bar colour */
 (function(){
   function syncThemeColour(){
     try {
       var root = document.documentElement;
       var c = getComputedStyle(root).getPropertyValue('--bg').trim();
-      if (!c) c = getComputedStyle(root).backgroundColor;
-      if (!c || c === 'rgba(0, 0, 0, 0)') c = getComputedStyle(document.body).backgroundColor;
       if (!c || c === 'rgba(0, 0, 0, 0)') c = '#ffffff';
       document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){ m.setAttribute('content', c); });
     } catch(e) {}

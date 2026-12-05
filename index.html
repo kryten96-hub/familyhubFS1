@@ -1713,6 +1713,10 @@ html body #s-notes #msgBox #noteL .msg-row:not(.note-mine) .note-meta, html body
 html body #s-notes #msgBox #noteL .msg-row:not(.note-mine) .note-text, html body #s-notes #msgBox #noteL .msg-group:not(.note-mine) .msg-row .note-text { background: #ffffff !important; color: var(--tx) !important; }
 /* ---- v153: Settings section headings in capitals, as on the other pages ---- */
 html body #s-settings .settings-group > h2 { text-transform: uppercase !important; font-size: 12px !important; font-weight: 800 !important; letter-spacing: 0.06em !important; color: var(--mu) !important; }
+html:has(#s-notes.on),
+html:has(#s-notes.on) body {
+  background: var(--surface-low) !important;
+}
 </style>
 </head>
 <script id="schedule-helpers">
@@ -2312,7 +2316,7 @@ function schedStatus(x,lbl){
     ensureArchives();
     writeArchiveCache();
     try { localStorage.setItem("fam", JSON.stringify(S)); } catch (e) {}
-    if (ref) ref.set(JSON.parse(JSON.stringify(S))).catch(() => {});
+    if (ref && window.__fbReady) ref.set(JSON.parse(JSON.stringify(S))).catch(() => {});
   }
   function save() {
     persist();
@@ -4198,7 +4202,7 @@ function schedStatus(x,lbl){
     fbDb = f.initializeFirestore(app, { localCache: f.persistentLocalCache({ tabManager: f.persistentMultipleTabManager() }) });
     a.onAuthStateChanged(fbAuth, async u => {
       fbUser = u;
-      if (!u) { if (fbUnsub) fbUnsub(); fbUnsub = null; ref = null; fbFid = null; fbFam = null; if (!localStorage.getItem("fam-signed-out")) { a.signInAnonymously(fbAuth).catch(x => syncMsg(x.message)); } renderSync(); return; }
+      if (!u) { if (fbUnsub) fbUnsub(); fbUnsub = null; ref = null; window.__fbReady = false; fbFid = null; fbFam = null; if (!localStorage.getItem("fam-signed-out")) { a.signInAnonymously(fbAuth).catch(x => syncMsg(x.message)); } renderSync(); return; }
       try {
         const us = await f.getDoc(f.doc(fbDb, "users", u.uid));
         if (us.exists() && us.data().fid) await fbEnter(us.data().fid);
@@ -4211,16 +4215,28 @@ function schedStatus(x,lbl){
     fbFam = (await fbF.getDoc(fbF.doc(fbDb, "families", fid))).data();
     const dref = fbF.doc(fbDb, "families", fid, "data", "state");
     ref = { set: o => fbF.setDoc(dref, o).catch(() => {}) };
+    window.__fbReady = false;
     fbUnsub = fbF.onSnapshot(dref, s => {
+      // A phone with no cached copy can briefly report "no data" from its own cache.
+      // Wait for the server before deciding the family is empty, so nothing is overwritten.
+      if (s.metadata && s.metadata.fromCache && !s.exists()) return;
       if (s.exists()) {
+        if (!window.__fbApplied) {
+          try { const prev = localStorage.getItem("fam"); if (prev) localStorage.setItem("fam-before-sync", prev); } catch (e) {}
+          window.__fbApplied = true;
+        }
         S = Object.assign(DEF(), JSON.parse(JSON.stringify(s.data())));
         ensureArchives();
         try { localStorage.setItem("fam", JSON.stringify(S)); } catch (e) {}
+        window.__fbReady = true;
         render();
-      } else if (S.shop.length || S.bins.length || S.info.length || S.events.length || (S.notes || []).length) {
-        ref.set(JSON.parse(JSON.stringify(S)));
+      } else {
+        window.__fbReady = true;
+        if (S.shop.length || S.bins.length || S.info.length || S.events.length || (S.notes || []).length) {
+          ref.set(JSON.parse(JSON.stringify(S)));
+        }
       }
-    });
+    }, x => { syncMsg("Sync problem: " + (x.code || x.message)); });
     renderSync();
   }
   function renderSync() {
@@ -4259,7 +4275,7 @@ function schedStatus(x,lbl){
   window.fhSignUp = async () => { await fbLoad(); localStorage.removeItem("fam-signed-out"); try { await fbA.createUserWithEmailAndPassword(fbAuth, $("seE").value.trim(), $("seP").value); syncMsg(""); } catch (x) { syncMsg(x.message); } };
   window.fhGoogleSignIn = async () => { await fbLoad(); localStorage.removeItem("fam-signed-out"); try { await fbA.signInWithRedirect(fbAuth, new fbA.GoogleAuthProvider()); } catch (x) { syncMsg(x.message); } };
   window.fhReset = async () => { const e = ($("seE") || {}).value.trim(); if (!e) return toast("Type your email first"); await fbLoad(); try { await fbA.sendPasswordResetEmail(fbAuth, e); toast("Reset email sent"); } catch (x) { syncMsg(x.message); } };
-  window.fhSignOut = async () => { if (fbUnsub) fbUnsub(); fbUnsub = null; ref = null; fbFid = null; fbFam = null; localStorage.setItem("fam-signed-out", "1"); if (fbA && fbAuth) await fbA.signOut(fbAuth); renderSync(); };
+  window.fhSignOut = async () => { if (fbUnsub) fbUnsub(); fbUnsub = null; ref = null; window.__fbReady = false; fbFid = null; fbFam = null; localStorage.setItem("fam-signed-out", "1"); if (fbA && fbAuth) await fbA.signOut(fbAuth); renderSync(); };
   window.fhCreate = async () => {
     const name = $("sfN").value.trim() || "Our family", c = code6();
     try {
@@ -4424,54 +4440,33 @@ function schedStatus(x,lbl){
     <div class="modal-actions"><button type="button" onclick="closeModal('quickModal')">Cancel</button><button class="p" type="button" onclick="submitQuick()">Add</button></div>
   </div>
 </div>
-<style id="v157-gesture-bar-fix">
-html, body {
-  background: #ffffff !important;
-}
+<style id="v159-secondary-bg-fix">
 html:not(:has(#s-today.on)),
-html:not(:has(#s-today.on)) body {
+html:not(:has(#s-today.on)) body,
+html:not(:has(#s-today.on)) main#scroll-panel {
   background: #f4f6fb !important;
 }
-html:not(:has(#s-today.on)) main#scroll-panel {
-  background: transparent !important;
-}
-html[data-theme="dark"],
-html[data-theme="dark"] body {
-  background: var(--bg) !important;
-}
 html[data-theme="dark"]:not(:has(#s-today.on)),
-html[data-theme="dark"]:not(:has(#s-today.on)) body {
+html[data-theme="dark"]:not(:has(#s-today.on)) body,
+html[data-theme="dark"]:not(:has(#s-today.on)) main#scroll-panel {
   background: var(--surface-low) !important;
 }
 </style>
 <script>
-/* v157: keep root/body background & theme-color aligned with active view */
+/* v158: Home keeps white bars; every other page uses the grey surface colour */
 (function(){
-  function rgbToHex(c){
-    var m = /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i.exec(String(c || '').trim());
-    if (!m) return String(c || '').trim();
-    return '#' + [m[1], m[2], m[3]].map(function(n){ return (+n).toString(16).padStart(2, '0'); }).join('');
-  }
   function syncThemeColour(){
     try {
-      var isHome = !!document.querySelector('#s-today.on');
-      var dark = document.documentElement.dataset.theme === 'dark';
-      var hex = dark ? (isHome ? '#0e1222' : '#181b24') : (isHome ? '#ffffff' : '#f4f6fb');
       var root = document.documentElement;
-      var scroller = document.getElementById('scroll-panel');
-      var c = scroller ? getComputedStyle(scroller).backgroundColor : '';
-      if (!c || c === 'rgba(0, 0, 0, 0)' || c === 'transparent') c = getComputedStyle(root).backgroundColor;
-      if (!c || c === 'rgba(0, 0, 0, 0)' || c === 'transparent') c = getComputedStyle(document.body).backgroundColor;
-      var parsed = rgbToHex(c);
-      if (/^#[0-9a-f]{6}$/i.test(parsed)) hex = parsed;
-      document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){
-        m.removeAttribute('media');
-        m.setAttribute('content', hex);
-      });
+      var cs = getComputedStyle(root);
+      var onHome = !document.querySelector('.sec.on') || !!document.querySelector('#s-today.on');
+      var c = cs.getPropertyValue(onHome ? '--bg' : '--surface-low').trim();
+      if (!c || c === 'rgba(0, 0, 0, 0)') c = onHome ? '#ffffff' : '#f6f7fb';
+      document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){ m.setAttribute('content', c); m.removeAttribute('media'); });
     } catch(e) {}
   }
   var prevTab = window.tab;
-  window.tab = function(){ var r = prevTab.apply(this, arguments); requestAnimationFrame(syncThemeColour); setTimeout(syncThemeColour, 60); return r; };
+  window.tab = function(){ var r = prevTab.apply(this, arguments); setTimeout(syncThemeColour, 60); return r; };
   window.addEventListener('load', function(){ setTimeout(syncThemeColour, 200); });
   setTimeout(syncThemeColour, 300);
 })();

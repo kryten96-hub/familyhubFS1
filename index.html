@@ -4467,14 +4467,16 @@ function schedStatus(x,lbl){
   </div>
 </div>
 <script>
-/* v155: lock theme-color to the main theme --bg so secondary pages do not shift bar colour */
+/* v158: Home keeps white bars; every other page uses the grey surface colour */
 (function(){
   function syncThemeColour(){
     try {
       var root = document.documentElement;
-      var c = getComputedStyle(root).getPropertyValue('--bg').trim();
-      if (!c || c === 'rgba(0, 0, 0, 0)') c = '#ffffff';
-      document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){ m.setAttribute('content', c); });
+      var cs = getComputedStyle(root);
+      var onHome = !document.querySelector('.sec.on') || !!document.querySelector('#s-today.on');
+      var c = cs.getPropertyValue(onHome ? '--bg' : '--surface-low').trim();
+      if (!c || c === 'rgba(0, 0, 0, 0)') c = onHome ? '#ffffff' : '#f6f7fb';
+      document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){ m.setAttribute('content', c); m.removeAttribute('media'); });
     } catch(e) {}
   }
   var prevTab = window.tab;

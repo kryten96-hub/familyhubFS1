@@ -1739,6 +1739,10 @@ html body #s-notes #msgBox #noteL .msg-row:not(.note-mine) .note-meta, html body
 html body #s-notes #msgBox #noteL .msg-row:not(.note-mine) .note-text, html body #s-notes #msgBox #noteL .msg-group:not(.note-mine) .msg-row .note-text { background: #ffffff !important; color: var(--tx) !important; }
 /* ---- v153: Settings section headings in capitals, as on the other pages ---- */
 html body #s-settings .settings-group > h2 { text-transform: uppercase !important; font-size: 12px !important; font-weight: 800 !important; letter-spacing: 0.06em !important; color: var(--mu) !important; }
+html:has(#s-notes.on),
+html:has(#s-notes.on) body {
+  background: var(--surface-low) !important;
+}
 </style>
 </head>
 <script id="schedule-helpers">

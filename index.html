@@ -2338,7 +2338,7 @@ function schedStatus(x,lbl){
     ensureArchives();
     writeArchiveCache();
     try { localStorage.setItem("fam", JSON.stringify(S)); } catch (e) {}
-    if (ref) ref.set(JSON.parse(JSON.stringify(S))).catch(() => {});
+    if (ref && window.__fbReady) ref.set(JSON.parse(JSON.stringify(S))).catch(() => {});
   }
   function save() {
     persist();
@@ -4224,7 +4224,7 @@ function schedStatus(x,lbl){
     fbDb = f.initializeFirestore(app, { localCache: f.persistentLocalCache({ tabManager: f.persistentMultipleTabManager() }) });
     a.onAuthStateChanged(fbAuth, async u => {
       fbUser = u;
-      if (!u) { if (fbUnsub) fbUnsub(); fbUnsub = null; ref = null; fbFid = null; fbFam = null; if (!localStorage.getItem("fam-signed-out")) { a.signInAnonymously(fbAuth).catch(x => syncMsg(x.message)); } renderSync(); return; }
+      if (!u) { if (fbUnsub) fbUnsub(); fbUnsub = null; ref = null; window.__fbReady = false; fbFid = null; fbFam = null; if (!localStorage.getItem("fam-signed-out")) { a.signInAnonymously(fbAuth).catch(x => syncMsg(x.message)); } renderSync(); return; }
       try {
         const us = await f.getDoc(f.doc(fbDb, "users", u.uid));
         if (us.exists() && us.data().fid) await fbEnter(us.data().fid);
@@ -4237,16 +4237,28 @@ function schedStatus(x,lbl){
     fbFam = (await fbF.getDoc(fbF.doc(fbDb, "families", fid))).data();
     const dref = fbF.doc(fbDb, "families", fid, "data", "state");
     ref = { set: o => fbF.setDoc(dref, o).catch(() => {}) };
+    window.__fbReady = false;
     fbUnsub = fbF.onSnapshot(dref, s => {
+      // A phone with no cached copy can briefly report "no data" from its own cache.
+      // Wait for the server before deciding the family is empty, so nothing is overwritten.
+      if (s.metadata && s.metadata.fromCache && !s.exists()) return;
       if (s.exists()) {
+        if (!window.__fbApplied) {
+          try { const prev = localStorage.getItem("fam"); if (prev) localStorage.setItem("fam-before-sync", prev); } catch (e) {}
+          window.__fbApplied = true;
+        }
         S = Object.assign(DEF(), JSON.parse(JSON.stringify(s.data())));
         ensureArchives();
         try { localStorage.setItem("fam", JSON.stringify(S)); } catch (e) {}
+        window.__fbReady = true;
         render();
-      } else if (S.shop.length || S.bins.length || S.info.length || S.events.length || (S.notes || []).length) {
-        ref.set(JSON.parse(JSON.stringify(S)));
+      } else {
+        window.__fbReady = true;
+        if (S.shop.length || S.bins.length || S.info.length || S.events.length || (S.notes || []).length) {
+          ref.set(JSON.parse(JSON.stringify(S)));
+        }
       }
-    });
+    }, x => { syncMsg("Sync problem: " + (x.code || x.message)); });
     renderSync();
   }
   function renderSync() {
@@ -4285,7 +4297,7 @@ function schedStatus(x,lbl){
   window.fhSignUp = async () => { await fbLoad(); localStorage.removeItem("fam-signed-out"); try { await fbA.createUserWithEmailAndPassword(fbAuth, $("seE").value.trim(), $("seP").value); syncMsg(""); } catch (x) { syncMsg(x.message); } };
   window.fhGoogleSignIn = async () => { await fbLoad(); localStorage.removeItem("fam-signed-out"); try { await fbA.signInWithRedirect(fbAuth, new fbA.GoogleAuthProvider()); } catch (x) { syncMsg(x.message); } };
   window.fhReset = async () => { const e = ($("seE") || {}).value.trim(); if (!e) return toast("Type your email first"); await fbLoad(); try { await fbA.sendPasswordResetEmail(fbAuth, e); toast("Reset email sent"); } catch (x) { syncMsg(x.message); } };
-  window.fhSignOut = async () => { if (fbUnsub) fbUnsub(); fbUnsub = null; ref = null; fbFid = null; fbFam = null; localStorage.setItem("fam-signed-out", "1"); if (fbA && fbAuth) await fbA.signOut(fbAuth); renderSync(); };
+  window.fhSignOut = async () => { if (fbUnsub) fbUnsub(); fbUnsub = null; ref = null; window.__fbReady = false; fbFid = null; fbFam = null; localStorage.setItem("fam-signed-out", "1"); if (fbA && fbAuth) await fbA.signOut(fbAuth); renderSync(); };
   window.fhCreate = async () => {
     const name = $("sfN").value.trim() || "Our family", c = code6();
     try {

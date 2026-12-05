@@ -1,5 +1,10 @@
-const V='fh-v29',SHELL=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png'];
+const V='fh-v30',SHELL=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))));self.clients.claim()});
-self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin)return;
- e.respondWith(fetch(r).then(res=>{if(res.ok){caches.open(V).then(c=>c.put(r,res.clone()))}return res}).catch(()=>caches.match(r).then(m=>m||caches.match('./index.html'))))});
+self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);
+ if(r.method!=='GET'||!(u.origin===location.origin||u.hostname==='www.gstatic.com'))return;
+ e.respondWith(fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(V).then(c=>c.put(r,cp))}return res}).catch(()=>caches.match(r).then(m=>m||caches.match('./index.html'))))});
+self.addEventListener('push',e=>{let p={};try{p=e.data.json()}catch(_){}const n=p.notification||p.data||{};const tag=(p.data&&p.data.tag)||n.tag||'family-hub';
+ e.waitUntil(self.registration.showNotification(n.title||'Family Hub',{body:n.body||'',tag,icon:'icons/icon-192.png',badge:'icons/icon-192.png'}))});
+self.addEventListener('notificationclick',e=>{e.notification.close();
+ e.waitUntil(clients.matchAll({type:'window'}).then(l=>l.length?l[0].focus():clients.openWindow('./')))});

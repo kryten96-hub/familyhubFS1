@@ -4450,5 +4450,22 @@ function schedStatus(x,lbl){
     <div class="modal-actions"><button type="button" onclick="closeModal('quickModal')">Cancel</button><button class="p" type="button" onclick="submitQuick()">Add</button></div>
   </div>
 </div>
+<script>
+/* v155: colour the phone's bottom gesture bar to match the page on screen */
+(function(){
+  function syncThemeColour(){
+    try {
+      var c = getComputedStyle(document.documentElement).backgroundColor;
+      if (!c || c === 'rgba(0, 0, 0, 0)') c = getComputedStyle(document.body).backgroundColor;
+      if (!c || c === 'rgba(0, 0, 0, 0)') c = '#ffffff';
+      document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){ m.removeAttribute('media'); m.setAttribute('content', c); });
+    } catch(e) {}
+  }
+  var prevTab = window.tab;
+  window.tab = function(){ var r = prevTab.apply(this, arguments); setTimeout(syncThemeColour, 60); return r; };
+  window.addEventListener('load', function(){ setTimeout(syncThemeColour, 200); });
+  setTimeout(syncThemeColour, 300);
+})();
+</script>
 </body>
 </html>

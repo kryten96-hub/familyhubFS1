@@ -2039,6 +2039,7 @@ function schedStatus(x,lbl){
       </label>
     </div>
     <div class="modal-actions">
+      <button type="button" id="evDelBtn" class="modal-del" style="display:none" onclick="evDelFromModal()">Delete</button>
       <button type="button" onclick="resetEv()">Cancel</button>
       <button class="p" id="evBtn" type="button" onclick="addEv()">Add</button>
     </div>
@@ -2048,7 +2049,7 @@ function schedStatus(x,lbl){
 <div class="modal-backdrop" id="binModal" onclick="if(event.target===this)closeModal('binModal')">
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="binModalTitle">
     <div class="modal-head">
-      <h3 id="binModalTitle"><span class="hdr-icon" id="binModalIco" style="width:32px;height:32px"></span> Add a bin</h3>
+      <h3 id="binModalTitle"><span class="hdr-icon" id="binModalIco" style="width:32px;height:32px"></span> <span id="binModalH">Add a bin</span></h3>
       <button class="x" aria-label="Close" onclick="closeModal('binModal')" id="binModalClose"></button>
     </div>
     <div class="modal-grid">
@@ -2081,8 +2082,9 @@ function schedStatus(x,lbl){
       </label>
     </div>
     <div class="modal-actions">
+      <button type="button" id="binDelBtn" class="modal-del" style="display:none" onclick="binDelFromModal()">Delete</button>
       <button type="button" onclick="closeModal('binModal')">Cancel</button>
-      <button class="p" type="button" onclick="addBin()">Add</button>
+      <button class="p" id="binSaveBtn" type="button" onclick="addBin()">Add</button>
     </div>
   </div>
 </div>
@@ -2104,6 +2106,7 @@ function schedStatus(x,lbl){
       </label>
     </div>
     <div class="modal-actions">
+      <button type="button" id="infoDelBtn" class="modal-del" style="display:none" onclick="infoDelFromModal()">Archive</button>
       <button type="button" onclick="closeModal('infoModal')">Cancel</button>
       <button class="p" id="infoSaveBtn" type="button" onclick="addInfo()">Save</button>
     </div>
@@ -2666,6 +2669,7 @@ function schedStatus(x,lbl){
     $("eRm").value = "";
     $("evBtn").textContent = "Add";
     $("addH").textContent = "Add an event";
+    $("evDelBtn").style.display = "none";
     closeModal("evModal");
     render();
   };
@@ -2680,7 +2684,15 @@ function schedStatus(x,lbl){
     $("eRm").value = e.rm || "";
     $("evBtn").textContent = "Save changes";
     $("addH").textContent = "Edit event";
+    $("evDelBtn").style.display = "";
     openEvModal(e.d);
+  };
+  window.evDelFromModal = () => {
+    const id = eid, e = S.events.find(x => x.id === id);
+    if (!e) return;
+    const go = () => { resetEv(); del("events", id); };
+    if (e.r && e.r !== "n") confirmAction("Delete repeating event?", "This removes every date in the series. To remove one date only, close this and tap “Skip this date only”.", go);
+    else go();
   };
   window.addEv = () => {
     const t = $("eT").value.trim(), d = $("eD").value;
@@ -2761,13 +2773,9 @@ function schedStatus(x,lbl){
       rg ? esc(rg) : "",
       e.r && e.r !== "n" ? "Repeats " + RN[e.r] + (e.u ? " until " + fmt(e.u) : "") : ""
     ].filter(Boolean);
-    return `<div class="cal-ev-card" style="--ev-c:${col}" data-swipe-del="ev|${e.id}">
+    return `<div class="cal-ev-card tap-edit" role="button" tabindex="0" aria-label="Open ${ea(e.t)}" style="--ev-c:${col}" data-swipe-del="ev|${e.id}" data-open="ev|${e.id}">
       <div class="cal-ev-top">
         <span class="cal-ev-time">${esc(timeStr)}</span>
-        <div class="cal-ev-actions">
-          <button class="x" aria-label="Edit" onclick="editEv('${e.id}')">${ico("edit")}</button>
-          <button class="x" aria-label="Delete" onclick="evDel('${e.id}')">${ico("close")}</button>
-        </div>
       </div>
       <div class="cal-ev-body">
         <div class="grow">
@@ -3366,15 +3374,38 @@ function schedStatus(x,lbl){
     const n = "b" + uid();
     return `<svg viewBox="0 0 100 120" role="img" aria-label="${binColourName(c)} wheelie bin" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${n}" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".20"/><stop offset=".30" stop-color="#fff" stop-opacity=".16"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".26"/></linearGradient></defs><ellipse cx="50" cy="113" rx="36" ry="5" fill="#0f172a" opacity=".16"/><rect x="21" y="97" width="13" height="16" rx="6.5" fill="#262b36"/><rect x="66" y="97" width="13" height="16" rx="6.5" fill="#262b36"/><rect x="25" y="103" width="5" height="5" rx="2.5" fill="#a3abbb"/><rect x="70" y="103" width="5" height="5" rx="2.5" fill="#a3abbb"/><path d="M21 38H79L74.2 104.2Q73.8 108.5 69.5 108.5H30.5Q26.2 108.5 25.8 104.2Z" fill="${c}"/><path d="M21 38H79L74.2 104.2Q73.8 108.5 69.5 108.5H30.5Q26.2 108.5 25.8 104.2Z" fill="url(#${n})"/><text x="50" y="74" fill="#ffffff" font-size="24" font-weight="800" font-family="system-ui, sans-serif" text-anchor="middle">36A</text><path d="M14 27Q14 20 21 20H79Q86 20 86 27V35Q86 39 82 39H18Q14 39 14 35Z" fill="${c}"/><path d="M14 27Q14 20 21 20H79Q86 20 86 27V35Q86 39 82 39H18Q14 39 14 35Z" fill="#000" opacity=".16"/><path d="M14 27Q14 20 21 20H79Q86 20 86 27V35Q86 39 82 39H18Q14 39 14 35Z" fill="url(#${n})" opacity=".8"/><rect x="19" y="22.5" width="62" height="3.5" rx="1.75" fill="#fff" opacity=".38"/><rect x="17" y="34.5" width="66" height="4" rx="2" fill="#000" opacity=".22"/><rect x="35" y="10" width="30" height="11" rx="5.5" fill="${c}"/><rect x="35" y="10" width="30" height="11" rx="5.5" fill="#000" opacity=".22"/><rect x="41" y="13.5" width="18" height="4" rx="2" fill="#000" opacity=".35"/></svg>`;
   }
-  window.openBinModal = () => { if (!$("binD").value) $("binD").value = T(); openModal("binModal", "binN"); };
+  let binEditId = null;
+  window.openBinModal = id => {
+    binEditId = typeof id === "string" ? id : null;
+    const b = binEditId && (S.bins || []).find(x => x.id === binEditId);
+    if (b) {
+      $("binN").value = b.n || ""; $("binC").value = b.c || "#2f7de1"; $("binR").value = String(b.r || 1);
+      $("binD").value = iso(nextBin(b));
+      $("binModalH").textContent = "Edit bin"; $("binSaveBtn").textContent = "Save changes"; $("binDelBtn").style.display = "";
+    } else {
+      binEditId = null;
+      $("binN").value = ""; $("binD").value = T();
+      $("binModalH").textContent = "Add a bin"; $("binSaveBtn").textContent = "Add"; $("binDelBtn").style.display = "none";
+    }
+    openModal("binModal", "binN");
+  };
   window.addBin = () => {
     const n = $("binN").value.trim(), d = $("binD").value;
     if (!n || !d) return toast("Add a name and a collection date");
-    S.bins.push({ id: uid(), n, c: $("binC").value, r: +$("binR").value, a: d });
+    const o = { n, c: $("binC").value, r: +$("binR").value, a: d };
+    const b = binEditId && (S.bins || []).find(x => x.id === binEditId);
+    if (b) Object.assign(b, o); else S.bins.push({ id: uid(), ...o });
+    const was = !!b;
+    binEditId = null;
     $("binN").value = "";
     closeModal("binModal");
     save();
-    toast("Bin added");
+    toast(was ? "Bin updated" : "Bin added");
+  };
+  window.binDelFromModal = () => {
+    const id = binEditId; binEditId = null;
+    closeModal("binModal");
+    if (id) del("bins", id);
   };
   function renderBins() {
     const today = T();
@@ -3382,7 +3413,7 @@ function schedStatus(x,lbl){
       const diff = Math.round((d - pd(today)) / DAY);
       const w = diff === 0 ? "Collection today" : diff === 1 ? "Collection tomorrow" : "In " + diff + " days";
       const c = b.c || "#2f7de1";
-      return `<article class="bin-card" style="--bin-col:${c}" data-swipe-del="bins|${b.id}"><div class="bin-illustration">${wheelieBinSvg(c)}</div><div class="bin-details"><h2>${esc(b.n)}</h2><div class="bin-date">${fmt(iso(d))}</div><div class="bin-frequency">${esc(binColourName(c))} · ${b.r === 1 ? "every week" : "every " + b.r + " weeks"}</div><span class="bin-countdown ${diff <= 1 ? "urgent" : ""}">${w}</span></div><button class="x" style="align-self:flex-start" aria-label="Delete ${ea(b.n)}" onclick="del('bins','${b.id}')">${ico("close")}</button></article>`;
+      return `<article class="bin-card tap-edit" role="button" tabindex="0" aria-label="Open ${ea(b.n)}" style="--bin-col:${c}" data-swipe-del="bins|${b.id}" data-open="bins|${b.id}"><div class="bin-illustration">${wheelieBinSvg(c)}</div><div class="bin-details"><h2>${esc(b.n)}</h2><div class="bin-date">${fmt(iso(d))}</div><div class="bin-frequency">${esc(binColourName(c))} · ${b.r === 1 ? "every week" : "every " + b.r + " weeks"}</div><span class="bin-countdown ${diff <= 1 ? "urgent" : ""}">${w}</span></div></article>`;
     }).join("") || `<div class="empty-box"><div class="empty-ico">${ico("recycle")}</div><b>No collection days yet</b><p>Tap Add below to set up your household bins and collection reminders.</p></div>`;
   }
   /* ---------------- 11. IMPORTANT INFO ---------------- */
@@ -3394,10 +3425,12 @@ function schedStatus(x,lbl){
       if (item) { $("iT").value = item.t || ""; $("iB").value = item.b || ""; }
       $("infoModalH").textContent = "Edit info";
       $("infoSaveBtn").textContent = "Save changes";
+      $("infoDelBtn").style.display = "";
     } else {
       $("iT").value = ""; $("iB").value = "";
       $("infoModalH").textContent = "Add important info";
       $("infoSaveBtn").textContent = "Save";
+      $("infoDelBtn").style.display = "none";
     }
     openModal("infoModal", "iT");
   };
@@ -3414,6 +3447,11 @@ function schedStatus(x,lbl){
     closeModal("infoModal");
     save();
     toast("Saved to Important info");
+  };
+  window.infoDelFromModal = () => {
+    const id = infoEditId; infoEditId = null;
+    closeModal("infoModal");
+    if (id) archiveInfo(id);
   };
   window.archiveInfo = id => {
     const i = (S.info || []).find(x => x.id === id);
@@ -3485,7 +3523,7 @@ function schedStatus(x,lbl){
     };
     const dayBinList = d => (S.bins || []).filter(b => bOn(b, d));
     function renderInfo() {
-    const active = (S.info || []).map(i => `<div class="card" data-swipe-del="info|${i.id}"><div class="row"><b class="grow">${esc(i.t)}</b><button class="x" aria-label="Edit" onclick="openInfoModal('${i.id}')">${ico("edit")}</button><button class="x" aria-label="Archive" onclick="archiveInfo('${i.id}')">${ico("archive")}</button></div>${i.b ? `<div style="white-space:pre-wrap;margin-top:6px">${esc(i.b)}</div>` : ""}</div>`).join("");
+    const active = (S.info || []).map(i => `<div class="card tap-edit" role="button" tabindex="0" aria-label="Open ${ea(i.t)}" data-swipe-del="info|${i.id}" data-open="info|${i.id}"><div class="row"><b class="grow">${esc(i.t)}</b></div>${i.b ? `<div style="white-space:pre-wrap;margin-top:6px">${esc(i.b)}</div>` : ""}</div>`).join("");
     const empty = `<div class="empty-box"><div class="empty-ico">${ico("info")}</div><b>No important info yet</b><p>Store Wi-Fi details, doctors, school contacts, and emergency numbers.</p></div>`;
     const archived = (S.infoArchive || []);
     const archivedHtml = archived.length ? `<div style="margin:18px 4px 8px;font-weight:700;color:var(--tx)">Archived info (${archived.length})</div>` + archived.map(i => `<div class="card"><div class="row"><b class="grow">${esc(i.t)}</b></div>${i.b ? `<div style="white-space:pre-wrap;margin-top:6px">${esc(i.b)}</div>` : ""}<div class="row" style="margin-top:10px;justify-content:flex-end;gap:8px"><button class="chip" onclick="restoreInfo('${i.id}')">Restore</button><button class="chip" style="color:var(--dn)" onclick="purgeInfo('${i.id}')">Delete forever</button></div></div>`).join("") : "";
@@ -4079,6 +4117,23 @@ function schedStatus(x,lbl){
       setTimeout(() => (k === "ev" ? evDel(id) : k === "info" ? archiveInfo(id) : del(k, id)), 160);
     } else el.style.transform = "";
   });
+  /* Tap a card to open it for editing */
+  const openCard = el => {
+    const [k, id] = el.dataset.open.split("|");
+    if (k === "ev") editEv(id); else if (k === "bins") openBinModal(id); else if (k === "info") openInfoModal(id);
+  };
+  document.addEventListener("click", e => {
+    const c = e.target.closest("[data-open]");
+    if (!c || e.target.closest("button, input, a, select, textarea")) return;
+    if (c.style.transform && c.style.transform !== "none" && c.style.transform !== "") return;
+    openCard(c);
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const c = e.target.closest && e.target.closest("[data-open]");
+    if (!c || c !== e.target) return;
+    e.preventDefault(); openCard(c);
+  });
   /* Search across the app */
   window.openSearch = () => { $("srchIn").value = ""; runSearch(); openModal("searchModal", "srchIn"); };
   window.runSearch = () => {
@@ -4451,6 +4506,14 @@ html[data-theme="dark"]:not(:has(#s-today.on)) body,
 html[data-theme="dark"]:not(:has(#s-today.on)) main#scroll-panel {
   background: var(--surface-low) !important;
 }
+/* ---- tap-to-edit cards and reminders button colour ---- */
+.tap-edit { cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .12s ease; }
+.tap-edit:active { transform: scale(.985); }
+.modal-actions .modal-del { margin-right: auto; background: var(--dn-bg) !important; color: var(--dn) !important; border-color: transparent !important; }
+html[data-theme="dark"] .modal-actions .modal-del { color: var(--dn-tx) !important; }
+#remBtn { background: #4a60cf !important; color: #fff !important; border-color: transparent !important; font-weight: 700 !important; }
+#remBtn.on { background: #16a34a !important; color: #fff !important; }
+#remBtn.on::before { content: "✓ "; }
 </style>
 <script>
 /* v158: Home keeps white bars; every other page uses the grey surface colour */

@@ -1,9 +1,10 @@
-const V='fh-v44',SHELL=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
+const V='fh-v45',SHELL=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);
  if(r.method!=='GET'||u.searchParams.has('check')||!(u.origin===location.origin||u.hostname==='www.gstatic.com'))return;
- e.respondWith(fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(V).then(c=>c.put(r,cp))}return res}).catch(()=>caches.match(r).then(m=>m||caches.match('./index.html'))))});
+ const live=r.mode==='navigate'||u.pathname.endsWith('/')||u.pathname.endsWith('.html')?fetch(r.url,{cache:'no-store',credentials:'same-origin'}):fetch(r);
+ e.respondWith(live.then(res=>{if(res.ok&&!u.search){const cp=res.clone();caches.open(V).then(c=>c.put(r,cp))}return res}).catch(()=>caches.match(r).then(m=>m||caches.match('./index.html'))))});
 self.addEventListener('push',e=>{let p={};try{p=e.data.json()}catch(_){}const n=p.notification||p.data||{};const tag=(p.data&&p.data.tag)||n.tag||'family-hub';
  e.waitUntil(self.registration.showNotification(n.title||'Family Hub',{body:n.body||'',tag,icon:'icons/icon-192.png',badge:'icons/icon-192.png'}))});
 self.addEventListener('notificationclick',e=>{e.notification.close();

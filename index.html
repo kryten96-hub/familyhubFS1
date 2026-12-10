@@ -2,7 +2,7 @@
 <html lang="en" data-look="pixel">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261209212946"/>
+<meta name="app-build" content="20261210142649"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -1176,6 +1176,8 @@ html[data-theme="dark"] #s-shop .meal-strip-card { background: var(--card-alt) !
 @media (max-width: 400px) { .settings-group .palette-grid > .pal-opt { font-size: 12.5px !important; padding: 10px 10px !important; } }
 @media (max-width: 340px) { .settings-group .palette-grid > .pal-opt { font-size: 12px !important; padding: 10px 8px !important; gap: 6px; } }
 .fab[hidden] { display: none !important; }
+#updBtn { background: var(--ac) !important; color: var(--on-ac) !important; border-color: transparent !important; font-weight: 700 !important; }
+#updBtn:disabled { opacity: .7; }
 </style>
 
 <script id="v76-nav-capsule-script">
@@ -1416,6 +1418,14 @@ function schedStatus(x,lbl){
     <div class="settings-group">
       <h2>Countdowns</h2>
       <div class="card" id="cdSettings"></div>
+    </div>
+
+    <div class="settings-group">
+      <h2>App version</h2>
+      <div class="card">
+        <div class="mu" id="appVer" style="margin-bottom:12px"></div>
+        <button type="button" class="chip" id="updBtn" onclick="forceUpdate()">Check for updates</button>
+      </div>
     </div>
 
     <div class="settings-group">
@@ -3912,6 +3922,29 @@ function schedStatus(x,lbl){
       clearInterval(t);
       try { await registerPush(); } catch (_) {}
     }, 2000);
+  })();
+  /* Settings: show the version and let you force an update */
+  (function () {
+    const mine = (document.querySelector('meta[name="app-build"]') || {}).content || "";
+    const nice = m => m && m.length >= 12 ? `${m.slice(6,8)}/${m.slice(4,6)}/${m.slice(0,4)} ${m.slice(8,10)}:${m.slice(10,12)}` : "unknown";
+    const v = $("appVer"); if (v) v.textContent = "This phone has the version from " + nice(mine) + ".";
+    window.forceUpdate = async () => {
+      const btn = $("updBtn"); if (btn) { btn.disabled = true; btn.textContent = "Checking…"; }
+      try {
+        if (/^https?:/.test(location.protocol)) {
+          const r = await fetch("./index.html?check=" + Date.now(), { cache: "no-store" });
+          const m = r.ok && (await r.text()).match(/<meta name="app-build" content="([^"]+)"/);
+          if (m && m[1] === mine) { toast("You already have the newest version"); if (btn) { btn.disabled = false; btn.textContent = "Check for updates"; } return; }
+          if ("serviceWorker" in navigator) { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.update().catch(() => {}))); }
+          if (window.caches) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); }
+        }
+        toast("Updating…");
+        setTimeout(() => location.replace(location.pathname + "?v=" + Date.now()), 400);
+      } catch (_) {
+        toast("Couldn’t check. Are you online?");
+        if (btn) { btn.disabled = false; btn.textContent = "Check for updates"; }
+      }
+    };
   })();
   /* Pick up a new version automatically when the app is reopened */
   (function () {

@@ -2,7 +2,7 @@
 <html lang="en" data-look="pixel">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261212144232"/>
+<meta name="app-build" content="20261212230312"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -1213,6 +1213,20 @@ html[data-theme="dark"] #s-shop .meal-strip-card { background: var(--card-alt) !
 #s-settings #appVer { margin-bottom: 12px !important; }
 html[data-theme="dark"] #s-cal .cal-filter-sel { color: rgb(96, 150, 250) !important; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236096fa' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") !important; background-color: rgba(59, 130, 246, 0.14) !important; }
 @media (prefers-color-scheme: dark) { html:not([data-theme]) #s-cal .cal-filter-sel { color: rgb(96, 150, 250) !important; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236096fa' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") !important; background-color: rgba(59, 130, 246, 0.14) !important; } }
+/* Home: boxed tiles with summaries */
+#s-today .tile-grid { gap: 12px !important; }
+#s-today .tile-grid .tile-btn { background: var(--card) !important; border: 1px solid var(--bd) !important; border-radius: 22px !important; padding: 16px 8px 14px !important; box-shadow: 0 6px 18px rgba(30,40,90,.06) !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: 6px !important; min-height: 0 !important; height: auto !important; }
+#s-today .tile-grid .tile-circle { width: 58px !important; height: 58px !important; margin: 0 0 4px !important; box-shadow: none !important; }
+#s-today .tile-grid .tile-circle svg { width: 26px !important; height: 26px !important; }
+#s-today .tile-grid .tile-label { font-size: 15px !important; font-weight: 700 !important; margin: 0 !important; }
+#s-today .tile-grid .tile-meta { display: block !important; font-size: 13px !important; color: var(--mu) !important; margin: 0 !important; line-height: 1.25; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+/* Home uses the same grey background as other pages */
+html:has(#s-today.on), html:has(#s-today.on) body, html:has(#s-today.on) main#scroll-panel { background: #f4f6fb !important; }
+html[data-theme="dark"]:has(#s-today.on), html[data-theme="dark"]:has(#s-today.on) body, html[data-theme="dark"]:has(#s-today.on) main#scroll-panel { background: var(--surface-low) !important; }
+@media (prefers-color-scheme: dark) { html:not([data-theme]):has(#s-today.on), html:not([data-theme]):has(#s-today.on) body, html:not([data-theme]):has(#s-today.on) main#scroll-panel { background: var(--surface-low) !important; } }
+/* Home: slightly deeper blue Schedule panel in dark mode */
+html[data-theme="dark"] body #s-today .sched-shell { background: linear-gradient(135deg, #2c3b8e 0%, #1d2862 100%) !important; box-shadow: 0 8px 22px rgba(0,0,0,.35) !important; }
+@media (prefers-color-scheme: dark) { html:not([data-theme]) body #s-today .sched-shell { background: linear-gradient(135deg, #2c3b8e 0%, #1d2862 100%) !important; box-shadow: 0 8px 22px rgba(0,0,0,.35) !important; } }
 </style>
 
 <script id="v76-nav-capsule-script">
@@ -4137,14 +4151,16 @@ function schedStatus(x,lbl){
   </div>
 </div>
 <script>
-/* v158: Home keeps white bars; every other page uses the grey surface colour */
+/* Status bar matches the page background */
 (function(){
   function syncThemeColour(){
     try {
       var root = document.documentElement;
       var cs = getComputedStyle(root);
       var onHome = !document.querySelector('.sec.on') || !!document.querySelector('#s-today.on');
-      var c = cs.getPropertyValue(onHome ? '--bg' : '--surface-low').trim();
+      var panel = document.getElementById('scroll-panel');
+      var c = panel ? getComputedStyle(panel).backgroundColor : '';
+      if (!c || c === 'rgba(0, 0, 0, 0)') c = cs.getPropertyValue(onHome ? '--bg' : '--surface-low').trim();
       if (!c || c === 'rgba(0, 0, 0, 0)') c = onHome ? '#ffffff' : '#f6f7fb';
       document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){ m.setAttribute('content', c); m.removeAttribute('media'); });
     } catch(e) {}

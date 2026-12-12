@@ -2,7 +2,7 @@
 <html lang="en" data-look="pixel">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261212104251"/>
+<meta name="app-build" content="20261212142834"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -1184,10 +1184,33 @@ html[data-theme="dark"] #s-shop .meal-strip-card { background: var(--card-alt) !
 .push-opt span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .push-opt b { font-size: 14.5px; }
 .push-opt small { color: var(--mu); font-size: 12.5px; }
-#pushOpts input.sw { appearance: none !important; -webkit-appearance: none !important; flex: none !important; width: 46px !important; min-width: 46px !important; max-width: 46px !important; height: 28px !important; min-height: 28px !important; border-radius: 999px !important; background: var(--bd) !important; position: relative !important; cursor: pointer; transition: background .2s; margin: 0 !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; outline-offset: 2px; }
-#pushOpts input.sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .2s; }
-#pushOpts input.sw:checked { background: var(--ac) !important; }
-#pushOpts input.sw:checked::after { transform: translateX(18px); }
+#pushOpts input.sw, #cdSettings input[type="checkbox"] { appearance: none !important; -webkit-appearance: none !important; flex: none !important; width: 46px !important; min-width: 46px !important; max-width: 46px !important; height: 28px !important; min-height: 28px !important; border-radius: 999px !important; background: var(--bd) !important; position: relative !important; cursor: pointer; transition: background .2s; margin: 0 !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; outline-offset: 2px; }
+#pushOpts input.sw::after, #cdSettings input[type="checkbox"]::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .2s; }
+#pushOpts input.sw:checked, #cdSettings input[type="checkbox"]:checked { background: var(--ac) !important; }
+#pushOpts input.sw:checked::after, #cdSettings input[type="checkbox"]:checked::after { transform: translateX(18px); }
+/* Chores: one pill per chore with the person's avatar on the right */
+#s-chores #chL { display: flex; flex-direction: column; gap: 10px; }
+#s-chores #chL .chore-pill { display: flex !important; align-items: center; gap: 14px; position: relative; overflow: hidden; margin: 0 !important; padding: 14px 16px 14px 22px !important; border-radius: 20px !important; background: var(--card) !important; color: var(--tx) !important; }
+#s-chores #chL .chore-pill::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 5px; border-radius: 0 3px 3px 0; background: var(--nc, var(--ac)); }
+#s-chores #chL .chore-pill > input[type="checkbox"] { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--nc, var(--ac)); cursor: pointer; }
+#s-chores #chL .chore-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+#s-chores #chL .chore-txt b { font-size: 15.5px; font-weight: 700; color: var(--tx); overflow-wrap: anywhere; }
+#s-chores #chL .chore-txt small { font-size: 13px; color: var(--mu); }
+#s-chores #chL .chore-pill.is-done .chore-txt { opacity: .55; }
+#s-chores #chL .chore-pill.is-done .chore-txt b, #s-chores #chL .chore-pill.is-done .chore-txt small { text-decoration: line-through; }
+#s-chores #chL .chore-avs { flex: none; display: flex; }
+#s-chores #chL .chore-avs .av { box-shadow: 0 0 0 2px var(--card); }
+#s-chores #chL .chore-avs .av + .av { margin-left: -10px; }
+/* Calendar: "Everyone" filter in the main blue */
+#s-cal .cal-filter-sel { -webkit-appearance: none !important; appearance: none !important; background-color: var(--ac) !important; color: var(--on-ac) !important; border-color: transparent !important; font-weight: 700 !important; padding-right: 30px !important; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") !important; background-repeat: no-repeat !important; background-position: right 11px center !important; background-size: 12px !important; }
+#s-cal .cal-filter-sel option { background: var(--card); color: var(--tx); }
+@media (max-width: 420px) { #s-cal .cal-filter-sel { padding-right: 24px !important; background-position: right 8px center !important; } }
+/* Settings tidy-up */
+#s-settings .settings-group { margin-bottom: 22px; }
+#s-settings .settings-group > .card { padding: 18px !important; }
+#remBtn + .mu:empty { display: none; }
+#pushOpts > .mu { margin: 16px 0 2px !important; font-weight: 600; color: var(--tx) !important; font-size: 14px; }
+#s-settings #appVer { margin-bottom: 12px !important; }
 </style>
 
 <script id="v76-nav-capsule-script">
@@ -1365,25 +1388,8 @@ function schedStatus(x,lbl){
   <!-- SETTINGS SECTION -->
   <section class="sec" id="s-settings">
     <div class="sec-head">
-      <h1><span class="hdr-icon" id="hdr-settings"></span> <span class="sec-tt">Settings<small class="sec-sub">Sync, backup and appearance</small></span></h1>
+      <h1><span class="hdr-icon" id="hdr-settings"></span> <span class="sec-tt">Settings<small class="sec-sub">Sync, reminders and appearance</small></span></h1>
     <button class="back-btn" aria-label="Back to Home" onclick="tab('today')" id="bk-settings"></button></div>
-
-    <div class="settings-group">
-      <h2>Backup and restore</h2>
-      <div class="card">
-        <div class="mu" style="margin-bottom:10px">Save a copy of everything to Google Drive, Files, or your device.</div>
-        <div class="row" style="flex-wrap:wrap">
-          <button class="p" onclick="bkExport()">Export backup</button>
-          <button onclick="document.getElementById('bkF').click()">Restore from file</button>
-        </div>
-        <input id="bkF" type="file" accept=".json,application/json" style="display:none" onchange="bkLoad(this)"/>
-        <div id="bkM" class="mu" style="margin-top:8px"></div>
-        <div id="bkAct" class="row" style="display:none;margin-top:8px">
-          <button class="p" onclick="bkApply()">Restore now</button>
-          <button onclick="bkCancel()">Cancel</button>
-        </div>
-      </div>
-    </div>
 
     <div class="settings-group">
       <h2>Family sync</h2>
@@ -1397,11 +1403,11 @@ function schedStatus(x,lbl){
     <div class="settings-group">
       <h2>Reminders</h2>
       <div class="card">
-        <div class="mu" style="margin-bottom:10px">Turn this on, then choose “Remind me” when you add an event. Reminders show while the app is open or installed on this phone.</div>
+        <div class="mu" style="margin-bottom:10px">Get a notification for events where you choose “Remind me”.</div>
         <button class="chip" id="remBtn" onclick="turnOnReminders()">Turn on reminders</button>
         <div class="mu" id="remNote" style="margin-top:8px;color:var(--dn)"></div>
         <div class="push-opts" id="pushOpts">
-          <div class="mu" style="margin:14px 0 4px">Also send to this phone, even when the app is closed:</div>
+          <div class="mu" style="margin:14px 0 4px">Also send to this phone:</div>
           <label class="push-opt"><span><b>Bin night</b><small>7pm the evening before collection</small></span><input type="checkbox" class="sw" data-pref="bins" onchange="setPushPref(this)"/></label>
           <label class="push-opt"><span><b>Morning summary</b><small>7am, a list of today’s events</small></span><input type="checkbox" class="sw" data-pref="morning" onchange="setPushPref(this)"/></label>
           <label class="push-opt"><span><b>Message alerts</b><small>When someone else posts or replies</small></span><input type="checkbox" class="sw" data-pref="msgs" onchange="setPushPref(this)"/></label>
@@ -1412,7 +1418,7 @@ function schedStatus(x,lbl){
     <div class="settings-group">
       <h2>Appearance</h2>
       <div class="card">
-        <div class="mu" style="margin-bottom:8px">Light or dark mode</div>
+        <div style="font-weight:700;margin:0 0 8px">Light or dark mode</div>
         <div class="chips" style="flex-wrap:wrap;padding-bottom:4px">
           <button class="chip" data-theme-choice="auto" onclick="setThemeMode('auto')">System default</button>
           <button class="chip" data-theme-choice="light" onclick="setThemeMode('light')">Light</button>
@@ -1434,6 +1440,23 @@ function schedStatus(x,lbl){
     <div class="settings-group">
       <h2>Countdowns</h2>
       <div class="card" id="cdSettings"></div>
+    </div>
+
+    <div class="settings-group">
+      <h2>Backup and restore</h2>
+      <div class="card">
+        <div class="mu" style="margin-bottom:10px">Save a copy of everything to Google Drive, Files, or your device.</div>
+        <div class="row" style="flex-wrap:wrap">
+          <button class="p" onclick="bkExport()">Export backup</button>
+          <button onclick="document.getElementById('bkF').click()">Restore from file</button>
+        </div>
+        <input id="bkF" type="file" accept=".json,application/json" style="display:none" onchange="bkLoad(this)"/>
+        <div id="bkM" class="mu" style="margin-top:8px"></div>
+        <div id="bkAct" class="row" style="display:none;margin-top:8px">
+          <button class="p" onclick="bkApply()">Restore now</button>
+          <button onclick="bkCancel()">Cancel</button>
+        </div>
+      </div>
     </div>
 
     <div class="settings-group">
@@ -2848,13 +2871,16 @@ function schedStatus(x,lbl){
         if (!l.length) return "";
         const name = !g.ps.length ? "Anyone" : (g.ps.length > 1 && g.ps.length === P.length ? "All family" : g.ps.map(p => p.n).join(" and "));
         const mark = g.ps.length ? `<span class="cd-av-wrap">${g.ps.map(p => av(p, 22)).join("")}</span>` : `<span class="pdot" style="background:#888"></span>`;
-        return `<h2>${mark}${esc(name)}</h2>` + l.map(c => `<div class="card row chore-edge" style="--nc:${g.ps.length === 1 ? g.ps[0].c : "var(--ac)"}" data-swipe-del="chores|${c.id}"><input type="checkbox" ${chD(c) ? "checked" : ""} onchange="chTick('${c.id}')"><span class="grow ${chD(c) ? "done" : ""}" style="cursor:pointer" onclick="openChModal('${c.id}')">${esc(c.t)}<span class="mu"> · ${{ d: "daily", w: "weekly", n: "once" }[c.r]}</span></span><button type="button" class="x" aria-label="Edit chore" onclick="openChModal('${c.id}')">${ico("edit")}</button><button type="button" class="x" aria-label="Delete chore" onclick="del('chores','${c.id}')">${ico("close")}</button></div>`).join("");
+        const who = !g.ps.length ? "Anyone" : (g.ps.length > 1 && g.ps.length === P.length ? "Everyone" : g.ps.map(p => p.n).join(" & "));
+        const avs = g.ps.length ? `<span class="chore-avs">${g.ps.map(p => av(p, 34)).join("")}</span>` : "";
+        return l.map(c => { const done = chD(c), freq = { d: "Daily", w: "Weekly", n: "Once" }[c.r] || "";
+          return `<div class="card chore-pill tap-edit${done ? " is-done" : ""}" role="button" tabindex="0" aria-label="Open ${ea(c.t)}" style="--nc:${g.ps.length === 1 ? g.ps[0].c : "var(--ac)"}" data-swipe-del="chores|${c.id}" data-open="chores|${c.id}"><input type="checkbox" aria-label="Done" ${done ? "checked" : ""} onchange="chTick('${c.id}')"><span class="chore-txt"><b>${esc(c.t)}</b><small>${esc(who)}${freq ? " · " + freq : ""}</small></span>${avs}</div>`; }).join("");
       }).join("");
     }
     const sum = choreWeekSummary(), sumEl = $("chSummary");
-    if (sumEl) sumEl.innerHTML = sum.total || sum.all ? `<div class="card" style="margin-bottom:12px"><b>Chore progress</b><div class="mu" style="margin-top:4px">Last week: ${sum.total} done${sum.counts.some(x => x.c) ? " · " + sum.counts.filter(x => x.c).map(x => esc(x.n) + " " + x.c).join(" · ") : ""}</div><div class="mu" style="margin-top:6px">This week: ${sum.doneNow} of ${sum.all} done</div></div>` : "";
+    if (sumEl) sumEl.innerHTML = "";
     const arch = S.choreArchive || [];
-    $("choreArchive").innerHTML = `<h2>Completed to-dos (${arch.length})</h2>` + (arch.length ? arch.map(c => `<div class="card row"><div class="grow"><b>${esc(c.t)}</b><div class="mu">${esc(c.doneBy)} · ${esc(fmt(c.doneAt))}</div></div><button class="chip" onclick="restoreChore('${c.id}')">Restore</button><button class="chip" style="color:var(--dn)" onclick="purgeChore('${c.id}')">Delete forever</button></div>`).join("") : `<div class="mu">Nothing archived yet.</div>`);
+    $("choreArchive").innerHTML = !arch.length ? "" : `<h2>Completed to-dos (${arch.length})</h2>` + (arch.length ? arch.map(c => `<div class="card row"><div class="grow"><b>${esc(c.t)}</b><div class="mu">${esc(c.doneBy)} · ${esc(fmt(c.doneAt))}</div></div><button class="chip" onclick="restoreChore('${c.id}')">Restore</button><button class="chip" style="color:var(--dn)" onclick="purgeChore('${c.id}')">Delete forever</button></div>`).join("") : `<div class="mu">Nothing archived yet.</div>`);
   }
   /* ---------------- 10. BIN DAYS (CUSTOM 36A WHEELIE BINS) ---------------- */
   const bOn = (b, d) => d >= b.a && dd(b.a, d) % (b.r * 7) === 0;
@@ -3228,7 +3254,7 @@ function schedStatus(x,lbl){
       const sEl = document.getElementById("msgSub"); if (sEl) sEl.textContent = "The Fleming-Smith family";
     }
     const arch = S.notesArchive || [];
-    $("notesArchive").innerHTML = `<h2>Archived messages (${arch.length})</h2>` + (arch.length ? arch.map(n => `<div class="card"><div class="mu" style="font-size:12px">${esc(fmtTs(n.ts))}</div><div style="white-space:pre-wrap;margin:6px 0">${esc(n.t)}</div><div class="row"><button class="chip" onclick="restoreNote('${n.id}')">Restore</button><button class="chip" style="color:var(--dn)" onclick="purgeNote('${n.id}')">Delete forever</button></div></div>`).join("") : `<div class="mu">Nothing archived.</div>`);
+    $("notesArchive").innerHTML = !arch.length ? "" : `<h2>Archived messages (${arch.length})</h2>` + (arch.length ? arch.map(n => `<div class="card"><div class="mu" style="font-size:12px">${esc(fmtTs(n.ts))}</div><div style="white-space:pre-wrap;margin:6px 0">${esc(n.t)}</div><div class="row"><button class="chip" onclick="restoreNote('${n.id}')">Restore</button><button class="chip" style="color:var(--dn)" onclick="purgeNote('${n.id}')">Delete forever</button></div></div>`).join("") : `<div class="mu">Nothing archived.</div>`);
   }
   /* ---------------- 13. PROFILE ---------------- */
   const AVS = [
@@ -3627,7 +3653,7 @@ function schedStatus(x,lbl){
   /* Tap a card to open it for editing */
   const openCard = el => {
     const [k, id] = el.dataset.open.split("|");
-    if (k === "ev") editEv(id); else if (k === "bins") openBinModal(id); else if (k === "info") openInfoModal(id);
+    if (k === "ev") editEv(id); else if (k === "bins") openBinModal(id); else if (k === "info") openInfoModal(id); else if (k === "chores") openChModal(id);
   };
   /* Press and hold a card (about half a second) also opens it */
   let holdT = null, holdEl = null, holdX = 0, holdY = 0, holdFired = 0;
@@ -4073,7 +4099,7 @@ function schedStatus(x,lbl){
     const root = document.getElementById("s-settings"); if (!root || busy) return;
     busy = true; if (obs) obs.disconnect();
     const groups = [...root.querySelectorAll(".settings-group")];
-    const want = ["Backup and restore","Family sync","Reminders","Appearance","Countdowns","Reset and wipe"];
+    const want = ["Family sync","Reminders","Appearance","Countdowns","Backup and restore","App version","Reset and wipe"];
     want.forEach(t => { const g = groups.find(x => title(x).indexOf(t) === 0); if (g) { g.style.display = ""; root.appendChild(g); } });
     if (obs) obs.observe(root, { childList: true, subtree: true });
     busy = false;

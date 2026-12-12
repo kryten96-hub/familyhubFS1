@@ -2,7 +2,7 @@
 <html lang="en" data-look="pixel">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261210142649"/>
+<meta name="app-build" content="20261212104251"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -1178,6 +1178,16 @@ html[data-theme="dark"] #s-shop .meal-strip-card { background: var(--card-alt) !
 .fab[hidden] { display: none !important; }
 #updBtn { background: var(--ac) !important; color: var(--on-ac) !important; border-color: transparent !important; font-weight: 700 !important; }
 #updBtn:disabled { opacity: .7; }
+.push-opts { margin-top: 4px; }
+.push-opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--bd); cursor: pointer; }
+.push-opt:first-of-type { border-top: 0; }
+.push-opt span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.push-opt b { font-size: 14.5px; }
+.push-opt small { color: var(--mu); font-size: 12.5px; }
+#pushOpts input.sw { appearance: none !important; -webkit-appearance: none !important; flex: none !important; width: 46px !important; min-width: 46px !important; max-width: 46px !important; height: 28px !important; min-height: 28px !important; border-radius: 999px !important; background: var(--bd) !important; position: relative !important; cursor: pointer; transition: background .2s; margin: 0 !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; outline-offset: 2px; }
+#pushOpts input.sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .2s; }
+#pushOpts input.sw:checked { background: var(--ac) !important; }
+#pushOpts input.sw:checked::after { transform: translateX(18px); }
 </style>
 
 <script id="v76-nav-capsule-script">
@@ -1390,6 +1400,12 @@ function schedStatus(x,lbl){
         <div class="mu" style="margin-bottom:10px">Turn this on, then choose “Remind me” when you add an event. Reminders show while the app is open or installed on this phone.</div>
         <button class="chip" id="remBtn" onclick="turnOnReminders()">Turn on reminders</button>
         <div class="mu" id="remNote" style="margin-top:8px;color:var(--dn)"></div>
+        <div class="push-opts" id="pushOpts">
+          <div class="mu" style="margin:14px 0 4px">Also send to this phone, even when the app is closed:</div>
+          <label class="push-opt"><span><b>Bin night</b><small>7pm the evening before collection</small></span><input type="checkbox" class="sw" data-pref="bins" onchange="setPushPref(this)"/></label>
+          <label class="push-opt"><span><b>Morning summary</b><small>7am, a list of today’s events</small></span><input type="checkbox" class="sw" data-pref="morning" onchange="setPushPref(this)"/></label>
+          <label class="push-opt"><span><b>Message alerts</b><small>When someone else posts or replies</small></span><input type="checkbox" class="sw" data-pref="msgs" onchange="setPushPref(this)"/></label>
+        </div>
       </div>
     </div>
 
@@ -3540,7 +3556,7 @@ function schedStatus(x,lbl){
     closeModal("quickModal");
     save();
   };
-  /* Gestures: swipe from the left edge to go back a page; swipe a row left to delete it */
+  /* Gestures: swipe from the left edge to go back (uses the same history as the phone's back button); swipe a row left to delete it */
   const tabHist = ["today"];
   let navBackNow = false;
   const tabBase = window.tab;
@@ -3559,14 +3575,20 @@ function schedStatus(x,lbl){
   let edge = null;
   document.addEventListener("touchstart", e => {
     const t = e.touches[0];
-    edge = t.clientX < 24 && !modalOpen() ? { x: t.clientX, y: t.clientY } : null;
-  }, { passive: true });
+    edge = t.clientX < 24 && e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null;
+  }, { passive: true, capture: true });
+  let lastPop = 0;
+  window.addEventListener("popstate", () => { lastPop = Date.now(); });
   document.addEventListener("touchend", e => {
     if (!edge) return;
     const t = e.changedTouches[0], dx = t.clientX - edge.x, dy = Math.abs(t.clientY - edge.y);
     edge = null;
-    if (dx > 90 && dy < 60 && curTab !== "today" && !modalOpen()) goBackPage();
-  }, { passive: true });
+    if (dx > 80 && dy < 60 && (curTab !== "today" || modalOpen())) {
+      const t0 = Date.now();
+      /* if the phone's own back gesture already went back, don't go back twice */
+      setTimeout(() => { if (lastPop < t0) history.back(); }, 300);
+    }
+  }, { passive: true, capture: true });
   let rowEl = null, rowX0 = 0, rowY0 = 0, rowDx = 0, rowLocked = false;
   document.addEventListener("touchstart", e => {
     const r = e.target.closest("[data-swipe-del]");
@@ -3822,6 +3844,21 @@ function schedStatus(x,lbl){
     }
     box.innerHTML = `<div><b style="font-size:17px">${esc(fbFam.name)}</b><div class="mu">Signed in as ${esc(fbUser.email)}</div></div><div class="mu" style="margin:12px 0 2px">Invite code</div><div class="sync-code">${esc(fbFam.code)}</div><div class="row" style="flex-wrap:wrap;margin-top:10px"><button onclick="fhCopy()">Copy code</button><button onclick="fhNewCode()">New code</button><button class="linkbtn" onclick="fhSignOut()">Sign out</button></div>`;
   }
+  function pushPrefs() {
+    let p = {}; try { p = JSON.parse(localStorage.getItem("fh-push-prefs") || "{}"); } catch (_) {}
+    return { bins: p.bins !== false, morning: p.morning !== false, msgs: p.msgs !== false };
+  }
+  function renderPushPrefs() {
+    const pr = pushPrefs();
+    document.querySelectorAll("#pushOpts [data-pref]").forEach(x => { x.checked = !!pr[x.dataset.pref]; });
+  }
+  window.setPushPref = async el => {
+    const pr = pushPrefs(); pr[el.dataset.pref] = el.checked;
+    try { localStorage.setItem("fh-push-prefs", JSON.stringify(pr)); } catch (_) {}
+    const msg = (("Notification" in window) && Notification.permission === "granted") ? await registerPush() : "Turn on reminders first so this phone can receive them.";
+    toast(msg || (el.checked ? "Turned on" : "Turned off"));
+  };
+  setTimeout(renderPushPrefs, 0);
   async function registerPush() {
     if (!FB_ON) return "Reminders work while the app is open. Closed-app reminders need the family to be synced first.";
     if (FB_VAPID.startsWith("PASTE")) return "Closed-app reminders need the web push key added to the app first.";
@@ -3833,7 +3870,7 @@ function schedStatus(x,lbl){
       const reg = await navigator.serviceWorker.ready;
       const tok = await M.getToken(M.getMessaging(fbApp), { vapidKey: FB_VAPID, serviceWorkerRegistration: reg });
       if (!tok) return "Could not get a reminder token for this phone.";
-      await fbF.setDoc(fbF.doc(fbDb, "families", fbFid, "tokens", tok), { uid: fbUser.uid, at: Date.now() });
+      await fbF.setDoc(fbF.doc(fbDb, "families", fbFid, "tokens", tok), { uid: fbUser.uid, at: Date.now(), p: (localStorage.getItem("fam-me") || ""), prefs: pushPrefs() });
       return "";
     } catch (x) { return "Couldn’t set up closed-app reminders (" + (x.code || x.message) + ")."; }
   }
@@ -3912,6 +3949,13 @@ function schedStatus(x,lbl){
     const mo = new MutationObserver(sync);
     document.querySelectorAll(".sec").forEach(sec => mo.observe(sec, { attributes: true, attributeFilter: ["class"] }));
     sync();
+  })();
+  /* Tapping a notification opens the right page */
+  (function () {
+    const go = t => { if (t && document.getElementById("s-" + t)) { try { tab(t); } catch (_) {} } };
+    const m = location.hash.match(/^#open=([a-z]+)/);
+    if (m) { setTimeout(() => go(m[1]), 300); try { history.replaceState(history.state, "", location.pathname + location.search); } catch (_) {} }
+    if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.open) go(e.data.open); });
   })();
   /* Keep this phone signed up for closed-app reminders (quietly, once per open) */
   (function () {
@@ -4081,6 +4125,42 @@ function schedStatus(x,lbl){
   window.tab = function(){ var r = prevTab.apply(this, arguments); setTimeout(syncThemeColour, 60); return r; };
   window.addEventListener('load', function(){ setTimeout(syncThemeColour, 200); });
   setTimeout(syncThemeColour, 300);
+})();
+</script>
+<script id="back-nav">
+/* Back gesture / back button support: previous page, or close an open pop-up */
+(function () {
+  if (typeof window.tab !== "function") return;
+  const inner = window.tab;
+  let applying = false, cur = { fh: 1, tab: "today", depth: 0 };
+  try { history.replaceState(cur, ""); } catch (_) {}
+  const openModals = () => [...document.querySelectorAll(".modal-backdrop.on")];
+  window.tab = function (k) {
+    const from = cur.tab;
+    const r = inner.apply(this, arguments);
+    if (applying || k === from) return r;
+    try {
+      if (k === "today") {
+        if (cur.depth > 0) { applying = true; history.go(-cur.depth); return r; }
+      } else {
+        cur = { fh: 1, tab: k, depth: cur.depth + 1 };
+        history.pushState(cur, "");
+      }
+    } catch (_) {}
+    return r;
+  };
+  window.addEventListener("popstate", e => {
+    const st = e.state && e.state.fh ? e.state : { fh: 1, tab: "today", depth: 0 };
+    if (applying) { applying = false; cur = st; return; }
+    const ms = openModals();
+    if (ms.length) {
+      ms.forEach(m => { try { closeModal(m.id); } catch (_) { m.classList.remove("on"); } });
+      try { history.pushState(cur, ""); } catch (_) {}
+      return;
+    }
+    cur = st; applying = true;
+    try { inner(st.tab); } finally { applying = false; }
+  });
 })();
 </script>
 </body>

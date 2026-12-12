@@ -2,7 +2,7 @@
 <html lang="en" data-look="pixel">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261212230312"/>
+<meta name="app-build" content="20261212234842"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -1227,6 +1227,10 @@ html[data-theme="dark"]:has(#s-today.on), html[data-theme="dark"]:has(#s-today.o
 /* Home: slightly deeper blue Schedule panel in dark mode */
 html[data-theme="dark"] body #s-today .sched-shell { background: linear-gradient(135deg, #2c3b8e 0%, #1d2862 100%) !important; box-shadow: 0 8px 22px rgba(0,0,0,.35) !important; }
 @media (prefers-color-scheme: dark) { html:not([data-theme]) body #s-today .sched-shell { background: linear-gradient(135deg, #2c3b8e 0%, #1d2862 100%) !important; box-shadow: 0 8px 22px rgba(0,0,0,.35) !important; } }
+/* Bottom menu slides away while scrolling down */
+nav#nav { transition: transform .28s cubic-bezier(.2,.7,.3,1), opacity .2s ease !important; will-change: transform; }
+html.nav-hidden nav#nav { transform: translateY(calc(100% + 24px + env(safe-area-inset-bottom, 0px))) !important; opacity: 0; }
+@media (prefers-reduced-motion: reduce) { nav#nav { transition: opacity .15s ease !important; } }
 </style>
 
 <script id="v76-nav-capsule-script">
@@ -4205,6 +4209,26 @@ function schedStatus(x,lbl){
     cur = st; applying = true;
     try { inner(st.tab); } finally { applying = false; }
   });
+})();
+</script>
+<script id="nav-autohide">
+/* Hide the bottom menu while scrolling down; bring it back on scroll up, when scrolling stops, at the top/bottom, or on page change */
+(function () {
+  const sc = document.getElementById("scroll-panel"); if (!sc) return;
+  const root = document.documentElement;
+  let last = sc.scrollTop, idle = null;
+  const show = () => root.classList.remove("nav-hidden");
+  const hide = () => { if (!document.querySelector(".modal-backdrop.on")) root.classList.add("nav-hidden"); };
+  sc.addEventListener("scroll", () => {
+    const y = sc.scrollTop, d = y - last, atEnd = y + sc.clientHeight >= sc.scrollHeight - 4;
+    if (y < 40 || atEnd) show();
+    else if (d > 6) hide();
+    else if (d < -6) show();
+    if (Math.abs(d) > 6) last = y;
+    clearTimeout(idle); idle = setTimeout(show, 700);
+  }, { passive: true });
+  window.addEventListener("popstate", () => { show(); last = 0; });
+  if (typeof window.tab === "function") { const t = window.tab; window.tab = function () { show(); last = 0; return t.apply(this, arguments); }; }
 })();
 </script>
 </body>

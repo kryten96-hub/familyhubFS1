@@ -2,7 +2,7 @@
 <html lang="en" data-look="pixel">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261212142834"/>
+<meta name="app-build" content="20261212144232"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -1202,7 +1202,7 @@ html[data-theme="dark"] #s-shop .meal-strip-card { background: var(--card-alt) !
 #s-chores #chL .chore-avs .av { box-shadow: 0 0 0 2px var(--card); }
 #s-chores #chL .chore-avs .av + .av { margin-left: -10px; }
 /* Calendar: "Everyone" filter in the main blue */
-#s-cal .cal-filter-sel { -webkit-appearance: none !important; appearance: none !important; background-color: var(--ac) !important; color: var(--on-ac) !important; border-color: transparent !important; font-weight: 700 !important; padding-right: 30px !important; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") !important; background-repeat: no-repeat !important; background-position: right 11px center !important; background-size: 12px !important; }
+#s-cal .cal-filter-sel { -webkit-appearance: none !important; appearance: none !important; background-color: rgba(59, 130, 246, 0.10) !important; color: rgb(37, 99, 235) !important; border-color: transparent !important; font-weight: 700 !important; padding-right: 30px !important; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") !important; background-repeat: no-repeat !important; background-position: right 11px center !important; background-size: 12px !important; }
 #s-cal .cal-filter-sel option { background: var(--card); color: var(--tx); }
 @media (max-width: 420px) { #s-cal .cal-filter-sel { padding-right: 24px !important; background-position: right 8px center !important; } }
 /* Settings tidy-up */
@@ -1211,6 +1211,8 @@ html[data-theme="dark"] #s-shop .meal-strip-card { background: var(--card-alt) !
 #remBtn + .mu:empty { display: none; }
 #pushOpts > .mu { margin: 16px 0 2px !important; font-weight: 600; color: var(--tx) !important; font-size: 14px; }
 #s-settings #appVer { margin-bottom: 12px !important; }
+html[data-theme="dark"] #s-cal .cal-filter-sel { color: rgb(96, 150, 250) !important; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236096fa' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") !important; background-color: rgba(59, 130, 246, 0.14) !important; }
+@media (prefers-color-scheme: dark) { html:not([data-theme]) #s-cal .cal-filter-sel { color: rgb(96, 150, 250) !important; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236096fa' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") !important; background-color: rgba(59, 130, 246, 0.14) !important; } }
 </style>
 
 <script id="v76-nav-capsule-script">

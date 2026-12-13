@@ -2,7 +2,7 @@
 <html lang="en" data-look="pixel">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261212234842"/>
+<meta name="app-build" content="20261212235828"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -1231,6 +1231,10 @@ html[data-theme="dark"] body #s-today .sched-shell { background: linear-gradient
 nav#nav { transition: transform .28s cubic-bezier(.2,.7,.3,1), opacity .2s ease !important; will-change: transform; }
 html.nav-hidden nav#nav { transform: translateY(calc(100% + 24px + env(safe-area-inset-bottom, 0px))) !important; opacity: 0; }
 @media (prefers-reduced-motion: reduce) { nav#nav { transition: opacity .15s ease !important; } }
+/* Bottom menu: tighter shadow that doesn't reach the screen edge */
+nav#nav .fh-nav-capsule { box-shadow: 0 2px 8px rgba(24, 28, 46, 0.07), 0 0 0 1px rgba(24, 28, 46, 0.03) !important; }
+html[data-theme="dark"] nav#nav .fh-nav-capsule { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.30) !important; }
+@media (prefers-color-scheme: dark) { html:not([data-theme]) nav#nav .fh-nav-capsule { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.30) !important; } }
 </style>
 
 <script id="v76-nav-capsule-script">

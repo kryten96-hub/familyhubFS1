@@ -2,7 +2,7 @@
 <html lang="en" data-look="pixel">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261213092820"/>
+<meta name="app-build" content="20261213221718"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -41,7 +41,6 @@ h2 { font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em; color: var(--
 .ms-icon { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; flex: none; }
 .ms-icon svg { width: 100%; height: 100%; fill: currentColor; display: block; }
 .hdr-icon { background: var(--ac2); color: var(--ac); display: inline-grid; place-items: center; flex: none; }
-.hdr-icon .ms-icon { width: 21px; height: 21px; }
 .back-btn { place-items: center; }
 .row { display: flex; gap: 10px; align-items: center; }
 .row > * { min-width: 0; }
@@ -90,7 +89,6 @@ button.x:hover { background: color-mix(in srgb, var(--mu) 14%, transparent); col
 .tile-btn:active .tile-circle { transform: scale(0.93); }
 .tile-badge { position: absolute; top: -4px; right: -8px; height: 20px; padding: 0 7px; border-radius: 999px; background: var(--tfg); color: #ffffff; font-size: 10px; font-weight: 800; letter-spacing: 0.02em; align-items: center; justify-content: center; border: 2px solid var(--bg); }
 .tile-label { line-height: 1.15; color: var(--tx); }
-.tile-meta { color: var(--mu); margin-top: -4px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sched-banner-top { display: flex; align-items: center; justify-content: space-between; }
 .sched-banner-title { letter-spacing: -0.02em; }
 .sched-body { display: flex; flex-direction: column; }
@@ -133,7 +131,6 @@ button.x:hover { background: color-mix(in srgb, var(--mu) 14%, transparent); col
 .cal-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
 .seg-group { display: inline-flex; border-radius: 999px; gap: 2px; }
 .seg-btn { padding: 6px 14px; min-height: 32px; font-size: 12.5px; background: transparent; color: var(--mu); }
-.cal-filter-sel { min-height: 38px; padding: 6px 12px; font-size: 13px; font-weight: 600; border-radius: 999px; }
 .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 6px; }
 .grid .h { text-align: center; font-size: 12px; font-weight: 700; color: var(--mu); padding: 4px 0; }
 .day { min-height: 48px; border-radius: 14px; padding: 5px 4px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 3px; font-size: 13px; font-weight: 700; cursor: pointer; user-select: none; border: 1px solid transparent; }
@@ -236,7 +233,6 @@ button.x:hover { background: color-mix(in srgb, var(--mu) 14%, transparent); col
 .cd-days-pill b { display: block; font-size: 20px; font-weight: 800; }
 .cd-days-pill span { font-size: 11px; font-weight: 700; opacity: 0.9; text-transform: uppercase; }
 .palette-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.pal-opt { justify-content: flex-start; border-radius: 14px; padding: 9px 12px; min-height: 40px; font-size: 12.5px; font-weight: 700; background: var(--surface-low); color: var(--tx); border: 1px solid var(--bd); }
 .pal-opt.on { background: var(--ac2); color: var(--on-ac2); border-color: var(--ac); box-shadow: 0 0 0 1px var(--ac); }
 .pal-swatch { width: 14px; height: 14px; border-radius: 50%; flex: none; border: 1.5px solid rgba(255, 255, 255, 0.75); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15); }
 .tile-circle { background: var(--tbg); color: var(--tfg); }
@@ -260,10 +256,8 @@ button.x:hover { background: color-mix(in srgb, var(--mu) 14%, transparent); col
 .hero-top { gap: 16px; align-items: center; }
 .hero-msg { font-size: 26px; font-weight: 800; line-height: 1.15; }
 .tile-badge { display: none; }
-.tile-meta { font-size: 11.5px; }
 .day-dots { gap: 3px; }
 .ev-card { border-radius: 24px; border: 0; box-shadow: 0 6px 18px rgba(40, 60, 110, 0.07); }
-.tile-meta { display: none !important; }
 .tile-grid > .tile-btn:nth-child(1) .tile-circle { background: #e4eefc !important; }
 .tile-grid > .tile-btn:nth-child(1) .ms-icon { color: #3a7bd5 !important; }
 .tile-grid > .tile-btn:nth-child(2) .tile-circle { background: #e1f5ea !important; }
@@ -274,7 +268,6 @@ button.x:hover { background: color-mix(in srgb, var(--mu) 14%, transparent); col
 .tile-grid > .tile-btn:nth-child(5) .ms-icon { color: #e05257 !important; }
 .tile-grid > .tile-btn:nth-child(6) .tile-circle { background: #fdf3d9 !important; }
 .tile-grid > .tile-btn:nth-child(6) .ms-icon { color: #e9a620 !important; }
-.tile-circle { border: 0 !important; box-shadow: none !important; }
 .sched-body { position: relative; z-index: 1; }
 .hero-pill .av, .hero-pill > span.av { flex: none; align-self: center !important; }
 .hero-pill-info { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
@@ -285,14 +278,12 @@ main#scroll-panel { padding: 20px 22px calc(var(--nav-h) + 42px + env(safe-area-
 div:has(> .hero-top) { padding: 20px 18px 18px !important; margin-bottom: 28px !important; }
 .hero-pills { margin-top: 18px !important; }
 .tile-grid { gap: 24px 14px !important; margin-bottom: 28px !important; }
-.tile-btn { gap: 9px !important; }
 .card, .ev-card, .bin-card, .shop-cat, .cd-hero-card, .settings-group { margin-bottom: 14px !important; }
 .meal-list { gap: 13px !important; }
 .hero-sun { width: 56px !important; height: 56px !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; color: inherit !important; filter: drop-shadow(0 4px 10px rgba(245, 168, 27, 0.25)) !important; }
 .hero-sun .ms-icon,
 .hero-sun svg { width: 56px !important; height: 56px !important; fill: none !important; }
 nav#nav .fh-nav-capsule > button.on { background: var(--ac2) !important; color: var(--on-ac2) !important; font-weight: 700 !important; }
-nav#nav .fh-nav-capsule > button.on b { background: transparent !important; color: var(--on-ac2) !important; }
 .top-profile-btn { display: inline-grid; place-items: center; background: var(--card); border: 1px solid var(--bd); box-shadow: 0 4px 12px rgba(31, 41, 82, 0.08); }
 .top-profile-btn .ms-icon,
 .top-profile-btn .ms-icon svg { width: 20px; height: 20px; }
@@ -303,8 +294,6 @@ nav#nav {
   justify-content: space-between !important; pointer-events: none;
   left: 24px !important; right: 24px !important; bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
 }
-nav#nav .fh-nav-capsule > button b .ms-icon,
-nav#nav .fh-nav-capsule > button b .ms-icon svg { width: 20px !important; height: 20px !important; }
 .fh-nav-capsule {
   flex: 1 1 auto; min-width: 0; border-radius: 999px; background: color-mix(in srgb, var(--card) 94%, var(--ac2) 6%);
   border: 1px solid var(--bd-strong); box-shadow: 0 10px 28px rgba(24, 28, 46, 0.16), 0 3px 10px rgba(24, 28, 46, 0.08);
@@ -318,7 +307,6 @@ nav#nav .fh-nav-capsule > button {
   flex-direction: row !important; border-radius: 999px !important; font-weight: 600 !important;
   color: var(--mu) !important; background: transparent !important; white-space: nowrap;
 }
-.sched-shell .sched-body { margin-top: 8px !important; border-radius: 12px !important; }
 .hero-pill-info span:not(.hero-pill-name) { display: none !important; }
 .hero-pill-name { font-size: 13px !important; font-weight: 700 !important; line-height: 1 !important; white-space: nowrap; }
 .sched-shell.is-collapsed { padding-bottom: 14px !important; }
@@ -332,7 +320,6 @@ nav#nav .fh-nav-capsule > button {
   flex: 0 0 auto; width: auto; display: inline-flex; align-items: center; justify-content: center;
   gap: 7px; padding: 5px 10px 5px 5px; border-radius: 999px;
 }
-.hero-pills { gap: 16px !important; }
 #hdr-cal { background: #e4eefc !important; color: #3a7bd5 !important; }
 #hdr-shop { background: #e1f5ea !important; color: #3fae6e !important; }
 #hdr-meals { background: #fde9dc !important; color: #f0782c !important; }
@@ -382,7 +369,6 @@ nav#nav .fh-nav-capsule > button {
 .form { background: var(--card) !important; border-radius: 24px !important; border: 1px solid rgba(24, 28, 46, 0.06) !important; box-shadow: 0 8px 22px rgba(31, 41, 82, 0.07) !important; padding: 12px 14px !important; }
 details.quick { background: var(--card) !important; border-radius: 22px !important; border: 1px solid rgba(24, 28, 46, 0.06) !important; box-shadow: 0 6px 18px rgba(31, 41, 82, 0.06) !important; padding: 12px 16px !important; margin-bottom: 14px !important; }
 details.quick summary { font-weight: 700; font-size: 14px; cursor: pointer; color: var(--tx); }
-.cal-filter-sel { background: var(--card) !important; border: 1px solid rgba(24, 28, 46, 0.07) !important; box-shadow: 0 4px 12px rgba(31, 41, 82, 0.06) !important; }
 .meal-nav button { background: var(--card) !important; border: 1px solid rgba(24, 28, 46, 0.07) !important; box-shadow: 0 4px 12px rgba(31, 41, 82, 0.07) !important; }
 .prof-card .prof-top { background: linear-gradient(115deg, #d8eaff 0%, #f1f3fa 52%, #fbe3d0 100%) !important; border-radius: 20px !important; padding: 16px !important; margin-bottom: 6px !important; }
 .btn-add-main,
@@ -401,7 +387,6 @@ button.p { box-shadow: 0 6px 16px color-mix(in srgb, var(--ac) 28%, transparent)
 #s-cal .day-num { width: 30px; height: 30px; border-radius: 50%; display: inline-grid; place-items: center; line-height: 1; }
 #s-cal .day.t:not(.s) { border-color: transparent !important; color: #2563eb !important; }
 #s-cal .day.t:not(.s) .day-num { box-shadow: inset 0 0 0 1.5px #2563eb; }
-#s-cal .day.s { background: transparent !important; color: var(--tx) !important; border-radius: 12px !important; }
 #s-cal .cal-day-bar h2 { font-size: 18px !important; font-weight: 700 !important; }
 .cal-bin-hero { background: var(--card) !important; border-radius: 22px !important; border: 1px solid rgba(24, 28, 46, 0.06) !important; box-shadow: 0 10px 26px rgba(31, 41, 82, 0.08), 0 2px 6px rgba(31, 41, 82, 0.04) !important; padding: 14px 16px 16px !important; margin-bottom: 12px !important; }
 .cal-bin-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
@@ -556,7 +541,6 @@ html body #s-notes .msg-sub { display: block !important; font-size: 13px !import
 .sched-time-pill::before { content: ""; width: 14px; height: 14px; flex: none; background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E"); }
 .sched-row-title { font-size: 16px !important; font-weight: 500 !important; }
 .sched-status-pill { font-size: 13px !important; font-weight: 500 !important; padding: 5px 10px !important; }
-.sched-pill-row:nth-child(1) .sched-time-pill { background: #3b82f6 !important; }
 .sched-pill-row:nth-child(1) .sched-status-pill { background: #e6efff !important; color: #2f5fd1 !important; }
 .sched-pill-row:nth-child(2) .sched-status-pill { background: #f1e9fb !important; color: #8a1f3c !important; }
 .sched-pill-row:nth-child(3) .sched-status-pill { background: #f3eaf7 !important; color: #a02035 !important; }
@@ -710,7 +694,6 @@ html body #s-notes .msg-sub { display: block !important; font-size: 13px !import
 .sched-shell .sched-banner-title, .sched-shell .sched-detail-heading { color: #ffffff !important; }
 .sched-shell .sched-body { background: #ffffff !important; border: 0 !important; border-radius: 16px !important; padding: 14px 14px 16px !important; color: #181c2e !important; }
 .sched-shell .sched-seg button:not(.sched-time-pill):not(.sched-status-pill) { background: transparent !important; color: #ffffff !important; }
-#s-shop .shop-items-grid { grid-template-columns: 1fr !important; gap: 8px !important; padding: 14px !important; }
 #s-shop .shop-cat { background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; margin-bottom: 2px !important; overflow: visible !important; }
 #s-shop .shop-cat-h { background: transparent !important; padding: 12px 10px 6px !important; font-size: 12px !important; font-weight: 700 !important; text-transform: uppercase; letter-spacing: 0.06em; color: var(--mu) !important; border-radius: 0 !important; }
 #s-shop .shop-items-grid { padding: 4px 6px 10px !important; gap: 8px !important; }
@@ -722,7 +705,6 @@ html body #s-notes .msg-sub { display: block !important; font-size: 13px !import
 #s-notes #noteL .note-reply-toggle { display: none !important; }
 #s-notes #noteL .note-card .grow { background: transparent !important; box-shadow: none !important; padding: 0 !important; }
 #s-notes #noteL .note-card.note-mine .note-text { background: var(--ac) !important; color: var(--on-ac) !important; border-radius: 18px 18px 6px 18px !important; margin-left: auto; }
-#s-notes #noteL .note-card .note-meta { display: flex !important; gap: 8px; margin: 4px 4px 0; font-size: 12px; color: var(--mu); order: 3 !important; }
 #s-notes #noteL .note-reply-item.reply-mine .note-meta { justify-content: flex-start !important; }
 #s-notes #noteL .note-card > .row { align-items: flex-end !important; }
 #s-notes #noteL .note-card .grow { display: flex !important; flex-direction: column !important; align-items: flex-start; }
@@ -793,7 +775,6 @@ html body #s-notes #msgBox #noteL { background: transparent !important; padding:
 html body #s-notes #msgBox .chat-composer { background: transparent !important; border-radius: 0 !important; padding: 0 !important; margin: 0 !important; }
 html body #s-notes #msgBox .msg-row.note-mine .note-text { max-width: 75% !important; }
 html body #s-notes #msgBox .msg-row:not(.note-mine) .note-text { max-width: 75% !important; }
-html body #s-notes #msgBox #noteL .msg-group > .note-replies, html body #s-notes #noteL .msg-group > .note-replies { margin-left: 0 !important; padding-left: 0 !important; }
 #s-info .card b { font-size: 17px !important; font-weight: 700 !important; }
 #s-info .card .mu, #s-info .card > div:not(.row) { color: var(--mu) !important; font-size: 14px !important; }
 html body #s-notes #msgBox .msg-group .note-reply-item { display: grid !important; grid-template-columns: 30px minmax(0, 1fr) !important; column-gap: 8px !important; align-items: end !important; justify-content: start !important; }
@@ -808,7 +789,6 @@ html body #s-notes #noteL .msg-row.note-mine .note-text { grid-column: 1 !import
 html body #s-notes #noteL .msg-row.note-mine .note-meta { grid-column: 1 !important; grid-row: 2 !important; justify-self: end !important; }
 html body #s-notes #noteL .msg-group .note-reply-item .note-text { background: color-mix(in srgb, var(--ac) 8%, var(--card)) !important; color: var(--tx) !important; display: block !important; width: fit-content !important; padding: 8px 12px !important; border-radius: 16px 16px 16px 6px !important; }
 html body #s-notes #noteL .msg-group > .msg-row { margin: 0 !important; }
-html body #s-notes #noteL .msg-col > * { order: 0 !important; }
 html body #s-notes #noteL .msg-col > .note-text { order: 1 !important; }
 html body #s-notes #noteL .msg-row .note-meta { display: flex !important; gap: 6px !important; margin: 4px 4px 0 !important; padding: 0 !important; font-size: 12px !important; color: var(--mu) !important; opacity: 1 !important; float: none !important; }
 html body #s-notes #noteL .msg-row .note-meta > b { display: inline !important; font-weight: 600 !important; }
@@ -820,9 +800,6 @@ html body #s-notes #noteL .msg-row .note-reply-item > .grow { display: flex !imp
 html body #s-notes #noteL .msg-row .note-reply-item > .grow > .note-text { background: color-mix(in srgb, var(--ac) 8%, var(--card)) !important; color: var(--tx) !important; padding: 8px 12px !important; border-radius: 16px 16px 16px 6px !important; display: block !important; width: fit-content !important; margin: 0 !important; }
 html body #s-notes #noteL .msg-row .note-reply-item > .grow > .note-meta { margin: 3px 4px 0 !important; }
 html body #s-notes #noteL .msg-row .note-reply-item > .grow > .note-meta > b::after { content: " \00b7"; margin-left: 2px; }
-html body .sec.on:not(#s-today):not(#s-notes) {
-  background: transparent !important;
-}
 html body .sec.on {
   background: transparent !important;
   min-height: 100dvh;
@@ -841,10 +818,6 @@ html body #s-notes #msgBox .msg-group .note-reply-item .note-text {
   background: var(--surface-low) !important;
   border: 0 !important;
   box-shadow: none !important;
-}
-html body #s-notes #msgBox .chat-composer .cc-in {
-  background: var(--surface-low) !important;
-  border: 1px solid var(--bd) !important;
 }
 /* Consistent white card surfaces across Shopping, Meals, Chores, Info, Profile & Settings */
 #s-shop .shop-cat,
@@ -867,33 +840,8 @@ html body #s-notes #msgBox .chat-composer .cc-in {
   box-shadow: 0 10px 26px rgba(31, 41, 82, 0.08), 0 2px 6px rgba(31, 41, 82, 0.04) !important;
 }
 /* Keep left accent bar on Chores cards without overriding white card fill */
-#s-chores #chL .card.row.chore-edge {
-  position: relative !important;
-  overflow: hidden !important;
-  padding-left: 20px !important;
-}
-#s-chores #chL .card.row.chore-edge::before {
-  content: "" !important;
-  position: absolute !important;
-  left: 0 !important;
-  top: 16px !important;
-  bottom: 16px !important;
-  width: 5px !important;
-  border-radius: 0 3px 3px 0 !important;
-  background: var(--nc, var(--ac)) !important;
-}
 /* Dark mode support for the unified grey canvas */
 /* 1. Home page: clean white canvas, soft pastel hero card with warm outer glow, 3x2 circular tiles, indigo Schedule container with crisp white inner schedule card */
-html:has(#s-today.on),
-html:has(#s-today.on) body,
-html:has(#s-today.on) main#scroll-panel {
-  background: #ffffff !important;
-}
-html[data-theme="dark"]:has(#s-today.on),
-html[data-theme="dark"]:has(#s-today.on) body,
-html[data-theme="dark"]:has(#s-today.on) main#scroll-panel {
-  background: var(--bg) !important;
-}
 #s-today .hero-greeting {
   background: linear-gradient(125deg, #d7ecff 0%, #eef3fc 52%, #fde4d2 100%) !important;
   border: 1px solid rgba(255, 255, 255, 0.85) !important;
@@ -906,16 +854,6 @@ html[data-theme="dark"]:has(#s-today.on) main#scroll-panel {
   border: 1px solid rgba(24, 28, 46, 0.05) !important;
   box-shadow: 0 4px 12px rgba(31, 41, 82, 0.08) !important;
   padding: 5px 12px 5px 5px !important;
-}
-#s-today .tile-circle {
-  width: 72px !important;
-  height: 72px !important;
-  box-shadow: 0 8px 18px rgba(31, 41, 82, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
-}
-#s-today .tile-label {
-  font-size: 13.5px !important;
-  font-weight: 600 !important;
-  color: var(--tx) !important;
 }
 /* Home Schedule shell: rich royal-indigo gradient outer card + crisp white inner event rows */
 #s-today .sched-shell {
@@ -1104,24 +1042,19 @@ html[data-theme="dark"] #s-notes #msgBox .chat-composer .cc-in {
 }
 html body #s-notes #msgBox.msg-box { background: color-mix(in srgb, var(--ac) 5%, var(--surface-low)) !important; border: 0 !important; box-shadow: none !important; }
 html body #s-today .sched-shell { background: linear-gradient(135deg, #3d4fb4 0%, #27357a 100%) !important; }
-html body #s-notes .msg-sub { display: block !important; }
 #s-shop #shopL { background: var(--card) !important; border: 0 !important; border-radius: 26px !important; padding: 12px !important; box-shadow: 0 10px 26px rgba(31, 41, 82, 0.08) !important; }
 #s-shop .shop-tile { background: color-mix(in srgb, var(--ac) 8%, var(--card)) !important; border: 0 !important; border-radius: 16px !important; padding: 12px 14px !important; margin-bottom: 8px !important; }
 #s-shop .shop-name { font-size: 15px !important; font-weight: 700 !important; }
 #s-shop .shop-qty-sub { font-size: 13px !important; color: var(--mu) !important; font-weight: 500 !important; }
 #s-shop .shop-tile.is-done { background: color-mix(in srgb, var(--ac) 4%, var(--card)) !important; opacity: 0.7 !important; }
-#s-chores #chL .card.row.chore-edge > button.x { display: none !important; }
-#s-chores #chL .card.row.chore-edge { background: #ffffff !important; }
 #s-meals .meal-input { color: var(--ac) !important; font-weight: 800 !important; }
 #s-meals .meal-row:has(.meal-input:not(:placeholder-shown)) { background: color-mix(in srgb, var(--ac) 6%, #ffffff) !important; }
 #shopMealStrip .linkbtn { display: none !important; }
-html body .sched-shell .sched-banner { background: transparent !important; }
 html body #s-notes #msgBox #ccIn.cc-in, html body #s-notes #ccIn.cc-in { background: #ffffff !important; }
 #s-meals .meal-row:has(.meal-input:not(:placeholder-shown)) { background: color-mix(in srgb, var(--ac) 14%, #ffffff) !important; }
 #s-meals .meal-input { padding: 8px 12px !important; }
 #s-meals .meal-input:not(:placeholder-shown) { background: #ffffff !important; border-radius: 12px !important; }
 html body .sched-shell .sched-pill-row, html body #s-today .sched-pill-row, html body .sched-shell .sched-body .sched-pill-row { background: #ffffff !important; border: 0 !important; box-shadow: none !important; }
-html:has(#s-notes.on), html body:has(#s-notes.on), html body:has(#s-notes:not([hidden])) { background: var(--surface-low) !important; }
 html body #s-notes, html body #s-notes.on { background: transparent !important; }
 html body #s-notes #msgBox.msg-box { background: color-mix(in srgb, var(--ac) 14%, #ffffff) !important; }
 html body button.top-profile-btn[aria-label="Quick add"], html body button.top-profile-btn[aria-label="Search"] { display: none !important; }
@@ -1158,7 +1091,6 @@ html[data-theme="dark"] #s-shop .meal-strip-card { background: var(--card-alt) !
 /* name pills stay on one row and shrink on smaller phones */
 #s-today .hero-pills { flex-wrap: nowrap !important; gap: clamp(6px, 2.4vw, 16px) !important; max-width: 100%; overflow: visible !important; }
 #s-today .hero-pill { flex: 0 1 auto !important; min-width: 0 !important; }
-#s-today .hero-pill-info { min-width: 0; }
 #s-today .hero-pill-name { overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 400px) {
   #s-today .hero-pill { gap: 5px !important; padding: 4px 10px 4px 4px !important; }
@@ -1172,7 +1104,6 @@ html[data-theme="dark"] #s-shop .meal-strip-card { background: var(--card-alt) !
 }
 /* colour scheme names: one line, left aligned, same height */
 .settings-group .palette-grid > .pal-opt { justify-content: flex-start !important; text-align: left !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; gap: 8px; min-height: 44px; }
-.settings-group .palette-grid > .pal-opt .pal-swatch { flex: none; }
 @media (max-width: 400px) { .settings-group .palette-grid > .pal-opt { font-size: 12.5px !important; padding: 10px 10px !important; } }
 @media (max-width: 340px) { .settings-group .palette-grid > .pal-opt { font-size: 12px !important; padding: 10px 8px !important; gap: 6px; } }
 .fab[hidden] { display: none !important; }
@@ -1206,11 +1137,8 @@ html[data-theme="dark"] #s-shop .meal-strip-card { background: var(--card-alt) !
 #s-cal .cal-filter-sel option { background: var(--card); color: var(--tx); }
 @media (max-width: 420px) { #s-cal .cal-filter-sel { padding-right: 24px !important; background-position: right 8px center !important; } }
 /* Settings tidy-up */
-#s-settings .settings-group { margin-bottom: 22px; }
-#s-settings .settings-group > .card { padding: 18px !important; }
 #remBtn + .mu:empty { display: none; }
 #pushOpts > .mu { margin: 16px 0 2px !important; font-weight: 600; color: var(--tx) !important; font-size: 14px; }
-#s-settings #appVer { margin-bottom: 12px !important; }
 html[data-theme="dark"] #s-cal .cal-filter-sel { color: rgb(96, 150, 250) !important; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236096fa' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") !important; background-color: rgba(59, 130, 246, 0.14) !important; }
 @media (prefers-color-scheme: dark) { html:not([data-theme]) #s-cal .cal-filter-sel { color: rgb(96, 150, 250) !important; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236096fa' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") !important; background-color: rgba(59, 130, 246, 0.14) !important; } }
 /* Home: boxed tiles with summaries */
@@ -1236,6 +1164,24 @@ nav#nav .fh-nav-capsule { box-shadow: 0 2px 8px rgba(24, 28, 46, 0.07), 0 0 0 1p
 html[data-theme="dark"] nav#nav .fh-nav-capsule { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.30) !important; }
 @media (prefers-color-scheme: dark) { html:not([data-theme]) nav#nav .fh-nav-capsule { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.30) !important; } }
 #s-today .sched-empty { text-align: center; padding: 16px 12px; font-size: 16px; font-weight: 600; color: var(--mu); }
+/* Who's using this phone */
+.me-list { display: flex; flex-direction: column; gap: 8px; }
+.me-opt { display: flex !important; align-items: center; gap: 12px; width: 100%; padding: 10px 12px !important; border-radius: 16px !important; background: var(--card-alt) !important; border: 1px solid var(--bd) !important; font-size: 16px !important; font-weight: 700 !important; color: var(--tx) !important; text-align: left; justify-content: flex-start !important; }
+.me-opt:active { transform: scale(.98); }
+.add-person-chip { border-style: dashed !important; }
+.prof-remove { margin: 14px 0 4px; text-align: center; }
+.danger-link { background: transparent !important; border: 0 !important; box-shadow: none !important; color: var(--dn) !important; font-weight: 700 !important; font-size: 14.5px !important; padding: 10px 14px !important; min-height: 0 !important; }
+/* Greeting box: four or more people = pills three to a row, later rows lined up beneath the first, all centred */
+#s-today .hero-pills.four { display: grid !important; grid-template-columns: repeat(3, max-content); justify-content: center !important; justify-items: stretch; column-gap: clamp(6px, 2.4vw, 16px) !important; row-gap: 10px !important; }
+@media (max-width: 400px) { #s-today .hero-pills.four { column-gap: 6px !important; } }
+#s-today .hero-pills.four .hero-pill { justify-content: flex-start !important; }
+html[data-theme="dark"][data-palette="kraken"] .tile-grid > .tile-btn .tile-circle .ms-icon { color: color-mix(in srgb, var(--ac) 45%, #fff) !important; }
+html[data-palette]:not([data-palette="pixel"]) body #s-today .sched-shell { background: linear-gradient(135deg, var(--ac) 0%, color-mix(in srgb, var(--ac) 64%, #000) 100%) !important; box-shadow: 0 10px 26px -6px color-mix(in srgb, var(--ac) 40%, transparent) !important; }
+html[data-palette]:not([data-palette="pixel"])[data-theme="dark"] body #s-today .sched-shell { background: linear-gradient(135deg, color-mix(in srgb, var(--ac) 78%, #000) 0%, color-mix(in srgb, var(--ac) 50%, #000) 100%) !important; box-shadow: 0 8px 22px rgba(0,0,0,.35) !important; }
+@media (prefers-color-scheme: dark) { html[data-palette]:not([data-palette="pixel"]):not([data-theme]) body #s-today .sched-shell { background: linear-gradient(135deg, color-mix(in srgb, var(--ac) 78%, #000) 0%, color-mix(in srgb, var(--ac) 50%, #000) 100%) !important; box-shadow: 0 8px 22px rgba(0,0,0,.35) !important; } }
+html[data-palette]:not([data-palette="pixel"]) body #s-today .sched-seg button.on { color: color-mix(in srgb, var(--ac) 80%, #000) !important; }
+html[data-palette]:not([data-palette="pixel"]) body .sched-shell .sched-body button { background: color-mix(in srgb, var(--ac) 10%, #fff) !important; color: color-mix(in srgb, var(--ac) 85%, #000) !important; }
+#s-today .hero-pills.four .hero-pill:nth-child(4):last-child { grid-column: 1 / -1; justify-self: start; }
 </style>
 
 <script id="v76-nav-capsule-script">
@@ -1262,14 +1208,6 @@ document.addEventListener("DOMContentLoaded", () => {
 </head>
 <script id="schedule-helpers">
 function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m)return t||'';let h=+m[1];const mi=m[2];const ap=h>=12?'PM':'AM';h=h%12;if(h===0)h=12;return h+':'+mi+' '+ap;}
-function schedStatus(x,lbl){
-  if(lbl!=='Today'||!/^\d{1,2}:\d{2}$/.test(String(x.time||'').trim()))return x.status;
-  const m=/^(\d{1,2}):(\d{2})$/.exec(x.time.trim());const now=new Date();
-  const start=(+m[1])*60+(+m[2]);const cur=now.getHours()*60+now.getMinutes();const left=start-cur;
-  if(left<=0)return 'Due Today';
-  const h=Math.floor(left/60),mm=left%60;
-  return (h?h+'h ':'')+mm+'m left';
-}
 </script>
 <body>
 <main id="scroll-panel">
@@ -1357,7 +1295,7 @@ function schedStatus(x,lbl){
   <!-- CHORES SECTION -->
   <section class="sec" id="s-chores">
     <div class="sec-head">
-      <h1><span class="hdr-icon" id="hdr-chores"></span> <span class="sec-tt">Chores<small class="sec-sub">For Stephen, Amy and Otis</small></span></h1>
+      <h1><span class="hdr-icon" id="hdr-chores"></span> <span class="sec-tt">Chores<small class="sec-sub" id="choresSub">For the whole family</small></span></h1>
       <button class="back-btn" aria-label="Back to Home" onclick="tab('today')" id="bk-chores"></button>
     </div>
     <div id="chSummary"></div>
@@ -1457,7 +1395,8 @@ function schedStatus(x,lbl){
           <button class="pal-opt" data-pal="ebay" onclick="setThemePalette('ebay')"><span class="pal-swatch" style="background:#dc2626"></span>Fire Red</button>
           <button class="pal-opt" data-pal="googletv" onclick="setThemePalette('googletv')"><span class="pal-swatch" style="background:#2563eb"></span>Ocean Blue</button>
           <button class="pal-opt" data-pal="googlehealth" onclick="setThemePalette('googlehealth')"><span class="pal-swatch" style="background:#0d9488"></span>Lagoon Teal</button>
-          <button class="pal-opt" data-pal="disney" onclick="setThemePalette('disney')"><span class="pal-swatch" style="background:#1e3a8a"></span>Midnight Navy</button>
+          <button class="pal-opt" data-pal="forest" onclick="setThemePalette('forest')"><span class="pal-swatch" style="background:#15803d"></span>Forest Green</button>
+          <button class="pal-opt" data-pal="berry" onclick="setThemePalette('berry')"><span class="pal-swatch" style="background:#be185d"></span>Berry Pink</button>
         </div>
       </div>
     </div>
@@ -1595,6 +1534,20 @@ function schedStatus(x,lbl){
   </div>
 </div>
 
+<div class="modal-backdrop" id="meModal">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="meModalTitle">
+    <div class="modal-head"><h3 id="meModalTitle">Who’s using this phone?</h3></div>
+    <p class="mu" style="margin:0 0 12px">This sets your name on the Home screen, on messages you send and on your notifications.</p>
+    <div id="meList" class="me-list"></div>
+    <div class="me-new">
+      <div style="font-weight:700;margin:14px 0 6px" id="meNewLbl">I’m new</div>
+      <div class="row" style="gap:8px">
+        <input id="meNewN" type="text" placeholder="Your first name" maxlength="24" style="flex:1" onkeydown="if(event.key==='Enter')meAddNew()"/>
+        <button class="p" type="button" onclick="meAddNew()">Add me</button>
+      </div>
+    </div>
+  </div>
+</div>
 <div class="modal-backdrop" id="binModal" onclick="if(event.target===this)closeModal('binModal')">
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="binModalTitle">
     <div class="modal-head">
@@ -1628,6 +1581,10 @@ function schedStatus(x,lbl){
       <label class="modal-field full">
         <span>Next collection date</span>
         <input id="binD" type="date"/>
+      </label>
+      <label class="modal-field full">
+        <span>House number on bins (optional)</span>
+        <input id="binNo" type="text" maxlength="5" placeholder="e.g. 12 or 36A"/>
       </label>
     </div>
     <div class="modal-actions">
@@ -1856,14 +1813,10 @@ function schedStatus(x,lbl){
     if (l) S = Object.assign(DEF(), l);
   } catch (e) {}
   ensureArchives();
-  if (!S.pSeeded && !(S.people || []).length) {
-    S.people = [
-      { id: "p1", n: "Stephen", c: "#2f7de1" },
-      { id: "p2", n: "Amy", c: "#e0447c" },
-      { id: "p3", n: "Otis", c: "#3a9a4a" }
-    ];
-    S.pSeeded = 1;
-  }
+  /* New families start with nobody; people are added on first use */
+  if (!S.pSeeded) S.pSeeded = 1;
+  /* The original Fleming-Smith family keeps its personal presets and bin number */
+  window.isOrigFamily = () => { const n = (S.people || []).map(p => (p.n || "").toLowerCase()); return ["stephen", "amy", "otis"].every(x => n.includes(x)); };
   function persist() {
     ensureArchives();
     writeArchiveCache();
@@ -1913,9 +1866,10 @@ function schedStatus(x,lbl){
       document.querySelectorAll(".modal-backdrop.on").forEach(m => m.classList.remove("on"));
     }
   });
-  function confirmAction(title, body, onConfirm) {
+  function confirmAction(title, body, onConfirm, goLabel) {
     $("confirmTitle").textContent = title;
     $("confirmBody").textContent = body;
+    $("confirmGoBtn").textContent = goLabel || "Delete forever";
     $("confirmGoBtn").onclick = () => { closeModal("confirmModal"); onConfirm(); };
     openModal("confirmModal");
   }
@@ -2152,9 +2106,10 @@ function schedStatus(x,lbl){
   window.mv = n => { cur.setMonth(cur.getMonth() + n); render(); };
   window.pick = s => { sel = s; if (!eid) { $("eD").value = s; $("eE").value = ""; rA = rB = null; } render(); };
   window.cancelR = () => { rs = null; render(); };
-  const PRE = ["Training", "Stephen away", "In Birmingham", "Phone line", "Otis’ birthday", "Amy’s birthday", "Stephen’s birthday", "Anniversary", "Swimming"];
-  const PTYPE = { Training: "school", Swimming: "school", "Stephen away": "holiday", "In Birmingham": "holiday", "Phone line": "appointment", Anniversary: "birthday" };
-  const allP = () => [...PRE, ...(S.presets || [])];
+  const PRE_ORIG = ["Training", "Stephen away", "In Birmingham", "Phone line", "Otis’ birthday", "Amy’s birthday", "Stephen’s birthday", "Anniversary", "Swimming"];
+  const PRE_GEN = ["Away", "Holiday", "Appointment", "Birthday", "Anniversary", "School", "Training", "Swimming"];
+  const PTYPE = { Training: "school", Swimming: "school", School: "school", Away: "holiday", Holiday: "holiday", Appointment: "appointment", Birthday: "birthday", "Stephen away": "holiday", "In Birmingham": "holiday", "Phone line": "appointment", Anniversary: "birthday" };
+  const allP = () => [...(isOrigFamily() ? PRE_ORIG : PRE_GEN), ...(S.presets || [])];
   function renderP() {
     const c = $("eP").value;
     $("eP").innerHTML = '<option value="">Choose a name…</option>' + allP().map(p => `<option>${esc(p)}</option>`).join("");
@@ -2355,7 +2310,7 @@ function schedStatus(x,lbl){
         const who = whos(e);
         const col = ecSolid(e);
         const rightAvs = who.length ? `<div class="cal-ev-avs">${who.slice(0, 3).map(p => av(p, 38)).join("")}</div>` : "";
-        return `<div class="card row" data-ev-col="1" style="--ag-c:${col}"><div class="grow"><b>${esc(e.t)}</b><div class="mu">${esc(tm(e) + pn(e))}</div></div>${rightAvs}</div>`;
+        return `<div class="card row tap-edit" role="button" tabindex="0" aria-label="Open ${ea(e.t)}" data-ev-col="1" data-open="ev|${e.id}" data-swipe-del="ev|${e.id}" style="--ag-c:${col}"><div class="grow"><b>${esc(e.t)}</b><div class="mu">${esc(tm(e) + pn(e))}</div></div>${rightAvs}</div>`;
       }).join("");
       h += `<h2>${fmt(d)}${x >= 0 ? " · " + dl(d)[0] : ""}</h2>` + holCards + evCards;
     }
@@ -2877,6 +2832,8 @@ function schedStatus(x,lbl){
     });
   };
   function renderChores() {
+    { const P = S.people || [], ns = P.map(p => p.n); const el = $("choresSub");
+      if (el) el.textContent = !ns.length ? "For the whole family" : "For " + (ns.length === 1 ? ns[0] : ns.slice(0, -1).join(", ") + " and " + ns[ns.length - 1]); }
     const list = S.chores || [], P = S.people || [];
     if (!list.length) {
       $("chL").innerHTML = `<div class="empty-box"><div class="empty-ico">${ico("chores")}</div><b>No chores yet</b><p>Tap Add below to set up daily, weekly, or one-off household chores.</p></div>`;
@@ -2907,7 +2864,7 @@ function schedStatus(x,lbl){
     const arch = S.choreArchive || [];
     $("choreArchive").innerHTML = !arch.length ? "" : `<h2>Completed to-dos (${arch.length})</h2>` + (arch.length ? arch.map(c => `<div class="card row"><div class="grow"><b>${esc(c.t)}</b><div class="mu">${esc(c.doneBy)} · ${esc(fmt(c.doneAt))}</div></div><button class="chip" onclick="restoreChore('${c.id}')">Restore</button><button class="chip" style="color:var(--dn)" onclick="purgeChore('${c.id}')">Delete forever</button></div>`).join("") : `<div class="mu">Nothing archived yet.</div>`);
   }
-  /* ---------------- 10. BIN DAYS (CUSTOM 36A WHEELIE BINS) ---------------- */
+  /* ---------------- 10. BIN DAYS (WHEELIE BINS) ---------------- */
   const bOn = (b, d) => d >= b.a && dd(b.a, d) % (b.r * 7) === 0;
   function nextBin(b) {
     const t = pd(T()), a = pd(b.a), p = b.r * 7;
@@ -2922,9 +2879,12 @@ function schedStatus(x,lbl){
     const v = String(c).toLowerCase();
     return v === "#2f7de1" ? "Blue" : v === "#3a9a4a" ? "Green" : v === "#777777" ? "Grey / black" : v === "#8a5a2b" ? "Brown" : v === "#d9a300" ? "Yellow" : v === "#8e44ad" ? "Purple" : "Household";
   }
+  const binNo = () => { const v = S.binNo; return typeof v === "string" ? v : (isOrigFamily() ? "36A" : ""); };
   function wheelieBinSvg(c) {
     const n = "b" + uid();
-    return `<svg viewBox="0 0 100 120" role="img" aria-label="${binColourName(c)} wheelie bin" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${n}" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".20"/><stop offset=".30" stop-color="#fff" stop-opacity=".16"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".26"/></linearGradient></defs><ellipse cx="50" cy="113" rx="36" ry="5" fill="#0f172a" opacity=".16"/><rect x="21" y="97" width="13" height="16" rx="6.5" fill="#262b36"/><rect x="66" y="97" width="13" height="16" rx="6.5" fill="#262b36"/><rect x="25" y="103" width="5" height="5" rx="2.5" fill="#a3abbb"/><rect x="70" y="103" width="5" height="5" rx="2.5" fill="#a3abbb"/><path d="M21 38H79L74.2 104.2Q73.8 108.5 69.5 108.5H30.5Q26.2 108.5 25.8 104.2Z" fill="${c}"/><path d="M21 38H79L74.2 104.2Q73.8 108.5 69.5 108.5H30.5Q26.2 108.5 25.8 104.2Z" fill="url(#${n})"/><text x="50" y="74" fill="#ffffff" font-size="24" font-weight="800" font-family="system-ui, sans-serif" text-anchor="middle">36A</text><path d="M14 27Q14 20 21 20H79Q86 20 86 27V35Q86 39 82 39H18Q14 39 14 35Z" fill="${c}"/><path d="M14 27Q14 20 21 20H79Q86 20 86 27V35Q86 39 82 39H18Q14 39 14 35Z" fill="#000" opacity=".16"/><path d="M14 27Q14 20 21 20H79Q86 20 86 27V35Q86 39 82 39H18Q14 39 14 35Z" fill="url(#${n})" opacity=".8"/><rect x="19" y="22.5" width="62" height="3.5" rx="1.75" fill="#fff" opacity=".38"/><rect x="17" y="34.5" width="66" height="4" rx="2" fill="#000" opacity=".22"/><rect x="35" y="10" width="30" height="11" rx="5.5" fill="${c}"/><rect x="35" y="10" width="30" height="11" rx="5.5" fill="#000" opacity=".22"/><rect x="41" y="13.5" width="18" height="4" rx="2" fill="#000" opacity=".35"/></svg>`;
+    const no = esc(binNo().slice(0, 5)), fs = no.length > 3 ? 19 : 24;
+    const binNoSvg = no ? `<text x="50" y="74" fill="#ffffff" font-size="${fs}" font-weight="800" font-family="system-ui, sans-serif" text-anchor="middle">${no}</text>` : "";
+    return `<svg viewBox="0 0 100 120" role="img" aria-label="${binColourName(c)} wheelie bin" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${n}" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".20"/><stop offset=".30" stop-color="#fff" stop-opacity=".16"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".26"/></linearGradient></defs><ellipse cx="50" cy="113" rx="36" ry="5" fill="#0f172a" opacity=".16"/><rect x="21" y="97" width="13" height="16" rx="6.5" fill="#262b36"/><rect x="66" y="97" width="13" height="16" rx="6.5" fill="#262b36"/><rect x="25" y="103" width="5" height="5" rx="2.5" fill="#a3abbb"/><rect x="70" y="103" width="5" height="5" rx="2.5" fill="#a3abbb"/><path d="M21 38H79L74.2 104.2Q73.8 108.5 69.5 108.5H30.5Q26.2 108.5 25.8 104.2Z" fill="${c}"/><path d="M21 38H79L74.2 104.2Q73.8 108.5 69.5 108.5H30.5Q26.2 108.5 25.8 104.2Z" fill="url(#${n})"/>${binNoSvg}<path d="M14 27Q14 20 21 20H79Q86 20 86 27V35Q86 39 82 39H18Q14 39 14 35Z" fill="${c}"/><path d="M14 27Q14 20 21 20H79Q86 20 86 27V35Q86 39 82 39H18Q14 39 14 35Z" fill="#000" opacity=".16"/><path d="M14 27Q14 20 21 20H79Q86 20 86 27V35Q86 39 82 39H18Q14 39 14 35Z" fill="url(#${n})" opacity=".8"/><rect x="19" y="22.5" width="62" height="3.5" rx="1.75" fill="#fff" opacity=".38"/><rect x="17" y="34.5" width="66" height="4" rx="2" fill="#000" opacity=".22"/><rect x="35" y="10" width="30" height="11" rx="5.5" fill="${c}"/><rect x="35" y="10" width="30" height="11" rx="5.5" fill="#000" opacity=".22"/><rect x="41" y="13.5" width="18" height="4" rx="2" fill="#000" opacity=".35"/></svg>`;
   }
   let binEditId = null;
   window.openBinModal = id => {
@@ -2939,12 +2899,14 @@ function schedStatus(x,lbl){
       $("binN").value = ""; $("binD").value = T();
       $("binModalH").textContent = "Add a bin"; $("binSaveBtn").textContent = "Add"; $("binDelBtn").style.display = "none";
     }
+    $("binNo").value = binNo();
     openModal("binModal", "binN");
   };
   window.addBin = () => {
     const n = $("binN").value.trim(), d = $("binD").value;
     if (!n || !d) return toast("Add a name and a collection date");
     const o = { n, c: $("binC").value, r: +$("binR").value, a: d };
+    S.binNo = ($("binNo").value || "").trim().slice(0, 5);
     const b = binEditId && (S.bins || []).find(x => x.id === binEditId);
     if (b) Object.assign(b, o); else S.bins.push({ id: uid(), ...o });
     const was = !!b;
@@ -3275,8 +3237,11 @@ function schedStatus(x,lbl){
     }
     {
       const names = P.map(x => x.n).filter(Boolean);
-      const txt = "The Fleming-Smith family";
-      const sEl = document.getElementById("msgSub"); if (sEl) sEl.textContent = "The Fleming-Smith family";
+      const fam = (window.__famName || "").trim();
+      const txt = fam ? (/family$/i.test(fam) ? fam : "The " + fam + " family")
+        : names.length ? (names.length === 1 ? names[0] : names.slice(0, -1).join(", ") + " and " + names[names.length - 1])
+        : "Family messages";
+      const sEl = document.getElementById("msgSub"); if (sEl) sEl.textContent = txt;
     }
     const arch = S.notesArchive || [];
     $("notesArchive").innerHTML = !arch.length ? "" : `<h2>Archived messages (${arch.length})</h2>` + (arch.length ? arch.map(n => `<div class="card"><div class="mu" style="font-size:12px">${esc(fmtTs(n.ts))}</div><div style="white-space:pre-wrap;margin:6px 0">${esc(n.t)}</div><div class="row"><button class="chip" onclick="restoreNote('${n.id}')">Restore</button><button class="chip" style="color:var(--dn)" onclick="purgeNote('${n.id}')">Delete forever</button></div></div>`).join("") : `<div class="mu">Nothing archived.</div>`);
@@ -3293,7 +3258,52 @@ function schedStatus(x,lbl){
   const COLS = ["#2f7de1","#1a73e8","#0288d1","#0097a7","#00a6a6","#00897b","#2e7d32","#3a9a4a","#689f38","#8bc34a","#afb42b","#fbc02d","#f4b400","#ffa000","#f57c00","#e08a1e","#e64a19","#e8604c","#d32f2f","#c2185b","#e0447c","#ad1457","#8e44ad","#7b1fa2","#5e35b1","#3f51b5","#5c6bc0","#455a64"];
   let avCat = 0;
   window.setAvCat = i => { avCat = i; renderProfile(); };
+  /* ---- Who's using this phone? (asked once per phone) ---- */
+  const NEW_COLS = ["#2f7de1", "#e0447c", "#3a9a4a", "#f57c00", "#8e44ad", "#0097a7", "#d32f2f", "#689f38"];
+  window.newPerson = name => {
+    const P = S.people || (S.people = []);
+    const used = P.map(p => p.c);
+    const c = NEW_COLS.find(x => !used.includes(x)) || NEW_COLS[P.length % NEW_COLS.length];
+    const pp = { id: "p" + Date.now().toString(36) + Math.floor(Math.random() * 1000), n: name, c };
+    P.push(pp); return pp;
+  };
+  function renderMeList() {
+    const P = S.people || [];
+    $("meList").innerHTML = P.map(p => `<button type="button" class="me-opt" onclick="meChoose('${p.id}')">${av(p, 40)}<span>${esc(p.n)}</span></button>`).join("");
+    $("meNewLbl").textContent = P.length ? "I’m new to this family" : "Add yourself";
+  }
+  window.meChoose = id => { try { localStorage.setItem("fam-me", id); } catch (e) {} closeModal("meModal"); render(); toast("Hello, " + ((S.people || []).find(p => p.id === id) || {}).n + "!"); };
+  window.meAddNew = () => {
+    const n = ($("meNewN").value || "").trim(); if (!n) return toast("Type your name first");
+    const pp = newPerson(n); $("meNewN").value = ""; save(); meChoose(pp.id);
+  };
+  let meAsked = false, meWaitStart = Date.now();
+  window.resetWhoAsk = () => { meAsked = false; meWaitStart = 0; };
+  window.maybeAskWho = () => {
+    if (meAsked) return;
+    const P = S.people || [];
+    if (P.some(p => p.id === meId())) return;
+    if (document.querySelector(".modal-backdrop.on")) return;
+    if (!P.length && Date.now() - meWaitStart < 5000) return; // give family sync a moment to bring the names in
+    meAsked = true; renderMeList(); openModal("meModal");
+  };
+  setInterval(() => { if (!meAsked) maybeAskWho(); else if (document.getElementById("meModal").classList.contains("on")) renderMeList(); }, 1500);
   window.setMe = id => { try { localStorage.setItem("fam-me", id); } catch (e) {} viewP = id; render(); };
+  window.profAddPerson = () => { const r = $("apRow"); if (!r) return; r.style.display = r.style.display === "none" ? "flex" : "none"; if (r.style.display !== "none") $("apN").focus(); };
+  window.profAddSave = () => { const n = ($("apN").value || "").trim(); if (!n) return toast("Type a name first"); const pp = newPerson(n); save(); viewP = pp.id; renderProfile(); toast(n + " added"); };
+  window.profRemovePerson = id => {
+    const P = S.people || [], pp = P.find(x => x.id === id); if (!pp) return;
+    const isMe = meId() === id;
+    confirmAction("Remove " + pp.n + " from Family Hub?", "They’ll be taken out of Family Hub and off any events and chores they were on. The events and chores themselves stay." + (isMe ? " This phone will then ask who’s using it." : ""), () => {
+      S.people = P.filter(x => x.id !== id);
+      const first = (S.people[0] || {}).id || "";
+      (S.events || []).forEach(e => { if (Array.isArray(e.ps)) e.ps = e.ps.filter(x => x !== id); if (e.p === id) e.p = (e.ps && e.ps[0]) || ""; });
+      (S.chores || []).forEach(c => { if (Array.isArray(c.ps)) c.ps = c.ps.filter(x => x !== id); if (c.p === id) c.p = (c.ps && c.ps[0]) || ""; });
+      if (isMe) { try { localStorage.removeItem("fam-me"); } catch (e) {} if (window.resetWhoAsk) resetWhoAsk(); }
+      viewP = first || null;
+      save(); render(); toast(pp.n + " removed");
+    }, "Remove");
+  };
   window.viewPer = id => { viewP = id; renderProfile(); };
   window.pEdit = (k, v) => { const p = vP(); if (!p) return; p[k] = v; if (k === "av") delete p.pic; save(); };
   window.pDob = v => { const p = vP(); if (!p) return; p.dob = v || ""; save(); };
@@ -3324,11 +3334,12 @@ function schedStatus(x,lbl){
   }
   function renderProfile() {
     const p = vP(), P = S.people || [];
-    if (!p) { $("profL").innerHTML = '<p class="mu">No family members yet.</p>'; return; }
+    if (!p) { $("profL").innerHTML = `<div class="card"><p class="mu" style="margin-top:0">No family members yet.</p><div class="row" style="gap:8px"><input id="apN" type="text" maxlength="24" placeholder="Name" style="flex:1" onkeydown="if(event.key==='Enter')profAddSave()"/><button class="p" onclick="profAddSave()">Add person</button></div></div>`; return; }
     const isMe = meP() && meP().id === p.id;
     const cat = AVS[avCat] || AVS[0];
     $("profL").innerHTML = `
-      <div class="chips">${P.map(q => `<button class="chip ${q.id === p.id ? "on" : ""}" onclick="viewPer('${q.id}')">${av(q, 22)} ${esc(q.n)}</button>`).join("")}</div>
+      <div class="chips">${P.map(q => `<button class="chip ${q.id === p.id ? "on" : ""}" onclick="viewPer('${q.id}')">${av(q, 22)} ${esc(q.n)}</button>`).join("")}<button class="chip add-person-chip" onclick="profAddPerson()">+ Add person</button></div>
+      <div class="row add-person-row" id="apRow" style="display:none;gap:8px;margin:0 0 12px"><input id="apN" type="text" maxlength="24" placeholder="Name" style="flex:1" onkeydown="if(event.key==='Enter')profAddSave()"/><button class="p" onclick="profAddSave()">Add</button></div>
       <div class="card prof-card">
         <div class="prof-top">${av(p, 88)}<div><div class="prof-name">${esc(p.n)}</div>${isMe ? '<div class="mu">This phone is set to you</div>' : `<button class="chip" onclick="setMe('${p.id}')">Use this phone as ${esc(p.n)}</button>`}</div></div>
         <h3>Photo or avatar</h3>
@@ -3348,7 +3359,8 @@ function schedStatus(x,lbl){
         <div class="mu" style="margin-top:6px;font-size:13px">${esc(bdayNote(p))}</div>
         <h3>Colour</h3>
         <div class="swatches">${COLS.map(c => `<button class="col-dot ${p.c === c ? "on" : ""}" style="background:${c}" onclick="pEdit('c','${c}')" aria-label="Choose colour"></button>`).join("")}</div>
-      </div>`;
+      </div>
+      <div class="prof-remove"><button type="button" class="danger-link" onclick="profRemovePerson('${p.id}')">Remove ${esc(p.n)} from Family Hub</button></div>`;
   }
   /* ---------------- 14. HOME DASHBOARD & COUNTDOWNS ---------------- */
   const CD_DEF = { bd: true, pt: true, an: true, xm: true, bh: true, hol: false, max: 4, cats: [] };
@@ -3399,7 +3411,8 @@ function schedStatus(x,lbl){
   function renderDashboard() {
     const t = T(), t1 = addD(t, 1), now = new Date(), hr = now.getHours();
     const greetWord = hr < 4 ? "Good evening" : hr < 12 ? "Good morning" : hr < 18 ? "Good afternoon" : "Good evening";
-    const person = meP() ? meP().n : "Stephen";
+    const realMe = (S.people || []).find(p => p.id === meId());
+    const person = realMe ? realMe.n : "";
     const dateStr = now.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" });
     const P = S.people || [];
 
@@ -3438,13 +3451,9 @@ function schedStatus(x,lbl){
     const schedItems = schedTab ? collectDay(activeDate, activeLbl) : [];
     const schedRowsHtml = schedItems.length ? schedItems.map((x, i) => {
       const timeBg = x.isBin ? x.col : ["#3b82f6","#22a55b","#ef4444","#f59e0b"][i%4];
-      const stBg = x.isBin ? x.statusBg : ["#e6efff","#f1e9fb","#f3eaf7","#fff4e0"][i%4];
-      const stFg = x.isBin ? x.statusFg : ["#2f5fd1","#8a1f3c","#a02035","#b26a00"][i%4];
       const rowAvs = (x.people && x.people.length) ? `<div class="sched-row-avs">${x.people.slice(0, 3).map(p => av(p, 30)).join("")}</div>` : "";
-      const stLbl = schedStatus(x, activeLbl);
-      const stPill = (stLbl && stLbl !== x.status) ? `<span class="sched-status-pill" style="background:${stBg};color:${stFg}">${esc(stLbl)}</span>` : "";
       return `<div class="sched-pill-row${x.isBin ? " is-bin-row" : ""}"><span class="sched-time-pill" style="--pill-c:${timeBg};background:${timeBg} !important">${esc(fmt12(x.time))}</span><span class="sched-row-title">${esc(x.t)}</span>${rowAvs}</div>`;
-    }).join("") : `<div class="sched-empty">Nothing planned ${activeLbl.toLowerCase()} 🎉</div>`;
+    }).join("") : `<div class="sched-empty">Nothing planned ${activeLbl.toLowerCase()}</div>`;
 
     const pillsHtml = P.map(q => { const on = isOnline(q.id); return `<button type="button" class="hero-pill" onclick="viewPer('${q.id}');tab('profile')"><span class="av-wrap">${av(q, 32)}<span class="pres ${on ? "on" : "off"}"></span></span><span class="hero-pill-info"><span class="hero-pill-name">${esc(q.n)}</span><span class="hero-pill-sub ${on ? "on" : "off"}">${on ? "Online" : "Offline"}</span></span></button>`; }).join("");
 
@@ -3477,11 +3486,11 @@ function schedStatus(x,lbl){
         <div class="hero-top">
           <div class="hero-sun">${ico("sun")}</div>
           <div>
-            <div class="hero-msg">${greetWord},<br>${esc(person)}!</div>
+            <div class="hero-msg">${person ? `${greetWord},<br>${esc(person)}!` : `${greetWord}!`}</div>
             <div class="hero-date">${esc(dateStr)}</div>
           </div>
         </div>
-        ${pillsHtml ? `<div class="hero-pills">${pillsHtml}</div>` : ""}
+        ${pillsHtml ? `<div class="hero-pills${P.length >= 4 ? " four" : ""}">${pillsHtml}</div>` : ""}
       </div>
 
       <div class="tile-grid">
@@ -3570,11 +3579,7 @@ function schedStatus(x,lbl){
     const keep = !!$("wipeKeep").checked;
     const prevPeople = JSON.parse(JSON.stringify(S.people || []));
     S = DEF();
-    S.people = keep ? prevPeople.map(p => { const q = Object.assign({}, p); delete q.dob; return q; }) : [
-      { id: "p1", n: "Stephen", c: "#2f7de1" },
-      { id: "p2", n: "Amy", c: "#e0447c" },
-      { id: "p3", n: "Otis", c: "#3a9a4a" }
-    ];
+    S.people = keep ? prevPeople.map(p => { const q = Object.assign({}, p); delete q.dob; return q; }) : [];
     S.pSeeded = 1;
     localStorage.removeItem(ARCHIVE_CACHE);
     $("wipeConfirmRow").style.display = "none";
@@ -3608,20 +3613,6 @@ function schedStatus(x,lbl){
     save();
   };
   /* Gestures: swipe from the left edge to go back (uses the same history as the phone's back button); swipe a row left to delete it */
-  const tabHist = ["today"];
-  let navBackNow = false;
-  const tabBase = window.tab;
-  window.tab = function (k) {
-    if (!navBackNow && tabHist[tabHist.length - 1] !== k) tabHist.push(k);
-    navBackNow = false;
-    return tabBase.apply(this, arguments);
-  };
-  function goBackPage() {
-    if (tabHist.length < 2) return;
-    tabHist.pop();
-    navBackNow = true;
-    window.tab(tabHist[tabHist.length - 1]);
-  }
   const modalOpen = () => !!document.querySelector(".modal-backdrop.on");
   let edge = null;
   document.addEventListener("touchstart", e => {
@@ -3841,7 +3832,7 @@ function schedStatus(x,lbl){
     fbDb = f.initializeFirestore(app, { localCache: f.persistentLocalCache({ tabManager: f.persistentMultipleTabManager() }) });
     a.onAuthStateChanged(fbAuth, async u => {
       fbUser = u;
-      if (!u) { if (fbUnsub) fbUnsub(); fbUnsub = null; ref = null; window.__fbReady = false; fbFid = null; fbFam = null; if (!localStorage.getItem("fam-signed-out")) { a.signInAnonymously(fbAuth).catch(x => syncMsg(x.message)); } renderSync(); return; }
+      if (!u) { if (fbUnsub) fbUnsub(); fbUnsub = null; ref = null; window.__fbReady = false; fbFid = null; fbFam = null; window.__famName = ""; if (!localStorage.getItem("fam-signed-out")) { a.signInAnonymously(fbAuth).catch(x => syncMsg(x.message)); } renderSync(); return; }
       try {
         const us = await f.getDoc(f.doc(fbDb, "users", u.uid));
         if (us.exists() && us.data().fid) await fbEnter(us.data().fid);
@@ -3852,6 +3843,7 @@ function schedStatus(x,lbl){
   async function fbEnter(fid) {
     fbFid = fid;
     fbFam = (await fbF.getDoc(fbF.doc(fbDb, "families", fid))).data();
+    window.__famName = (fbFam && fbFam.name) || "";
     const dref = fbF.doc(fbDb, "families", fid, "data", "state");
     ref = { set: o => fbF.setDoc(dref, o).catch(() => {}) };
     window.__fbReady = false;
@@ -3929,7 +3921,7 @@ function schedStatus(x,lbl){
   window.fhSignUp = async () => { await fbLoad(); localStorage.removeItem("fam-signed-out"); try { await fbA.createUserWithEmailAndPassword(fbAuth, $("seE").value.trim(), $("seP").value); syncMsg(""); } catch (x) { syncMsg(x.message); } };
   window.fhGoogleSignIn = async () => { await fbLoad(); localStorage.removeItem("fam-signed-out"); try { await fbA.signInWithRedirect(fbAuth, new fbA.GoogleAuthProvider()); } catch (x) { syncMsg(x.message); } };
   window.fhReset = async () => { const e = ($("seE") || {}).value.trim(); if (!e) return toast("Type your email first"); await fbLoad(); try { await fbA.sendPasswordResetEmail(fbAuth, e); toast("Reset email sent"); } catch (x) { syncMsg(x.message); } };
-  window.fhSignOut = async () => { if (fbUnsub) fbUnsub(); fbUnsub = null; ref = null; window.__fbReady = false; fbFid = null; fbFam = null; localStorage.setItem("fam-signed-out", "1"); if (fbA && fbAuth) await fbA.signOut(fbAuth); renderSync(); };
+  window.fhSignOut = async () => { if (fbUnsub) fbUnsub(); fbUnsub = null; ref = null; window.__fbReady = false; fbFid = null; fbFam = null; window.__famName = ""; localStorage.setItem("fam-signed-out", "1"); if (fbA && fbAuth) await fbA.signOut(fbAuth); renderSync(); };
   window.fhCreate = async () => {
     const name = $("sfN").value.trim() || "Our family", c = code6();
     try {
@@ -4072,8 +4064,8 @@ function schedStatus(x,lbl){
 
 <script id="theme-engine">
 (function(){
-  const PAL = {"pixel": {"ac": "#3f51b5", "onAc": "#ffffff", "ac2": "#dde1ff", "onAc2": "#0d1d6e", "boxBg": "var(--card)", "boxBd": "var(--bd)", "tintMix": "16%", "ls": "-0.005em", "fw": "500"}, "kraken": {"ac": "#5a189a", "onAc": "#ffffff", "ac2": "#f3e8ff", "onAc2": "#3b0764", "boxBg": "color-mix(in srgb, #5a189a 4%, var(--card))", "boxBd": "color-mix(in srgb, #5a189a 20%, var(--bd))", "tintMix": "32%", "ls": "0.006em", "fw": "600"}, "amazon": {"ac": "#d97706", "onAc": "#ffffff", "ac2": "#fef3c7", "onAc2": "#78350f", "boxBg": "color-mix(in srgb, #d97706 4%, var(--card))", "boxBd": "color-mix(in srgb, #d97706 20%, var(--bd))", "tintMix": "30%", "ls": "0em", "fw": "500"}, "ebay": {"ac": "#dc2626", "onAc": "#ffffff", "ac2": "#fee2e2", "onAc2": "#7f1d1d", "boxBg": "color-mix(in srgb, #dc2626 4%, var(--card))", "boxBd": "color-mix(in srgb, #dc2626 20%, var(--bd))", "tintMix": "30%", "ls": "-0.01em", "fw": "600"}, "googletv": {"ac": "#2563eb", "onAc": "#ffffff", "ac2": "#dbeafe", "onAc2": "#1e3a8a", "boxBg": "color-mix(in srgb, #2563eb 4%, var(--card))", "boxBd": "color-mix(in srgb, #2563eb 20%, var(--bd))", "tintMix": "28%", "ls": "0em", "fw": "500"}, "googlehealth": {"ac": "#0d9488", "onAc": "#ffffff", "ac2": "#ccfbf1", "onAc2": "#134e4a", "boxBg": "color-mix(in srgb, #0d9488 4%, var(--card))", "boxBd": "color-mix(in srgb, #0d9488 20%, var(--bd))", "tintMix": "28%", "ls": "0.002em", "fw": "500"}, "disney": {"ac": "#1e3a8a", "onAc": "#ffffff", "ac2": "#e0e7ff", "onAc2": "#1e1b4b", "boxBg": "color-mix(in srgb, #1e3a8a 5%, var(--card))", "boxBd": "color-mix(in srgb, #1e3a8a 22%, var(--bd))", "tintMix": "32%", "ls": "0.01em", "fw": "600"}};
-  const FORCE_DARK = ["kraken", "disney"];
+  const PAL = {"berry": {"ac": "#be185d", "onAc": "#ffffff", "ac2": "#fce7f3", "onAc2": "#831843", "boxBg": "color-mix(in srgb, #be185d 4%, var(--card))", "boxBd": "color-mix(in srgb, #be185d 20%, var(--bd))", "tintMix": "28%", "ls": "0em", "fw": "500"}, "forest": {"ac": "#15803d", "onAc": "#ffffff", "ac2": "#dcfce7", "onAc2": "#14532d", "boxBg": "color-mix(in srgb, #15803d 4%, var(--card))", "boxBd": "color-mix(in srgb, #15803d 20%, var(--bd))", "tintMix": "28%", "ls": "0em", "fw": "500"}, "pixel": {"ac": "#3f51b5", "onAc": "#ffffff", "ac2": "#dde1ff", "onAc2": "#0d1d6e", "boxBg": "var(--card)", "boxBd": "var(--bd)", "tintMix": "16%", "ls": "-0.005em", "fw": "500"}, "kraken": {"ac": "#5a189a", "onAc": "#ffffff", "ac2": "#f3e8ff", "onAc2": "#3b0764", "boxBg": "color-mix(in srgb, #5a189a 4%, var(--card))", "boxBd": "color-mix(in srgb, #5a189a 20%, var(--bd))", "tintMix": "32%", "ls": "0.006em", "fw": "600"}, "amazon": {"ac": "#d97706", "onAc": "#ffffff", "ac2": "#fef3c7", "onAc2": "#78350f", "boxBg": "color-mix(in srgb, #d97706 4%, var(--card))", "boxBd": "color-mix(in srgb, #d97706 20%, var(--bd))", "tintMix": "30%", "ls": "0em", "fw": "500"}, "ebay": {"ac": "#dc2626", "onAc": "#ffffff", "ac2": "#fee2e2", "onAc2": "#7f1d1d", "boxBg": "color-mix(in srgb, #dc2626 4%, var(--card))", "boxBd": "color-mix(in srgb, #dc2626 20%, var(--bd))", "tintMix": "30%", "ls": "-0.01em", "fw": "600"}, "googletv": {"ac": "#2563eb", "onAc": "#ffffff", "ac2": "#dbeafe", "onAc2": "#1e3a8a", "boxBg": "color-mix(in srgb, #2563eb 4%, var(--card))", "boxBd": "color-mix(in srgb, #2563eb 20%, var(--bd))", "tintMix": "28%", "ls": "0em", "fw": "500"}, "googlehealth": {"ac": "#0d9488", "onAc": "#ffffff", "ac2": "#ccfbf1", "onAc2": "#134e4a", "boxBg": "color-mix(in srgb, #0d9488 4%, var(--card))", "boxBd": "color-mix(in srgb, #0d9488 20%, var(--bd))", "tintMix": "28%", "ls": "0.002em", "fw": "500"}, "disney": {"ac": "#1e3a8a", "onAc": "#ffffff", "ac2": "#e0e7ff", "onAc2": "#1e1b4b", "boxBg": "color-mix(in srgb, #1e3a8a 5%, var(--card))", "boxBd": "color-mix(in srgb, #1e3a8a 22%, var(--bd))", "tintMix": "32%", "ls": "0.01em", "fw": "600"}};
+  const FORCE_DARK = [];
   const LIGHT = {"--bg":"#ffffff","--card":"#ffffff","--card-alt":"#f5f7fc","--tx":"#181c2e","--mu":"#646b82","--bd":"rgba(24,28,46,0.08)","--fld":"#ffffff"};
   const DARK  = {"--bg":"#0e1222","--card":"#171c33","--card-alt":"#1f2645","--tx":"#e8ecff","--mu":"#9aa6cf","--bd":"rgba(255,255,255,0.09)","--fld":"#1f2645"};
   const root = document.documentElement;
@@ -4085,7 +4077,8 @@ function schedStatus(x,lbl){
     return prefersDark();
   }
   function apply(){
-    const palette = localStorage.getItem("fam-palette") || "pixel";
+    let palette = localStorage.getItem("fam-palette") || "pixel";
+    if (palette === "disney") { palette = "pixel"; try { localStorage.setItem("fam-palette", palette); } catch (e) {} }
     const mode = localStorage.getItem("fam-theme-mode") || "auto";
     const p = PAL[palette] || PAL.pixel;
     const dark = isDark(palette, mode);

@@ -2,7 +2,7 @@
 <html lang="en" data-look="pixel">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261213221718"/>
+<meta name="app-build" content="20261213230501"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -1070,9 +1070,11 @@ html:not(:has(#s-today.on)) main#scroll-panel {
 .tap-edit:active { transform: scale(.985); }
 .modal-actions .modal-del { margin-right: auto; background: var(--dn-bg) !important; color: var(--dn) !important; border-color: transparent !important; }
 html[data-theme="dark"] .modal-actions .modal-del { color: var(--dn-tx) !important; }
-#remBtn { background: #4a60cf !important; color: #fff !important; border-color: transparent !important; font-weight: 700 !important; }
-#remBtn.on { background: #16a34a !important; color: #fff !important; }
-#remBtn.on::before { content: "✓ "; }
+.rem-master { background: color-mix(in srgb, var(--ac) 7%, var(--card)); border-radius: 16px; padding: 12px 14px !important; border-top: 0 !important; margin-bottom: 6px; }
+.rem-master b { font-size: 15.5px !important; }
+.push-opts.rem-off .push-opt:not(.rem-master) { opacity: .4; pointer-events: none; }
+#pushOpts.rem-off .push-opt:not(.rem-master) input.sw { background: var(--bd) !important; }
+#pushOpts.rem-off .push-opt:not(.rem-master) input.sw::after { transform: none !important; }
 /* ---- polish pass: bottom space, floating add button, dark back button, shopping footer ---- */
 .sec.on:not(#s-notes) { padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px)) !important; }
 .fab { position: fixed; right: 22px; bottom: calc(88px + env(safe-area-inset-bottom, 0px)); z-index: 65; width: 58px; height: 58px; min-height: 58px; padding: 0; border-radius: 20px; border: 0; display: grid; place-items: center; background: var(--ac); color: var(--on-ac); box-shadow: 0 10px 24px color-mix(in srgb, var(--ac) 40%, transparent), 0 2px 6px rgba(0,0,0,.12); cursor: pointer; transition: transform .12s ease; }
@@ -1107,7 +1109,7 @@ html[data-theme="dark"] #s-shop .meal-strip-card { background: var(--card-alt) !
 @media (max-width: 400px) { .settings-group .palette-grid > .pal-opt { font-size: 12.5px !important; padding: 10px 10px !important; } }
 @media (max-width: 340px) { .settings-group .palette-grid > .pal-opt { font-size: 12px !important; padding: 10px 8px !important; gap: 6px; } }
 .fab[hidden] { display: none !important; }
-#updBtn { background: var(--ac) !important; color: var(--on-ac) !important; border-color: transparent !important; font-weight: 700 !important; }
+#updBtn, #chgMeBtn { background: var(--ac) !important; color: var(--on-ac) !important; border-color: transparent !important; font-weight: 700 !important; }
 #updBtn:disabled { opacity: .7; }
 .push-opts { margin-top: 4px; }
 .push-opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--bd); cursor: pointer; }
@@ -1137,8 +1139,7 @@ html[data-theme="dark"] #s-shop .meal-strip-card { background: var(--card-alt) !
 #s-cal .cal-filter-sel option { background: var(--card); color: var(--tx); }
 @media (max-width: 420px) { #s-cal .cal-filter-sel { padding-right: 24px !important; background-position: right 8px center !important; } }
 /* Settings tidy-up */
-#remBtn + .mu:empty { display: none; }
-#pushOpts > .mu { margin: 16px 0 2px !important; font-weight: 600; color: var(--tx) !important; font-size: 14px; }
+#remNote:empty { display: none; }
 html[data-theme="dark"] #s-cal .cal-filter-sel { color: rgb(96, 150, 250) !important; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236096fa' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") !important; background-color: rgba(59, 130, 246, 0.14) !important; }
 @media (prefers-color-scheme: dark) { html:not([data-theme]) #s-cal .cal-filter-sel { color: rgb(96, 150, 250) !important; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236096fa' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") !important; background-color: rgba(59, 130, 246, 0.14) !important; } }
 /* Home: boxed tiles with summaries */
@@ -1366,11 +1367,9 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     <div class="settings-group">
       <h2>Reminders</h2>
       <div class="card">
-        <div class="mu" style="margin-bottom:10px">Get a notification for events where you choose “Remind me”.</div>
-        <button class="chip" id="remBtn" onclick="turnOnReminders()">Turn on reminders</button>
-        <div class="mu" id="remNote" style="margin-top:8px;color:var(--dn)"></div>
         <div class="push-opts" id="pushOpts">
-          <div class="mu" style="margin:14px 0 4px">Also send to this phone:</div>
+          <label class="push-opt rem-master"><span><b>Reminders</b><small id="remState">Off – no notifications on this phone</small></span><input type="checkbox" class="sw" id="remSw" onchange="remToggle(this)"/></label>
+          <div class="mu" id="remNote" style="margin:6px 2px 2px;color:var(--dn)"></div>
           <label class="push-opt"><span><b>Bin night</b><small>7pm the evening before collection</small></span><input type="checkbox" class="sw" data-pref="bins" onchange="setPushPref(this)"/></label>
           <label class="push-opt"><span><b>Morning summary</b><small>7am, a list of today’s events</small></span><input type="checkbox" class="sw" data-pref="morning" onchange="setPushPref(this)"/></label>
           <label class="push-opt"><span><b>Message alerts</b><small>When someone else posts or replies</small></span><input type="checkbox" class="sw" data-pref="msgs" onchange="setPushPref(this)"/></label>
@@ -1433,6 +1432,11 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
 
     <div class="settings-group">
       <h2>Reset and wipe</h2>
+      <div class="card" style="margin-bottom:12px">
+        <div style="font-weight:700;margin-bottom:4px">Change who uses this phone</div>
+        <div class="mu" style="margin-bottom:12px">Only needed if this phone is passed to someone else. You'll be asked to pick who's using it.</div>
+        <button type="button" class="chip" id="chgMeBtn" onclick="changeMe()">Change person</button>
+      </div>
       <div class="card">
         <div style="font-weight:700;margin-bottom:4px">Wipe all information</div>
         <div class="mu" style="margin-bottom:12px">Clears everything in this app on this phone. If your family is syncing, it clears it for everyone too.</div>
@@ -3288,6 +3292,14 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     meAsked = true; renderMeList(); openModal("meModal");
   };
   setInterval(() => { if (!meAsked) maybeAskWho(); else if (document.getElementById("meModal").classList.contains("on")) renderMeList(); }, 1500);
+  let chgMeArm = 0;
+  window.changeMe = () => {
+    const b = $("chgMeBtn");
+    if (Date.now() - chgMeArm > 4000) { chgMeArm = Date.now(); if (b) { b.textContent = "Tap again to confirm"; setTimeout(() => { if (b) b.textContent = "Change person"; }, 4000); } return; }
+    chgMeArm = 0; if (b) b.textContent = "Change person";
+    try { localStorage.removeItem("fam-me"); } catch (e) {}
+    resetWhoAsk(); render(); maybeAskWho();
+  };
   window.setMe = id => { try { localStorage.setItem("fam-me", id); } catch (e) {} viewP = id; render(); };
   window.profAddPerson = () => { const r = $("apRow"); if (!r) return; r.style.display = r.style.display === "none" ? "flex" : "none"; if (r.style.display !== "none") $("apN").focus(); };
   window.profAddSave = () => { const n = ($("apN").value || "").trim(); if (!n) return toast("Type a name first"); const pp = newPerson(n); save(); viewP = pp.id; renderProfile(); toast(n + " added"); };
@@ -3341,9 +3353,9 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
       <div class="chips">${P.map(q => `<button class="chip ${q.id === p.id ? "on" : ""}" onclick="viewPer('${q.id}')">${av(q, 22)} ${esc(q.n)}</button>`).join("")}<button class="chip add-person-chip" onclick="profAddPerson()">+ Add person</button></div>
       <div class="row add-person-row" id="apRow" style="display:none;gap:8px;margin:0 0 12px"><input id="apN" type="text" maxlength="24" placeholder="Name" style="flex:1" onkeydown="if(event.key==='Enter')profAddSave()"/><button class="p" onclick="profAddSave()">Add</button></div>
       <div class="card prof-card">
-        <div class="prof-top">${av(p, 88)}<div><div class="prof-name">${esc(p.n)}</div>${isMe ? '<div class="mu">This phone is set to you</div>' : `<button class="chip" onclick="setMe('${p.id}')">Use this phone as ${esc(p.n)}</button>`}</div></div>
+        <div class="prof-top">${av(p, 88)}<div><div class="prof-name">${esc(p.n)}</div>${isMe ? '<div class="mu">This phone is set to you</div>' : (P.some(q => q.id === meId()) ? "" : `<button class="chip" onclick="setMe('${p.id}')">Use this phone as ${esc(p.n)}</button>`)}</div></div>
         <h3>Photo or avatar</h3>
-        <div class="row" style="flex-wrap:wrap;gap:8px">
+        <div class="row" style="flex-wrap:wrap;gap:12px 10px !important">
           <button class="p" onclick="document.getElementById('picF').click()">Upload photo</button>
           ${p.pic ? '<button onclick="pClr()">Remove photo</button>' : ""}
           ${p.av || p.pic ? `<button onclick="pEdit('av','')">Use initial</button>` : ""}
@@ -3730,8 +3742,9 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     tab(sec);
   };
   /* Reminders */
+  const remOff = () => { try { return localStorage.getItem("fh-rem-off") === "1"; } catch (e) { return false; } };
   async function notify(title, body, tag) {
-    if (!("Notification" in window) || Notification.permission !== "granted") return false;
+    if (!("Notification" in window) || Notification.permission !== "granted" || remOff()) return false;
     try {
       const reg = await Promise.race([
         navigator.serviceWorker.ready,
@@ -3778,7 +3791,7 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     return out;
   }
   async function checkReminders() {
-    if (!S || !S.events || !("Notification" in window) || Notification.permission !== "granted") return;
+    if (!S || !S.events || !("Notification" in window) || Notification.permission !== "granted" || remOff()) return;
     const due = remDue();
     for (const r of due) {
       const when = r.allDay ? "All day" : fmt12(r.e.m || "");
@@ -3800,17 +3813,34 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
       renderReminders(); return;
     }
     localStorage.removeItem("fh_rem_day");
+    try { localStorage.removeItem("fh-rem-off"); } catch (e) {}
     const pushMsg = await registerPush();
     await notify("Family Hub", "Reminders are on. Choose “Remind me” on any event to use them.");
     toast(pushMsg || "Reminders are on");
     renderReminders();
   };
+  window.remToggle = async el => {
+    if (el.checked) { await turnOnReminders(); return; }
+    try { localStorage.setItem("fh-rem-off", "1"); } catch (e) {}
+    renderReminders(); toast("Reminders are off on this phone");
+    try {
+      if (FB_ON && fbFid && fbUser && !FB_VAPID.startsWith("PASTE")) {
+        const M = await import(FBG + "firebase-messaging.js");
+        if (await M.isSupported()) {
+          const reg = await navigator.serviceWorker.ready, msg = M.getMessaging(fbApp);
+          const tok = await M.getToken(msg, { vapidKey: FB_VAPID, serviceWorkerRegistration: reg });
+          if (tok) { await fbF.deleteDoc(fbF.doc(fbDb, "families", fbFid, "tokens", tok)); await M.deleteToken(msg); }
+        }
+      }
+    } catch (_) {}
+  };
   function renderReminders() {
-    const b = $("remBtn"), note = $("remNote");
-    if (!b) return;
-    const g = ("Notification" in window) && Notification.permission === "granted";
-    b.textContent = g ? "Reminders are on" : "Turn on reminders";
-    b.classList.toggle("on", g);
+    const sw = $("remSw"), note = $("remNote"), st = $("remState"), box = $("pushOpts");
+    if (!sw) return;
+    const g = ("Notification" in window) && Notification.permission === "granted" && !remOff();
+    sw.checked = g;
+    if (st) st.textContent = g ? "On for this phone" : ("Notification" in window) && Notification.permission === "denied" ? "Blocked on this phone" : "Off – no notifications on this phone";
+    if (box) box.classList.toggle("rem-off", !g);
     if (note) note.textContent = ("Notification" in window) ? (Notification.permission === "denied" ? "Notifications are blocked for this site. Allow them in browser settings." : "") : "This browser does not support reminders.";
   }
   /* Firebase Family Sync */
@@ -3903,6 +3933,7 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
   };
   setTimeout(renderPushPrefs, 0);
   async function registerPush() {
+    if (remOff()) return "";
     if (!FB_ON) return "Reminders work while the app is open. Closed-app reminders need the family to be synced first.";
     if (FB_VAPID.startsWith("PASTE")) return "Closed-app reminders need the web push key added to the app first.";
     try {

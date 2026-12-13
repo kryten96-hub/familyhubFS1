@@ -2,7 +2,7 @@
 <html lang="en" data-look="pixel">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261213230501"/>
+<meta name="app-build" content="20261213231528"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -1070,11 +1070,12 @@ html:not(:has(#s-today.on)) main#scroll-panel {
 .tap-edit:active { transform: scale(.985); }
 .modal-actions .modal-del { margin-right: auto; background: var(--dn-bg) !important; color: var(--dn) !important; border-color: transparent !important; }
 html[data-theme="dark"] .modal-actions .modal-del { color: var(--dn-tx) !important; }
-.rem-master { background: color-mix(in srgb, var(--ac) 7%, var(--card)); border-radius: 16px; padding: 12px 14px !important; border-top: 0 !important; margin-bottom: 6px; }
-.rem-master b { font-size: 15.5px !important; }
-.push-opts.rem-off .push-opt:not(.rem-master) { opacity: .4; pointer-events: none; }
-#pushOpts.rem-off .push-opt:not(.rem-master) input.sw { background: var(--bd) !important; }
-#pushOpts.rem-off .push-opt:not(.rem-master) input.sw::after { transform: none !important; }
+.rem-seg { display: flex; padding: 3px; border-radius: 999px; background: color-mix(in srgb, var(--ac) 8%, var(--card)); margin-bottom: 8px; }
+.rem-seg button { flex: 1; min-height: 40px; border: 0 !important; border-radius: 999px !important; background: transparent !important; color: var(--mu) !important; font-weight: 700 !important; font-size: 14.5px !important; box-shadow: none !important; }
+.rem-seg button.on { background: var(--ac) !important; color: var(--on-ac) !important; box-shadow: 0 3px 8px rgba(20, 30, 80, 0.14) !important; }
+#pushOpts.rem-off .push-opt { opacity: .4; pointer-events: none; }
+#pushOpts.rem-off input.sw, #pushOpts.rem-off input.sw:checked { background: var(--bd) !important; }
+#pushOpts.rem-off input.sw::after { transform: none !important; }
 /* ---- polish pass: bottom space, floating add button, dark back button, shopping footer ---- */
 .sec.on:not(#s-notes) { padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px)) !important; }
 .fab { position: fixed; right: 22px; bottom: calc(88px + env(safe-area-inset-bottom, 0px)); z-index: 65; width: 58px; height: 58px; min-height: 58px; padding: 0; border-radius: 20px; border: 0; display: grid; place-items: center; background: var(--ac); color: var(--on-ac); box-shadow: 0 10px 24px color-mix(in srgb, var(--ac) 40%, transparent), 0 2px 6px rgba(0,0,0,.12); cursor: pointer; transition: transform .12s ease; }
@@ -1368,7 +1369,8 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
       <h2>Reminders</h2>
       <div class="card">
         <div class="push-opts" id="pushOpts">
-          <label class="push-opt rem-master"><span><b>Reminders</b><small id="remState">Off – no notifications on this phone</small></span><input type="checkbox" class="sw" id="remSw" onchange="remToggle(this)"/></label>
+          <div class="mu" id="remState" style="margin-bottom:10px">Get a notification for events where you choose “Remind me”.</div>
+          <div class="rem-seg" role="group" aria-label="Reminders"><button type="button" id="remOnB" onclick="remToggle(true)">On</button><button type="button" id="remOffB" onclick="remToggle(false)">Off</button></div>
           <div class="mu" id="remNote" style="margin:6px 2px 2px;color:var(--dn)"></div>
           <label class="push-opt"><span><b>Bin night</b><small>7pm the evening before collection</small></span><input type="checkbox" class="sw" data-pref="bins" onchange="setPushPref(this)"/></label>
           <label class="push-opt"><span><b>Morning summary</b><small>7am, a list of today’s events</small></span><input type="checkbox" class="sw" data-pref="morning" onchange="setPushPref(this)"/></label>
@@ -3819,8 +3821,10 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     toast(pushMsg || "Reminders are on");
     renderReminders();
   };
-  window.remToggle = async el => {
-    if (el.checked) { await turnOnReminders(); return; }
+  window.remToggle = async on => {
+    const isOn = ("Notification" in window) && Notification.permission === "granted" && !remOff();
+    if (on === isOn) return;
+    if (on) { await turnOnReminders(); return; }
     try { localStorage.setItem("fh-rem-off", "1"); } catch (e) {}
     renderReminders(); toast("Reminders are off on this phone");
     try {
@@ -3835,11 +3839,11 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     } catch (_) {}
   };
   function renderReminders() {
-    const sw = $("remSw"), note = $("remNote"), st = $("remState"), box = $("pushOpts");
-    if (!sw) return;
+    const onB = $("remOnB"), offB = $("remOffB"), note = $("remNote"), box = $("pushOpts");
+    if (!onB) return;
     const g = ("Notification" in window) && Notification.permission === "granted" && !remOff();
-    sw.checked = g;
-    if (st) st.textContent = g ? "On for this phone" : ("Notification" in window) && Notification.permission === "denied" ? "Blocked on this phone" : "Off – no notifications on this phone";
+    onB.classList.toggle("on", g); offB.classList.toggle("on", !g);
+    onB.setAttribute("aria-pressed", g); offB.setAttribute("aria-pressed", !g);
     if (box) box.classList.toggle("rem-off", !g);
     if (note) note.textContent = ("Notification" in window) ? (Notification.permission === "denied" ? "Notifications are blocked for this site. Allow them in browser settings." : "") : "This browser does not support reminders.";
   }

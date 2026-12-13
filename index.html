@@ -2,7 +2,7 @@
 <html lang="en" data-look="pixel">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261212235828"/>
+<meta name="app-build" content="20261213092820"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -1235,6 +1235,7 @@ html.nav-hidden nav#nav { transform: translateY(calc(100% + 24px + env(safe-area
 nav#nav .fh-nav-capsule { box-shadow: 0 2px 8px rgba(24, 28, 46, 0.07), 0 0 0 1px rgba(24, 28, 46, 0.03) !important; }
 html[data-theme="dark"] nav#nav .fh-nav-capsule { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.30) !important; }
 @media (prefers-color-scheme: dark) { html:not([data-theme]) nav#nav .fh-nav-capsule { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.30) !important; } }
+#s-today .sched-empty { text-align: center; padding: 16px 12px; font-size: 16px; font-weight: 600; color: var(--mu); }
 </style>
 
 <script id="v76-nav-capsule-script">
@@ -3397,7 +3398,7 @@ function schedStatus(x,lbl){
 
   function renderDashboard() {
     const t = T(), t1 = addD(t, 1), now = new Date(), hr = now.getHours();
-    const greetWord = hr < 12 ? "Good morning" : hr < 18 ? "Good afternoon" : "Good evening";
+    const greetWord = hr < 4 ? "Good evening" : hr < 12 ? "Good morning" : hr < 18 ? "Good afternoon" : "Good evening";
     const person = meP() ? meP().n : "Stephen";
     const dateStr = now.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" });
     const P = S.people || [];
@@ -3443,7 +3444,7 @@ function schedStatus(x,lbl){
       const stLbl = schedStatus(x, activeLbl);
       const stPill = (stLbl && stLbl !== x.status) ? `<span class="sched-status-pill" style="background:${stBg};color:${stFg}">${esc(stLbl)}</span>` : "";
       return `<div class="sched-pill-row${x.isBin ? " is-bin-row" : ""}"><span class="sched-time-pill" style="--pill-c:${timeBg};background:${timeBg} !important">${esc(fmt12(x.time))}</span><span class="sched-row-title">${esc(x.t)}</span>${rowAvs}</div>`;
-    }).join("") : `<div class="sched-pill-row"><span class="sched-time-pill" style="--pill-c:var(--ac)">Free</span><span class="sched-row-title">Nothing scheduled for ${activeLbl.toLowerCase()}</span><span class="sched-status-pill">${activeLbl}</span></div>`;
+    }).join("") : `<div class="sched-empty">Nothing planned ${activeLbl.toLowerCase()} 🎉</div>`;
 
     const pillsHtml = P.map(q => { const on = isOnline(q.id); return `<button type="button" class="hero-pill" onclick="viewPer('${q.id}');tab('profile')"><span class="av-wrap">${av(q, 32)}<span class="pres ${on ? "on" : "off"}"></span></span><span class="hero-pill-info"><span class="hero-pill-name">${esc(q.n)}</span><span class="hero-pill-sub ${on ? "on" : "off"}">${on ? "Online" : "Offline"}</span></span></button>`; }).join("");
 

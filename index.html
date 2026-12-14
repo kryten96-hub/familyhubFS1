@@ -2,7 +2,7 @@
 <html lang="en" data-look="pixel">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261213231528"/>
+<meta name="app-build" content="20261214000203"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -1177,6 +1177,36 @@ html[data-theme="dark"] nav#nav .fh-nav-capsule { box-shadow: 0 2px 8px rgba(0, 
 #s-today .hero-pills.four { display: grid !important; grid-template-columns: repeat(3, max-content); justify-content: center !important; justify-items: stretch; column-gap: clamp(6px, 2.4vw, 16px) !important; row-gap: 10px !important; }
 @media (max-width: 400px) { #s-today .hero-pills.four { column-gap: 6px !important; } }
 #s-today .hero-pills.four .hero-pill { justify-content: flex-start !important; }
+/* Settings: grouped lists with pop-ups */
+#s-settings .set-list { padding: 0 !important; overflow: hidden; }
+#s-settings .set-row { display: flex !important; align-items: center; gap: 12px; width: 100%; padding: 13px 16px !important; margin: 0 !important; border: 0 !important; border-top: 1px solid var(--bd) !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; color: var(--tx) !important; text-align: left; font: inherit; min-height: 64px; cursor: pointer; }
+#s-settings .set-row:first-child { border-top: 0 !important; }
+#s-settings .set-row:active { background: color-mix(in srgb, var(--ac) 6%, transparent) !important; }
+.set-danger .set-tx b { color: var(--dn); }
+.set-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.set-tx b { font-size: 15.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.set-tx small { font-size: 13px; color: var(--mu); font-weight: 500; }
+.set-chev { color: var(--mu); font-size: 22px; line-height: 1; opacity: .7; }
+.set-badge:empty { display: none; }
+.set-badge { font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+.set-badge.ok { background: color-mix(in srgb, #16a34a 14%, var(--card)); color: #15803d; }
+html[data-theme="dark"] .set-badge.ok { color: #86efac; }
+.set-badge.warn { background: color-mix(in srgb, #f59e0b 16%, var(--card)); color: #b45309; }
+.set-badge.ok::before, .set-badge.warn::before { content: "● "; }
+.set-sm { font-weight: 700; font-size: 14px; margin-bottom: 8px; }
+.pal-name { color: var(--ac); }
+html[data-theme="dark"] .pal-name { color: color-mix(in srgb, var(--ac) 45%, #fff); }
+.set-seg { display: flex; padding: 3px; border-radius: 999px; background: color-mix(in srgb, var(--ac) 8%, var(--card)); }
+.set-seg button { flex: 1; min-height: 40px; border: 0 !important; border-radius: 999px !important; background: transparent !important; color: var(--mu) !important; font-weight: 700 !important; font-size: 14.5px !important; box-shadow: none !important; padding: 0 !important; }
+.set-seg button.on { background: var(--ac) !important; color: var(--on-ac) !important; box-shadow: 0 3px 8px rgba(20, 30, 80, 0.14) !important; }
+.pal-dots { display: flex; justify-content: space-between; gap: 6px; padding: 5px 5px 3px; }
+#paletteChips .pal-opt { place-items: stretch !important; width: auto !important; flex: 0 1 34px !important; aspect-ratio: 1; height: auto !important; min-width: 0 !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important; border: 0 !important; border-radius: 50% !important; font-size: 0 !important; color: transparent !important; background: var(--sw) !important; box-shadow: 0 0 0 3px var(--card), 0 0 0 4px var(--bd) !important; flex: none; display: grid !important; place-items: center; overflow: hidden; }
+#paletteChips .pal-opt .pal-swatch { display: none !important; }
+#paletteChips .pal-opt.on { box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--tx) !important; }
+.modal-x { width: 34px; height: 34px; min-height: 0 !important; padding: 0 !important; border-radius: 50% !important; border: 0 !important; background: color-mix(in srgb, var(--ac) 8%, var(--card)) !important; color: var(--mu) !important; font-size: 15px !important; flex: none; box-shadow: none !important; }
+.set-me-who { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 17px; }
+.set-sheet .wipe-box { border: 0 !important; background: transparent !important; padding: 0 !important; }
+#chgMeBtn, #updBtn { min-height: 44px; padding: 0 20px !important; }
 html[data-theme="dark"][data-palette="kraken"] .tile-grid > .tile-btn .tile-circle .ms-icon { color: color-mix(in srgb, var(--ac) 45%, #fff) !important; }
 html[data-palette]:not([data-palette="pixel"]) body #s-today .sched-shell { background: linear-gradient(135deg, var(--ac) 0%, color-mix(in srgb, var(--ac) 64%, #000) 100%) !important; box-shadow: 0 10px 26px -6px color-mix(in srgb, var(--ac) 40%, transparent) !important; }
 html[data-palette]:not([data-palette="pixel"])[data-theme="dark"] body #s-today .sched-shell { background: linear-gradient(135deg, color-mix(in srgb, var(--ac) 78%, #000) 0%, color-mix(in srgb, var(--ac) 50%, #000) 100%) !important; box-shadow: 0 8px 22px rgba(0,0,0,.35) !important; }
@@ -1357,11 +1387,33 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     <button class="back-btn" aria-label="Back to Home" onclick="tab('today')" id="bk-settings"></button></div>
 
     <div class="settings-group">
-      <h2>Family sync</h2>
+      <h2>Family</h2>
+      <div class="card set-list">
+        <button type="button" class="set-row" onclick="openModal('setSyncModal')"><span class="set-tx"><b id="setSyncT">Family sync</b><small id="setSyncS"></small></span><span id="setSyncB"></span><span class="set-chev" aria-hidden="true">›</span></button>
+        <button type="button" class="set-row" onclick="openModal('setMeModal')"><span class="set-tx"><b id="setMeT">This phone</b><small id="setMeS">Change who uses this phone</small></span><span class="set-chev" aria-hidden="true">›</span></button>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <h2>Appearance</h2>
       <div class="card">
-        <div id="syncStatus" class="sync-status"></div>
-        <div id="syncBox"></div>
-        <div class="mu" id="syncMsg" style="margin-top:8px;color:var(--dn)"></div>
+        <div class="set-sm">Light or dark mode</div>
+        <div class="set-seg" role="group" aria-label="Light or dark mode">
+          <button type="button" data-theme-choice="auto" onclick="setThemeMode('auto')">Auto</button>
+          <button type="button" data-theme-choice="light" onclick="setThemeMode('light')">Light</button>
+          <button type="button" data-theme-choice="dark" onclick="setThemeMode('dark')">Dark</button>
+        </div>
+        <div class="set-sm" style="margin-top:16px;display:flex;justify-content:space-between;gap:8px">Colour scheme<span id="palName" class="pal-name"></span></div>
+        <div class="pal-dots" id="paletteChips">
+          <button class="pal-opt on" data-pal="pixel" aria-label="Classic Indigo" style="--sw:#3f51b5" onclick="setThemePalette('pixel')"><span class="pal-swatch" style="background:#3f51b5"></span>Classic Indigo</button>
+          <button class="pal-opt" data-pal="kraken" aria-label="Purple Kraken" style="--sw:#5a189a" onclick="setThemePalette('kraken')"><span class="pal-swatch" style="background:#5a189a"></span>Purple Kraken</button>
+          <button class="pal-opt" data-pal="amazon" aria-label="Sunset Orange" style="--sw:#d97706" onclick="setThemePalette('amazon')"><span class="pal-swatch" style="background:#d97706"></span>Sunset Orange</button>
+          <button class="pal-opt" data-pal="ebay" aria-label="Fire Red" style="--sw:#dc2626" onclick="setThemePalette('ebay')"><span class="pal-swatch" style="background:#dc2626"></span>Fire Red</button>
+          <button class="pal-opt" data-pal="googletv" aria-label="Ocean Blue" style="--sw:#2563eb" onclick="setThemePalette('googletv')"><span class="pal-swatch" style="background:#2563eb"></span>Ocean Blue</button>
+          <button class="pal-opt" data-pal="googlehealth" aria-label="Lagoon Teal" style="--sw:#0d9488" onclick="setThemePalette('googlehealth')"><span class="pal-swatch" style="background:#0d9488"></span>Lagoon Teal</button>
+          <button class="pal-opt" data-pal="forest" aria-label="Forest Green" style="--sw:#15803d" onclick="setThemePalette('forest')"><span class="pal-swatch" style="background:#15803d"></span>Forest Green</button>
+          <button class="pal-opt" data-pal="berry" aria-label="Berry Pink" style="--sw:#be185d" onclick="setThemePalette('berry')"><span class="pal-swatch" style="background:#be185d"></span>Berry Pink</button>
+        </div>
       </div>
     </div>
 
@@ -1380,36 +1432,43 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     </div>
 
     <div class="settings-group">
-      <h2>Appearance</h2>
-      <div class="card">
-        <div style="font-weight:700;margin:0 0 8px">Light or dark mode</div>
-        <div class="chips" style="flex-wrap:wrap;padding-bottom:4px">
-          <button class="chip" data-theme-choice="auto" onclick="setThemeMode('auto')">System default</button>
-          <button class="chip" data-theme-choice="light" onclick="setThemeMode('light')">Light</button>
-          <button class="chip" data-theme-choice="dark" onclick="setThemeMode('dark')">Dark</button>
-        </div>
-        <div style="font-weight:700;margin:14px 0 8px">Colour scheme</div>
-        <div class="palette-grid" id="paletteChips">
-          <button class="pal-opt on" data-pal="pixel" onclick="setThemePalette('pixel')"><span class="pal-swatch" style="background:#3f51b5"></span>Classic Indigo</button>
-          <button class="pal-opt" data-pal="kraken" onclick="setThemePalette('kraken')"><span class="pal-swatch" style="background:#5a189a"></span>Purple Kraken</button>
-          <button class="pal-opt" data-pal="amazon" onclick="setThemePalette('amazon')"><span class="pal-swatch" style="background:#d97706"></span>Sunset Orange</button>
-          <button class="pal-opt" data-pal="ebay" onclick="setThemePalette('ebay')"><span class="pal-swatch" style="background:#dc2626"></span>Fire Red</button>
-          <button class="pal-opt" data-pal="googletv" onclick="setThemePalette('googletv')"><span class="pal-swatch" style="background:#2563eb"></span>Ocean Blue</button>
-          <button class="pal-opt" data-pal="googlehealth" onclick="setThemePalette('googlehealth')"><span class="pal-swatch" style="background:#0d9488"></span>Lagoon Teal</button>
-          <button class="pal-opt" data-pal="forest" onclick="setThemePalette('forest')"><span class="pal-swatch" style="background:#15803d"></span>Forest Green</button>
-          <button class="pal-opt" data-pal="berry" onclick="setThemePalette('berry')"><span class="pal-swatch" style="background:#be185d"></span>Berry Pink</button>
-        </div>
+      <h2>More</h2>
+      <div class="card set-list">
+        <button type="button" class="set-row" onclick="openModal('setCdModal')"><span class="set-tx"><b>Countdowns</b><small id="setCdS">Choose what shows on Home</small></span><span class="set-chev" aria-hidden="true">›</span></button>
+        <button type="button" class="set-row" onclick="openModal('setBkModal')"><span class="set-tx"><b>Backup and restore</b><small>Save a copy to Drive or Files</small></span><span class="set-chev" aria-hidden="true">›</span></button>
+        <button type="button" class="set-row" onclick="openModal('setVerModal')"><span class="set-tx"><b>App version</b><small id="setVerS">Check for updates</small></span><span class="set-chev" aria-hidden="true">›</span></button>
+        <button type="button" class="set-row set-danger" onclick="openWipe()"><span class="set-tx"><b>Wipe all data</b><small>Clears everything for the whole family</small></span><span class="set-chev" aria-hidden="true">›</span></button>
       </div>
     </div>
+  </section>
+</main>
 
-    <div class="settings-group">
-      <h2>Countdowns</h2>
-      <div class="card" id="cdSettings"></div>
-    </div>
-
-    <div class="settings-group">
-      <h2>Backup and restore</h2>
-      <div class="card">
+<!-- UNIFIED MODAL BACKDROPS -->
+<div class="modal-backdrop" id="setSyncModal" onclick="if(event.target===this)closeModal('setSyncModal')">
+  <div class="modal-card set-sheet" role="dialog" aria-modal="true" aria-labelledby="setSyncModalT">
+    <div class="modal-head"><h3 id="setSyncModalT">Family sync</h3><button type="button" class="modal-x" aria-label="Close" onclick="closeModal('setSyncModal')">✕</button></div>
+        <div id="syncStatus" class="sync-status"></div>
+        <div id="syncBox"></div>
+        <div class="mu" id="syncMsg" style="margin-top:8px;color:var(--dn)"></div>
+  </div>
+</div>
+<div class="modal-backdrop" id="setMeModal" onclick="if(event.target===this)closeModal('setMeModal')">
+  <div class="modal-card set-sheet" role="dialog" aria-modal="true" aria-labelledby="setMeModalT">
+    <div class="modal-head"><h3 id="setMeModalT">This phone</h3><button type="button" class="modal-x" aria-label="Close" onclick="closeModal('setMeModal')">✕</button></div>
+    <div id="setMeWho" class="set-me-who"></div>
+    <p class="mu" style="margin:0 0 14px">Only change this if the phone is passed to someone else. You'll be asked to pick who's using it.</p>
+    <button type="button" class="chip" id="chgMeBtn" onclick="changeMe()">Change person</button>
+  </div>
+</div>
+<div class="modal-backdrop" id="setCdModal" onclick="if(event.target===this)closeModal('setCdModal')">
+  <div class="modal-card set-sheet" role="dialog" aria-modal="true" aria-labelledby="setCdModalT">
+    <div class="modal-head"><h3 id="setCdModalT">Countdowns</h3><button type="button" class="modal-x" aria-label="Close" onclick="closeModal('setCdModal')">✕</button></div>
+    <div id="cdSettings"></div>
+  </div>
+</div>
+<div class="modal-backdrop" id="setBkModal" onclick="if(event.target===this)closeModal('setBkModal')">
+  <div class="modal-card set-sheet" role="dialog" aria-modal="true" aria-labelledby="setBkModalT">
+    <div class="modal-head"><h3 id="setBkModalT">Backup and restore</h3><button type="button" class="modal-x" aria-label="Close" onclick="closeModal('setBkModal')">✕</button></div>
         <div class="mu" style="margin-bottom:10px">Save a copy of everything to Google Drive, Files, or your device.</div>
         <div class="row" style="flex-wrap:wrap">
           <button class="p" onclick="bkExport()">Export backup</button>
@@ -1421,35 +1480,22 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
           <button class="p" onclick="bkApply()">Restore now</button>
           <button onclick="bkCancel()">Cancel</button>
         </div>
-      </div>
-    </div>
-
-    <div class="settings-group">
-      <h2>App version</h2>
-      <div class="card">
-        <div class="mu" id="appVer" style="margin-bottom:12px"></div>
-        <button type="button" class="chip" id="updBtn" onclick="forceUpdate()">Check for updates</button>
-      </div>
-    </div>
-
-    <div class="settings-group">
-      <h2>Reset and wipe</h2>
-      <div class="card" style="margin-bottom:12px">
-        <div style="font-weight:700;margin-bottom:4px">Change who uses this phone</div>
-        <div class="mu" style="margin-bottom:12px">Only needed if this phone is passed to someone else. You'll be asked to pick who's using it.</div>
-        <button type="button" class="chip" id="chgMeBtn" onclick="changeMe()">Change person</button>
-      </div>
-      <div class="card">
-        <div style="font-weight:700;margin-bottom:4px">Wipe all information</div>
-        <div class="mu" style="margin-bottom:12px">Clears everything in this app on this phone. If your family is syncing, it clears it for everyone too.</div>
-        <button type="button" class="btn-wipe" onclick="askWipeAll()">Wipe all data</button>
-        <div id="wipeConfirmRow" style="display:none"></div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<!-- UNIFIED MODAL BACKDROPS -->
+  </div>
+</div>
+<div class="modal-backdrop" id="setVerModal" onclick="if(event.target===this)closeModal('setVerModal')">
+  <div class="modal-card set-sheet" role="dialog" aria-modal="true" aria-labelledby="setVerModalT">
+    <div class="modal-head"><h3 id="setVerModalT">App version</h3><button type="button" class="modal-x" aria-label="Close" onclick="closeModal('setVerModal')">✕</button></div>
+    <div class="mu" id="appVer" style="margin-bottom:14px"></div>
+    <button type="button" class="chip" id="updBtn" onclick="forceUpdate()">Check for updates</button>
+  </div>
+</div>
+<div class="modal-backdrop" id="setWipeModal" onclick="if(event.target===this)closeModal('setWipeModal')">
+  <div class="modal-card set-sheet" role="dialog" aria-modal="true" aria-labelledby="setWipeModalT">
+    <div class="modal-head"><h3 id="setWipeModalT">Wipe all data</h3><button type="button" class="modal-x" aria-label="Close" onclick="closeModal('setWipeModal')">✕</button></div>
+    <p class="mu" style="margin:0 0 4px">Clears everything in this app on this phone. If your family is syncing, it clears it for everyone too.</p>
+    <div id="wipeConfirmRow"></div>
+  </div>
+</div>
 <div class="modal-backdrop" id="evModal" onclick="if(event.target===this)closeModal('evModal')">
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="addH">
     <div class="modal-head">
@@ -3584,10 +3630,11 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
   window.bkCancel = () => { pendBackup = null; $("bkAct").style.display = "none"; $("bkM").textContent = ""; };
   window.askWipeAll = () => {
     const row = $("wipeConfirmRow");
-    row.innerHTML = `<div class="wipe-box"><b>Before you wipe</b><p class="mu" style="margin:4px 0 10px">Save a backup first. Once wiped, it cannot be undone.</p><button type="button" onclick="bkExport()">Save a backup first</button><label class="row" style="margin:12px 0;font-size:13.5px;font-weight:600"><input id="wipeKeep" type="checkbox" checked/> Keep family members (names, photos and colours)</label><div class="mu">Type WIPE to confirm</div><input id="wipeTyped" type="text" autocomplete="off" style="width:100%;margin-top:4px" oninput="document.getElementById('wipeGo').disabled=this.value.trim()!=='WIPE'"/><div class="row" style="justify-content:flex-end;margin-top:12px"><button type="button" onclick="cancelWipeAll()">Cancel</button><button type="button" id="wipeGo" class="p" disabled onclick="confirmWipeAll()" style="background:var(--dn);color:#fff">Wipe everything</button></div></div>`;
+    row.innerHTML = `<div class="wipe-box"><p class="mu" style="margin:8px 0 10px"><b>Save a backup first.</b> Once wiped, it cannot be undone.</p><button type="button" onclick="bkExport()">Save a backup first</button><label class="row" style="margin:12px 0;font-size:13.5px;font-weight:600"><input id="wipeKeep" type="checkbox" checked/> Keep family members (names, photos and colours)</label><div class="mu">Type WIPE to confirm</div><input id="wipeTyped" type="text" autocomplete="off" style="width:100%;margin-top:4px" oninput="document.getElementById('wipeGo').disabled=this.value.trim()!=='WIPE'"/><div class="row" style="justify-content:flex-end;margin-top:12px"><button type="button" onclick="cancelWipeAll()">Cancel</button><button type="button" id="wipeGo" class="p" disabled onclick="confirmWipeAll()" style="background:var(--dn);color:#fff">Wipe everything</button></div></div>`;
     row.style.display = "block";
   };
-  window.cancelWipeAll = () => { $("wipeConfirmRow").style.display = "none"; };
+  window.openWipe = () => { askWipeAll(); openModal("setWipeModal", "wipeTyped"); };
+  window.cancelWipeAll = () => { closeModal("setWipeModal"); };
   window.confirmWipeAll = () => {
     if (($("wipeTyped").value || "").trim() !== "WIPE") return;
     const keep = !!$("wipeKeep").checked;
@@ -3596,7 +3643,7 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     S.people = keep ? prevPeople.map(p => { const q = Object.assign({}, p); delete q.dob; return q; }) : [];
     S.pSeeded = 1;
     localStorage.removeItem(ARCHIVE_CACHE);
-    $("wipeConfirmRow").style.display = "none";
+    closeModal("setWipeModal");
     save();
     toast("Everything has been wiped");
   };
@@ -3904,6 +3951,21 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     }, x => { syncMsg("Sync problem: " + (x.code || x.message)); });
     renderSync();
   }
+  function renderSetRows() {
+    const P = S.people || [], me = P.find(p => p.id === meId());
+    const t = $("setSyncT"); if (!t) return;
+    const sub = $("setSyncS"), bd = $("setSyncB");
+    if (fbFid && fbFam) { t.textContent = fbFam.name || "Family sync"; sub.textContent = "Invite code " + (fbFam.code || "") + " · " + P.length + (P.length === 1 ? " person" : " people"); }
+    else if (fbUser) { t.textContent = "Family sync"; sub.textContent = "Signed in, not in a family yet"; }
+    else { t.textContent = "Family sync"; sub.textContent = FB_ON ? "Not set up. Tap to sign in" : "Saved on this phone only"; }
+    bd.className = "set-badge" + (fbFid ? (navigator.onLine ? " ok" : " warn") : "");
+    bd.textContent = fbFid ? (navigator.onLine ? "Synced" : "Offline") : "";
+    $("setMeT").textContent = me ? "This phone: " + me.n : "Who's using this phone?";
+    $("setMeS").textContent = me ? "Change who uses this phone" : "Tap to choose";
+    const w = $("setMeWho"); if (w) w.innerHTML = me ? av(me, 44) + "<b>" + esc(me.n) + "</b>" : "";
+    const cd = $("setCdS"); if (cd && typeof cdCfg === "function") { const c = cdCfg(), n = ["bd","pt","an","xm","bh","hol"].filter(k => c[k]).length + (c.cats || []).filter(x => x.on).length; cd.textContent = n ? n + " type" + (n === 1 ? "" : "s") + " shown on Home" : "None shown on Home"; }
+  }
+  window.renderSetRows = renderSetRows;
   function renderSync() {
     if (window.__setPresenceNow) window.__setPresenceNow();
     const stEl = $("syncStatus"), box = $("syncBox");
@@ -4003,7 +4065,7 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     else if (curTab === "info") renderInfo();
     else if (curTab === "notes") renderNotes();
     else if (curTab === "profile") renderProfile();
-    else if (curTab === "settings") { renderSync(); renderReminders(); renderCdSettings(); }
+    else if (curTab === "settings") { renderSync(); renderReminders(); renderCdSettings(); renderSetRows(); }
   };
   if (!getSeenSigs()) {
     const initSigs = {};
@@ -4017,6 +4079,7 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     render();
   };
 
+  window.openModal = openModal;
   window.closeModal = closeModal;
   render();
   fbLoad();
@@ -4136,6 +4199,7 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     document.body.style.fontWeight = p.fw;
     document.querySelectorAll("[data-theme-choice]").forEach(b => b.classList.toggle("on", b.dataset.themeChoice === mode));
     document.querySelectorAll("#paletteChips button").forEach(b => b.classList.toggle("on", b.dataset.pal === palette));
+    const pn = document.getElementById("palName"), pb = document.querySelector("#paletteChips .on"); if (pn) pn.textContent = pb ? pb.getAttribute("aria-label") : "";
   }
   window.setThemeMode = function(m){ try{ localStorage.setItem("fam-theme-mode", m); }catch(e){} apply(); };
   window.setThemePalette = function(m, silent){ try{ localStorage.setItem("fam-palette", m); }catch(e){} apply(); if(!silent && window.toast) toast("Theme updated"); };
@@ -4152,7 +4216,7 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     const root = document.getElementById("s-settings"); if (!root || busy) return;
     busy = true; if (obs) obs.disconnect();
     const groups = [...root.querySelectorAll(".settings-group")];
-    const want = ["Family sync","Reminders","Appearance","Countdowns","Backup and restore","App version","Reset and wipe"];
+    const want = ["Family","Appearance","Reminders","More"];
     want.forEach(t => { const g = groups.find(x => title(x).indexOf(t) === 0); if (g) { g.style.display = ""; root.appendChild(g); } });
     if (obs) obs.observe(root, { childList: true, subtree: true });
     busy = false;

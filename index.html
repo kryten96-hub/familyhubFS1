@@ -2,7 +2,7 @@
 <html lang="en" data-look="pixel">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261214210231"/>
+<meta name="app-build" content="20261215170000"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -94,39 +94,7 @@ button.x:hover { background: color-mix(in srgb, var(--mu) 14%, transparent); col
 .sched-body { display: flex; flex-direction: column; }
 .sched-time-pill { border-radius: 10px; font-weight: 800; color: #ffffff; background: var(--pill-c, var(--ac)); white-space: nowrap; flex: none; }
 .sched-status-pill { padding: 4px 10px; border-radius: 999px; font-weight: 700; background: var(--ac2); color: var(--on-ac2); flex: none; }
-.meal-strip-card { border: 1px solid var(--bd); border-radius: 22px; margin-bottom: 16px; box-shadow: var(--shadow-xs); }
-.meal-strip-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-.meal-strip-scroll { display: flex; gap: 9px; overflow-x: auto; padding-bottom: 4px; }
-.meal-mini-card { flex: 0 0 118px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; cursor: pointer; }
-.meal-mini-day { font-size: 11px; font-weight: 800; color: var(--mu); text-transform: uppercase; }
-.meal-mini-card.today .meal-mini-day { color: var(--ac); }
-.meal-mini-name { font-size: 13px; font-weight: 700; color: var(--tx); line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.meal-mini-sub { font-size: 11px; font-weight: 600; color: var(--ac); }
-.shop-cat-h { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; justify-content: flex-start; border: 0; border-radius: 0; min-height: 0; font-weight: 800; color: var(--tx); }
-.shop-cat-h em { margin-left: auto; font-style: normal; background: var(--bg); color: var(--ac); border: 1px solid var(--bd); border-radius: 999px; padding: 2px 9px; font-size: 11.5px; }
-.shop-cat-h .chev { display: inline-flex; color: var(--mu); transition: transform 0.15s ease; }
-.shop-cat-h[aria-expanded="true"] .chev { transform: rotate(90deg); }
-.shop-items-grid { display: grid; grid-template-columns: 1fr; gap: 8px; padding: 12px; }
-.shop-tile { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
-.shop-tile.is-done .shop-name { text-decoration: line-through; color: var(--mu); }
-.shop-name { flex: 1; font-size: 14px; font-weight: 700; min-width: 0; }
-.shop-qty-sub { display: block; font-size: 11.5px; font-weight: 500; color: var(--mu); }
-.shop-qty-ctrl { display: inline-flex; align-items: center; gap: 2px; background: var(--bg); border: 1px solid var(--bd); border-radius: 999px; padding: 2px 4px; }
-.shop-qty-ctrl button { width: 22px; height: 22px; min-height: 22px; padding: 0; background: transparent; color: var(--mu); }
-.aisle-bar { display: flex; align-items: center; gap: 8px; margin: 4px 0 12px; flex-wrap: wrap; }
-.aisle-tip { font-size: 12.5px; color: var(--mu); margin: 0 4px 10px; }
-.aisle-no { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ac); color: var(--on-ac); font-size: 11px; font-weight: 800; }
-.aisle-move-wrap { display: inline-flex; gap: 4px; align-items: center; margin-left: 4px; }
-.aisle-move { position: relative; display: inline-flex; width: 26px; height: 26px; border-radius: 50%; background: var(--ac2); color: var(--ac); cursor: pointer; }
-.aisle-move::before { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); border-left: 5px solid transparent; border-right: 5px solid transparent; }
-.aisle-move[data-dir="-1"]::before { border-bottom: 7px solid currentColor; }
-.aisle-move[data-dir="1"]::before { border-top: 7px solid currentColor; }
-.shop-sum { display: flex; align-items: center; justify-content: space-between; font-size: 14px; color: var(--mu); }
-.shop-sum b { color: var(--tx); font-size: 16px; }
 .linkbtn { background: transparent; border: 0; color: var(--ac); padding: 6px 10px; min-height: 32px; font-weight: 700; }
-.shop-footer-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; }
-.shop-footer-bar button { background: var(--card); color: var(--tx); border: 1px solid var(--bd-strong); font-size: 13px; min-height: 36px; padding: 7px 14px; }
-.shop-footer-bar button.primary-usual { background: var(--ac2); color: var(--on-ac2); border-color: transparent; }
 .cal-card-wrap { margin-bottom: 18px; }
 .cal-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
 .seg-group { display: inline-flex; border-radius: 999px; gap: 2px; }
@@ -223,8 +191,6 @@ button.x:hover { background: color-mix(in srgb, var(--mu) 14%, transparent); col
 .note-card .row > button:nth-last-child(4) { right: 110px; }
 .note-card > .row > .grow > .note-meta { padding-right: 120px; }
 .note-card .row > .grow { flex: 1 1 0; min-width: 0; }
-.shop-footer-bar { gap: 10px; margin-top: 16px; }
-.shop-sum { margin: 6px 4px 12px; }
 @media (max-width: 360px) {
   .tile-circle { width: 58px; height: 58px; }
   .tile-label { font-size: 12.5px; }
@@ -254,7 +220,11 @@ main#scroll-panel { padding: 20px 22px calc(var(--nav-h) + 42px + env(safe-area-
 div:has(> .hero-top) { padding: 20px 18px 18px !important; margin-bottom: 28px !important; }
 .hero-pills { margin-top: 18px !important; }
 .tile-grid { gap: 24px 14px !important; margin-bottom: 28px !important; }
-.card, .ev-card, .bin-card, .shop-cat, .cd-hero-card, .settings-group { margin-bottom: 14px !important; }
+.card,
+.ev-card,
+.bin-card,
+.cd-hero-card,
+.settings-group { margin-bottom: 14px !important; }
 .hero-sun { width: 56px !important; height: 56px !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; color: inherit !important; filter: drop-shadow(0 4px 10px rgba(245, 168, 27, 0.25)) !important; }
 .hero-sun .ms-icon,
 .hero-sun svg { width: 56px !important; height: 56px !important; fill: none !important; }
@@ -332,21 +302,15 @@ nav#nav .fh-nav-capsule > button {
 .ev-card,
 .bin-card,
 .cal-card-wrap,
-.shop-cat,
 .cd-hero-card,
 .settings-group,
-.meal-strip-card,
 .fav-bar,
 .empty-box { background: var(--card) !important; border-radius: 24px !important; border: 1px solid rgba(24, 28, 46, 0.06) !important; box-shadow: 0 10px 26px rgba(31, 41, 82, 0.08), 0 2px 6px rgba(31, 41, 82, 0.04) !important; }
-.meal-strip-card { background: linear-gradient(125deg, #eef4ff 0%, #f8faff 55%, #fef2ea 100%) !important; padding: 16px !important; }
-.meal-mini-card { background: #ffffff !important; border-radius: 16px !important; border: 1px solid rgba(24, 28, 46, 0.06) !important; box-shadow: 0 3px 10px rgba(31, 41, 82, 0.05) !important; }
 .form { background: var(--card) !important; border-radius: 24px !important; border: 1px solid rgba(24, 28, 46, 0.06) !important; box-shadow: 0 8px 22px rgba(31, 41, 82, 0.07) !important; padding: 12px 14px !important; }
 details.quick { background: var(--card) !important; border-radius: 22px !important; border: 1px solid rgba(24, 28, 46, 0.06) !important; box-shadow: 0 6px 18px rgba(31, 41, 82, 0.06) !important; padding: 12px 16px !important; margin-bottom: 14px !important; }
 details.quick summary { font-weight: 700; font-size: 14px; cursor: pointer; color: var(--tx); }
 .meal-nav button { background: var(--card) !important; border: 1px solid rgba(24, 28, 46, 0.07) !important; box-shadow: 0 4px 12px rgba(31, 41, 82, 0.07) !important; }
 button.p { box-shadow: 0 6px 16px color-mix(in srgb, var(--ac) 28%, transparent) !important; }
-:root[data-theme="dark"] .meal-strip-card,
-:root[data-theme="dark"] .shop-cat-h { background: var(--card-alt) !important; }
 .cal-month-nav { margin-bottom: 10px; }
 .cal-month-title { font-weight: 700; color: var(--tx); }
 .cal-month-arrows button.x { width: 32px; height: 32px; min-width: 32px; min-height: 32px; padding: 0; color: var(--mu); }
@@ -493,11 +457,6 @@ html[data-theme="dark"] .is-pub-hol .badge { background: rgba(251, 191, 36, 0.12
 .sec-tt { display: flex; flex-direction: column; line-height: 1.15; }
 .sec-sub { display: block; font-size: 13px; font-weight: 500; color: var(--mu); margin-top: 2px; }
 html body #s-notes .msg-sub { display: block !important; font-size: 13px !important; font-weight: 500 !important; color: var(--mu) !important; margin-top: 2px !important; }
-#s-shop .shop-cat-h em { background: var(--ac2) !important; color: var(--on-ac2) !important; border: 0 !important; font-weight: 700; }
-#s-shop .meal-mini-card { background: var(--card) !important; border-radius: 16px !important; border: 1px solid var(--bd) !important; }
-#s-shop .meal-strip-head { flex-wrap: wrap !important; row-gap: 8px !important; }
-#s-shop .meal-strip-head b { font-size: 14px !important; }
-#s-shop .meal-strip-head .chip { margin-left: auto !important; margin-right: 0 !important; }
 /* ---- near-identical pass: Home schedule rows, shortcut labels, Calendar selection ---- */
 .sched-time-pill { background: var(--pill-c) !important; color: #ffffff !important; font-weight: 700; font-size: 14px; border-radius: 10px; padding: 7px 11px; box-shadow: 0 4px 10px rgba(0,0,0,0.10); }
 .sched-pill-row:nth-child(2) .sched-status-pill { background: #fde9ea !important; color: #b1232d !important; }
@@ -638,12 +597,10 @@ html body #s-notes .msg-sub { display: block !important; font-size: 13px !import
 #s-info .card,
 #s-profile .card,
 #s-settings .card,
-#s-shop .shop-cat,
 #choreArchive .card {
   border-radius: 28px !important; box-shadow: none !important; border: 1px solid var(--bd) !important;
   background: color-mix(in srgb, var(--ac) 4%, var(--card)) !important;
 }
-#s-shop .form input, #s-shop input#shopIn { border-radius: 999px !important; background: var(--surface-low) !important; border: 1px solid var(--bd) !important; min-height: 48px; }
 #s-chores .card, #s-info .card { padding: 16px 18px !important; }
 #s-profile .card:first-child { border-radius: 28px !important; }
 #s-settings .settings-group > h2 { font-size: 15px !important; font-weight: 700 !important; color: var(--mu) !important; text-transform: none !important; letter-spacing: 0 !important; margin: 26px 6px 10px !important; }
@@ -664,10 +621,6 @@ html body #s-notes .msg-sub { display: block !important; font-size: 13px !import
 .sched-shell .sched-banner-title, .sched-shell .sched-detail-heading { color: #ffffff !important; }
 .sched-shell .sched-body { background: #ffffff !important; border: 0 !important; border-radius: 16px !important; padding: 14px 14px 16px !important; color: #181c2e !important; }
 .sched-shell .sched-seg button:not(.sched-time-pill):not(.sched-status-pill) { background: transparent !important; color: #ffffff !important; }
-#s-shop .shop-cat { background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; margin-bottom: 2px !important; overflow: visible !important; }
-#s-shop .shop-cat-h { background: transparent !important; padding: 12px 10px 6px !important; font-size: 12px !important; font-weight: 700 !important; text-transform: uppercase; letter-spacing: 0.06em; color: var(--mu) !important; border-radius: 0 !important; }
-#s-shop .shop-items-grid { padding: 4px 6px 10px !important; gap: 8px !important; }
-#s-shop .shop-tile input[type="checkbox"] { width: 22px !important; height: 22px !important; min-width: 22px; accent-color: var(--ac); border-radius: 6px; flex-shrink: 0; }
 #s-notes .chat-composer .cc-in { background: var(--card) !important; border: 1px solid var(--bd) !important; border-radius: 999px !important; box-shadow: none !important; min-height: 44px; }
 #s-notes .cc-plus { background: var(--ac2) !important; color: var(--ac) !important; box-shadow: none !important; }
 #s-notes .cc-send { width: auto !important; min-width: 0 !important; padding: 0 20px !important; height: 44px !important; border-radius: 999px !important; background: var(--ac) !important; color: var(--on-ac) !important; font-size: 15px !important; font-weight: 700 !important; box-shadow: 0 6px 16px color-mix(in srgb, var(--ac) 30%, transparent) !important; }
@@ -726,8 +679,6 @@ html body #s-notes #noteL .note-card.note-mine > .row > .grow > .note-meta > b {
 html body #s-notes .msg-title { display: flex; flex-direction: column; line-height: 1.15; }
 html body #s-notes #noteL .note-reply-item:not(.reply-mine) > .grow > .note-meta > b { display: inline !important; font-weight: 600; }
 html body #s-notes #noteL .note-reply-item:not(.reply-mine) > .grow > .note-meta > b::after { content: " \00b7"; margin: 0 4px; }
-#s-shop .shop-sum { padding: 6px 10px 8px !important; gap: 8px; flex-wrap: wrap; }
-#s-shop .shop-sum > span:first-child { white-space: nowrap; }
 html body #s-notes #noteL .msg-row { display: flex !important; flex-direction: row !important; align-items: flex-end !important; justify-content: flex-start !important; gap: 8px !important; background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 0 0 14px !important; width: 100% !important; }
 html body #s-notes #noteL .msg-row.note-mine { justify-content: flex-end !important; }
 html body #s-notes #noteL .msg-row.note-mine > .av { display: none !important; }
@@ -790,7 +741,6 @@ html body #s-notes #msgBox .msg-group .note-reply-item .note-text {
   box-shadow: none !important;
 }
 /* Consistent white card surfaces across Shopping, Meals, Chores, Info, Profile & Settings */
-#s-shop .shop-cat,
 #s-chores #chL .card,
 #s-chores #chSummary .card,
 #s-info #infoL .card,
@@ -900,9 +850,9 @@ html[data-theme="dark"]:not(:has(#s-today.on)) main#scroll-panel {
   font-weight: 600 !important;
 }
 #s-cal .seg-btn.on {
-  background: #2f5fe0 !important;
+  background: var(--ac) !important;
   color: #ffffff !important;
-  box-shadow: 0 4px 10px rgba(47, 95, 224, 0.28) !important;
+  box-shadow: 0 4px 10px color-mix(in srgb, var(--ac) 28%, transparent) !important;
 }
 #s-cal .cal-card-wrap {
   background: #ffffff !important;
@@ -915,12 +865,12 @@ html[data-theme="dark"]:not(:has(#s-today.on)) main#scroll-panel {
   width: 32px !important;
   height: 32px !important;
   border-radius: 50% !important;
-  background: #2f5fe0 !important;
+  background: var(--ac) !important;
   color: #ffffff !important;
-  box-shadow: 0 4px 12px rgba(47, 95, 224, 0.34) !important;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--ac) 34%, transparent) !important;
 }
 #s-cal .day.s .day-dot {
-  background: #2f5fe0 !important;
+  background: var(--ac) !important;
 }
 #s-cal .cal-ev-card {
   background: #ffffff !important;
@@ -929,24 +879,13 @@ html[data-theme="dark"]:not(:has(#s-today.on)) main#scroll-panel {
   box-shadow: 0 8px 22px rgba(31, 41, 82, 0.06) !important;
 }
 /* 5. Shopping Page: crisp white list container with soft tinted item tiles and uppercase aisle headers */
-#s-shop .meal-strip-card {
-  background: linear-gradient(125deg, #e8f1ff 0%, #f6f8fe 55%, #fdede2 100%) !important;
-  border: 1px solid rgba(24, 28, 46, 0.06) !important;
-  border-radius: 24px !important;
-  box-shadow: 0 8px 22px rgba(31, 41, 82, 0.06) !important;
-}
+
 #s-shop .form,
 #s-shop details.quick {
   background: #ffffff !important;
   border: 1px solid rgba(24, 28, 46, 0.06) !important;
   border-radius: 22px !important;
   box-shadow: 0 6px 18px rgba(31, 41, 82, 0.05) !important;
-}
-#s-shop .shop-cat {
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  border-radius: 0 !important;
 }
 /* 6. Meals, Chores, Bins, Info, Profile & Settings: crisp white cards with soft ambient shadow */
 #s-chores #chL .card,
@@ -978,9 +917,6 @@ html[data-theme="dark"] #s-today .sched-body,
 html[data-theme="dark"] #s-cal .seg-group,
 html[data-theme="dark"] #s-cal .cal-card-wrap,
 html[data-theme="dark"] #s-cal .cal-ev-card,
-html[data-theme="dark"] #s-shop .form,
-html[data-theme="dark"] #s-shop details.quick,
-html[data-theme="dark"] #s-shop #shopL,
 html[data-theme="dark"] #s-chores #chL .card,
 html[data-theme="dark"] #s-chores #chSummary .card,
 html[data-theme="dark"] #choreArchive .card,
@@ -994,18 +930,12 @@ html[data-theme="dark"] nav#nav .fh-nav-capsule {
   border-color: var(--bd) !important;
 }
 html[data-theme="dark"] #s-today .sched-pill-row,
-html[data-theme="dark"] #s-shop .shop-tile,
 html[data-theme="dark"] #s-notes #msgBox .msg-row:not(.note-mine) .note-text,
 html[data-theme="dark"] #s-notes #msgBox .chat-composer .cc-in {
   background: var(--card-alt) !important;
 }
 html body #s-notes #msgBox.msg-box { background: color-mix(in srgb, var(--ac) 5%, var(--surface-low)) !important; border: 0 !important; box-shadow: none !important; }
 html body #s-today .sched-shell { background: linear-gradient(135deg, #3d4fb4 0%, #27357a 100%) !important; }
-#s-shop #shopL { background: var(--card) !important; border: 0 !important; border-radius: 26px !important; padding: 12px !important; box-shadow: 0 10px 26px rgba(31, 41, 82, 0.08) !important; }
-#s-shop .shop-tile { background: color-mix(in srgb, var(--ac) 8%, var(--card)) !important; border: 0 !important; border-radius: 16px !important; padding: 12px 14px !important; margin-bottom: 8px !important; }
-#s-shop .shop-name { font-size: 15px !important; font-weight: 700 !important; }
-#s-shop .shop-qty-sub { font-size: 13px !important; color: var(--mu) !important; font-weight: 500 !important; }
-#s-shop .shop-tile.is-done { background: color-mix(in srgb, var(--ac) 4%, var(--card)) !important; opacity: 0.7 !important; }
 html body #s-notes #msgBox #ccIn.cc-in, html body #s-notes #ccIn.cc-in { background: #ffffff !important; }
 html body .sched-shell .sched-pill-row, html body #s-today .sched-pill-row, html body .sched-shell .sched-body .sched-pill-row { background: #ffffff !important; border: 0 !important; box-shadow: none !important; }
 html body #s-notes, html body #s-notes.on { background: transparent !important; }
@@ -1036,13 +966,9 @@ html[data-theme="dark"] .modal-actions .modal-del { color: var(--dn-tx) !importa
 @media (min-width: 700px) { .fab { right: calc(50% - 330px); } }
 html[data-theme="dark"] .sec:not(#s-today) .back-btn { background: var(--ac2) !important; color: var(--on-ac2) !important; }
 @media (prefers-color-scheme: dark) { html:not([data-theme]) .sec:not(#s-today) .back-btn { background: var(--ac2) !important; color: var(--on-ac2) !important; } }
-.shop-footer-bar { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 8px !important; }
-.shop-footer-bar button { width: 100%; padding: 8px 6px !important; font-size: 12.5px !important; line-height: 1.2; min-height: 44px !important; border-radius: 14px !important; }
-.shop-footer-bar button:last-child { background: var(--ac) !important; color: var(--on-ac) !important; border-color: transparent !important; }
 .cal-day-bar { min-height: 40px; }
 /* dark mode: weekly meal plan panel on Shopping */
-html[data-theme="dark"] #s-shop .meal-strip-card { background: var(--card-alt) !important; border-color: var(--bd) !important; box-shadow: none !important; }
-@media (prefers-color-scheme: dark) { html:not([data-theme]) #s-shop .meal-strip-card { background: var(--card-alt) !important; border-color: var(--bd) !important; box-shadow: none !important; } }
+
 [data-open] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 /* name pills stay on one row and shrink on smaller phones */
 #s-today .hero-pills { flex-wrap: nowrap !important; gap: clamp(6px, 2.4vw, 16px) !important; max-width: 100%; overflow: visible !important; }
@@ -1201,11 +1127,281 @@ html[data-theme="dark"] .mday-add { color: color-mix(in srgb, var(--ac) 45%, #ff
 .meal-sheet .modal-head { position: relative; align-items: flex-start; }
 .meal-sheet-tt small { display: block; font-size: 12px; font-weight: 800; color: var(--ac); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 2px; }
 .meal-sheet-btns { display: flex; gap: 8px; flex: none; }
-.meal-menu { display: none; position: absolute; right: 42px; top: 42px; z-index: 5; background: var(--card); border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.18); padding: 6px 0; min-width: 190px; }
-.meal-menu.on { display: block; }
-.meal-menu button { display: block; width: 100%; text-align: left; background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; padding: 11px 16px !important; font-weight: 600 !important; font-size: 15px !important; color: var(--tx) !important; min-height: 0 !important; }
-.meal-menu button.dn { color: var(--dn) !important; }
 .ing-list { display: flex; flex-direction: column; }
+/* ---------- Shopping page ---------- */
+#s-shop .sh-add { display: flex; align-items: center; gap: 8px; background: var(--card); border-radius: 999px; padding: 6px 6px 6px 18px; box-shadow: 0 2px 10px rgba(31, 41, 82, .07); margin-bottom: 12px; }
+#s-shop .sh-add[hidden], #s-shop .sh-chips[hidden], #shopL[hidden], #shArr[hidden], .sh-fin[hidden] { display: none !important; }
+html body #s-shop .sh-add input#shopIn { flex: 1; min-width: 0; border: 0 !important; background: transparent !important; box-shadow: none !important; padding: 8px 0 !important; min-height: 0 !important; font-size: 16px !important; outline: none; }
+#s-shop .sh-add-b { flex: none; width: 44px !important; height: 44px !important; min-height: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 50% !important; background: var(--ac) !important; color: var(--on-ac) !important; position: relative; box-shadow: none !important; }
+#s-shop .sh-add-b::before, #s-shop .sh-add-b::after { content: ""; position: absolute; left: 50%; top: 50%; width: 18px; height: 2.5px; border-radius: 2px; background: currentColor; transform: translate(-50%, -50%); }
+#s-shop .sh-add-b::after { transform: translate(-50%, -50%) rotate(90deg); }
+#s-shop .sh-chips { display: flex; gap: 6px; overflow-x: auto; margin: 0 -20px 16px; padding: 2px 20px 4px; scrollbar-width: none; }
+#s-shop .sh-chips::-webkit-scrollbar { display: none; }
+#s-shop .sh-chip { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 36px !important; padding: 6px 14px !important; border-radius: 999px !important; border: 0 !important; background: var(--card) !important; color: var(--tx) !important; font-weight: 700 !important; font-size: 14px !important; box-shadow: 0 1px 5px rgba(31, 41, 82, .07) !important; white-space: nowrap; }
+#s-shop .sh-chip.ac { background: var(--ac) !important; color: var(--on-ac) !important; box-shadow: 0 4px 12px color-mix(in srgb, var(--ac) 28%, transparent) !important; padding: 6px 18px !important; }
+#s-shop .sh-chip.more { color: var(--ac) !important; }
+#s-shop .sh-chip svg { width: 15px; height: 15px; }
+#s-shop .sh-top { position: relative; display: flex; align-items: center; gap: 6px; padding: 0 4px; margin: 22px 0 10px; min-height: 0; }
+#s-shop .sh-top b { font-size: 18px; font-weight: 800; }
+#s-shop .sh-top span { flex: 1; color: var(--mu); font-weight: 600; font-size: 14px; }
+.si-step { display: inline-flex; align-items: center; gap: 6px; background: var(--page, #f4f6fb); border-radius: 999px; padding: 3px; }
+.si-step button { width: 34px !important; height: 34px !important; min-height: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 50% !important; background: var(--card) !important; color: var(--ac) !important; font-weight: 900 !important; font-size: 18px !important; box-shadow: 0 1px 3px rgba(31, 41, 82, .1) !important; }
+.si-step b { min-width: 22px; text-align: center; font-weight: 800; font-size: 16px; }
+.si-ti { width: 26px !important; height: 26px !important; border-radius: 8px !important; }
+.si-ti svg { width: 15px !important; height: 15px !important; }
+.si-done { margin-top: -4px; }
+.si-done .fm-lbl { margin-bottom: 8px; }
+.si-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.si-pill { display: inline-flex; align-items: center; gap: 7px; max-width: 100%; padding: 4px 4px 4px 4px; border-radius: 999px; background: var(--card); box-shadow: 0 1px 5px rgba(31, 41, 82, .07); font-weight: 700; font-size: 14px; color: var(--tx); }
+.si-pill .si-ti { width: 26px !important; height: 26px !important; border-radius: 50% !important; }
+.si-pn { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.si-pill em { font-style: normal; color: var(--mu); font-weight: 800; }
+.si-pill button { width: 26px !important; height: 26px !important; min-height: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 50% !important; background: transparent !important; color: var(--mu) !important; box-shadow: none !important; display: grid !important; place-items: center; }
+.si-pill button svg { width: 14px; height: 14px; }
+/* Quick select pop-up: aisle grid + item tiles */
+#qaModal .qs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 12px; }
+.qs-a { position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; min-height: 0 !important; padding: 9px 3px 8px !important; border-radius: 18px !important; border: 1.5px solid transparent !important; background: var(--card) !important; color: var(--tx) !important; box-shadow: 0 2px 8px rgba(24, 28, 46, .04) !important; }
+.qs-a.on { border-color: var(--tfg) !important; background: color-mix(in srgb, var(--tbg) 65%, var(--card)) !important; }
+html[data-theme="dark"] .qs-a.on { background: color-mix(in srgb, var(--tfg) 22%, var(--card)) !important; }
+.qs-a .sh-ti { width: 32px; height: 32px; border-radius: 10px; }
+.qs-a .sh-ti svg { width: 17px; height: 17px; }
+.qs-al { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 700; line-height: 1.15; padding: 0 2px; }
+.qs-card { background: var(--card); border-radius: 22px; padding: 12px 14px 14px; box-shadow: 0 6px 20px rgba(31, 41, 82, .07); max-height: 52vh; overflow-y: auto; }
+.qs-card-h { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.qs-card-h b { flex: 1; font-size: 16px; font-weight: 800; }
+.qs-card-h > span:last-child { font-size: 13px; font-weight: 700; color: var(--mu); }
+.qs-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.qs-t { position: relative; display: flex; align-items: center; gap: 9px; min-width: 0; min-height: 46px !important; padding: 8px 10px !important; border-radius: 15px !important; border: 1.5px solid var(--bd) !important; background: var(--card) !important; color: var(--tx) !important; font-size: 14.5px !important; font-weight: 600 !important; text-align: left; box-shadow: none !important; }
+.qs-t.on { background: var(--tbg) !important; border-color: color-mix(in srgb, var(--tfg) 45%, transparent) !important; font-weight: 700 !important; }
+html[data-theme="dark"] .qs-t.on { background: color-mix(in srgb, var(--tfg) 28%, var(--card)) !important; border-color: color-mix(in srgb, var(--tfg) 60%, var(--card)) !important; color: #fff !important; }
+.qs-box { flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--bd-strong, rgba(24,28,46,.2)); background: var(--card); display: grid; place-items: center; color: #fff; }
+.qs-t.on .qs-box { background: var(--tfg); border-color: var(--tfg); }
+.qs-box svg { width: 15px; height: 15px; fill: none !important; stroke-width: 3.2; }
+.qs-tn { flex: 1; min-width: 0; line-height: 1.2; overflow-wrap: anywhere; }
+.qs-x { flex: none; display: grid; place-items: center; width: 24px; height: 24px; margin-right: -4px; border-radius: 50%; color: var(--mu); }
+.qs-x svg { width: 13px; height: 13px; }
+.qs-add { display: flex; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--bd-strong, rgba(24,28,46,.16)); }
+.qs-add input { flex: 1; min-width: 0; height: 42px; margin: 0 !important; padding: 0 14px !important; border-radius: 999px !important; border: 1px solid var(--bd-strong, rgba(24,28,46,.16)) !important; background: var(--page) !important; color: var(--tx) !important; font-size: 14.5px !important; box-shadow: none !important; }
+.qs-add input:focus { outline: none; border-color: var(--ac) !important; }
+.qs-add button { flex: none; height: 42px; min-height: 0 !important; padding: 0 18px !important; border: 0 !important; border-radius: 999px !important; background: var(--ac) !important; color: var(--on-ac) !important; font-weight: 800 !important; font-size: 14px !important; }
+.qs-done { display: block; width: 100%; min-height: 48px; margin-top: 14px; border: 0 !important; border-radius: 999px !important; background: var(--ac) !important; color: var(--on-ac) !important; font-weight: 800 !important; font-size: 15.5px !important; box-shadow: 0 8px 20px color-mix(in srgb, var(--ac) 30%, transparent) !important; }
+/* Meals page: same approach as Shopping */
+#s-meals .sh-boxes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 4px 0 0; }
+#s-meals .sh-box { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-width: 0; min-height: 0 !important; padding: 11px 4px 10px !important; border: 0 !important; border-radius: 18px !important; background: var(--card) !important; color: var(--tx) !important; font-weight: 700 !important; font-size: 12.5px !important; line-height: 1.15; text-align: center; white-space: nowrap; box-shadow: 0 2px 8px rgba(24, 28, 46, .05) !important; }
+#s-meals .sh-box:active { transform: scale(.96); }
+#s-meals .sh-bi { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: var(--ac); color: #fff; flex: none; }
+html[data-theme="dark"] #s-meals .sh-bi { color: #fff; }
+#s-meals .sh-bi svg { width: 19px; height: 19px; fill: none !important; }
+#s-meals .sh-top { display: flex; align-items: center; gap: 6px; padding: 0 4px; margin: 22px 0 10px; }
+#s-meals .sh-lbl { flex: 1; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--mu); }
+#s-meals .ml-arrows { display: inline-flex; gap: 6px; margin: -8px 0; }
+#s-meals .ml-arrows button { width: 32px; height: 32px; min-height: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 50% !important; background: transparent !important; color: var(--tx) !important; display: grid; place-items: center; box-shadow: none !important; }
+#s-meals .ml-arrows svg { width: 17px; height: 17px; }
+#s-meals .sh-links { display: inline-flex; }
+#s-meals .sh-link { min-height: 0 !important; padding: 10px 6px !important; margin: -10px -6px !important; line-height: 17px; border: 0 !important; background: transparent !important; box-shadow: none !important; color: var(--ac) !important; font-weight: 700 !important; font-size: 13.5px !important; }
+html[data-theme="dark"] #s-meals .sh-link { color: color-mix(in srgb, var(--ac) 55%, #fff) !important; }
+#s-meals .fav-t { min-height: 50px !important; }
+#s-meals .fav-t .sh-bi { width: 28px; height: 28px; border-radius: 9px; }
+#s-meals .fav-t .sh-bi svg { width: 16px; height: 16px; }
+#s-meals .ml-none { margin: 4px; color: var(--mu); font-size: 14px; }
+#s-meals .mday-list { gap: 12px; }
+/* Meals: a soft colour for each day, edit week mode, pop-up header buttons */
+#s-meals .mday-d { background: var(--tbg, var(--ac2)); }
+#s-meals .mday-d small { color: var(--tfg, var(--ac)); }
+#s-meals .mday-d b { color: var(--tx); }
+#s-meals .mday.today { background: var(--card) !important; box-shadow: 0 0 0 2px var(--tfg, var(--ac)) !important; }
+#s-meals .mday.today .mday-d { background: var(--tfg, var(--ac)); }
+html[data-theme="dark"] #s-meals .mday-d { background: color-mix(in srgb, var(--tfg, var(--ac)) 24%, var(--card)); }
+html[data-theme="dark"] #s-meals .mday-d small { color: color-mix(in srgb, var(--tfg, var(--ac)) 40%, #fff); }
+html[data-theme="dark"] #s-meals .mday.today .mday-d { background: var(--tfg, var(--ac)); }
+html[data-theme="dark"] #s-meals .mday.today .mday-d small { color: #fff; }
+#s-meals .ml-ed-row { gap: 10px !important; cursor: default; }
+#s-meals .mday.today .mday-d small, #s-meals .mday.today .mday-d b { color: #fff !important; }
+#s-meals #mlBoxes[hidden] { display: none !important; }
+#s-meals .ml-ed-row .mday-t small { font-size: 15px; }
+#s-meals .sh-done { min-height: 0 !important; padding: 7px 16px !important; margin: -8px 0; border: 0 !important; border-radius: 999px !important; background: var(--ac) !important; color: var(--on-ac) !important; font-weight: 800 !important; font-size: 14px !important; }
+#s-meals .sh-hint { color: var(--mu); font-size: 14px; margin: -2px 4px 12px; }
+#s-meals .sh-mv { width: 36px; height: 36px; min-height: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 50% !important; background: var(--ac2) !important; color: var(--on-ac2) !important; display: grid; place-items: center; flex: none; }
+#s-meals .sh-mv svg { width: 17px; height: 17px; transform: rotate(-90deg); }
+#s-meals .sh-mv.dn svg { transform: rotate(90deg); }
+#s-meals .sh-mv.ml-del { background: transparent !important; color: var(--mu) !important; }
+#s-meals .sh-mv.ml-del svg { transform: none; }
+#s-meals .sh-mv:disabled { opacity: .35; }
+#mealModal .ml-fav svg, #mealModal .ml-ed svg { width: 18px; height: 18px; fill: none; }
+#mealModal .ml-fav.on { color: #e0a100 !important; }
+#mealModal .ml-fav.on svg { fill: currentColor !important; }
+/* Favourites pop-up and new favourite form */
+#favModal .fav-hint { margin: 0 2px 12px; color: var(--mu); font-size: 14px; }
+#favModal .fav-t { min-height: 50px !important; background: color-mix(in srgb, var(--ac2) 50%, var(--card)) !important; border-color: color-mix(in srgb, var(--ac2) 80%, var(--card)) !important; color: var(--tx) !important; font-weight: 700 !important; }
+html[data-theme="dark"] #favModal .fav-t { background: color-mix(in srgb, var(--ac) 18%, var(--card)) !important; border-color: color-mix(in srgb, var(--ac) 30%, var(--card)) !important; color: #fff !important; }
+#favModal .fav-s { flex: none; display: grid; place-items: center; color: #e0a100; }
+#favModal .fav-s svg { width: 17px; height: 17px; fill: currentColor !important; }
+#favModal .fav-t .qs-x { color: var(--mu); }
+html[data-theme="dark"] #favModal .fav-t .qs-x { color: #fff; }
+#favModal .qs-done { margin-top: 14px; }
+#favModal .fav-card { margin-top: 12px; }
+#favModal .fav-card .fm-ing { margin: 0; }
+#favModal .fav-card .fm-ing-row { padding: 9px 2px; }
+#favModal .fav-card .fm-ing-row:last-child { border-bottom: 0; }
+#favModal .fav-none { margin: 2px 2px 0; color: var(--mu); font-size: 14px; }
+/* New item: added items listed in a card above the form (same as Meals) */
+#siModal .si-done[hidden] { display: none !important; }
+#siModal .si-done { margin-bottom: 2px; }
+#siModal .si-row { display: flex; align-items: center; gap: 10px; padding: 8px 2px; border-bottom: 1px solid var(--bd); }
+#siModal .si-row:last-child { border-bottom: 0; }
+#siModal .si-row .si-ti { flex: none; width: 28px !important; height: 28px !important; border-radius: 9px !important; }
+#siModal .si-row .si-ti svg { width: 15px; height: 15px; }
+#siModal .si-row .si-pn { flex: 1; min-width: 0; font-weight: 600; font-size: 15.5px; }
+#siModal .si-row em { font-style: normal; color: var(--mu); font-weight: 800; }
+#siModal .si-row button { flex: none; width: 32px; height: 32px; min-height: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 50% !important; background: transparent !important; box-shadow: none !important; color: var(--mu) !important; display: grid; place-items: center; }
+#siModal .si-row button svg { width: 15px; height: 15px; }
+/* Chores: people filter as one joined bar, like Calendar */
+html body #s-chores .ch-filter:not(.many) { display: flex; gap: 2px !important; column-gap: 2px !important; margin: 0 0 2px; padding: 4px; overflow: visible; border-radius: 999px; background: var(--card); border: 1px solid rgba(24, 28, 46, .07); box-shadow: 0 4px 14px rgba(31, 41, 82, .05); }
+html[data-theme="dark"] body #s-chores .ch-filter:not(.many) { border-color: rgba(255, 255, 255, .08); }
+html body #s-chores .ch-filter:not(.many) button { flex: 1 1 0 !important; min-width: 0; justify-content: center; gap: 5px; min-height: 36px !important; padding: 4px 4px !important; border-radius: 999px !important; background: transparent !important; box-shadow: none !important; color: var(--mu) !important; font-weight: 600 !important; font-size: 13.5px !important; white-space: nowrap; }
+html body #s-chores .ch-filter:not(.many) button.on { background: var(--ac) !important; color: #fff !important; box-shadow: 0 4px 10px color-mix(in srgb, var(--ac) 28%, transparent) !important; }
+html body #s-chores .ch-filter:not(.many) button .av { width: 20px !important; height: 20px !important; font-size: 10px !important; flex: none; }
+/* Favourite meal tiles: softer blue */
+/* Shopping list: ticks take the aisle colour, to match Quick select */
+html body #s-shop .sh-sec[style] .sh-row input[type="checkbox"]:checked { background-color: var(--tfg) !important; border-color: var(--tfg) !important; }
+/* Shopping list: Done button in header */
+#s-shop .sh-done { flex: none; min-height: 40px !important; padding: 0 18px !important; border: 0 !important; border-radius: 999px !important; background: var(--ac) !important; color: var(--on-ac) !important; font-weight: 800 !important; font-size: 15px !important; box-shadow: none !important; }
+#s-shop .sh-chip.pri { background: var(--ac) !important; color: var(--on-ac) !important; box-shadow: none !important; }
+#s-shop .sh-chip.pri svg { width: 16px; height: 16px; }
+/* Shopping: two main buttons and the row under Finish shop */
+#s-shop .sh-boxes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 4px 0 0; }
+#s-shop .sh-boxes[hidden] { display: none; }
+#s-shop .sh-box { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-width: 0; min-height: 0 !important; padding: 11px 4px 10px !important; border: 0 !important; border-radius: 18px !important; background: var(--card) !important; color: var(--tx) !important; font-weight: 700 !important; font-size: 12.5px !important; line-height: 1.15; text-align: center; white-space: nowrap; box-shadow: 0 2px 8px rgba(24, 28, 46, .05) !important; }
+#s-shop .sh-bi { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: var(--ac); color: #fff; }
+html[data-theme="dark"] #s-shop .sh-bi { color: #fff; }
+#s-shop .sh-bi svg { width: 19px; height: 19px; fill: none !important; }
+#s-shop .sh-box:active { transform: scale(.96); }
+#s-shop #shTop .sh-lbl { flex: 1; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--mu); }
+#s-shop #shTop .sh-links { flex: none; display: inline-flex; align-items: center; gap: 2px; color: var(--mu); }
+#s-shop #shTop .sh-links i { font-style: normal; color: var(--mu); }
+#s-shop .sh-link { min-height: 0 !important; padding: 10px 6px !important; margin: -10px -6px !important; line-height: 17px; border: 0 !important; background: transparent !important; box-shadow: none !important; color: var(--ac) !important; font-weight: 700 !important; font-size: 13.5px !important; }
+html[data-theme="dark"] #s-shop .sh-link { color: color-mix(in srgb, var(--ac) 55%, #fff) !important; }
+#s-shop .sh-extra { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0 8px; }
+#s-shop .sh-extra[hidden] { display: none; }
+#s-shop .sh-extra button { display: inline-flex; align-items: center; gap: 7px; min-height: 40px !important; padding: 0 16px !important; border: 0 !important; border-radius: 999px !important; background: var(--card) !important; color: var(--tx) !important; font-weight: 700 !important; font-size: 14px !important; box-shadow: 0 1px 5px rgba(31, 41, 82, .07) !important; }
+#s-shop .sh-extra .ms-icon { width: 17px; height: 17px; color: var(--ac); display: inline-grid; }
+#s-shop .sh-extra svg { width: 17px; height: 17px; }
+#s-shop .sh-extra svg { fill: none !important; }
+html[data-theme="dark"] #s-shop .sh-extra .ms-icon { color: color-mix(in srgb, var(--ac) 55%, #fff); }
+#s-shop .sh-sec { background: var(--card); border-radius: 20px; padding: 6px 16px 4px; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(31, 41, 82, .06); }
+#s-shop .sh-sech { display: flex; align-items: center; gap: 10px; padding: 8px 0 6px; }
+.sh-ti { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; flex: none; }
+.sh-ti svg { width: 18px; height: 18px; }
+#s-shop .sh-sech b { flex: 1; font-size: 16px; font-weight: 800; }
+#s-shop .sh-sech em { font-style: normal; color: var(--mu); font-weight: 700; font-size: 13px; }
+#s-shop .sh-sech { width: 100%; background: transparent !important; border: 0 !important; box-shadow: none !important; min-height: 0 !important; padding: 8px 0 6px !important; text-align: left; justify-content: flex-start !important; color: var(--tx) !important; cursor: pointer; }
+#s-shop .sh-sec.is-col { padding-bottom: 6px; }
+#s-shop .sh-chev { display: inline-flex; color: var(--mu); transition: transform .2s; transform: rotate(90deg); margin-left: 2px; }
+#s-shop .sh-chev svg { width: 18px; height: 18px; }
+#s-shop .sh-sec.is-col .sh-chev { transform: rotate(0deg); }
+#s-shop .sh-row { display: flex; align-items: center; gap: 12px; min-height: 52px; border-top: 1px solid var(--bd); background: var(--card); }
+#s-shop .sh-n { flex: 1; min-width: 0; text-align: left; justify-content: flex-start !important; background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 12px 0 !important; min-height: 0 !important; font-size: 16px !important; font-weight: 600 !important; color: var(--tx) !important; overflow-wrap: anywhere; }
+#s-shop .sh-row.done .sh-n { color: var(--mu) !important; text-decoration: line-through; font-weight: 500 !important; }
+#s-shop .sh-q { font-size: 14px; font-weight: 800; color: var(--mu); }
+#s-shop .sh-who .av { box-shadow: none !important; }
+#s-shop .sh-step { display: inline-flex; align-items: center; gap: 4px; background: var(--page, #f4f6fb); border-radius: 999px; padding: 3px; }
+#s-shop .sh-step button { width: 30px !important; height: 30px !important; min-height: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 50% !important; background: var(--card) !important; color: var(--ac) !important; font-weight: 900 !important; font-size: 17px !important; box-shadow: none !important; }
+#s-shop .sh-step b { min-width: 18px; text-align: center; font-weight: 800; }
+#s-shop .sh-del { width: 34px !important; height: 34px !important; min-height: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 50% !important; background: transparent !important; color: var(--mu) !important; box-shadow: none !important; }
+#s-shop .sh-del svg { width: 18px; height: 18px; }
+#shArr .sh-hint { color: var(--mu); font-size: 14px; margin: -4px 4px 12px; }
+.sh-arr-row { display: flex; align-items: center; gap: 10px; background: var(--card); border-radius: 18px; padding: 10px 12px; margin-bottom: 8px; box-shadow: 0 2px 10px rgba(31, 41, 82, .06); }
+.sh-arr-row b { flex: 1; font-size: 16px; }
+.sh-num { width: 24px; height: 24px; border-radius: 50%; background: var(--page, #f4f6fb); color: var(--mu); font-weight: 800; font-size: 12.5px; display: grid; place-items: center; flex: none; }
+.sh-mv { width: 38px !important; height: 38px !important; min-height: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 50% !important; background: var(--ac2) !important; color: var(--on-ac2) !important; box-shadow: none !important; display: grid !important; place-items: center; }
+.sh-mv svg { width: 18px; height: 18px; transform: rotate(-90deg); }
+.sh-mv.dn svg { transform: rotate(90deg); }
+.sh-mv:disabled { opacity: .35; }
+.sh-reset { display: block; margin: 8px auto 0; background: transparent !important; border: 0 !important; box-shadow: none !important; color: var(--ac) !important; font-weight: 700 !important; }
+.sh-fin.off { opacity: .45; box-shadow: none !important; }
+.sh-fin { position: static; display: block; width: 100%; min-height: 54px !important; margin: 26px 0 24px; border: 0 !important; border-radius: 999px !important; background: var(--ac) !important; color: var(--on-ac) !important; font-weight: 800 !important; font-size: 16.5px !important; box-shadow: 0 10px 24px color-mix(in srgb, var(--ac) 35%, transparent) !important; }
+.sh-last { background: var(--card); border-radius: 18px; padding: 12px 14px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(31, 41, 82, .06); }
+html[data-theme="dark"] .sh-ti { filter: brightness(.9); }
+html[data-theme="dark"] #s-shop .sh-chip.more, html[data-theme="dark"] .sh-reset { color: color-mix(in srgb, var(--ac) 55%, #fff) !important; }
+/* ---------- One tick box style everywhere: rounded square ---------- */
+html body input[type="checkbox"]:not(.sw):not(.fm-switch):not(#cdSettings *),
+html body #s-chores #chL .chore-pill > input[type="checkbox"],
+html body #s-shop .sh-row input[type="checkbox"] { appearance: none !important; -webkit-appearance: none !important; flex: none !important; width: 24px !important; height: 24px !important; min-width: 24px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 2px solid var(--bd-strong, #b9c0d0) !important; border-radius: 7px !important; background: var(--card) center / 16px 16px no-repeat !important; box-shadow: none !important; cursor: pointer; transition: background-color .15s, border-color .15s; }
+html body input[type="checkbox"]:not(.sw):not(.fm-switch):not(#cdSettings *):checked,
+html body #s-chores #chL .chore-pill > input[type="checkbox"]:checked,
+html body #s-shop .sh-row input[type="checkbox"]:checked { background-color: var(--ac) !important; border-color: var(--ac) !important; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") !important; }
+html body input[type="checkbox"]:not(.sw):not(.fm-switch):not(#cdSettings *)::after { content: none !important; }
+/* ---------- Pop-ups use the page grey, with white boxes inside ---------- */
+:root { --page: #f4f6fb; }
+html[data-theme="dark"] { --page: var(--surface-low); }
+.modal-backdrop .modal-card { background: var(--page) !important; }
+.fm-card .fm-list { background: var(--card); border: 0 !important; box-shadow: 0 2px 8px rgba(31, 41, 82, .06); }
+.fm-card .fm-pill:not(.on), .it-types button:not(.on) { background: var(--card) !important; border-color: transparent !important; box-shadow: 0 2px 6px rgba(31, 41, 82, .06) !important; }
+.fm input.fm-title, html[data-theme="dark"] .fm .fm-title { background: var(--card) !important; border: 2px solid transparent !important; border-radius: 16px !important; padding: 13px 16px !important; font-size: 16px !important; font-weight: 600 !important; min-height: 54px !important; box-shadow: 0 2px 8px rgba(31, 41, 82, .06) !important; }
+.fm input.fm-title:focus { border-color: var(--ac) !important; }
+.fm-card .fm-ing-row { background: transparent; }
+.modal-card .ing-list { background: var(--card); border-radius: 18px; padding: 2px 16px; box-shadow: 0 2px 8px rgba(31, 41, 82, .06); }
+.modal-card .mv-list { background: var(--card); border-radius: 18px; padding: 6px; box-shadow: 0 2px 8px rgba(31, 41, 82, .06); }
+/* ---------- Add and edit forms ---------- */
+.fm-card .modal-head h3 { font-size: 21px !important; font-weight: 800 !important; }
+.fm { display: flex; flex-direction: column; gap: 18px; }
+.fm-title { width: 100%; border: 0 !important; border-bottom: 2px solid var(--bd) !important; border-radius: 0 !important; background: transparent !important; padding: 6px 2px 10px !important; min-height: 0 !important; font-size: 21px !important; font-weight: 700 !important; box-shadow: none !important; color: var(--tx) !important; }
+.fm-title:focus { border-bottom-color: var(--ac) !important; outline: none; }
+.fm-title::placeholder { color: color-mix(in srgb, var(--mu) 75%, transparent); font-weight: 600; }
+.fm-lbl { font-size: 13px; font-weight: 700; color: var(--mu); margin: 0 0 8px 2px; }
+.fm-quick { display: flex; gap: 8px; overflow-x: auto; margin: -8px -20px 0; padding: 2px 20px 4px; scrollbar-width: none; }
+.fm-quick::-webkit-scrollbar { display: none; }
+.fm-quick:empty, .fm-quick[hidden] { display: none; }
+.fm-q { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 32px !important; padding: 4px 12px !important; border-radius: 999px !important; border: 0 !important; background: var(--ac2) !important; color: var(--on-ac2) !important; font-size: 13.5px !important; font-weight: 700 !important; box-shadow: none !important; white-space: nowrap; }
+.fm-q.on { background: var(--ac) !important; color: var(--on-ac) !important; }
+.fm-q-add { background: transparent !important; color: var(--ac) !important; border: 1.5px dashed var(--bd-strong, var(--bd)) !important; }
+.fm-qx { font-size: 11px; opacity: .7; margin-right: -4px; padding: 2px; }
+.fm-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.fm-pill { display: inline-flex; align-items: center; gap: 7px; min-height: 40px !important; padding: 5px 12px !important; border-radius: 999px !important; border: 1.5px solid var(--bd) !important; background: transparent !important; color: var(--tx) !important; font-weight: 700 !important; font-size: 14.5px !important; box-shadow: none !important; }
+.fm-pill.on { background: var(--ac) !important; border-color: var(--ac) !important; color: var(--on-ac) !important; }
+.fm-pill.pp { padding-left: 5px !important; }
+.fm-pill.pp.on { background: var(--ac2) !important; border-color: var(--ac) !important; color: var(--on-ac2) !important; }
+.fm-pill .av { box-shadow: none !important; flex: none; }
+.fm-people { display: flex; flex-wrap: wrap; gap: 6px; }
+.fm-people .fm-pill { flex: 0 0 auto; gap: 6px; min-height: 40px !important; padding: 4px 12px 4px 4px !important; font-size: 14px !important; white-space: nowrap; }
+.fm-people .fm-pill:first-child { padding: 4px 14px !important; }
+.fm-people .fm-pill .av { width: 26px !important; height: 26px !important; --s: 26px; flex: none; }
+.fm-list { border: 1px solid var(--bd); border-radius: 18px; overflow: hidden; }
+.fm-row { position: relative; display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 8px 16px; border-top: 1px solid var(--bd); font-size: 15.5px; cursor: pointer; margin: 0; }
+.fm-row:first-child { border-top: 0; }
+.fm-row[style*="display: none"] + .fm-row { }
+.fm-row .k { flex: 1; font-weight: 600; color: var(--tx); }
+.fm-row .v { color: var(--mu); font-weight: 600; display: inline-flex; align-items: center; gap: 7px; text-align: right; }
+.fm-row .v.ac { color: var(--mu) !important; font-weight: inherit; }
+html[data-theme="dark"] .fm .fm-more, html[data-theme="dark"] .fm .fm-q-add { color: color-mix(in srgb, var(--ac) 55%, #fff) !important; }
+.fm-row .chev { color: var(--mu); font-size: 20px; line-height: 1; }
+.fm-row:active { background: var(--surface-low, rgba(0,0,0,.03)); }
+.fm-pick input, .fm-pick select { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; min-height: 0 !important; opacity: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; cursor: pointer; font-size: 16px !important; }
+.fm input.fm-switch[type="checkbox"] { appearance: none !important; -webkit-appearance: none !important; flex: none !important; width: 50px !important; min-width: 50px !important; height: 30px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 999px !important; background: var(--bd-strong, #c9cede) !important; position: relative; cursor: pointer; transition: background .2s; box-shadow: none !important; }
+.fm input.fm-switch[type="checkbox"]::after { content: ""; position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: left .2s; }
+.fm input.fm-switch[type="checkbox"]:checked { background: var(--ac) !important; }
+.fm input.fm-switch[type="checkbox"]:checked::after { left: 23px; }
+html[data-theme="dark"] .fm .fm-inline, .fm input.fm-inline { background: transparent !important; box-shadow: none !important; }
+#eNw input { width: 100% !important; box-sizing: border-box; background: var(--card) !important; border: 2px solid transparent !important; border-radius: 16px !important; min-height: 54px !important; padding: 13px 16px !important; font-size: 16px !important; box-shadow: 0 2px 8px rgba(31, 41, 82, .06) !important; }
+#eNw input:focus { border-color: var(--ac) !important; outline: none; }
+.fm-inline { width: 110px !important; min-height: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; text-align: right; padding: 4px 0 !important; font-size: 15.5px !important; font-weight: 600 !important; color: var(--tx) !important; }
+.fm-more { align-self: flex-start; background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 2px !important; min-height: 0 !important; color: var(--ac) !important; font-weight: 700 !important; font-size: 15px !important; }
+.fm-more[hidden] { display: none !important; }
+.fm-go { width: 100%; min-height: 54px !important; border-radius: 999px !important; font-size: 16.5px !important; font-weight: 800 !important; margin-top: 2px; }
+.fm-del { align-self: center; margin-top: -8px; background: transparent !important; border: 0 !important; box-shadow: none !important; color: var(--dn) !important; font-weight: 700 !important; font-size: 15px !important; min-height: 40px !important; }
+.fm-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+.fm-cols { display: flex; flex-wrap: wrap; gap: 12px; }
+.fm-c { width: 42px !important; height: 42px !important; min-height: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 50% !important; display: grid; place-items: center; color: #fff !important; font-weight: 900 !important; font-size: 17px !important; box-shadow: none !important; }
+.fm-c.on { box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--tx) !important; }
+.fm-ing-row { display: flex; align-items: center; gap: 10px; padding: 8px 2px; border-bottom: 1px solid var(--bd); font-size: 15.5px; }
+.fm-ing-row span { flex: 1; }
+.fm-ing-row button { width: 34px; height: 34px; min-height: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 50% !important; background: transparent !important; color: var(--mu) !important; box-shadow: none !important; font-size: 15px !important; }
+.fm-add { display: flex; gap: 8px; margin-top: 10px; }
+.fm-add input { flex: 1; min-width: 0; }
+.fm-add-b { flex: none; background: var(--ac2) !important; color: var(--on-ac2) !important; border: 0 !important; box-shadow: none !important; font-weight: 800 !important; padding: 0 18px !important; border-radius: 999px !important; }
+#infoModal .fm-go { margin-top: 16px; }
+#infoModal .fm-del { margin-top: 6px; }
+.chip.fav-new { background: var(--ac2) !important; color: var(--on-ac2) !important; border-color: transparent !important; box-shadow: none !important; font-weight: 800 !important; }
 .ing-del { flex: none; margin: -6px -6px -6px 0; padding: 6px 10px !important; min-height: 0 !important; border: 0 !important; border-radius: 10px !important; background: transparent !important; box-shadow: none !important; color: var(--mu) !important; font-size: 13.5px !important; font-weight: 700 !important; }
 .ing-del:active { background: var(--ac2) !important; }
 .shop-other-tip { margin: -2px 4px 8px; font-size: 13px; color: var(--mu); }
@@ -1227,7 +1423,9 @@ html[data-theme="dark"] .mday-add { color: color-mix(in srgb, var(--ac) 45%, #ff
 .ing-add input { flex: 1; min-width: 0; min-height: 42px; }
 .ing-new { display: block; width: 100%; text-align: left; margin-top: 8px; min-height: 44px; border: 0 !important; border-top: 1px solid var(--bd) !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; padding: 10px 0 !important; font-size: 15.5px !important; font-weight: 700 !important; color: var(--ac) !important; }
 html[data-theme="dark"] .ing-new { color: color-mix(in srgb, var(--ac) 45%, #fff) !important; }
-#mealModal .ing-add { border-top: 1px solid var(--bd); padding-top: 12px; margin-top: 8px; }
+#mealModal .ml-card { margin-top: 2px; }
+#mealModal .ml-none { margin: 2px 2px 0; color: var(--mu); font-size: 14px; }
+#mealModal .qs-card-h { margin-bottom: 10px; }
 .ing-go { width: 100%; min-height: 50px; margin-top: 16px; font-size: 15.5px !important; }
 .ing-copy { display: block; margin: 8px auto 0; background: transparent !important; border: 0 !important; box-shadow: none !important; color: var(--ac) !important; font-weight: 700 !important; font-size: 14px !important; min-height: 36px; }
 input[list="mealIdeas"]::-webkit-calendar-picker-indicator { display: none !important; opacity: 0 !important; }
@@ -1291,6 +1489,49 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 
+<style id="heading-system">
+/* One heading system for the whole app:
+   1 Page title (h1) · 2 Section heading · 3 Card title · 4 Item name · 5 Small grey list label */
+:root { --h-sec: 18px; --h-card: 16px; --h-item: 16px; }
+/* 2. Section headings that sit on the page, above content */
+main section > h2:not(.pf-h), #selH, #lastShopBox > h2, #notesArchive > h2, #s-cal #agendaL h2, #s-cal h2,
+.sched-detail-heading { font-size: var(--h-sec) !important; font-weight: 800 !important; letter-spacing: -0.01em !important; text-transform: none !important; color: var(--tx) !important; }
+#lastShopBox > h2, #notesArchive > h2 { margin: 26px 2px 10px !important; }
+/* 3. Card titles */
+#favBar > .row > b,
+details.quick > summary,
+.sched-banner-title,
+.fav-bar b:first-child { font-size: var(--h-card) !important; font-weight: 800 !important; letter-spacing: -0.01em !important; text-transform: none !important; }
+/* 4. Item names on cards */
+.cal-ev-title,
+#s-bins .bin-card h2,
+#infoL .card .row > b,
+#chL .card b,
+#chL .chore-pill b { font-size: var(--h-item) !important; font-weight: 700 !important; letter-spacing: -0.005em !important; }
+/* 5. Small grey list labels (Settings, Profile, shopping sections) */
+#s-settings .settings-group > h2,
+#s-profile h2.pf-h { font-size: 12px !important; font-weight: 800 !important; letter-spacing: 0.06em !important; text-transform: uppercase !important; color: var(--mu) !important; }
+/* stronger versions where older rules win */
+html body #s-today .sched-banner-title, html body #s-cal #selH, html body #s-shop #lastShopBox > h2 { font-size: var(--h-sec) !important; font-weight: 800 !important; letter-spacing: -0.01em !important; }
+html body #s-shop details.quick > summary,
+html body #s-meals #favBar > .row > b { font-size: var(--h-card) !important; font-weight: 800 !important; letter-spacing: -0.01em !important; }
+html body #s-cal .cal-bin-hero-top > b { font-size: var(--h-card) !important; font-weight: 800 !important; }
+html body #s-cal .cal-next-pill { text-transform: none !important; letter-spacing: 0 !important; }
+/* One gap between pills everywhere (matches the pop-up forms) */
+html body .hero-pills, html body #s-today .hero-pills, html body #s-today .hero-pills.four, html body .fav-chips, html body .ch-filter, html body .fm-pills { gap: 6px !important; column-gap: 6px !important; }
+/* Week and Agenda date labels keep their own smaller size */
+html body #s-cal #agL h2 { color: var(--on-ac2) !important; font-size: 13.5px !important; letter-spacing: 0.01em !important; margin-top: 10px !important; margin-bottom: 12px !important; }
+html body #s-cal #agL h2:first-child { margin-top: 6px !important; }
+/* Spacing system: 12px between cards in a list, 10px under a grey label, 14px under a switcher bar, 22px between groups, 20px under the page title */
+html body #s-chores #chL { row-gap: 12px !important; }
+html body #s-bins #binL .bin-card, html body #s-info #infoL .card { margin-bottom: 12px !important; }
+html body #s-cal #agL .card { margin-top: 0 !important; margin-bottom: 12px !important; }
+html body #s-profile #profL .pf-h { margin-top: 22px !important; margin-bottom: 10px !important; }
+html body #s-profile #profL .ch-filter { margin-bottom: 14px !important; }
+html body #s-settings .settings-group { margin-bottom: 0 !important; }
+html body #s-settings .settings-group > h2 { margin-top: 22px !important; margin-bottom: 10px !important; }
+html body #s-settings .sec-head + .settings-group > h2 { margin-top: 0 !important; }
+</style>
 </head>
 <script id="schedule-helpers">
 function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m)return t||'';let h=+m[1];const mi=m[2];const ap=h>=12?'PM':'AM';h=h%12;if(h===0)h=12;return h+':'+mi+' '+ap;}
@@ -1339,33 +1580,13 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
       <h1><span class="hdr-icon" id="hdr-shop"></span> <span class="sec-tt">Shopping list<small class="sec-sub">Tap to tick off</small></span></h1>
       <button class="back-btn" aria-label="Back to Home" onclick="tab('today')" id="bk-shop"></button>
     </div>
-    <div id="shopMealStrip"></div>
-    <div class="form">
-      <input id="shopIn" onkeydown="if(event.key==='Enter')addShop()" placeholder="Add an item…" type="text"/>
-      <button class="p" onclick="addShop()">Add</button>
-    </div>
-    <details class="quick">
-      <summary>Quick add</summary>
-      <div class="chips" id="cats"></div>
-      <div class="chips" id="prods"></div>
-      <div class="form" id="npRow" style="display:none;margin-top:10px;margin-bottom:0">
-        <input id="npI" onkeydown="if(event.key==='Enter')saveProd()" placeholder="New item…" type="text"/>
-        <button class="p" onclick="saveProd()">Save</button>
-        <button onclick="cancelProd()">Cancel</button>
-      </div>
-    </details>
-    <div class="aisle-bar">
-      <button id="aisleBtn" class="chip" onclick="toggleAisle()">🧭 Sort by aisle</button>
-      <button id="aisleReset" class="chip" onclick="resetAisle()" style="display:none">Reset order</button>
-    </div>
-    <div id="aisleTip" class="aisle-tip" style="display:none">Numbers show the order you walk the store. Use the ▲ ▼ arrows to reorder.</div>
+    <div class="sh-boxes" id="shBoxes"></div>
+        <div class="sh-top" id="shTop"></div>
     <div id="shopL"></div>
-    <div class="shop-footer-bar">
-      <button class="primary-usual" onclick="usualAdd()">Add usual list</button>
-      <button onclick="usualSave()">Save list as usual</button>
-      <button onclick="finishShop()">Finish shop</button>
-    </div>
-    <div id="lastShopBox" style="margin-top:24px"></div>
+    <div id="shArr" hidden></div>
+    <button class="sh-fin" id="shFin" type="button" onclick="finishShop()" hidden>Finish shop</button>
+    <div class="sh-extra" id="shExtra"></div>
+    <button class="fab" aria-label="Add an item" onclick="siOpen()"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
   </section>
 
   <!-- MEALS SECTION -->
@@ -1374,8 +1595,8 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
       <h1><span class="hdr-icon" id="hdr-meals"></span> <span class="sec-tt">Meals<small class="sec-sub">Weekly dinner plan</small></span></h1>
       <button class="back-btn" aria-label="Back to Home" onclick="tab('today')" id="bk-meals"></button>
     </div>
+    <div class="sh-boxes ml-boxes" id="mlBoxes"></div>
     <div id="mlD"></div>
-    <div id="favBar" class="fav-bar"></div>
   </section>
 
   <!-- CHORES SECTION -->
@@ -1550,92 +1771,87 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     <div id="wipeConfirmRow"></div>
   </div>
 </div>
-<div class="modal-backdrop" id="evModal" onclick="if(event.target===this)closeModal('evModal')">
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="addH">
+<div class="modal-backdrop" id="siModal" onclick="if(event.target===this)closeModal('siModal')">
+  <div class="modal-card fm-card" role="dialog" aria-modal="true" aria-labelledby="siModalT">
     <div class="modal-head">
-      <h3><span class="hdr-icon" id="evModalIco" style="width:32px;height:32px"></span> <span id="addH">Add an event</span></h3>
-      <button class="x" aria-label="Close" onclick="closeModal('evModal')" id="evModalClose"></button>
+      <h3><span class="hdr-icon" id="siModalIco" style="width:36px;height:36px"></span> <span id="siModalT">New item</span></h3>
+      <button class="x" aria-label="Close" onclick="closeModal('siModal')"></button>
     </div>
-    <div class="modal-grid">
-      <div class="modal-field full">
-        <span>Quick preset (optional)</span>
-        <div class="row">
-          <select class="grow" id="eP" onchange="pickP()"></select>
-          <button type="button" style="padding:8px 12px;min-height:38px;font-size:12px" onclick="addP()">+ Preset</button>
-          <button type="button" id="dP" style="display:none;padding:8px 12px;min-height:38px;font-size:12px" onclick="delP()">Remove</button>
-        </div>
+    <div class="fm">
+      <div class="qs-card si-done" id="siDone" hidden></div>
+      <input id="shopIn" class="fm-title" type="text" placeholder="e.g. Pasta sheets" autocomplete="off" enterkeyhint="done" oninput="siGuess()" onkeydown="if(event.key==='Enter'){event.preventDefault();siAdd()}"/>
+      <div class="fm-list">
+        <label class="fm-row fm-pick"><span class="k">Aisle</span><span class="v ac" id="siSv"></span><span class="chev">›</span><select id="siS" onchange="siPicked()"></select></label>
+        <div class="fm-row"><span class="k">Quantity</span><span class="si-step"><button type="button" aria-label="Fewer" onclick="siQ(-1)">−</button><b id="siQv">1</b><button type="button" aria-label="More" onclick="siQ(1)">+</button></span></div>
       </div>
-      <div class="full" id="npR" style="display:none;gap:8px;align-items:center">
-        <input id="npN" type="text" placeholder="New preset name" style="flex:1" onkeydown="if(event.key==='Enter')savePP()"/>
-        <button class="p" type="button" onclick="savePP()">Save</button>
-        <button type="button" onclick="cancelPP()">Cancel</button>
+      <button class="p fm-go" type="button" onclick="siAdd()">Add item</button>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop" id="qaModal" onclick="if(event.target===this)closeModal('qaModal')">
+  <div class="modal-card fm-card" role="dialog" aria-modal="true" aria-labelledby="qaModalT">
+    <div class="modal-head"><h3><span class="hdr-icon" id="qaModalIco" style="width:36px;height:36px"></span> <span id="qaModalT">Quick select</span></h3><button class="x" aria-label="Close" onclick="closeModal('qaModal')"></button></div>
+    <div class="qs-grid" id="cats" role="tablist" aria-label="Aisles"></div>
+    <div class="qs-card">
+      <div class="qs-card-h" id="qsHead"></div>
+      <div class="qs-tiles" id="prods"></div>
+      <div class="qs-add"><input id="npI" type="text" autocomplete="off" onkeydown="if(event.key==='Enter')saveProd()" placeholder="Add a new item"/><button type="button" onclick="saveProd()">Add</button></div>
+    </div>
+    <button type="button" class="qs-done" id="qaDone" onclick="closeModal('qaModal')">Done</button>
+  </div>
+</div>
+<div class="modal-backdrop" id="lsModal" onclick="if(event.target===this)closeModal('lsModal')">
+  <div class="modal-card fm-card" role="dialog" aria-modal="true" aria-labelledby="lsModalT">
+    <div class="modal-head"><h3 id="lsModalT">Past shops</h3><button class="x" aria-label="Close" onclick="closeModal('lsModal')"></button></div>
+    <div id="lastShopBox"></div>
+  </div>
+</div>
+<div class="modal-backdrop" id="evModal" onclick="if(event.target===this)resetEv()">
+  <div class="modal-card fm-card" role="dialog" aria-modal="true" aria-labelledby="addH">
+    <div class="modal-head">
+      <h3><span class="hdr-icon" id="evModalIco" style="width:36px;height:36px"></span> <span id="addH">New event</span></h3>
+      <button class="x" aria-label="Close" onclick="resetEv()" id="evModalClose"></button>
+    </div>
+    <div class="fm">
+      <input id="eT" class="fm-title" type="text" placeholder="What’s happening?" autocomplete="off" oninput="if(/birthday|anniversary/i.test(this.value)&&$('eR').value==='n')$('eR').value='y';syncU();renderP()"/>
+      <div class="fm-quick" id="eQP"></div>
+      <select id="eP" hidden onchange="pickP()"></select>
+      <div><div class="fm-lbl">Who</div><div class="fm-pills fm-people" id="eWc"></div></div>
+      <div class="fm-list">
+        <label class="fm-row"><span class="k">All day</span><input id="eA" class="fm-switch" type="checkbox" checked onchange="tg()"/></label>
+        <label class="fm-row fm-pick"><span class="k">Date</span><span class="v ac" id="eDv"></span><span class="chev">›</span><input id="eD" type="date" onchange="evSync()"/></label>
+        <label class="fm-row fm-pick" id="eMr"><span class="k">Starts</span><span class="v ac" id="eMv"></span><span class="chev">›</span><input id="eM" type="time" onchange="evSync()"/></label>
+        <label class="fm-row fm-pick" id="eM2r"><span class="k">Ends</span><span class="v" id="eM2v"></span><span class="chev">›</span><input id="eM2" type="time" onchange="evSync()"/></label>
+        <label class="fm-row fm-pick"><span class="k" id="eEk">Last day</span><span class="v" id="eEv"></span><span class="chev">›</span><input id="eE" type="date" onchange="evSync()"/></label>
       </div>
-      <label class="modal-field full">
-        <span>Event title</span>
-        <input id="eT" type="text" placeholder="Event title (or pick above)" oninput="if(/birthday|anniversary/i.test(this.value)&&$('eR').value==='n')$('eR').value='y';syncU()"/>
-      </label>
-      <div class="chips full" id="eWc" style="padding:2px 0;flex-wrap:wrap"></div>
-      <label class="modal-field">
-        <span>Starts</span>
-        <input id="eD" type="date"/>
-      </label>
-      <label class="modal-field">
-        <span>Ends (optional)</span>
-        <input id="eE" type="date"/>
-      </label>
-      <div class="full" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
-        <label class="mu" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;color:var(--tx)">
-          <input id="eA" type="checkbox" checked onchange="tg()"/> All day event
-        </label>
-        <span id="tm" style="display:none;gap:8px;flex-wrap:wrap">
-          <label class="mu" style="display:flex;align-items:center;gap:6px">From <input id="eM" type="time"/></label>
-          <label class="mu" style="display:flex;align-items:center;gap:6px">To <input id="eM2" type="time"/></label>
-        </span>
-      </div>
-      <label class="modal-field">
-        <span>Category</span>
-        <select id="eY" onchange="if(this.value==='birthday'&&$('eR').value==='n')$('eR').value='y';syncU()">
+      <div class="fm-list">
+        <label class="fm-row fm-pick"><span class="k">Repeats</span><span class="v" id="eRv"></span><span class="chev">›</span><select id="eR" onchange="syncU()">
+          <option value="n">Never</option>
+          <option value="d">Every day</option>
+          <option value="w">Every week</option>
+          <option value="f">Every 2 weeks</option>
+          <option value="m">Every month</option>
+          <option value="y">Every year</option>
+        </select></label>
+        <label class="fm-row fm-pick" id="eUw"><span class="k">Until</span><span class="v" id="eUv"></span><span class="chev">›</span><input id="eU" type="date" onchange="evSync()"/></label>
+        <label class="fm-row fm-pick"><span class="k">Remind me</span><span class="v" id="eRmv"></span><span class="chev">›</span><select id="eRm" onchange="evSync()">
+          <option value="">Never</option>
+          <option value="0">At the start (all day: 9am)</option>
+          <option value="10">10 minutes before</option>
+          <option value="60">1 hour before</option>
+          <option value="1440">The day before (9am)</option>
+        </select></label>
+        <label class="fm-row fm-pick"><span class="k">Type</span><span class="v" id="eYv"></span><span class="chev">›</span><select id="eY" onchange="if(this.value==='birthday'&&$('eR').value==='n')$('eR').value='y';syncU()">
           <option value="event">Event</option>
           <option value="birthday">Birthday</option>
           <option value="holiday">Holiday</option>
           <option value="appointment">Appointment</option>
           <option value="school">School</option>
-        </select>
-      </label>
-      <label class="modal-field">
-        <span>Repeats</span>
-        <select id="eR" onchange="syncU()">
-          <option value="n">Doesn’t repeat</option>
-          <option value="d">Daily</option>
-          <option value="w">Weekly</option>
-          <option value="f">Every 2 weeks</option>
-          <option value="m">Monthly</option>
-          <option value="y">Yearly</option>
-        </select>
-      </label>
-      <label class="modal-field full" id="eUw" style="display:none">
-        <span>Repeat until (optional)</span>
-        <input id="eU" type="date"/>
-      </label>
-      <label class="modal-field full">
-        <span>Remind me</span>
-        <select id="eRm">
-          <option value="">No reminder</option>
-          <option value="0">At the start time (all-day: 9am)</option>
-          <option value="10">10 minutes before</option>
-          <option value="60">1 hour before</option>
-          <option value="1440">The day before (9am)</option>
-        </select>
-      </label>
-      <label class="modal-field full">
-        <span>Notes / location (optional)</span>
-        <input id="eN" type="text" placeholder="Add location or extra details…"/>
-      </label>
-    </div>
-    <div class="modal-actions">
-      <button type="button" id="evDelBtn" class="modal-del" style="display:none" onclick="evDelFromModal()">Delete</button>
-      <button type="button" onclick="resetEv()">Cancel</button>
-      <button class="p" id="evBtn" type="button" onclick="addEv()">Add</button>
+        </select></label>
+      </div>
+      <div id="eNw"><div class="fm-lbl">Notes or location</div><input id="eN" type="text" placeholder="e.g. Leisure centre, bring goggles"/></div>
+      <button class="p fm-go" id="evBtn" type="button" onclick="addEv()">Add event</button>
+      <button type="button" id="evDelBtn" class="fm-del" style="display:none" onclick="evDelFromModal()">Delete event</button>
     </div>
   </div>
 </div>
@@ -1655,56 +1871,29 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
   </div>
 </div>
 <div class="modal-backdrop" id="binModal" onclick="if(event.target===this)closeModal('binModal')">
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="binModalTitle">
+  <div class="modal-card fm-card" role="dialog" aria-modal="true" aria-labelledby="binModalTitle">
     <div class="modal-head">
-      <h3 id="binModalTitle"><span class="hdr-icon" id="binModalIco" style="width:32px;height:32px"></span> <span id="binModalH">Add a bin</span></h3>
+      <h3 id="binModalTitle"><span class="hdr-icon" id="binModalIco" style="width:36px;height:36px"></span> <span id="binModalH">New bin</span></h3>
       <button class="x" aria-label="Close" onclick="closeModal('binModal')" id="binModalClose"></button>
     </div>
-    <div class="modal-grid">
-      <label class="modal-field full">
-        <span>Bin name</span>
-        <input id="binN" type="text" placeholder="e.g. Recycling, General waste" onkeydown="if(event.key==='Enter')addBin()"/>
-      </label>
-      <label class="modal-field">
-        <span>Bin colour</span>
-        <select id="binC">
-          <option value="#2f7de1">Blue</option>
-          <option value="#3a9a4a">Green</option>
-          <option value="#777777">Grey/Black</option>
-          <option value="#8a5a2b">Brown</option>
-          <option value="#d9a300">Yellow</option>
-          <option value="#8e44ad">Purple</option>
-        </select>
-      </label>
-      <label class="modal-field">
-        <span>Frequency</span>
-        <select id="binR">
-          <option value="1">Every week</option>
-          <option value="2">Every 2 weeks</option>
-          <option value="4">Every 4 weeks</option>
-        </select>
-      </label>
-      <label class="modal-field full">
-        <span>Next collection date</span>
-        <input id="binD" type="date"/>
-      </label>
-      <label class="modal-field full">
-        <span>House number on bins (optional)</span>
-        <input id="binNo" type="text" maxlength="5" placeholder="e.g. 12 or 36A"/>
-      </label>
-    </div>
-    <div class="modal-actions">
-      <button type="button" id="binDelBtn" class="modal-del" style="display:none" onclick="binDelFromModal()">Delete</button>
-      <button type="button" onclick="closeModal('binModal')">Cancel</button>
-      <button class="p" id="binSaveBtn" type="button" onclick="addBin()">Add</button>
+    <div class="fm">
+      <input id="binN" class="fm-title" type="text" placeholder="e.g. Recycling" autocomplete="off" onkeydown="if(event.key==='Enter')addBin()"/>
+      <div><div class="fm-lbl">Colour</div><input id="binC" type="hidden" value="#2f7de1"/><div class="fm-cols" id="binCs"></div></div>
+      <div><div class="fm-lbl">Collected</div><input id="binR" type="hidden" value="1"/><div class="fm-pills" id="binRs"></div></div>
+      <div class="fm-list">
+        <label class="fm-row fm-pick"><span class="k">Next collection</span><span class="v ac" id="binDv"></span><span class="chev">›</span><input id="binD" type="date" onchange="binSync()"/></label>
+        <label class="fm-row"><span class="k">Number on bin</span><input id="binNo" class="fm-inline" type="text" maxlength="5" placeholder="e.g. 36A"/></label>
+      </div>
+      <button class="p fm-go" id="binSaveBtn" type="button" onclick="addBin()">Add bin</button>
+      <button type="button" id="binDelBtn" class="fm-del" style="display:none" onclick="binDelFromModal()">Delete bin</button>
     </div>
   </div>
 </div>
 
 <div class="modal-backdrop" id="infoModal" onclick="if(event.target===this)closeModal('infoModal')">
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+  <div class="modal-card fm-card" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
     <div class="modal-head">
-      <h3 id="infoModalTitle"><span class="hdr-icon" id="infoModalIco" style="width:32px;height:32px"></span> <span id="infoModalH">Add important info</span></h3>
+      <h3 id="infoModalTitle"><span class="hdr-icon" id="infoModalIco" style="width:32px;height:32px"></span> <span id="infoModalH">New info</span></h3>
       <button class="x" aria-label="Close" onclick="closeModal('infoModal')" id="infoModalClose"></button>
     </div>
     <div class="modal-grid">
@@ -1723,41 +1912,22 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
         <small class="info-hint">Put each item on its own line. Start a password with "Password:" to get a copy button. Phone numbers get a call button.</small>
       </label>
     </div>
-    <div class="modal-actions">
-      <button type="button" id="infoDelBtn" class="modal-del" style="display:none" onclick="infoDelFromModal()">Archive</button>
-      <button type="button" onclick="closeModal('infoModal')">Cancel</button>
-      <button class="p" id="infoSaveBtn" type="button" onclick="addInfo()">Save</button>
-    </div>
+    <button class="p fm-go" id="infoSaveBtn" type="button" onclick="addInfo()">Add info</button>
+    <button type="button" id="infoDelBtn" class="fm-del" style="display:none" onclick="infoDelFromModal()">Archive</button>
   </div>
 </div>
 
 <div class="modal-backdrop" id="chModal" onclick="if(event.target===this)closeModal('chModal')">
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="chModalTitle">
+  <div class="modal-card fm-card" role="dialog" aria-modal="true" aria-labelledby="chModalTitle">
     <div class="modal-head">
-      <h3 id="chModalTitle"><span class="hdr-icon" id="chModalIco" style="width:32px;height:32px"></span> <span id="chModalH">Add a chore</span></h3>
+      <h3 id="chModalTitle"><span class="hdr-icon" id="chModalIco" style="width:36px;height:36px"></span> <span id="chModalH">New chore</span></h3>
       <button class="x" aria-label="Close" onclick="closeModal('chModal')" id="chModalClose"></button>
     </div>
-    <div class="modal-grid">
-      <label class="modal-field full">
-        <span>Chore</span>
-        <input id="chModalT" type="text" placeholder="e.g. Empty dishwasher, Take out recycling" onkeydown="if(event.key==='Enter')saveChModal()"/>
-      </label>
-      <div class="modal-field full">
-        <span>Assigned to</span>
-        <div id="chWho" class="chips" style="flex-wrap:wrap;padding:2px 0"></div>
-      </div>
-      <label class="modal-field full">
-        <span>Frequency</span>
-        <select id="chModalR">
-          <option value="w">Weekly</option>
-          <option value="d">Daily</option>
-          <option value="n">Once</option>
-        </select>
-      </label>
-    </div>
-    <div class="modal-actions">
-      <button type="button" onclick="closeModal('chModal')">Cancel</button>
-      <button class="p" id="chSaveBtn" type="button" onclick="saveChModal()">Add</button>
+    <div class="fm">
+      <input id="chModalT" class="fm-title" type="text" placeholder="e.g. Empty the dishwasher" autocomplete="off" onkeydown="if(event.key==='Enter')saveChModal()"/>
+      <div><div class="fm-lbl">Who</div><div id="chWho" class="fm-pills fm-people"></div></div>
+      <div><div class="fm-lbl">How often</div><input id="chModalR" type="hidden" value="w"/><div class="fm-pills" id="chRs"></div></div>
+      <button class="p fm-go" id="chSaveBtn" type="button" onclick="saveChModal()">Add chore</button>
     </div>
   </div>
 </div>
@@ -1795,16 +1965,15 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
   <div class="modal-card meal-sheet" role="dialog" aria-modal="true" aria-labelledby="mealModalT">
     <div class="modal-head">
       <div class="meal-sheet-tt"><small id="mealModalD"></small><h3 id="mealModalT"></h3></div>
-      <div class="meal-sheet-btns"><button type="button" class="modal-x" aria-label="More options" aria-haspopup="true" onclick="mealMenu()">⋯</button><button type="button" class="modal-x" aria-label="Close" onclick="closeModal('mealModal')">✕</button></div>
-      <div class="meal-menu" id="mealMenu" role="menu"></div>
+      <div class="meal-sheet-btns"><button type="button" class="modal-x ml-fav" id="mlFavBtn" aria-label="Save as favourite" onclick="mlFavTog()"></button><button type="button" class="modal-x ml-ed" id="mlEdBtn" aria-label="Edit meal" onclick="mlRename()"></button><button type="button" class="modal-x" aria-label="Close" onclick="closeModal('mealModal')">✕</button></div>
     </div>
     <div id="mealModalBody"></div>
   </div>
 </div>
 <div class="modal-backdrop" id="favModal" onclick="if(event.target===this)closeModal('favModal')">
-  <div class="modal-card" role="dialog" aria-modal="true">
+  <div class="modal-card fm-card" role="dialog" aria-modal="true">
     <div class="modal-head">
-      <h3 id="favModalTitle">Favourite meal</h3>
+      <h3><span class="hdr-icon fav-ico" id="favModalIco" style="width:36px;height:36px" hidden>⭐</span> <span id="favModalTitle">Favourite meal</span></h3>
       <button class="x" aria-label="Close" onclick="closeModal('favModal')" id="favModalClose"></button>
     </div>
     <div id="favModalBody"></div>
@@ -1850,6 +2019,14 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
   const LG = document.querySelector('link[rel="apple-touch-icon"]').href;
   /* ---------------- 1. VECTOR ICONS ---------------- */
   const ICONS = {
+    tap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2M15 10.5a1.5 1.5 0 0 1 3 0v3.5a6 6 0 0 1-6 6h-.6a5 5 0 0 1-4-2l-2.6-3.4a1.4 1.4 0 0 1 2-2L9 14"/></svg>',
+    star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>',
+    listck: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>',
+    listx: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h6"/><path d="M3.5 4.5l3 3M6.5 4.5l-3 3"/></svg>',
+    grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>',
+    sort: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg>',
+    hist: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>',
+    bookmark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
     copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
     phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
     home: '<svg class="fh-line-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3.4 10.7 8.6-7.1 8.6 7.1"/><path d="M5.7 9.4v9.1a1.8 1.8 0 0 0 1.8 1.8h3v-5.1a1.5 1.5 0 0 1 3 0v5.1h3a1.8 1.8 0 0 0 1.8-1.8V9.4"/><path d="m8.7 7.8 3.3-2.7 3.3 2.7"/></svg>',
@@ -2057,6 +2234,7 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     }).join("");
   }
   window.tab = function(k) {
+    if (k === "chores") setTimeout(() => chFit(), 0);
     curTab = k;
     document.querySelectorAll(".sec").forEach(s => s.classList.toggle("on", s.id === "s-" + k));
     if (k !== "today" && k !== "profile" && k !== "settings") markSectionSeen(k);
@@ -2118,6 +2296,8 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
   const PP = id => (S.people || []).find(p => p.id === id);
   const av = (p, s) => p ? `<span class="av" style="--s:${s}px;background:${p.c}">${p.pic ? `<img src="${p.pic}" alt="">` : p.av ? esc(p.av) : esc((p.n || "?")[0])}</span>` : "";
   /* Overlapping faces: up to 4 shown, otherwise 3 and a "+N" bubble */
+  const fmPeople = (sel, all, allFn, togFn) => `<button type="button" class="fm-pill${all ? " on" : ""}" aria-pressed="${!!all}" onclick="${allFn}">All</button>` +
+    (S.people || []).map(p => `<button type="button" class="fm-pill pp${sel.includes(p.id) && !all ? " on" : ""}" aria-pressed="${sel.includes(p.id)}" onclick="${togFn}('${p.id}')">${av(p, 28)}<span class="fm-pn">${esc(p.n)}</span></button>`).join("");
   const avStack = (who, size) => { const show = who.length > 4 ? who.slice(0, 3) : who; return show.map(p => av(p, size)).join("") + (who.length > 4 ? `<span class="av av-more" style="--s:${size}px">+${who.length - 3}</span>` : ""); };
   function whos(e) {
     const P = S.people || [];
@@ -2246,7 +2426,33 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     const c = $("eP").value;
     $("eP").innerHTML = '<option value="">Choose a name…</option>' + allP().map(p => `<option>${esc(p)}</option>`).join("");
     $("eP").value = c;
+    const mine = S.presets || [], t = ($("eT").value || "").trim();
+    $("eQP").innerHTML = allP().map((p, i) => `<button type="button" class="fm-q${p === t ? " on" : ""}" onclick="qpPick(${i})">${esc(p)}${mine.includes(p) ? `<span class="fm-qx" role="button" aria-label="Remove ${ea(p)}" onclick="event.stopPropagation();qpDel(${i})">✕</span>` : ""}</button>`).join("") +
+      (t && !allP().includes(t) ? `<button type="button" class="fm-q fm-q-add" onclick="qpSave()">+ Save as quick pick</button>` : "");
   }
+  window.renderP = renderP;
+  window.qpPick = i => { const v = allP()[i]; if (!v) return; $("eP").value = v; pickP(); renderP(); evSync(); };
+  window.qpSave = () => { const v = ($("eT").value || "").trim(); if (!v || allP().includes(v)) return; S.presets = [...(S.presets || []), v]; save(); renderP(); toast("Saved as a quick pick"); };
+  window.qpDel = i => { const v = allP()[i]; S.presets = (S.presets || []).filter(x => x !== v); save(); renderP(); };
+  const evDate = v => v ? pd(v).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }) : "";
+  const evTime = v => { if (!v) return ""; const [h, m] = v.split(":").map(Number), d = new Date(2000, 0, 1, h, m); return d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); };
+  const optTxt = id => { const el = $(id); return el.options[el.selectedIndex] ? el.options[el.selectedIndex].text : ""; };
+  window.evSync = () => {
+    const all = $("eA").checked;
+    $("eDv").textContent = evDate($("eD").value) || "Choose";
+    $("eMr").style.display = $("eM2r").style.display = all ? "none" : "";
+    $("eMv").textContent = evTime($("eM").value) || "Set time";
+    $("eM2v").textContent = evTime($("eM2").value) || "Optional";
+    $("eEk").textContent = all ? "Last day" : "Finishes on";
+    $("eEv").textContent = evDate($("eE").value) || "Same day";
+    $("eEv").classList.toggle("ac", !!$("eE").value);
+    $("eUw").style.display = $("eR").value === "n" ? "none" : "";
+    $("eUv").textContent = evDate($("eU").value) || "Forever";
+    $("eRv").textContent = optTxt("eR"); $("eRv").classList.toggle("ac", $("eR").value !== "n");
+    $("eRmv").textContent = $("eRm").value === "" ? "Never" : optTxt("eRm").replace(" (all day: 9am)", ""); $("eRmv").classList.toggle("ac", $("eRm").value !== "");
+    $("eYv").innerHTML = `<span class="fm-dot" style="background:${COL[$("eY").value] || COL.event}"></span>${esc(optTxt("eY"))}`;
+  };
+  document.addEventListener("click", e => { const i = e.target.closest && e.target.closest(".fm-pick input"); if (i && i.showPicker) { try { i.showPicker(); } catch (_) {} } });
   window.pickP = () => {
     const v = $("eP").value;
     if (v) {
@@ -2257,54 +2463,33 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
       const w = whos({ t: v })[0];
       if (w && !eSel.length) { eSel = [w.id]; rW(); }
     }
-    $("dP").style.display = (S.presets || []).includes(v) ? "" : "none";
     syncU();
-  };
-  window.addP = () => { const r = $("npR"); r.style.display = r.style.display === "none" ? "flex" : "none"; if (r.style.display !== "none") $("npN").focus(); };
-  window.cancelPP = () => { $("npN").value = ""; $("npR").style.display = "none"; };
-  window.savePP = () => {
-    const v = $("npN").value.trim();
-    if (!v || allP().includes(v)) return;
-    $("npN").value = "";
-    $("npR").style.display = "none";
-    S.presets = [...(S.presets || []), v];
-    save();
-    $("eP").value = v;
-    pickP();
-  };
-  window.delP = () => {
-    const v = $("eP").value;
-    S.presets = (S.presets || []).filter(x => x !== v);
-    $("eP").value = "";
-    $("dP").style.display = "none";
-    save();
   };
   function rW() {
     const P = S.people || [];
     const all = P.length && P.every(p => eSel.includes(p.id));
-    $("eWc").innerHTML = '<span class="mu" style="align-self:center;margin-right:4px">Who:</span>' +
-      `<button type="button" class="chip ${all ? "on" : ""}" onclick="allW()">All family</button>` +
-      P.map(p => `<button type="button" class="chip ${eSel.includes(p.id) ? "on" : ""}" onclick="togW('${p.id}')"><span class="pdot" style="background:${p.c}"></span>${esc(p.n)}</button>`).join("");
+    $("eWc").innerHTML = fmPeople(eSel, all, "allW()", "togW");
   }
   window.togW = id => { eSel = eSel.includes(id) ? eSel.filter(x => x !== id) : [...eSel, id]; rW(); };
   window.allW = () => { const P = S.people || []; eSel = P.every(p => eSel.includes(p.id)) ? [] : P.map(p => p.id); rW(); };
-  window.tg = () => { $("tm").style.display = $("eA").checked ? "none" : "flex"; };
-  window.syncU = () => { $("eUw").style.display = $("eR").value === "n" ? "none" : ""; };
+  window.tg = () => { if (!$("eA").checked && !$("eM").value) $("eM").value = "09:00"; evSync(); };
+  window.syncU = () => evSync();
   window.openEvModal = d => {
     if (!eid) $("eD").value = d || sel || T();
-    rW();
+    rW(); renderP(); $("eQP").hidden = !!eid;
     syncU();
-    openModal("evModal", "eT");
+    openModal("evModal", eid ? null : "eT");
   };
   window.resetEv = () => {
     eid = null; rA = rB = null; eSel = [];
-    $("eP").value = ""; $("dP").style.display = "none";
+    $("eP").value = "";
     ["eT", "eE", "eU", "eN", "eM", "eM2"].forEach(i => $(i).value = "");
+    $("eY").value = "event";
     $("eA").checked = true; tg();
     $("eR").value = "n";
     $("eRm").value = "";
-    $("evBtn").textContent = "Add";
-    $("addH").textContent = "Add an event";
+    $("evBtn").textContent = "Add event";
+    $("addH").textContent = "New event";
     $("evDelBtn").style.display = "none";
     closeModal("evModal");
     render();
@@ -2485,7 +2670,7 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
       g += `<div class="day ${isWknd ? "wknd" : ""} ${d.getMonth() !== cur.getMonth() ? "o" : ""} ${s === today ? "t" : ""} ${s === sel ? "s" : ""} ${s === rs ? "r" : ""} ${rA && rB && s >= rA && s <= rB ? "g" : ""}" data-s="${s}"><span class="day-num">${d.getDate()}</span><div class="day-dots">${dots}</div>${spanHtml}</div>`;
     }
     $("grid").innerHTML = g;
-    $("selH").textContent = sel === today ? "Today’s Events" : fmt(sel);
+    $("selH").textContent = sel === today ? "Today’s events" : fmt(sel);
     if (rs) {
       $("hint").style.display = "flex";
       $("hint").className = "card row";
@@ -2503,8 +2688,8 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
       const miniBins = dayBins.map(b => `<span class="cal-mini-bin" style="--mb-c:${b.c || "#2f7de1"}">${wheelieBinSvg(b.c || "#2f7de1")}<i class="cal-mini-bin-chk">${ico("check")}</i></span>`).join("");
       return `<div class="cal-bin-hero">
         <div class="cal-bin-hero-top">
-          <b>Bin Collection</b>
-          <span class="cal-next-pill">${sel === today ? "TODAY'S COLLECTION" : "NEXT COLLECTION"}</span>
+          <b>Bin collection</b>
+          <span class="cal-next-pill">${sel === today ? "Today’s collection" : "Next collection"}</span>
         </div>
         <div class="cal-bin-hero-body">
           <div class="cal-bin-hero-svg">${wheelieBinSvg(leadCol)}</div>
@@ -2585,9 +2770,6 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
   const CK = Object.keys(CATS), OT = "📦 Other";
   const DEFAULT_AISLE = ["Fruit and veg", "Bakery", "Dairy and eggs", "Meat and fish", "Frozen", "Cupboard", "Drinks", "Household"];
   let shopCat = CK[0];
-  let shopCol = {};
-  try { shopCol = JSON.parse(localStorage.getItem("fam-shop-col") || "{}"); } catch (e) {}
-  let aisleOn = localStorage.getItem("fh_aisle_on") === "1";
   const norm = x => String(x).toLowerCase().replace(/&/g, "and").replace(/\s+/g, " ").trim();
   const getAisleOrder = () => {
     try { const j = JSON.parse(localStorage.getItem("fh_aisle_order") || "null"); if (Array.isArray(j) && j.length) return j; } catch (e) {}
@@ -2597,7 +2779,7 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
   const AP = k => [...CATS[k], ...((S.cprods || {})[k] || [])];
   /* Word list used to guess a section for anything typed in. Longest match wins, e.g. "chicken stock" beats "chicken". */
   const CAT_KW = {"🍎 Fruit & veg": ["apple", "banana", "orange", "grape", "strawberry", "blueberry", "raspberry", "blackberry", "cherry", "lemon", "lime", "pear", "avocado", "potato", "sweet potato", "carrot", "onion", "red onion", "spring onion", "shallot", "tomato", "cherry tomato", "cucumber", "pepper", "bell pepper", "chilli", "broccoli", "cauliflower", "cabbage", "lettuce", "salad", "rocket", "spinach", "kale", "mushroom", "garlic", "ginger", "leek", "celery", "courgette", "aubergine", "butternut squash", "squash", "pumpkin", "parsnip", "swede", "turnip", "beetroot", "sweetcorn", "corn on the cob", "pea pod", "mangetout", "sugar snap", "green bean", "runner bean", "asparagus", "brussels sprout", "radish", "fennel", "herb", "fresh herbs", "coriander", "parsley", "basil", "mint", "rosemary", "thyme", "melon", "watermelon", "pineapple", "mango", "kiwi", "peach", "nectarine", "plum", "apricot", "satsuma", "clementine", "tangerine", "grapefruit", "pomegranate", "fig", "coconut", "berries", "fruit", "veg", "vegetable", "beansprout", "pak choi", "new potato", "baby potato", "jacket potato", "salad bag", "coleslaw mix"], "🥛 Dairy & eggs": ["milk", "semi skimmed", "skimmed", "whole milk", "oat milk", "almond milk", "soya milk", "butter", "margarine", "spread", "cheese", "cheddar", "mozzarella", "parmesan", "feta", "halloumi", "brie", "camembert", "cream cheese", "philadelphia", "cottage cheese", "ricotta", "mascarpone", "paneer", "yoghurt", "yogurt", "fromage frais", "egg", "cream", "double cream", "single cream", "sour cream", "soured cream", "creme fraiche", "custard", "trifle", "dessert pot", "rice pudding", "lurpak", "flora", "petits filous", "frube"], "🥩 Meat & fish": ["chicken", "chicken breast", "chicken thigh", "chicken wing", "drumstick", "whole chicken", "turkey", "mince", "beef", "steak", "lamb", "pork", "pork chop", "gammon", "bacon", "sausage", "ham", "salami", "chorizo", "pepperoni", "prosciutto", "pastrami", "burger", "meatball", "duck", "venison", "liver", "kidney", "ribs", "brisket", "joint", "roast", "fillet", "salmon", "cod", "haddock", "tuna steak", "mackerel", "trout", "sea bass", "prawn", "shrimp", "scampi", "mussel", "crab", "lobster", "squid", "fish", "smoked salmon", "kipper", "sardine fillet", "quorn", "tofu", "meat"], "🍞 Bakery": ["bread", "loaf", "sliced bread", "wholemeal", "sourdough", "baguette", "ciabatta", "focaccia", "roll", "bap", "bun", "brioche", "wrap", "tortilla", "pitta", "pita", "naan", "flatbread", "bagel", "crumpet", "croissant", "pain au chocolat", "muffin", "english muffin", "scone", "teacake", "hot cross bun", "crusty", "garlic bread", "cake", "doughnut", "donut", "pastry", "danish", "cookie", "brownie", "flapjack", "pancake", "waffle", "malt loaf"], "🥫 Cupboard": ["pasta", "spaghetti", "penne", "fusilli", "macaroni", "tagliatelle", "linguine", "lasagne", "lasagna", "pasta sheet", "lasagne sheet", "noodle", "egg noodle", "rice", "basmati", "risotto", "arborio", "couscous", "quinoa", "bulgur", "oats", "porridge", "cereal", "cornflakes", "weetabix", "granola", "muesli", "cheerios", "shreddies", "rice krispies", "coco pops", "baked beans", "beans", "kidney bean", "chickpea", "lentil", "butter bean", "black bean", "tin", "tinned", "canned", "can of", "chopped tomatoes", "tinned tomatoes", "passata", "tomato puree", "tomato paste", "soup", "stock", "stock cube", "chicken stock", "beef stock", "vegetable stock", "bicarbonate of soda", "stock pot", "gravy", "bisto", "oxo", "flour", "plain flour", "self raising", "cornflour", "sugar", "icing sugar", "brown sugar", "caster sugar", "baking powder", "bicarbonate", "yeast", "vanilla", "cocoa", "chocolate chips", "oil", "olive oil", "vegetable oil", "sunflower oil", "vinegar", "balsamic", "salt", "pepper grinder", "black pepper", "spice", "paprika", "cumin", "curry powder", "garam masala", "turmeric", "cinnamon", "oregano", "mixed herbs", "chilli flakes", "seasoning", "sauce", "pasta sauce", "curry sauce", "soy sauce", "ketchup", "tomato sauce", "brown sauce", "mayonnaise", "mayo", "mustard", "salad cream", "bbq sauce", "sweet chilli", "pesto", "dolmio", "jar", "honey", "jam", "marmalade", "peanut butter", "nutella", "chocolate spread", "syrup", "golden syrup", "maple syrup", "tea", "tea bags", "coffee", "instant coffee", "hot chocolate", "biscuit", "crackers", "crispbread", "crisps", "popcorn", "nuts", "peanuts", "cashews", "almonds", "raisins", "sultanas", "dried fruit", "cereal bar", "chocolate", "sweets", "haribo", "tuna", "sardines", "sweetcorn tin", "coconut milk", "custard powder", "jelly", "breadcrumbs", "stuffing", "poppadoms", "tortilla chips", "nachos", "salsa", "taco kit", "fajita kit", "stir fry sauce", "crisp"], "🧊 Frozen": ["frozen", "frozen peas", "peas", "frozen veg", "frozen vegetables", "frozen chips", "chips", "oven chips", "potato waffles", "hash brown", "pizza", "ice cream", "ice lolly", "lollies", "sorbet", "fish fingers", "chicken nuggets", "nuggets", "yorkshire pudding", "frozen berries", "frozen fruit", "ice", "ice cubes", "potato smiles", "onion rings", "ready meal"], "🥤 Drinks": ["water", "sparkling water", "juice", "orange juice", "apple juice", "squash", "cordial", "fizzy", "cola", "coke", "pepsi", "lemonade", "fanta", "sprite", "tango", "irn bru", "energy drink", "lucozade", "red bull", "smoothie", "milkshake", "beer", "lager", "ale", "cider", "wine", "prosecco", "champagne", "gin", "vodka", "whisky", "rum", "tonic", "mixer", "soda", "ribena", "fruit shoot", "capri sun"], "🧴 Household": ["toilet roll", "toilet paper", "loo roll", "kitchen roll", "tissues", "washing up liquid", "washing-up liquid", "fairy", "dishwasher tablet", "laundry", "detergent", "washing powder", "washing liquid", "fabric conditioner", "softener", "bleach", "cleaner", "spray", "disinfectant", "wipes", "baby wipes", "sponge", "cloth", "scourer", "bin bags", "bin liner", "foil", "cling film", "baking paper", "freezer bags", "sandwich bags", "batteries", "light bulb", "shampoo", "conditioner", "shower gel", "body wash", "soap", "hand wash", "toothpaste", "toothbrush", "mouthwash", "deodorant", "razor", "shaving", "sanitary", "tampons", "pads", "nappies", "nappy", "cotton wool", "cotton buds", "plasters", "paracetamol", "ibuprofen", "calpol", "medicine", "vitamins", "sun cream", "suncream", "moisturiser", "lotion", "dog food", "cat food", "pet food", "cat litter", "matches", "candles", "air freshener"]};
-  const sing = w => w.length > 4 && /ies$/.test(w) ? w.slice(0, -3) + "y" : w.length > 4 && /(oes|ches|shes|sses|xes)$/.test(w) ? w.slice(0, -2) : w.length > 3 && /s$/.test(w) && !/(ss|us|is)$/.test(w) ? w.slice(0, -1) : w;
+  const sing = w => w.length > 4 && /ies$/.test(w) ? w.slice(0, -3) + "y" : w.length > 4 && /(oes|ches|shes|sses|xes)$/.test(w) ? w.slice(0, -2) : w.length > 3 && /s$/.test(w) && !/(ss|us)$/.test(w) ? w.slice(0, -1) : w;
   const catToks = t => String(t || "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9\s-]/g, " ").replace(/-/g, " ")
     .replace(/\b\d+(\.\d+)?\s*(g|kg|ml|l|ltr|litre|litres|pk|pack|x|oz|lb)?\b/g, " ").replace(/\b(x|pack of|packs of|pack|bag of|bottle of|box of|large|small|medium|big)\b/g, " ")
     .split(/\s+/).filter(Boolean).map(sing);
@@ -2638,14 +2820,6 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     if (f) f.q = (f.q || 1) + q;
     else S.shop.push({ id: uid(), t, c: c || catOf(t), d: 0, l: "Main", q });
   }
-  window.addShop = () => {
-    const raw = $("shopIn").value.trim(); if (!raw) return;
-    const v = noEmoji(raw);
-    if (!v) return toast("Emojis can't be added as items");
-    $("shopIn").value = "";
-    shopAdd(v, 1);
-    save();
-  };
   window.setCat = i => { shopCat = CK[i]; render(); };
   window.prod = i => {
     const p = AP(shopCat)[i];
@@ -2654,18 +2828,11 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     else shopAdd(p, 1, shopCat);
     save();
   };
-  window.addProd = () => {
-    const r = $("npRow");
-    r.style.display = r.style.display === "none" ? "flex" : "none";
-    $("npI").placeholder = "New " + cleanCatLabel(shopCat).toLowerCase() + " item…";
-    if (r.style.display !== "none") $("npI").focus();
-  };
-  window.cancelProd = () => { $("npI").value = ""; $("npRow").style.display = "none"; };
   window.saveProd = () => {
     const raw = $("npI").value.trim(); if (!raw) return;
     const v = noEmoji(raw);
     if (!v) return toast("Emojis can't be added as items");
-    $("npI").value = "";
+    $("npI").value = ""; $("npI").blur();
     if (!AP(shopCat).some(p => p.toLowerCase() === v.toLowerCase())) {
       S.cprods = Object.assign({}, S.cprods);
       S.cprods[shopCat] = [...(S.cprods[shopCat] || []), v];
@@ -2688,9 +2855,6 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
   };
   window.qty = (id, n) => { const i = S.shop.find(x => x.id === id); if (i) { i.q = Math.max(1, (i.q || 1) + n); save(); } };
   window.clearShop = () => { S.shop = S.shop.filter(x => !x.d); save(); };
-  window.togCat = k => { shopCol[k] = !shopCol[k]; localStorage.setItem("fam-shop-col", JSON.stringify(shopCol)); renderShop(); };
-  window.colAll = v => { [...CK, OT].forEach(k => { shopCol[k] = v; }); localStorage.setItem("fam-shop-col", JSON.stringify(shopCol)); renderShop(); };
-  window.toggleAisle = () => { aisleOn = !aisleOn; localStorage.setItem("fh_aisle_on", aisleOn ? "1" : "0"); if (!aisleOn) colAll(false); else renderShop(); };
   window.resetAisle = () => { setAisleOrder(DEFAULT_AISLE.slice()); renderShop(); };
   window.stepAisle = (catKey, dir) => {
     const clean = norm(cleanCatLabel(catKey));
@@ -2703,25 +2867,35 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     setAisleOrder(order);
     renderShop();
   };
+  /* Usual list works like a switch: tap to add it, tap again to take back exactly what it added */
+  const usualIsOn = () => !!(S.usualOn && Object.keys(S.usualOn).length && Object.keys(S.usualOn).some(t => (S.shop || []).some(x => !x.d && x.t.toLowerCase() === t)));
   window.usualAdd = () => {
     const u = S.usual || [];
-    if (!u.length) return toast("No usual shop saved yet");
-    u.forEach(n => shopAdd(n, 1));
-    save();
-    toast("Usual list added");
+    if (usualIsOn()) {
+      Object.entries(S.usualOn).forEach(([t, q]) => { const f = S.shop.find(x => !x.d && x.t.toLowerCase() === t); if (f) { f.q = (f.q || 1) - q; if (f.q <= 0) S.shop = S.shop.filter(x => x !== f); } });
+      S.usualOn = {}; save(); toast("Saved list taken off"); return;
+    }
+    if (!u.length) return toast("No saved list yet. Use Save this list at the bottom of your list");
+    S.usualOn = {};
+    u.forEach(n => { const t = noEmoji(n); if (!t) return; shopAdd(t, 1); S.usualOn[t.toLowerCase()] = (S.usualOn[t.toLowerCase()] || 0) + 1; });
+    save(); toast("Saved list added. Tap it again to take it off");
   };
   window.usualSave = () => {
-    S.usual = S.shop.filter(x => !x.d).map(x => x.t);
+    const items = S.shop.filter(x => !x.d).map(x => x.t);
+    if (!items.length) return toast("Add some items first");
+    const old = S.usual;
+    S.usual = items;
     save();
-    toast("Saved " + S.usual.length + " items as your usual list");
+    showUndo("Saved " + items.length + " items as your saved list", () => { S.usual = old; save(); });
   };
   window.finishShop = () => {
     const ticked = (S.shop || []).filter(x => x.d);
     if (!ticked.length) return toast("Tick off some items first");
     S.lastShop = [{ date: T(), items: ticked.map(x => ({ t: x.t, q: x.q || 1, c: x.c })) }].concat(S.lastShop || []).slice(0, 10);
     S.shop = (S.shop || []).filter(x => !x.d);
+    S.usualOn = {};
     save();
-    toast("Shop finished. Saved to Last shops.");
+    toast("Shop finished. Saved to Past shops.");
   };
   window.readdLastShop = idx => {
     const g = (S.lastShop || [])[idx];
@@ -2730,61 +2904,127 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     save();
     toast("Added back to your list");
   };
+  /* Shopping list: add box, quick chips, one card per section, square ticks */
+  const SH_TINT = { "fruit and veg": ["#e7f6ea", "#2e7d32"], "dairy and eggs": ["#e8f1fd", "#1e63c4"], "meat and fish": ["#fdeceb", "#c62828"], "bakery": ["#fdf3e3", "#b26a00"], "cupboard": ["#f1ecfb", "#6a3fb5"], "frozen": ["#e6f4fb", "#0277bd"], "drinks": ["#fde9f1", "#ad1457"], "household": ["#e8f4f5", "#00838f"] };
+  const shTint = k => SH_TINT[norm(cleanCatLabel(k))] || ["#eef0f5", "#5b6275"];
+  let shOpenQ = null, shArrOn = false, shCol = {};
+  try { shCol = JSON.parse(localStorage.getItem("fam-shop-col") || "{}") || {}; } catch (e) {}
+  const shColSave = () => { try { localStorage.setItem("fam-shop-col", JSON.stringify(shCol)); } catch (e) {} };
+  window.shTog = i => { const k = [...CK, OT][i]; shCol[k] = !shCol[k]; shColSave(); renderShop(); };
+  window.shColAll = v => { [...CK, OT].forEach(k => { shCol[k] = v; }); shColSave(); renderShop(); };
+  const shCats = () => { const order = getAisleOrder().map(norm); return [...CK, OT].sort((a, b) => { const ia = order.indexOf(norm(cleanCatLabel(a))), ib = order.indexOf(norm(cleanCatLabel(b))); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); }); };
+  window.shQty = id => { shOpenQ = shOpenQ === id ? null : id; renderShop(); };
+  window.shBrowse = () => { if (!$("qaModalIco").innerHTML) $("qaModalIco").innerHTML = ico("shop"); renderShop(); document.querySelectorAll(".modal-head .x:empty").forEach(b => b.innerHTML = ico("close")); openModal("qaModal"); };
+  window.shLast = () => { renderShop(); document.querySelectorAll(".modal-head .x:empty").forEach(b => b.innerHTML = ico("close")); openModal("lsModal"); };
+  window.shArrange = on => { shArrOn = on; renderShop(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  /* New item pop-up: stays open so you can add several in a row */
+  let siQty = 1, siManual = false, siAdded = [];
+  const siSecs = () => shCats();
+  const siShow = () => {
+    const k = $("siS").value, [bg, fg] = shTint(k), blank = !siManual && !$("shopIn").value.trim();
+    $("siSv").classList.toggle("ac", !blank);
+    $("siSv").innerHTML = blank ? "Picked as you type" : `<span class="sh-ti si-ti" style="background:${bg};color:${fg}">${catIcon(k)}</span>${esc(cleanCatLabel(k))}`;
+    $("siQv").textContent = siQty;
+  };
+  const fillX = () => document.querySelectorAll(".modal-head .x:empty").forEach(b => b.innerHTML = ico("close"));
+  window.siOpen = () => {
+    fillX();
+    siQty = 1; siManual = false; siAdded = [];
+    $("siS").innerHTML = siSecs().map(k => `<option value="${ea(k)}">${esc(cleanCatLabel(k))}</option>`).join("");
+    $("shopIn").value = ""; $("siS").value = OT; $("siDone").hidden = true;
+    if (!$("siModalIco").innerHTML) $("siModalIco").innerHTML = ico("shop");
+    siShow();
+    openModal("siModal", "shopIn");
+  };
+  window.siGuess = () => { if (siManual) return; const t = $("shopIn").value.trim(); $("siS").value = t ? catOf(t) : OT; siShow(); };
+  window.siPicked = () => { siManual = true; siShow(); };
+  window.siQ = n => { siQty = Math.max(1, siQty + n); siShow(); };
+  const siDoneR = () => {
+    $("siDone").hidden = !siAdded.length;
+    const n = siAdded.length;
+    $("siDone").innerHTML = `<div class="qs-card-h"><b>Added to your list</b><span>${n === 1 ? "1 item" : n + " items"}</span></div>` + siAdded.map((a, i) => { const [bg, fg] = shTint(a.k);
+      return `<div class="si-row"><span class="sh-ti si-ti" style="background:${bg};color:${fg}">${catIcon(a.k)}</span><span class="si-pn">${esc(a.t)}</span>${a.q > 1 ? `<em>×${a.q}</em>` : ""}<button type="button" aria-label="Take ${ea(a.t)} off the list" onclick="siUndo(${i})">${ico("close")}</button></div>`; }).join("");
+  };
+  window.siUndo = i => {
+    const a = siAdded[i]; if (!a) return;
+    const f = S.shop.find(x => !x.d && x.t.toLowerCase() === a.t.toLowerCase());
+    if (f) { f.q = (f.q || 1) - a.q; if (f.q <= 0) S.shop = S.shop.filter(x => x !== f); }
+    siAdded.splice(i, 1); save(); siDoneR();
+  };
+  window.siAdd = () => {
+    const raw = $("shopIn").value.trim();
+    if (!raw) { $("shopIn").focus(); return toast("Type an item first"); }
+    const v = noEmoji(raw); if (!v) return toast("Emojis can't be added as items");
+    const k = $("siS").value || catOf(v);
+    if (siManual && k !== catOf(v)) S.catMap = Object.assign({}, S.catMap, { [catKey(v)]: k });
+    shopAdd(v, siQty, k);
+    save();
+    siAdded.push({ t: v, q: siQty, k });
+    siDoneR();
+    $("shopIn").value = ""; siQty = 1; siManual = false; $("siS").value = OT; siShow();
+    $("shopIn").focus();
+  };
+  window.addShop = siAdd;
   function renderShop() {
-    const t = T(), startW = wk(t);
-    const mealCards = [...Array(7)].map((_, i) => {
-      const d = addD(startW, i), m = (S.meals || {})[d] || {}, dt = pd(d);
-      const dayLbl = dt.toLocaleDateString(undefined, { weekday: "short" }) + " " + dt.getDate();
-      return `<div class="meal-mini-card ${d === t ? "today" : ""}" onclick="mealFromShop('${d}')"><span class="meal-mini-day">${esc(dayLbl)}</span><span class="meal-mini-name">${esc(m.t || "No dinner set")}</span><span class="meal-mini-sub">${m.t ? "View ingredients →" : "+ Plan meal"}</span></div>`;
-    }).join("");
-    $("shopMealStrip").innerHTML = `<div class="meal-strip-card"><div class="meal-strip-head"><b>Weekly Meal Plan</b></div><div class="meal-strip-scroll">${mealCards}</div></div>`;
-
-    $("cats").innerHTML = CK.map((k, i) => `<button class="chip ${k === shopCat ? "on" : ""}" onclick="setCat(${i})">${catIcon(k)}${esc(cleanCatLabel(k))}</button>`).join("");
-    const on = new Set(S.shop.filter(x => !x.d).map(x => x.t.toLowerCase()));
+    /* Quick select pop-up: aisle grid, then that aisle's items as tiles */
+    const onSet = new Set(S.shop.filter(x => !x.d).map(x => x.t.toLowerCase()));
+    const onIn = k => AP(k).filter(p => onSet.has(p.toLowerCase())).length;
+    $("cats").innerHTML = CK.map((k, i) => { const [bg, fg] = shTint(k), on = k === shopCat;
+      return `<button type="button" role="tab" aria-selected="${on}" class="qs-a${on ? " on" : ""}" style="--tbg:${bg};--tfg:${fg}" onclick="setCat(${i})"><span class="sh-ti" style="background:${bg};color:${fg}">${catIcon(k)}</span><span class="qs-al">${esc((l => l.length > 13 ? l.split(" ")[0] : l.replace(" and ", " & "))(cleanCatLabel(k)))}</span></button>`; }).join("");
+    { const [bg, fg] = shTint(shopCat), n = onIn(shopCat), pr = $("prods");
+      pr.parentNode.style.setProperty("--tbg", bg); pr.parentNode.style.setProperty("--tfg", fg);
+      $("qsHead").innerHTML = `<span class="sh-ti" style="background:${bg};color:${fg}">${catIcon(shopCat)}</span><b>${esc(cleanCatLabel(shopCat))}</b><span>${n ? n + " on your list" : "Tap to add"}</span>`;
+      $("npI").placeholder = "Add a new " + cleanCatLabel(shopCat).toLowerCase() + " item"; }
     $("prods").innerHTML = AP(shopCat).map((p, i) => {
-      const o = on.has(p.toLowerCase()), cu = i >= CATS[shopCat].length;
-      return `<button class="chip ${o ? "on" : ""}" onclick="prod(${i})">${o ? ico("check") : ico("plus")} ${esc(p)}${cu ? ` <span class="chip-del" onclick="event.stopPropagation();delProd(${i - CATS[shopCat].length})">${ico("close")}</span>` : ""}</button>`;
-    }).join("") + `<button class="chip" style="background:var(--ac2);color:var(--on-ac2);border-color:transparent" onclick="addProd()">${ico("plus")} Add</button>`;
-
-    $("aisleBtn").classList.toggle("on", aisleOn);
-    $("aisleReset").style.display = aisleOn ? "" : "none";
-    $("aisleTip").style.display = aisleOn ? "" : "none";
-
-    const order = getAisleOrder().map(norm);
-    let cats = [...CK, OT];
-    if (aisleOn) {
-      cats = [...cats].sort((a, b) => {
-        const ia = order.indexOf(norm(cleanCatLabel(a)));
-        const ib = order.indexOf(norm(cleanCatLabel(b)));
-        return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
-      });
+      const o = onSet.has(p.toLowerCase()), cu = i >= CATS[shopCat].length;
+      return `<button type="button" class="qs-t${o ? " on" : ""}" aria-pressed="${o}" onclick="prod(${i})"><span class="qs-box">${o ? ico("check") : ""}</span><span class="qs-tn">${esc(p)}</span>${cu ? `<span class="qs-x" role="button" aria-label="Remove ${ea(p)} from Quick select" onclick="event.stopPropagation();delProd(${i - CATS[shopCat].length})">${ico("close")}</span>` : ""}</button>`;
+    }).join("");
+    { const n = S.shop.filter(x => !x.d).length; $("qaDone").textContent = n ? "Done (" + n + " on your list)" : "Done"; }
+    const qn = x => Math.max(1, x.q || 1);
+    const open = S.shop.filter(x => !x.d).reduce((n, x) => n + qn(x), 0), done = S.shop.filter(x => x.d).reduce((n, x) => n + qn(x), 0), cats = shCats();
+    /* summary card: count, progress and the two main buttons */
+    const uOn = usualIsOn();
+    $("shBoxes").innerHTML = `<button type="button" class="sh-box" onclick="usualAdd()"><span class="sh-bi">${ico(uOn ? "listx" : "listck")}</span>${uOn ? "Remove saved list" : "Add saved list"}</button>` +
+      `<button type="button" class="sh-box" onclick="shBrowse()"><span class="sh-bi">${ico("tap")}</span>Quick select</button>` +
+      `<button type="button" class="sh-box" onclick="shArrange(true)"><span class="sh-bi">${ico("sort")}</span>Sort aisles</button>`;
+    /* arrange aisles view */
+    $("shArr").hidden = !shArrOn; $("shopL").hidden = shArrOn; $("shBoxes").hidden = shArrOn;
+    document.querySelectorAll('.fab[data-for="s-shop"]').forEach(f => f.style.visibility = shArrOn ? "hidden" : "");
+    if (shArrOn) {
+      $("shTop").innerHTML = `<b>Sort aisles</b><span></span><button type="button" class="sh-done" onclick="shArrange(false)">Done</button>`;
+      const shown = cats.filter(k => k !== OT);
+      $("shArr").innerHTML = `<p class="sh-hint">Put the sections in the order you walk round the shop.</p>` + shown.map((k, n) => { const [bg, fg] = shTint(k), sk = k.replace(/'/g, "\\'");
+        return `<div class="sh-arr-row"><span class="sh-num">${n + 1}</span><span class="sh-ti" style="background:${bg};color:${fg}">${catIcon(k)}</span><b>${esc(cleanCatLabel(k))}</b><button type="button" class="sh-mv" aria-label="Move ${ea(cleanCatLabel(k))} up" ${n ? "" : "disabled"} onclick="stepAisle('${sk}',-1)">${ico("chevR")}</button><button type="button" class="sh-mv dn" aria-label="Move ${ea(cleanCatLabel(k))} down" ${n < shown.length - 1 ? "" : "disabled"} onclick="stepAisle('${sk}',1)">${ico("chevR")}</button></div>`; }).join("") +
+        `<button type="button" class="sh-reset" onclick="resetAisle()">Reset to the usual order</button>`;
+      $("shFin").hidden = true; $("shExtra").hidden = true;
+      return;
     }
-
-    const open = S.shop.filter(x => !x.d).length, done = S.shop.length - open;
-    const used = cats.filter(k => S.shop.some(x => shopCatOf(x) === k));
-    const allCol = used.length > 0 && used.every(k => shopCol[k]);
-
-    let h = S.shop.length ? `<div class="shop-sum"><span><b>${open}</b> to get${done ? ` · ${done} in basket` : ""}</span><span>${done ? `<button class="linkbtn" onclick="clearShop()">Clear ticked</button>` : ""}${used.length > 1 ? `<button class="linkbtn" onclick="colAll(${!allCol})">${allCol ? "Expand all" : "Collapse all"}</button>` : ""}</span></div>` : "";
-
-    let aisleRank = 0;
-    h += cats.map(k => {
+    $("shFin").hidden = !S.shop.length; $("shFin").classList.toggle("off", !done);
+    $("shExtra").hidden = false;
+    $("shExtra").innerHTML = (open ? `<button type="button" onclick="usualSave()">${ico("bookmark")}Save this list</button>` : "") +
+      ((S.lastShop || []).length ? `<button type="button" onclick="shLast()">${ico("hist")}Past shops</button>` : "") ;
+    const anyOpen = cats.some(k => S.shop.some(x => shopCatOf(x) === k) && !shCol[k]);
+    $("shTop").innerHTML = S.shop.length ? `<span class="sh-lbl">Aisles</span><span class="sh-links"><button type="button" class="sh-link" onclick="shColAll(${anyOpen})">${anyOpen ? "Collapse all" : "Expand all"}</button></span>` : "";
+    const P = S.people || [];
+    const h = cats.map(k => {
       const it = S.shop.filter(x => shopCatOf(x) === k).sort((a, b) => a.d - b.d);
       if (!it.length) return "";
-      aisleRank++;
-      const col = !!shopCol[k];
-      const safeK = k.replace(/'/g, "\\'");
-      const aislePrefix = aisleOn ? `<span class="aisle-no">${aisleRank}</span>` : "";
-      const aisleArrows = aisleOn ? `<span class="aisle-move-wrap"><span class="aisle-move" role="button" data-dir="-1" aria-label="Move up" onclick="event.stopPropagation();stepAisle('${safeK}',-1)"></span><span class="aisle-move" role="button" data-dir="1" aria-label="Move down" onclick="event.stopPropagation();stepAisle('${safeK}',1)"></span></span>` : "";
-      const itemsHtml = col ? "" : `<div class="shop-items-grid">` + it.map(x => `<div class="shop-tile ${x.d ? "is-done" : ""}" data-swipe-del="shop|${x.id}" data-move="${x.id}"><input type="checkbox" ${x.d ? "checked" : ""} onchange="tick('${x.id}')"><div class="shop-name">${esc(x.t)}<span class="shop-qty-sub">Qty: ${x.q || 1}</span>${x.d && x.by ? `<span class="shop-qty-sub">Ticked by ${esc((S.people || []).find(p => p.id === x.by)?.n || "someone")}</span>` : ""}</div><span class="shop-qty-ctrl"><button type="button" aria-label="Decrease" onclick="qty('${x.id}',-1)">${ico("minus")}</button><button type="button" aria-label="Increase" onclick="qty('${x.id}',1)">${ico("plus")}</button></span><button class="x" aria-label="Remove" onclick="del('shop','${x.id}')">${ico("close")}</button></div>`).join("") + `</div>`;
-      const otherTip = k === OT && !col ? `<p class="shop-other-tip">Press and hold an item to move it to the right section</p>` : "";
-      return `<div class="shop-cat ${col ? "is-col" : ""}"><button class="shop-cat-h" onclick="togCat('${safeK}')" aria-expanded="${!col}">${aislePrefix}${catIcon(k)}<span>${esc(cleanCatLabel(k))}</span><em>${it.filter(x => !x.d).length}</em><i class="chev">${ico("chevR")}</i>${aisleArrows}</button>${otherTip}${itemsHtml}</div>`;
+      const [bg, fg] = shTint(k), left = it.filter(x => !x.d).reduce((n, x) => n + qn(x), 0);
+      const rows = it.map(x => {
+        const qn = x.q || 1, who = x.d && x.by ? P.find(p => p.id === x.by) : null, opn = shOpenQ === x.id && !x.d;
+        return `<div class="sh-row${x.d ? " done" : ""}" data-swipe-del="shop|${x.id}" data-move="${x.id}">
+          <input type="checkbox" ${x.d ? "checked" : ""} aria-label="${x.d ? "Untick" : "Tick"} ${ea(x.t)}" onchange="tick('${x.id}')">
+          <button type="button" class="sh-n" onclick="shQty('${x.id}')">${esc(x.t)}</button>
+          ${opn ? `<span class="sh-step"><button type="button" aria-label="Fewer" onclick="qty('${x.id}',-1)">−</button><b>${qn}</b><button type="button" aria-label="More" onclick="qty('${x.id}',1)">+</button></span><button type="button" class="sh-del" aria-label="Remove ${ea(x.t)}" onclick="shOpenQ=null;del('shop','${x.id}')">${ico("close")}</button>`
+            : (qn > 1 ? `<span class="sh-q">×${qn}</span>` : "") + (who ? `<span class="sh-who" title="Ticked by ${ea(who.n)}">${av(who, 22)}</span>` : "")}
+        </div>`; }).join("");
+      const tip = k === OT ? `<p class="shop-other-tip">Press and hold an item to move it to the right section</p>` : "";
+      const col = !!shCol[k], ki = [...CK, OT].indexOf(k);
+      return `<div class="sh-sec${col ? " is-col" : ""}" style="--tfg:${fg}"><button type="button" class="sh-sech" aria-expanded="${!col}" onclick="shTog(${ki})"><span class="sh-ti" style="background:${bg};color:${fg}">${catIcon(k)}</span><b>${esc(cleanCatLabel(k))}</b><em>${left ? left + " to get" : "All got"}</em><span class="sh-chev">${ico("chevR")}</span></button>${col ? "" : tip + rows}</div>`;
     }).join("");
-
-    const box = $("shopL");
-    box.innerHTML = h || `<div class="empty-box"><div class="empty-ico">${ico("shop")}</div><b>Your list is empty</b><p>Type an item above or tap Quick add to browse staples.</p></div>`;
-
+    $("shopL").innerHTML = h || `<div class="empty-box"><div class="empty-ico">${ico("shop")}</div><b>Your list is empty</b><p>Tap + to add an item, or tap one of the suggestions above.</p></div>`;
     const last = S.lastShop || [];
-    $("lastShopBox").innerHTML = `<h2>Last shops</h2>` + (last.length ? last.map((g, i) => `<div class="card"><div class="row"><b class="grow">${esc(fmt(g.date))}</b><button class="chip" onclick="readdLastShop(${i})">Add all back</button></div><div class="mu" style="margin-top:6px">${g.items.map(x => esc(x.t) + (x.q > 1 ? " × " + x.q : "")).join(", ")}</div></div>`).join("") : `<div class="mu">No finished shops yet.</div>`);
+    $("lastShopBox").innerHTML = last.length ? last.map((g, i) => `<div class="sh-last"><div class="row"><b class="grow">${esc(fmt(g.date))}</b><button class="chip fav-new" onclick="readdLastShop(${i});closeModal('lsModal')">Add all back</button></div><div class="mu" style="margin-top:6px">${g.items.map(x => esc(x.t) + (x.q > 1 ? " × " + x.q : "")).join(", ")}</div></div>`).join("") : `<p class="mu">No finished shops yet.</p>`;
   }
 
   /* ---------------- 8. MEALS & FAVOURITE MEALS ---------------- */
@@ -2818,23 +3058,46 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     save();
     toast("Saved as a favourite");
   };
+  window.mlFavTog = () => {
+    const m = (S.meals || {})[mlOpenD]; if (!m || !m.t) return;
+    const f = (S.recipes || []).find(r => r.name.toLowerCase() === m.t.toLowerCase());
+    if (f) { S.recipes = S.recipes.filter(r => r !== f); save(); toast("Removed from favourites"); }
+    else favSaveFrom(mlOpenD);
+    renderMealSheet();
+  };
   window.favDel = id => { S.recipes = (S.recipes || []).filter(f => f.id !== id); save(); };
+  let favDraft = [];
+  const favIngs = () => ($("fnCount") && ($("fnCount").textContent = favDraft.length ? favDraft.length + (favDraft.length === 1 ? " item" : " items") : ""), $("fnIngs").innerHTML = favDraft.map((x, i) => `<div class="fm-ing-row"><span>${esc(x)}</span><button type="button" aria-label="Remove ${ea(x)}" onclick="favDraft.splice(${i},1);favIngsR()">✕</button></div>`).join("") || `<p class="fav-none">Nothing added yet</p>`);
+  window.favIngsR = favIngs;
+  window.favIngAdd = () => { const el = $("fnIngIn"), add = (el.value || "").split(",").map(noEmoji).filter(Boolean); add.forEach(a => { if (!favDraft.some(x => x.toLowerCase() === a.toLowerCase())) favDraft.push(a); }); el.value = ""; favIngs(); el.focus(); };
+  Object.defineProperty(window, "favDraft", { get: () => favDraft, configurable: true });
+  window.favList = () => {
+    const favs = S.recipes || [];
+    $("favModalTitle").textContent = "Favourite meals"; $("favModalIco").hidden = false;
+    $("favModalBody").innerHTML = (favs.length ? `<p class="fav-hint">Tap a meal to choose its day.</p><div class="qs-card"><div class="qs-tiles">${favs.map(f => `<button type="button" class="qs-t fav-t" onclick="favPick('${f.id}')"><span class="fav-s">${ico("star")}</span><span class="qs-tn">${esc(f.name)}</span><span class="qs-x" role="button" aria-label="Remove ${ea(f.name)}" onclick="event.stopPropagation();favDel('${f.id}');favList()">${ico("close")}</span></button>`).join("")}</div></div>`
+      : `<p class="fav-hint">Save meals you cook often, then add them to any day with one tap.</p>`) +
+      `<button type="button" class="qs-done" onclick="favNew()">New favourite</button>`;
+    openModal("favModal");
+  };
   window.favNew = () => {
-    $("favModalTitle").textContent = "New favourite meal";
-    $("favModalBody").innerHTML = `<div class="modal-grid"><label class="modal-field full"><span>Meal name</span><input id="fnName" type="text" placeholder="e.g. Spaghetti bolognese"/></label><label class="modal-field full"><span>Ingredients (comma separated)</span><input id="fnItems" type="text" placeholder="e.g. Spaghetti, Mince, Tinned tomatoes"/></label></div><div class="modal-actions"><button type="button" onclick="closeModal('favModal')">Cancel</button><button type="button" class="p" onclick="favSaveNew()">Save</button></div>`;
+    favDraft = [];
+    $("favModalTitle").textContent = "New favourite"; $("favModalIco").hidden = false;
+    $("favModalBody").innerHTML = `<div class="fm"><input id="fnName" class="fm-title" type="text" autocomplete="off" placeholder="e.g. Spaghetti bolognese"/><div class="qs-card fav-card"><div class="qs-card-h"><b>Ingredients</b><span id="fnCount"></span></div><div class="fm-ing" id="fnIngs"></div><div class="qs-add"><input id="fnIngIn" type="text" placeholder="Add an ingredient" enterkeyhint="done" autocomplete="off" onkeydown="if(event.key==='Enter'){favIngAdd();event.preventDefault()}"/><button type="button" onclick="favIngAdd()">Add</button></div></div><button type="button" class="p fm-go" onclick="favSaveNew()">Save favourite</button></div>`;
+    favIngs();
     openModal("favModal", "fnName");
   };
   window.favSaveNew = () => {
-    const n = ($("fnName").value || "").trim();
+    const n = noEmoji(($("fnName").value || "").trim());
     if (!n) return toast("Give it a name");
-    const items = ($("fnItems").value || "").split(",").map(noEmoji).filter(Boolean);
-    (S.recipes || (S.recipes = [])).push({ id: uid(), name: n, items });
+    if (($("fnIngIn").value || "").trim()) favIngAdd();
+    (S.recipes || (S.recipes = [])).push({ id: uid(), name: n, items: [...favDraft] });
     closeModal("favModal");
     save();
+    toast("Saved to favourites");
   };
   window.favPick = id => {
     const f = (S.recipes || []).find(x => x.id === id); if (!f) return;
-    $("favModalTitle").textContent = f.name;
+    $("favModalTitle").textContent = f.name; $("favModalIco").hidden = true;
     const days = [...Array(7)].map((_, i) => {
       const d = addD(mw, i), m = (S.meals || {})[d] || {};
       return `<button type="button" onclick="favApply('${f.id}','${d}')"><span>${fmt(d)}</span>${m.t ? `<small class="mu">${esc(m.t)}</small>` : ""}</button>`;
@@ -2874,7 +3137,6 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
   };
   window.copyText = copyText;
   let mlOpenD = null, mlSel = null, mlAdding = false;
-  window.mlAddShow = () => { mlAdding = true; renderMealSheet(); setTimeout(() => $("mlIngIn") && $("mlIngIn").focus(), 30); };
   const mlList = m => { const it = mlItems(m); return it.length ? { list: it, sug: false } : (m && m.ns) ? { list: [], sug: false } : { list: MEAL_SUG[((m && m.t) || "").toLowerCase()] || [], sug: true }; };
   const mlEx = m => new Set(((m && m.x) || []).map(x => String(x).toLowerCase()));
   const mlSaveEx = m => { const L = mlList(m).list; m.x = L.filter(x => !onShopList(x) && !mlSel.has(x.toLowerCase())).map(x => x.toLowerCase()); if (!m.x.length) delete m.x; };
@@ -2893,28 +3155,37 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
   function renderMealSheet() {
     const d = mlOpenD, m = (S.meals || {})[d];
     if (!d || !m || !m.t) return;
-    $("mealMenu").classList.remove("on");
     $("mealModalD").textContent = mlDayLabel(d) + (d === T() ? " · Tonight" : "");
     $("mealModalT").textContent = m.t;
-    const L = mlList(m), items = L.list;
-    const sel = items.filter(x => mlSel.has(x.toLowerCase()) && !onShopList(x));
+    { const fv = (S.recipes || []).some(f => f.name.toLowerCase() === m.t.toLowerCase()), b = $("mlFavBtn");
+      b.innerHTML = ico("star"); b.classList.toggle("on", fv); b.setAttribute("aria-pressed", fv); b.setAttribute("aria-label", fv ? "Remove from favourites" : "Save as favourite");
+      if (!$("mlEdBtn").innerHTML) $("mlEdBtn").innerHTML = ico("edit"); }
+    const L = mlList(m), items = L.list, nOn = items.filter(onShopList).length, nOff = items.length - nOn;
+    const tiles = items.map((x, k) => { const on = onShopList(x), [bg, fg] = shTint(catOf(x));
+      return `<button type="button" class="qs-t${on ? " on" : ""}" style="--tbg:${bg};--tfg:${fg}" aria-pressed="${on}" onclick="mlTile(${k})"><span class="qs-box">${on ? ico("check") : ""}</span><span class="qs-tn">${esc(x)}</span>${on ? "" : `<span class="qs-x" role="button" aria-label="Remove ${ea(x)} from this meal" onclick="event.stopPropagation();mlDelIng(${k})">${ico("close")}</span>`}</button>`; }).join("");
     $("mealModalBody").innerHTML =
-      (L.sug && items.length ? `<div class="ing-sug">Suggested ingredients · untick any you don't need</div>` : "") +
-      `<div class="ing-list">${items.map((x, k) => { const on = onShopList(x), ck = !on && mlSel.has(x.toLowerCase());
-        return `<label class="ing-row${on ? " is-on" : ""}">${on ? `<input type="checkbox" checked aria-label="${ea(x)} is on the shopping list. Untick to take it off" onclick="event.preventDefault();mlOffList(${k})"/>` : `<input type="checkbox" ${ck ? "checked" : ""} onchange="mlTog(${k},this.checked)"/>`}<span class="grow">${esc(x)}</span>${!on && !ck ? `<button type="button" class="ing-del" onclick="event.preventDefault();event.stopPropagation();mlDelIng(${k})">Remove</button>` : ""}</label>`; }).join("")}</div>` +
-      (mlAdding ? `<div class="ing-add"><input id="mlIngIn" type="text" enterkeyhint="done" placeholder="Ingredient name" onkeydown="if(event.key==='Enter'){mlIngAdd();event.preventDefault()}"/><button type="button" class="p" onclick="mlIngAdd()">Add</button></div>`
-        : `<button type="button" class="ing-new" onclick="mlAddShow()">+ Add ingredient</button>`) +
-      `<button type="button" class="p ing-go" onclick="mlToShop()">${sel.length ? "Add " + sel.length + " to list" : "Add to list"}</button>` +
+      `<div class="qs-card ml-card"><div class="qs-card-h"><b>${L.sug && items.length ? "Suggested ingredients" : "Ingredients"}</b><span>${items.length ? nOn ? nOn + " on your list" : "Tap to add" : ""}</span></div>` +
+      (items.length ? `<div class="qs-tiles">${tiles}</div>` : `<p class="ml-none">No ingredients yet. Add them below.</p>`) +
+      `<div class="qs-add"><input id="mlIngIn" type="text" enterkeyhint="done" autocomplete="off" placeholder="Add an ingredient" onkeydown="if(event.key==='Enter'){mlIngAdd();event.preventDefault()}"/><button type="button" onclick="mlIngAdd()">Add</button></div></div>` +
+      (nOff ? `<button type="button" class="qs-done" onclick="mlAddAll()">${nOn ? "Add the other " + nOff + " to your list" : "Add all " + nOff + " to your list"}</button>` : `<button type="button" class="qs-done" onclick="closeModal('mealModal')">Done</button>`) +
       (items.length ? `<button type="button" class="ing-copy" onclick="mlCopy()">Copy list</button>` : "");
   }
-  window.mlOffList = k => {
-    const x = mlList((S.meals || {})[mlOpenD]).list[k]; if (!x) return;
-    const gone = (S.shop || []).filter(y => !y.d && y.t.toLowerCase() === x.toLowerCase());
-    S.shop = (S.shop || []).filter(y => !gone.includes(y));
-    mlSel.delete(x.toLowerCase());
-    mlSaveEx((S.meals || {})[mlOpenD]);
-    save();
-    showUndo(x + " taken off the shopping list", () => { S.shop.push(...gone); save(); });
+  window.mlTile = k => {
+    const m = (S.meals || {})[mlOpenD]; if (!m) return;
+    const x = mlList(m).list[k]; if (!x) return;
+    mlCommitSug(m);
+    if (onShopList(x)) S.shop = (S.shop || []).filter(y => !(!y.d && y.t.toLowerCase() === x.toLowerCase()));
+    else shopAdd(x, 1);
+    save(); renderMealSheet();
+  };
+  window.mlAddAll = () => {
+    const m = (S.meals || {})[mlOpenD]; if (!m) return;
+    mlCommitSug(m);
+    const add = mlItems(m).filter(x => !onShopList(x)); if (!add.length) return;
+    const before = (S.shop || []).slice();
+    add.forEach(a => shopAdd(a, 1));
+    save(); renderMealSheet();
+    showUndo((add.length === 1 ? add[0] : add.length + " items") + " added to your list", () => { S.shop = before; save(); renderMealSheet(); });
   };
   window.mlDelIng = k => {
     const m = (S.meals || {})[mlOpenD]; if (!m) return;
@@ -2927,8 +3198,6 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     save(); renderMealSheet();
     showUndo(x + " removed", () => { const mm = (S.meals || {})[mlOpenD] || m; mm.i = prev.i; if (prev.x) mm.x = prev.x; else delete mm.x; if (prev.ns) mm.ns = prev.ns; else delete mm.ns; save(); renderMealSheet(); });
   };
-  window.mealFromShop = d => { mw = wk(d); tab("meals"); setTimeout(() => mlOpen(d), 60); };
-  window.mlTog = (k, on) => { const m = (S.meals || {})[mlOpenD], x = mlList(m).list[k]; if (!x) return; on ? mlSel.add(x.toLowerCase()) : mlSel.delete(x.toLowerCase()); mlSaveEx(m); save(); renderMealSheet(); };
   window.mlIngAdd = pre => {
     const raw = pre != null ? pre : (($("mlIngIn") || {}).value || "");
     if (!raw.trim()) return;
@@ -2937,35 +3206,18 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     const m = (S.meals || {})[mlOpenD]; if (!m) return;
     mlCommitSug(m);
     const arr = mlItems(m);
-    add.forEach(a => { if (!arr.some(x => x.toLowerCase() === a.toLowerCase())) { arr.push(a); mlSel.add(a.toLowerCase()); } });
+    add.forEach(a => { if (!arr.some(x => x.toLowerCase() === a.toLowerCase())) arr.push(a); if (!onShopList(a)) shopAdd(a, 1); });
     m.i = arr.join(", "); delete m.ns;
-    save();
+    save(); renderMealSheet();
     setTimeout(() => { const el = $("mlIngIn"); if (el) el.focus(); }, 30);
-  };
-  window.mlToShop = () => {
-    const m = (S.meals || {})[mlOpenD]; if (!m) return;
-    mlCommitSug(m);
-    const add = mlItems(m).filter(x => mlSel.has(x.toLowerCase()) && !onShopList(x));
-    if (!add.length) return toast("Tick an item first");
-    add.forEach(a => shopAdd(a, 1));
-    save();
-    toast(add.length === 1 ? add[0] + " added to shopping" : add.length + " items added to shopping");
-    closeModal("mealModal");
   };
   window.mlCopy = () => {
     const m = (S.meals || {})[mlOpenD]; if (!m) return;
-    const all = mlList(m).list, pick = all.filter(x => mlSel.has(x.toLowerCase()) && !onShopList(x)), list = pick.length ? pick : all;
+    const all = mlList(m).list, list = all;
     copyText(list.join("\n"), list.length === 1 ? "Copied 1 item" : "Copied " + list.length + " items");
-  };
-  window.mealMenu = () => {
-    const mm = $("mealMenu");
-    if (mm.classList.contains("on")) return mm.classList.remove("on");
-    mm.innerHTML = `<button type="button" onclick="mlRename()">Edit meal</button><button type="button" onclick="mlMoveOpen()">Change day</button><button type="button" onclick="favSaveFrom('${mlOpenD}');mealMenu()">★ Save as favourite</button><button type="button" class="dn" onclick="mlRemove()">Remove</button>`;
-    mm.classList.add("on");
   };
   window.mlRename = () => {
     const m = (S.meals || {})[mlOpenD]; if (!m) return;
-    $("mealMenu").classList.remove("on");
     $("mealModalBody").innerHTML = `<div class="modal-grid"><label class="modal-field full"><span>Meal name</span><input id="mlRenIn" type="text" list="mealIdeas" value="${ea(m.t)}"/></label><label class="modal-field full"><span>Ingredients (one per line)</span><textarea id="mlRenIng" rows="6">${esc(mlList(m).list.join("\n"))}</textarea></label></div><div class="modal-actions"><button type="button" onclick="renderMealSheet()">Cancel</button><button type="button" class="p" onclick="mlRenSave()">Save</button></div>`;
     window.renderMealSheet = renderMealSheet;
     setTimeout(() => $("mlRenIn") && $("mlRenIn").focus(), 50);
@@ -2976,21 +3228,6 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     const m = S.meals[mlOpenD], had = mlItems(m).map(x => x.toLowerCase());
     ing.forEach(x => { if (!had.includes(x.toLowerCase())) mlSel.add(x.toLowerCase()); });
     m.t = v; m.i = ing.join(", "); save();
-  };
-  window.mlMoveOpen = () => {
-    $("mealMenu").classList.remove("on");
-    const days = [...Array(7)].map((_, i) => { const d = addD(mw, i), m = (S.meals || {})[d] || {};
-      return d === mlOpenD ? "" : `<button type="button" onclick="mlMove('${d}')"><span>${fmt(d)}</span>${m.t ? `<small class="mu">Swap with ${esc(m.t)}</small>` : ""}</button>`; }).join("");
-    $("mealModalBody").innerHTML = `<div class="mu">Move this dinner to:</div><div class="fav-days">${days}</div><div class="modal-actions"><button type="button" onclick="renderMealSheet()">Cancel</button></div>`;
-    window.renderMealSheet = renderMealSheet;
-  };
-  window.mlMove = to => {
-    const from = mlOpenD, a = S.meals[from], b = (S.meals || {})[to];
-    if (b && b.t) S.meals[from] = b; else delete S.meals[from];
-    S.meals[to] = a;
-    mlOpenD = to;
-    save();
-    toast(a.t + " moved to " + fmt(to));
   };
   window.mlRemove = () => {
     const d = mlOpenD, m = S.meals[d];
@@ -3011,22 +3248,48 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
   const mlStart = (d, t, items) => { S.meals = S.meals || {}; S.meals[d] = { t, i: items.join(", ") }; closeModal("favModal"); save(); mlSel = null; mlOpen(d); };
   window.mlNewSave = () => { const v = (($("mlNewIn") || {}).value || "").trim(); if (!v) return toast("Type a dinner first"); mlStart(mlOpenD, v, []); };
   window.mlNewFav = id => { const f = (S.recipes || []).find(x => x.id === id); if (f) mlStart(mlOpenD, f.name, f.items || []); };
+  const mlWeekNeed = () => { const out = [];
+    for (let i = 0; i < 7; i++) { const m = (S.meals || {})[addD(mw, i)] || {}, ex = mlEx(m);
+      mlItems(m).forEach(x => { if (!onShopList(x) && !ex.has(x.toLowerCase()) && !out.some(y => y.toLowerCase() === x.toLowerCase())) out.push(x); }); }
+    return out; };
+  window.mlWeekAdd = () => {
+    const add = mlWeekNeed(); if (!add.length) return toast("Everything for this week is already on your list");
+    const before = (S.shop || []).slice();
+    add.forEach(a => shopAdd(a, 1)); save();
+    showUndo((add.length === 1 ? add[0] : add.length + " ingredients") + " added to your list", () => { S.shop = before; save(); });
+  };
+  let mlEdOn = false;
+  window.mlEdit = on => { mlEdOn = on; renderMeals(); };
+  window.mlSwap = (i, dir) => {
+    const a = addD(mw, i), b = addD(mw, i + dir), A = (S.meals || {})[a], B = (S.meals || {})[b];
+    S.meals = S.meals || {};
+    if (B && B.t) S.meals[a] = B; else delete S.meals[a];
+    if (A && A.t) S.meals[b] = A; else delete S.meals[b];
+    save();
+  };
+  window.mlDel = d => { const m = S.meals[d]; if (!m) return; delete S.meals[d]; save(); showUndo("Removed " + m.t, () => { S.meals[d] = m; save(); }); };
   function renderMeals() {
-    const t = T();
+    const t = T(), need = mlWeekNeed().length, cur = mw === wk(t), nx = mw === addD(wk(t), 7);
+    $("mlBoxes").innerHTML = `<button type="button" class="sh-box" onclick="mlWeekAdd()"><span class="sh-bi">${ico("listck")}</span>${need ? "Add " + need + " to list" : "Week on list"}</button>` +
+      `<button type="button" class="sh-box" onclick="mlEdit(true)"><span class="sh-bi">${ico("edit")}</span>Edit week</button>` +
+      `<button type="button" class="sh-box" onclick="favList()"><span class="sh-bi">${ico("star")}</span>Favourites</button>`;
     let h = `<datalist id="mealIdeas">${IDEAS.map(x => `<option value="${ea(x)}">`).join("")}</datalist>` +
-      `<div class="meal-nav"><button onclick="mvW(-1)" aria-label="Previous week">${ico("chevL")}</button><div class="meal-range">${fmt(mw)} – ${fmt(addD(mw, 6))}${mw === wk(t) ? "<span>This week</span>" : ""}</div><button onclick="mvW(1)" aria-label="Next week">${ico("chevR")}</button></div>`;
+      (mlEdOn ? `<div class="sh-top ml-top"><span class="sh-lbl">Edit week</span><button type="button" class="sh-done" onclick="mlEdit(false)">Done</button></div><p class="sh-hint">Move dinners to another day or remove them.</p>` :
+      `<div class="sh-top ml-top"><span class="sh-lbl">${cur ? "This week" : nx ? "Next week" : "Week"} · ${(a => { const b = pd(addD(mw, 6)), mo = x => x.toLocaleDateString(undefined, { month: "short" }); return a.getMonth() === b.getMonth() ? a.getDate() + "–" + b.getDate() + " " + mo(b) : a.getDate() + " " + mo(a) + " – " + b.getDate() + " " + mo(b); })(pd(mw))}</span><span class="ml-arrows"><button type="button" onclick="mvW(-1)" aria-label="Previous week">${ico("chevL")}</button><button type="button" onclick="mvW(1)" aria-label="Next week">${ico("chevR")}</button></span></div>`);
+    $("mlBoxes").hidden = mlEdOn;
     let rows = "";
     for (let i = 0; i < 7; i++) {
       const d = addD(mw, i), m = (S.meals || {})[d] || {}, dt = pd(d), items = mlItems(m);
-      const ex = mlEx(m), need = items.filter(x => !onShopList(x) && !ex.has(x.toLowerCase())).length;
-      const sub = !m.t ? "" : !items.length ? (MEAL_SUG[m.t.toLowerCase()] ? "Tap to choose ingredients" : "No ingredients yet") : need ? need + " to buy" : "Nothing to buy";
-      rows += `<button type="button" class="mday${d === t ? " today" : ""}" onclick="mlOpen('${d}')"><span class="mday-d"><small>${dt.toLocaleDateString(undefined, { weekday: "short" })}</small><b>${dt.getDate()}</b></span>` +
+      const ex = mlEx(m), nd = items.filter(x => !onShopList(x) && !ex.has(x.toLowerCase())).length;
+      const sub = !m.t ? "" : !items.length ? (MEAL_SUG[m.t.toLowerCase()] ? "Tap to choose ingredients" : "No ingredients yet") : nd ? nd + " to buy" : "All on your list";
+      const [tb, tf] = ["var(--ac2)", "var(--ac)"];
+      if (mlEdOn) { rows += `<div class="mday ml-ed-row" style="--tbg:${tb};--tfg:${tf}"><span class="mday-d"><small>${dt.toLocaleDateString(undefined, { weekday: "short" })}</small><b>${dt.getDate()}</b></span>` +
+          (m.t ? `<span class="mday-t"><b>${esc(m.t)}</b></span><button type="button" class="sh-mv" aria-label="Move ${ea(m.t)} up a day" ${i ? "" : "disabled"} onclick="mlSwap(${i},-1)">${ico("chevR")}</button><button type="button" class="sh-mv dn" aria-label="Move ${ea(m.t)} down a day" ${i < 6 ? "" : "disabled"} onclick="mlSwap(${i},1)">${ico("chevR")}</button><button type="button" class="sh-mv ml-del" aria-label="Remove ${ea(m.t)}" onclick="mlDel('${d}')">${ico("close")}</button>` : `<span class="mday-t"><small>No dinner</small></span>`) + `</div>`; continue; }
+      rows += `<button type="button" class="mday${d === t ? " today" : ""}" style="--tbg:${tb};--tfg:${tf}" onclick="mlOpen('${d}')"><span class="mday-d"><small>${dt.toLocaleDateString(undefined, { weekday: "short" })}</small><b>${dt.getDate()}</b></span>` +
         (m.t ? `<span class="mday-t"><b>${esc(m.t)}</b><small>${sub}</small></span><span class="set-chev" aria-hidden="true">›</span>` : `<span class="mday-add">+ Add dinner</span>`) + `</button>`;
     }
     $("mlD").innerHTML = h + `<div class="mday-list">${rows}</div>`;
     if ($("mealModal") && $("mealModal").classList.contains("on")) renderMealSheet();
-    const favs = S.recipes || [];
-    $("favBar").innerHTML = `<div class="row" style="justify-content:space-between"><b>⭐ Favourite meals</b><button class="chip" onclick="favNew()">+ New</button></div><div class="fav-chips">${favs.map(f => `<span class="fav-chip" onclick="favPick('${f.id}')">${esc(f.name)}<button onclick="event.stopPropagation();favDel('${f.id}')" aria-label="Remove">✕</button></span>`).join("") || '<span class="mu" style="font-size:13px">Save a meal you cook often to assign it to any day with one tap.</span>'}</div>`;
   }
   /* ---------------- 9. CHORES & ARCHIVE ---------------- */
   let chEditId = null, chSel = [];
@@ -3037,9 +3300,11 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
   };
   function rChW() {
     const P = S.people || [], all = P.length && P.every(p => chSel.includes(p.id));
-    $("chWho").innerHTML = `<button type="button" class="chip ${all ? "on" : ""}" onclick="allCh()">All family</button>` +
-      P.map(p => `<button type="button" class="chip ${chSel.includes(p.id) ? "on" : ""}" onclick="togCh('${p.id}')"><span class="pdot" style="background:${p.c}"></span>${esc(p.n)}</button>`).join("");
+    $("chWho").innerHTML = fmPeople(chSel, all, "allCh()", "togCh");
+    const r = $("chModalR").value || "w";
+    $("chRs").innerHTML = [["n", "Once"], ["d", "Daily"], ["w", "Weekly"]].map(([v, n]) => `<button type="button" class="fm-pill${v === r ? " on" : ""}" aria-pressed="${v === r}" onclick="$('chModalR').value='${v}';rChW()">${n}</button>`).join("");
   }
+  window.rChW = rChW;
   window.togCh = id => { chSel = chSel.includes(id) ? chSel.filter(x => x !== id) : [...chSel, id]; rChW(); };
   window.allCh = () => { const P = S.people || []; chSel = P.every(p => chSel.includes(p.id)) ? [] : P.map(p => p.id); rChW(); };
   window.openChModal = id => {
@@ -3057,11 +3322,11 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
       chSel = [];
       $("chModalT").value = "";
       $("chModalR").value = "w";
-      $("chModalH").textContent = "Add a chore";
-      $("chSaveBtn").textContent = "Add";
+      $("chModalH").textContent = "New chore";
+      $("chSaveBtn").textContent = "Add chore";
     }
     rChW();
-    openModal("chModal", "chModalT");
+    openModal("chModal", chEditId ? null : "chModalT");
   };
   window.saveChModal = () => {
     const t = $("chModalT").value.trim();
@@ -3130,6 +3395,14 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     S.infoArchive = (S.infoArchive || []).filter(x => keep(x, "archivedAt"));
     return a !== S.choreArchive.length || b !== S.infoArchive.length;
   };
+  /* People bar: joined like Calendar when everyone fits, otherwise separate scrolling pills */
+  const chFit = () => {
+    const cf = document.querySelector("#chL .ch-filter"); if (!cf) return;
+    cf.classList.remove("many");
+    if ((S.people || []).length > 4) return cf.classList.add("many");
+    if (cf.offsetWidth && [...cf.children].some(b => b.scrollWidth > b.clientWidth + 1)) cf.classList.add("many");
+  };
+  window.addEventListener("resize", () => chFit());
   function renderChores() {
     if (purgeOld()) setTimeout(save, 0);
     { const P = S.people || [], ns = P.map(p => p.n); const el = $("choresSub");
@@ -3160,6 +3433,7 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
           return `<div class="card chore-pill tap-edit${done ? " is-done" : ""}" role="button" tabindex="0" aria-label="Open ${ea(c.t)}" style="--nc:${g.ps.length === 1 ? g.ps[0].c : "var(--ac)"}" data-swipe-del="chores|${c.id}" data-open="chores|${c.id}"><input type="checkbox" aria-label="Done" ${done ? "checked" : ""} onchange="chTick('${c.id}')"><span class="chore-txt"><b>${esc(c.t)}</b><small>${freq || esc(who)}</small></span>${avs}</div>`; }).join("");
       }).join("");
     }
+    chFit();
     if (list.length && chF && !$("chL").querySelector(".chore-pill")) $("chL").insertAdjacentHTML("beforeend", `<div class="empty-box"><b>Nothing for ${esc((P.find(p => p.id === chF) || {}).n || "")}</b><p>No chores are set for them.</p></div>`);
     const sum = choreWeekSummary(), sumEl = $("chSummary");
     if (sumEl) sumEl.innerHTML = "";
@@ -3188,20 +3462,29 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     return `<svg viewBox="0 0 100 120" role="img" aria-label="${binColourName(c)} wheelie bin" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${n}" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".20"/><stop offset=".30" stop-color="#fff" stop-opacity=".16"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".26"/></linearGradient></defs><ellipse cx="50" cy="113" rx="36" ry="5" fill="#0f172a" opacity=".16"/><rect x="21" y="97" width="13" height="16" rx="6.5" fill="#262b36"/><rect x="66" y="97" width="13" height="16" rx="6.5" fill="#262b36"/><rect x="25" y="103" width="5" height="5" rx="2.5" fill="#a3abbb"/><rect x="70" y="103" width="5" height="5" rx="2.5" fill="#a3abbb"/><path d="M21 38H79L74.2 104.2Q73.8 108.5 69.5 108.5H30.5Q26.2 108.5 25.8 104.2Z" fill="${c}"/><path d="M21 38H79L74.2 104.2Q73.8 108.5 69.5 108.5H30.5Q26.2 108.5 25.8 104.2Z" fill="url(#${n})"/>${binNoSvg}<path d="M14 27Q14 20 21 20H79Q86 20 86 27V35Q86 39 82 39H18Q14 39 14 35Z" fill="${c}"/><path d="M14 27Q14 20 21 20H79Q86 20 86 27V35Q86 39 82 39H18Q14 39 14 35Z" fill="#000" opacity=".16"/><path d="M14 27Q14 20 21 20H79Q86 20 86 27V35Q86 39 82 39H18Q14 39 14 35Z" fill="url(#${n})" opacity=".8"/><rect x="19" y="22.5" width="62" height="3.5" rx="1.75" fill="#fff" opacity=".38"/><rect x="17" y="34.5" width="66" height="4" rx="2" fill="#000" opacity=".22"/><rect x="35" y="10" width="30" height="11" rx="5.5" fill="${c}"/><rect x="35" y="10" width="30" height="11" rx="5.5" fill="#000" opacity=".22"/><rect x="41" y="13.5" width="18" height="4" rx="2" fill="#000" opacity=".35"/></svg>`;
   }
   let binEditId = null;
+  const BIN_COLS = [["#2f7de1","Blue"],["#3a9a4a","Green"],["#777777","Grey or black"],["#8a5a2b","Brown"],["#d9a300","Yellow"],["#8e44ad","Purple"]];
+  window.binSync = () => {
+    const c = $("binC").value, r = $("binR").value;
+    $("binCs").innerHTML = BIN_COLS.map(([h, n]) => `<button type="button" class="fm-c${h === c ? " on" : ""}" style="background:${h}" aria-label="${n}" aria-pressed="${h === c}" onclick="$('binC').value='${h}';binSync()">${h === c ? "✓" : ""}</button>`).join("");
+    $("binRs").innerHTML = [["1", "Weekly"], ["2", "Fortnightly"], ["4", "Every 4 weeks"]].map(([v, n]) => `<button type="button" class="fm-pill${v === r ? " on" : ""}" aria-pressed="${v === r}" onclick="$('binR').value='${v}';binSync()">${n}</button>`).join("");
+    $("binDv").textContent = $("binD").value ? pd($("binD").value).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }) : "Choose";
+  };
   window.openBinModal = id => {
     binEditId = typeof id === "string" ? id : null;
     const b = binEditId && (S.bins || []).find(x => x.id === binEditId);
     if (b) {
       $("binN").value = b.n || ""; $("binC").value = b.c || "#2f7de1"; $("binR").value = String(b.r || 1);
       $("binD").value = iso(nextBin(b));
+      if (!BIN_COLS.some(([h]) => h === $("binC").value)) BIN_COLS.unshift([$("binC").value, "Current colour"]);
       $("binModalH").textContent = "Edit bin"; $("binSaveBtn").textContent = "Save changes"; $("binDelBtn").style.display = "";
     } else {
       binEditId = null;
-      $("binN").value = ""; $("binD").value = T();
-      $("binModalH").textContent = "Add a bin"; $("binSaveBtn").textContent = "Add"; $("binDelBtn").style.display = "none";
+      $("binN").value = ""; $("binD").value = T(); $("binC").value = "#2f7de1"; $("binR").value = "1";
+      $("binModalH").textContent = "New bin"; $("binSaveBtn").textContent = "Add bin"; $("binDelBtn").style.display = "none";
     }
     $("binNo").value = binNo();
-    openModal("binModal", "binN");
+    binSync();
+    openModal("binModal", binEditId ? null : "binN");
   };
   window.addBin = () => {
     const n = $("binN").value.trim(), d = $("binD").value;
@@ -3329,8 +3612,8 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
       $("infoDelBtn").style.display = "";
     } else {
       $("iT").value = ""; $("iB").value = ""; infoKind = "other";
-      $("infoModalH").textContent = "Add important info";
-      $("infoSaveBtn").textContent = "Save";
+      $("infoModalH").textContent = "New info";
+      $("infoSaveBtn").textContent = "Add info";
       $("infoDelBtn").style.display = "none";
     }
     infoDraw(vals);
@@ -3841,7 +4124,7 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
          </div>
          <div class="sched-body">${schedRowsHtml}</div>`
       : `<div class="sched-detail-bar">
-           <span class="sched-detail-heading">Today’s Events</span>
+           <span class="sched-detail-heading">Today’s events</span>
            <button type="button" class="sched-back-btn" onclick="setSchedTab('tomorrow')">Tomorrow ${ico("chevR")}</button>
          </div>
          <div class="sched-body">${schedRowsHtml}</div>`;
@@ -3875,7 +4158,7 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
         ${tile("shop", "shop", "--c-shop-bg", "--c-shop-fg", "Shopping", open ? open + " to get" : "All clear")}
         ${tile("meals", "meals", "--c-meals-bg", "--c-meals-fg", "Meals", meal || "Plan dinners")}
         ${tile("chores", "chores", "--c-chore-bg", "--c-chore-fg", "Chores", chores ? chores + " to do" : "All done")}
-        ${tile("bins", "bins", "--c-bins-bg", "--c-bins-fg", "Bin Days", nb ? fmt(iso(nb.d)) : "Not set")}
+        ${tile("bins", "bins", "--c-bins-bg", "--c-bins-fg", "Bin days", nb ? fmt(iso(nb.d)) : "Not set")}
         ${tile("info", "info", "--c-info-bg", "--c-info-fg", "Info", infoCount ? infoCount + " saved" : "Important")}
       </div>
 

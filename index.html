@@ -2,7 +2,7 @@
 <html lang="en" data-look="pixel">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261215175500"/>
+<meta name="app-build" content="20261215210300">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -1542,6 +1542,35 @@ html body #infoModal .it-types { gap: 6px !important; margin: 0 !important; }
 html body #infoModal .info-hint { margin-top: 8px !important; }
 html body #infoModal .fm-go { margin-top: 20px !important; }
 html body #infoModal .fm-del { display: block !important; margin: 10px auto 0 !important; }
+/* Settings pop-ups: same parts as the other forms */
+html body .fm-note { margin: 0 2px; color: var(--mu); font-size: 14.5px; line-height: 1.45; font-weight: 500; }
+html body .fm-note:empty { display: none; }
+html body .fm-err { color: var(--dn); margin-top: 12px; }
+html body .fm-btns, html body .fm-stack { display: flex; flex-direction: column; gap: 10px; }
+html body .fm-btns[style*="none"] { display: none !important; }
+html body .fm-row .k small { display: block; margin-top: 2px; color: var(--mu); font-size: 13px; font-weight: 500; }
+html body .fm-row .k { flex: 1; min-width: 0; }
+html body .fm-alt { width: 100%; min-height: 50px !important; border: 0 !important; border-radius: 999px !important; background: var(--card) !important; color: var(--ac) !important; font-weight: 800 !important; font-size: 15.5px !important; box-shadow: 0 2px 8px rgba(31, 41, 82, .06) !important; }
+html[data-theme="dark"] body .fm-alt { color: color-mix(in srgb, var(--ac) 55%, #fff) !important; }
+html body .fm-link { align-self: center; min-height: 0 !important; padding: 6px 12px !important; border: 0 !important; background: transparent !important; box-shadow: none !important; color: var(--ac) !important; font-weight: 700 !important; font-size: 15px !important; }
+html[data-theme="dark"] body .fm-link { color: color-mix(in srgb, var(--ac) 55%, #fff) !important; }
+html body .fm-btns .fm-del, html body #syncBox > .fm-del { align-self: center; margin-top: 0; }
+html body .fm-danger { background: var(--dn) !important; color: #fff !important; }
+html body .fm-go:disabled { opacity: .45; box-shadow: none !important; }
+html body .fm-code { padding: 14px 16px; border-radius: 16px; background: var(--card); box-shadow: 0 2px 8px rgba(31, 41, 82, .06); font-size: 26px; font-weight: 800; letter-spacing: .18em; text-align: center; color: var(--tx); }
+html body .sync-st { display: flex !important; align-items: center; gap: 9px; font-weight: 700; }
+html body .sync-st i { flex: none; width: 10px; height: 10px; border-radius: 50%; }
+html body .fm-rm { flex: none; width: 32px; height: 32px; min-height: 0 !important; padding: 0 !important; margin-right: 6px; border: 0 !important; border-radius: 50% !important; background: transparent !important; box-shadow: none !important; color: var(--mu) !important; display: grid; place-items: center; }
+html body .fm-rm svg { width: 15px; height: 15px; }
+html body .cd-add { margin-top: 0 !important; padding-top: 0 !important; border-top: 0 !important; }
+html body .cd-add input { background: var(--card) !important; border-color: transparent !important; box-shadow: 0 2px 8px rgba(31, 41, 82, .06) !important; }
+html body .set-me-who { display: flex; align-items: center; gap: 12px; margin: 0 !important; font-size: 16px; }
+html body #chgMeBtn, html body #updBtn { min-height: 54px !important; padding: 0 !important; }
+
+html body #calCdBox .cd-top { display: flex; align-items: center; justify-content: space-between; padding: 0 4px; margin: 8px 0 10px; }
+html body #calCdBox .cd-top span { font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mu); }
+html body #calCdBox .cd-link { min-height: 0 !important; padding: 10px 6px !important; margin: -10px -6px !important; line-height: 17px; border: 0 !important; background: transparent !important; box-shadow: none !important; color: var(--ac) !important; font-size: 13.5px !important; font-weight: 700 !important; }
+html[data-theme="dark"] body #calCdBox .cd-link { color: color-mix(in srgb, var(--ac) 55%, #fff) !important; }
 </style>
 </head>
 <script id="schedule-helpers">
@@ -1718,9 +1747,8 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     </div>
 
     <div class="settings-group">
-      <h2>More</h2>
+      <h2>App and data</h2>
       <div class="card set-list">
-        <button type="button" class="set-row" onclick="openModal('setCdModal')"><span class="set-tx"><b>Countdowns</b><small id="setCdS">Choose what shows on Home</small></span><span class="set-chev" aria-hidden="true">›</span></button>
         <button type="button" class="set-row" onclick="openModal('setBkModal')"><span class="set-tx"><b>Backup and restore</b><small>Save a copy to Drive or Files</small></span><span class="set-chev" aria-hidden="true">›</span></button>
         <button type="button" class="set-row" onclick="openModal('setVerModal')"><span class="set-tx"><b>App version</b><small id="setVerS">Check for updates</small></span><span class="set-chev" aria-hidden="true">›</span></button>
         <button type="button" class="set-row set-danger" onclick="openWipe()"><span class="set-tx"><b>Wipe all data</b><small>Clears everything for the whole family</small></span><span class="set-chev" aria-hidden="true">›</span></button>
@@ -1731,55 +1759,63 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
 
 <!-- UNIFIED MODAL BACKDROPS -->
 <div class="modal-backdrop" id="setSyncModal" onclick="if(event.target===this)closeModal('setSyncModal')">
-  <div class="modal-card set-sheet" role="dialog" aria-modal="true" aria-labelledby="setSyncModalT">
-    <div class="modal-head"><h3 id="setSyncModalT">Family sync</h3><button type="button" class="modal-x" aria-label="Close" onclick="closeModal('setSyncModal')">✕</button></div>
-        <div id="syncStatus" class="sync-status"></div>
-        <div id="syncBox"></div>
-        <div class="mu" id="syncMsg" style="margin-top:8px;color:var(--dn)"></div>
+  <div class="modal-card set-sheet fm-card" role="dialog" aria-modal="true" aria-labelledby="setSyncModalT">
+    <div class="modal-head"><h3 id="setSyncModalT"><span class="hdr-icon set-ico" style="width:36px;height:36px"></span> <span>Family sync</span></h3><button type="button" class="x" aria-label="Close" onclick="closeModal('setSyncModal')"></button></div>
+    <div id="syncStatus" hidden></div>
+    <div class="fm" id="syncBox"></div>
+    <p class="fm-note fm-err" id="syncMsg"></p>
   </div>
 </div>
 <div class="modal-backdrop" id="setMeModal" onclick="if(event.target===this)closeModal('setMeModal')">
-  <div class="modal-card set-sheet" role="dialog" aria-modal="true" aria-labelledby="setMeModalT">
-    <div class="modal-head"><h3 id="setMeModalT">This phone</h3><button type="button" class="modal-x" aria-label="Close" onclick="closeModal('setMeModal')">✕</button></div>
-    <div id="setMeWho" class="set-me-who"></div>
-    <p class="mu" style="margin:0 0 14px">Only change this if the phone is passed to someone else. You'll be asked to pick who's using it.</p>
-    <button type="button" class="chip" id="chgMeBtn" onclick="changeMe()">Change person</button>
+  <div class="modal-card set-sheet fm-card" role="dialog" aria-modal="true" aria-labelledby="setMeModalT">
+    <div class="modal-head"><h3 id="setMeModalT"><span class="hdr-icon set-ico" style="width:36px;height:36px"></span> <span>This phone</span></h3><button type="button" class="x" aria-label="Close" onclick="closeModal('setMeModal')"></button></div>
+    <div class="fm">
+      <div class="fm-list"><div class="fm-row set-me-who" id="setMeWho"></div></div>
+      <p class="fm-note">Only change this if the phone is passed to someone else. You'll be asked to pick who's using it.</p>
+      <button type="button" class="p fm-go" id="chgMeBtn" onclick="changeMe()">Change person</button>
+    </div>
   </div>
 </div>
 <div class="modal-backdrop" id="setCdModal" onclick="if(event.target===this)closeModal('setCdModal')">
-  <div class="modal-card set-sheet" role="dialog" aria-modal="true" aria-labelledby="setCdModalT">
-    <div class="modal-head"><h3 id="setCdModalT">Countdowns</h3><button type="button" class="modal-x" aria-label="Close" onclick="closeModal('setCdModal')">✕</button></div>
-    <div id="cdSettings"></div>
+  <div class="modal-card set-sheet fm-card" role="dialog" aria-modal="true" aria-labelledby="setCdModalT">
+    <div class="modal-head"><h3 id="setCdModalT"><span class="hdr-icon set-ico" style="width:36px;height:36px"></span> <span>Countdowns</span></h3><button type="button" class="x" aria-label="Close" onclick="closeModal('setCdModal')"></button></div>
+    <div class="fm" id="cdSettings"></div>
   </div>
 </div>
 <div class="modal-backdrop" id="setBkModal" onclick="if(event.target===this)closeModal('setBkModal')">
-  <div class="modal-card set-sheet" role="dialog" aria-modal="true" aria-labelledby="setBkModalT">
-    <div class="modal-head"><h3 id="setBkModalT">Backup and restore</h3><button type="button" class="modal-x" aria-label="Close" onclick="closeModal('setBkModal')">✕</button></div>
-        <div class="mu" style="margin-bottom:10px">Save a copy of everything to Google Drive, Files, or your device.</div>
-        <div class="row" style="flex-wrap:wrap">
-          <button class="p" onclick="bkExport()">Export backup</button>
-          <button onclick="document.getElementById('bkF').click()">Restore from file</button>
-        </div>
-        <input id="bkF" type="file" accept=".json,application/json" style="display:none" onchange="bkLoad(this)"/>
-        <div id="bkM" class="mu" style="margin-top:8px"></div>
-        <div id="bkAct" class="row" style="display:none;margin-top:8px">
-          <button class="p" onclick="bkApply()">Restore now</button>
-          <button onclick="bkCancel()">Cancel</button>
-        </div>
+  <div class="modal-card set-sheet fm-card" role="dialog" aria-modal="true" aria-labelledby="setBkModalT">
+    <div class="modal-head"><h3 id="setBkModalT"><span class="hdr-icon set-ico" style="width:36px;height:36px"></span> <span>Backup and restore</span></h3><button type="button" class="x" aria-label="Close" onclick="closeModal('setBkModal')"></button></div>
+    <div class="fm">
+      <p class="fm-note">Save a copy of everything to Google Drive, Files or your phone. You can restore it later from that file.</p>
+      <div class="fm-btns">
+        <button type="button" class="p fm-go" onclick="bkExport()">Export backup</button>
+        <button type="button" class="fm-alt" onclick="document.getElementById('bkF').click()">Restore from file</button>
+      </div>
+      <input id="bkF" type="file" accept=".json,application/json" style="display:none" onchange="bkLoad(this)"/>
+      <p id="bkM" class="fm-note"></p>
+      <div id="bkAct" class="fm-btns" style="display:none">
+        <button type="button" class="p fm-go" onclick="bkApply()">Restore now</button>
+        <button type="button" class="fm-link" onclick="bkCancel()">Cancel</button>
+      </div>
+    </div>
   </div>
 </div>
 <div class="modal-backdrop" id="setVerModal" onclick="if(event.target===this)closeModal('setVerModal')">
-  <div class="modal-card set-sheet" role="dialog" aria-modal="true" aria-labelledby="setVerModalT">
-    <div class="modal-head"><h3 id="setVerModalT">App version</h3><button type="button" class="modal-x" aria-label="Close" onclick="closeModal('setVerModal')">✕</button></div>
-    <div class="mu" id="appVer" style="margin-bottom:14px"></div>
-    <button type="button" class="chip" id="updBtn" onclick="forceUpdate()">Check for updates</button>
+  <div class="modal-card set-sheet fm-card" role="dialog" aria-modal="true" aria-labelledby="setVerModalT">
+    <div class="modal-head"><h3 id="setVerModalT"><span class="hdr-icon set-ico" style="width:36px;height:36px"></span> <span>App version</span></h3><button type="button" class="x" aria-label="Close" onclick="closeModal('setVerModal')"></button></div>
+    <div class="fm">
+      <div class="fm-list"><div class="fm-row"><span class="k">On this phone</span><span class="v" id="appVer"></span></div></div>
+      <button type="button" class="p fm-go" id="updBtn" onclick="forceUpdate()">Check for updates</button>
+    </div>
   </div>
 </div>
 <div class="modal-backdrop" id="setWipeModal" onclick="if(event.target===this)closeModal('setWipeModal')">
-  <div class="modal-card set-sheet" role="dialog" aria-modal="true" aria-labelledby="setWipeModalT">
-    <div class="modal-head"><h3 id="setWipeModalT">Wipe all data</h3><button type="button" class="modal-x" aria-label="Close" onclick="closeModal('setWipeModal')">✕</button></div>
-    <p class="mu" style="margin:0 0 4px">Clears everything in this app on this phone. If your family is syncing, it clears it for everyone too.</p>
-    <div id="wipeConfirmRow"></div>
+  <div class="modal-card set-sheet fm-card" role="dialog" aria-modal="true" aria-labelledby="setWipeModalT">
+    <div class="modal-head"><h3 id="setWipeModalT"><span class="hdr-icon set-ico" style="width:36px;height:36px"></span> <span>Wipe all data</span></h3><button type="button" class="x" aria-label="Close" onclick="closeModal('setWipeModal')"></button></div>
+    <div class="fm">
+      <p class="fm-note">Clears everything in this app on this phone. If your family is syncing, it clears it for everyone too.</p>
+      <div class="fm" id="wipeConfirmRow"></div>
+    </div>
   </div>
 </div>
 <div class="modal-backdrop" id="siModal" onclick="if(event.target===this)closeModal('siModal')">
@@ -1967,8 +2003,8 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
 </div>
 
 <div class="modal-backdrop" id="profModal" onclick="if(event.target===this)closeModal('profModal')">
-  <div class="modal-card set-sheet" role="dialog" aria-modal="true" aria-labelledby="profModalT">
-    <div class="modal-head"><h3 id="profModalT"></h3><button type="button" class="modal-x" aria-label="Close" onclick="closeModal('profModal')">✕</button></div>
+  <div class="modal-card set-sheet fm-card" role="dialog" aria-modal="true" aria-labelledby="profModalT">
+    <div class="modal-head"><h3 id="profModalT"></h3><button type="button" class="x" aria-label="Close" onclick="closeModal('profModal')"></button></div>
     <div id="profModalB"></div>
   </div>
 </div>
@@ -2724,12 +2760,12 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     } else {
       const calCds = cdItems();
       $("calCdBox").style.marginTop = "6px";
-      $("calCdBox").innerHTML = calCds.length ? calCds.map(it => {
+      $("calCdBox").innerHTML = `<div class="cd-top"><span>Upcoming</span><button type="button" class="cd-link" onclick="openCdSet()">Edit list</button></div>` + (calCds.length ? calCds.map(it => {
         const targetDate = addD(today, it.days);
         const mk = (it.people && it.people.length) ? `<span class="cd-av-wrap">${it.people.map(p => av(p, 28)).join("")}</span>` : "";
         const pill = it.days === 0 ? `<b>Today</b><span>Now</span>` : it.days === 1 ? `<b>1</b><span>Day</span>` : `<b>${it.days}</b><span>Days</span>`;
         return `<div class="cd-hero-card"><div class="cd-days-pill">${pill}</div><div class="grow"><div class="row" style="gap:8px">${mk}<b style="font-size:15.5px">${esc(it.title)}</b></div><div class="mu" style="margin-top:4px">${esc(fmt(targetDate))} ${targetDate.slice(0,4)}</div></div></div>`;
-      }).join("") : `<div class="empty-box"><div class="empty-ico">${ico("timer")}</div><b>No upcoming countdowns</b><p>Add birthdays, parties, or holidays in the calendar, or customise categories in Settings.</p></div>`;
+      }).join("") : `<div class="empty-box"><div class="empty-ico">${ico("timer")}</div><b>No upcoming countdowns</b><p>Add birthdays, parties, or holidays in the calendar, or tap Edit list above.</p></div>`);
     }
   }
 
@@ -4019,7 +4055,8 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
   /* ---------------- 14. HOME DASHBOARD & COUNTDOWNS ---------------- */
   const CD_DEF = { bd: true, pt: true, an: true, xm: true, bh: true, hol: false, max: 4, cats: [] };
   const cdCfg = () => Object.assign({}, CD_DEF, S.cdSet || {});
-  const cdSave = c => { S.cdSet = c; save(); };
+  const cdSave = c => { S.cdSet = c; save(); renderCdSettings(); };
+  window.openCdSet = () => { renderCdSettings(); const h = document.querySelector("#setCdModal .hdr-icon"); if (h) h.innerHTML = ico("timer"); openModal("setCdModal"); };
   window.cdSet = (k, v) => { const c = cdCfg(); c[k] = v; cdSave(c); };
   window.cdCatOn = (id, v) => { const c = cdCfg(); c.cats = c.cats.map(x => x.id === id ? Object.assign({}, x, { on: v }) : x); cdSave(c); };
   window.cdCatDel = id => { const c = cdCfg(); c.cats = c.cats.filter(x => x.id !== id); cdSave(c); };
@@ -4033,8 +4070,12 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
   function renderCdSettings() {
     const c = cdCfg(), el = $("cdSettings");
     if (!el) return;
-    const sw = (k, l, sub) => `<label class="cd-set"><span>${l}${sub ? `<small>${sub}</small>` : ""}</span><input type="checkbox" ${c[k] ? "checked" : ""} onchange="cdSet('${k}',this.checked)"/></label>`;
-    el.innerHTML = `<div class="mu" style="margin-bottom:4px">Choose which categories show in the Countdowns card on Home.</div>${sw("bd", "Birthdays")}${sw("pt", "Parties", "Events with “party” in the name")}${sw("an", "Anniversaries")}${sw("xm", "Christmas Day")}${sw("bh", "Next bank holiday")}${sw("hol", "Holidays and trips", "Calendar events set to the Holiday category")}${c.cats.map(x => `<div class="cd-set"><span>${esc(x.t)}<small>Events with “${esc(x.k)}” in the name</small></span><span class="row"><input type="checkbox" ${x.on ? "checked" : ""} onchange="cdCatOn('${x.id}',this.checked)"/><button class="x" onclick="cdCatDel('${x.id}')" aria-label="Remove">${ico("close")}</button></span></div>`).join("")}<label class="cd-set"><span>Number to show</span><select onchange="cdSet('max',+this.value)">${[2, 3, 4, 5, 6].map(n => `<option ${c.max === n ? "selected" : ""}>${n}</option>`).join("")}</select></label><div style="font-weight:700;margin-top:14px">Add a category</div><div class="cd-addrow"><input id="cdcK" type="text" placeholder="e.g. school trip, swimming gala" onkeydown="if(event.key==='Enter')cdCatAdd()"/><button onclick="cdCatAdd()">Add</button></div>`;
+    const sw = (k, l, sub) => `<label class="fm-row"><span class="k">${l}${sub ? `<small>${sub}</small>` : ""}</span><input type="checkbox" class="fm-switch" ${c[k] ? "checked" : ""} onchange="cdSet('${k}',this.checked)"/></label>`;
+    el.innerHTML = `<p class="fm-note">Choose what shows here and in the Countdowns card on Home.</p>` +
+      `<div class="fm-list">${sw("bd", "Birthdays")}${sw("pt", "Parties", "Events with “party” in the name")}${sw("an", "Anniversaries")}${sw("xm", "Christmas Day")}${sw("bh", "Next bank holiday")}${sw("hol", "Holidays and trips", "Calendar events set to the Holiday category")}` +
+      c.cats.map(x => `<label class="fm-row"><span class="k">${esc(x.t)}<small>Events with “${esc(x.k)}” in the name</small></span><button type="button" class="fm-rm" aria-label="Remove ${ea(x.t)}" onclick="event.preventDefault();event.stopPropagation();cdCatDel('${x.id}')">${ico("close")}</button><input type="checkbox" class="fm-switch" ${x.on ? "checked" : ""} onchange="cdCatOn('${x.id}',this.checked)"/></label>`).join("") + `</div>` +
+      `<div class="fm-list"><label class="fm-row fm-pick"><span class="k">Number to show</span><span class="v">${c.max}</span><span class="chev">›</span><select aria-label="Number to show" onchange="cdSet('max',+this.value)">${[2, 3, 4, 5, 6].map(n => `<option ${c.max === n ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>` +
+      `<div><div class="fm-lbl">Add your own</div><div class="qs-add cd-add"><input id="cdcK" type="text" autocomplete="off" placeholder="e.g. school trip, swimming gala" onkeydown="if(event.key==='Enter')cdCatAdd()"/><button type="button" onclick="cdCatAdd()">Add</button></div></div>`;
   }
   function cdItems() {
     const t = T(), c = cdCfg(), out = [];
@@ -4223,8 +4264,11 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
   window.bkCancel = () => { pendBackup = null; $("bkAct").style.display = "none"; $("bkM").textContent = ""; };
   window.askWipeAll = () => {
     const row = $("wipeConfirmRow");
-    row.innerHTML = `<div class="wipe-box"><p class="mu" style="margin:8px 0 10px"><b>Save a backup first.</b> Once wiped, it cannot be undone.</p><button type="button" onclick="bkExport()">Save a backup first</button><label class="row" style="margin:12px 0;font-size:13.5px;font-weight:600"><input id="wipeKeep" type="checkbox" checked/> Keep family members (names, photos and colours)</label><div class="mu">Type WIPE to confirm</div><input id="wipeTyped" type="text" autocomplete="off" style="width:100%;margin-top:4px" oninput="document.getElementById('wipeGo').disabled=this.value.trim()!=='WIPE'"/><div class="row" style="justify-content:flex-end;margin-top:12px"><button type="button" onclick="cancelWipeAll()">Cancel</button><button type="button" id="wipeGo" class="p" disabled onclick="confirmWipeAll()" style="background:var(--dn);color:#fff">Wipe everything</button></div></div>`;
-    row.style.display = "block";
+    row.innerHTML = `<div class="fm-list"><label class="fm-row"><span class="k">Keep family members<small>Names, photos and colours</small></span><input id="wipeKeep" type="checkbox" class="fm-switch" checked/></label></div>` +
+      `<button type="button" class="fm-alt" onclick="bkExport()">Save a backup first</button>` +
+      `<div><div class="fm-lbl">Type WIPE to confirm</div><input id="wipeTyped" class="fm-title" type="text" autocomplete="off" placeholder="WIPE" oninput="document.getElementById('wipeGo').disabled=this.value.trim()!=='WIPE'"/></div>` +
+      `<div class="fm-btns"><button type="button" id="wipeGo" class="p fm-go fm-danger" disabled onclick="confirmWipeAll()">Wipe everything</button><button type="button" class="fm-link" onclick="cancelWipeAll()">Cancel</button></div>`;
+    row.style.display = "";
   };
   window.openWipe = () => { askWipeAll(); openModal("setWipeModal", "wipeTyped"); };
   window.cancelWipeAll = () => { closeModal("setWipeModal"); };
@@ -4570,22 +4614,31 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     const cd = $("setCdS"); if (cd && typeof cdCfg === "function") { const c = cdCfg(), n = ["bd","pt","an","xm","bh","hol"].filter(k => c[k]).length + (c.cats || []).filter(x => x.on).length; cd.textContent = n ? n + " type" + (n === 1 ? "" : "s") + " shown on Home" : "None shown on Home"; }
   }
   window.renderSetRows = renderSetRows;
+  document.querySelectorAll(".set-ico:empty").forEach(e => e.innerHTML = ico("gear"));
+  document.querySelectorAll(".modal-head .x:empty").forEach(b => b.innerHTML = ico("close"));
   function renderSync() {
     if (window.__setPresenceNow) window.__setPresenceNow();
     const stEl = $("syncStatus"), box = $("syncBox");
     if (!stEl || !box) return;
     const st = !navigator.onLine ? { c: "#f4b400", t: "Offline. Saved on this phone" } : !FB_ON ? { c: "#9aa0a6", t: "Saved on this phone" } : fbUser ? (fbFid ? { c: "#34a853", t: "Synced with your family" } : { c: "#f4b400", t: "Signed in, not in a family yet" }) : { c: "#9aa0a6", t: "Not signed in" };
-    stEl.innerHTML = `<i style="background:${st.c}"></i>${st.t}`;
-    if (!FB_ON) { box.innerHTML = '<div class="mu">Family sync is not configured yet.</div>'; return; }
+    stEl.textContent = st.t;
+    const card = (extra = "") => `<div class="fm-list"><div class="fm-row"><span class="k sync-st"><i style="background:${st.c}"></i>${st.t}</span></div>${extra}</div>`;
+    if (!FB_ON) { box.innerHTML = card() + `<p class="fm-note">Family sync is not set up in this copy of the app.</p>`; return; }
     if (!fbUser) {
-      box.innerHTML = `<div class="sync-f"><input id="seE" type="email" placeholder="Email"/><input id="seP" type="password" placeholder="Password"/><div class="row" style="flex-wrap:wrap"><button class="p" onclick="fhSignIn()">Sign in</button><button onclick="fhSignUp()">Create account</button><button class="chip" onclick="fhGoogleSignIn()">Continue with Google</button><button class="linkbtn" onclick="fhReset()">Forgot password?</button></div></div>`;
+      box.innerHTML = card() + `<div class="fm-stack"><input id="seE" class="fm-title" type="email" autocomplete="email" placeholder="Email"/><input id="seP" class="fm-title" type="password" autocomplete="current-password" placeholder="Password"/></div>` +
+        `<div class="fm-btns"><button type="button" class="p fm-go" onclick="fhSignIn()">Sign in</button><button type="button" class="fm-alt" onclick="fhSignUp()">Create account</button><button type="button" class="fm-alt" onclick="fhGoogleSignIn()">Continue with Google</button><button type="button" class="fm-link" onclick="fhReset()">Forgot password?</button></div>`;
       return;
     }
     if (!fbFid) {
-      box.innerHTML = `<div class="mu" style="margin-bottom:8px">Signed in as ${esc(fbUser.email)}.</div><div class="sync-f"><input id="sfN" type="text" placeholder="Family name"/><button class="p" onclick="fhCreate()">Create family</button><input id="sfC" type="text" placeholder="Invite code" autocapitalize="characters"/><button onclick="fhJoin()">Join family</button><button class="linkbtn" onclick="fhSignOut()">Sign out</button></div>`;
+      box.innerHTML = card(`<div class="fm-row"><span class="k">Signed in<small>${esc(fbUser.email)}</small></span></div>`) +
+        `<div><div class="fm-lbl">Start a new family</div><div class="fm-stack"><input id="sfN" class="fm-title" type="text" placeholder="Family name"/><button type="button" class="p fm-go" onclick="fhCreate()">Create family</button></div></div>` +
+        `<div><div class="fm-lbl">Or join with an invite code</div><div class="fm-stack"><input id="sfC" class="fm-title" type="text" placeholder="Invite code" autocapitalize="characters"/><button type="button" class="fm-alt" onclick="fhJoin()">Join family</button></div></div>` +
+        `<button type="button" class="fm-del" onclick="fhSignOut()">Sign out</button>`;
       return;
     }
-    box.innerHTML = `<div><b style="font-size:17px">${esc(fbFam.name)}</b><div class="mu">Signed in as ${esc(fbUser.email)}</div></div><div class="mu" style="margin:12px 0 2px">Invite code</div><div class="sync-code">${esc(fbFam.code)}</div><div class="row" style="flex-wrap:wrap;margin-top:10px"><button onclick="fhCopy()">Copy code</button><button onclick="fhNewCode()">New code</button><button class="linkbtn" onclick="fhSignOut()">Sign out</button></div>`;
+    box.innerHTML = card(`<div class="fm-row"><span class="k"><b>${esc(fbFam.name)}</b><small>Signed in as ${esc(fbUser.email)}</small></span></div>`) +
+      `<div><div class="fm-lbl">Invite code</div><div class="fm-code">${esc(fbFam.code)}</div></div>` +
+      `<div class="fm-btns"><button type="button" class="p fm-go" onclick="fhCopy()">Copy invite code</button><button type="button" class="fm-alt" onclick="fhNewCode()">New code</button><button type="button" class="fm-del" onclick="fhSignOut()">Sign out</button></div>`;
   }
   function pushPrefs() {
     let p = {}; try { p = JSON.parse(localStorage.getItem("fh-push-prefs") || "{}"); } catch (_) {}
@@ -4715,7 +4768,7 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
   (function () {
     const mine = (document.querySelector('meta[name="app-build"]') || {}).content || "";
     const nice = m => m && m.length >= 12 ? `${m.slice(6,8)}/${m.slice(4,6)}/${m.slice(0,4)} ${m.slice(8,10)}:${m.slice(10,12)}` : "unknown";
-    const v = $("appVer"); if (v) v.textContent = "This phone has the version from " + nice(mine) + ".";
+    const v = $("appVer"); if (v) v.textContent = nice(mine);
     window.forceUpdate = async () => {
       const btn = $("updBtn"); if (btn) { btn.disabled = true; btn.textContent = "Checking…"; }
       try {
@@ -4819,7 +4872,7 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     const root = document.getElementById("s-settings"); if (!root || busy) return;
     busy = true; if (obs) obs.disconnect();
     const groups = [...root.querySelectorAll(".settings-group")];
-    const want = ["Family","Appearance","Reminders","More"];
+    const want = ["Family","Appearance","Reminders","App and data"];
     want.forEach(t => { const g = groups.find(x => title(x).indexOf(t) === 0); if (g) { g.style.display = ""; root.appendChild(g); } });
     if (obs) obs.observe(root, { childList: true, subtree: true });
     busy = false;

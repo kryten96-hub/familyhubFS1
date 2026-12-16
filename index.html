@@ -2,7 +2,7 @@
 <html lang="en" data-look="pixel">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261215210300">
+<meta name="app-build" content="20261216111800">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -1179,7 +1179,7 @@ html[data-theme="dark"] .qs-t.on { background: color-mix(in srgb, var(--tfg) 28%
 .qs-tn { flex: 1; min-width: 0; line-height: 1.2; overflow-wrap: anywhere; }
 .qs-x { flex: none; display: grid; place-items: center; width: 24px; height: 24px; margin-right: -4px; border-radius: 50%; color: var(--mu); }
 .qs-x svg { width: 13px; height: 13px; }
-.qs-add { display: flex; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--bd-strong, rgba(24,28,46,.16)); }
+.qs-add { display: flex; gap: 8px; margin-top: 14px; }
 .qs-add input { flex: 1; min-width: 0; height: 42px; margin: 0 !important; padding: 0 14px !important; border-radius: 999px !important; border: 1px solid var(--bd-strong, rgba(24,28,46,.16)) !important; background: var(--page) !important; color: var(--tx) !important; font-size: 14.5px !important; box-shadow: none !important; }
 .qs-add input:focus { outline: none; border-color: var(--ac) !important; }
 .qs-add button { flex: none; height: 42px; min-height: 0 !important; padding: 0 18px !important; border: 0 !important; border-radius: 999px !important; background: var(--ac) !important; color: var(--on-ac) !important; font-weight: 800 !important; font-size: 14px !important; }
@@ -1840,7 +1840,6 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     <div class="modal-head"><h3><span class="hdr-icon" id="qaModalIco" style="width:36px;height:36px"></span> <span id="qaModalT">Quick select</span></h3><button class="x" aria-label="Close" onclick="closeModal('qaModal')"></button></div>
     <div class="qs-grid" id="cats" role="tablist" aria-label="Aisles"></div>
     <div class="qs-card">
-      <div class="qs-card-h" id="qsHead"></div>
       <div class="qs-tiles" id="prods"></div>
       <div class="qs-add"><input id="npI" type="text" autocomplete="off" onkeydown="if(event.key==='Enter')saveProd()" placeholder="Add a new item"/><button type="button" onclick="saveProd()">Add</button></div>
     </div>
@@ -3018,7 +3017,6 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
       return `<button type="button" role="tab" aria-selected="${on}" class="qs-a${on ? " on" : ""}" style="--tbg:${bg};--tfg:${fg}" onclick="setCat(${i})"><span class="sh-ti" style="background:${bg};color:${fg}">${catIcon(k)}</span><span class="qs-al">${esc((l => l.length > 13 ? l.split(" ")[0] : l.replace(" and ", " & "))(cleanCatLabel(k)))}</span></button>`; }).join("");
     { const [bg, fg] = shTint(shopCat), n = onIn(shopCat), pr = $("prods");
       pr.parentNode.style.setProperty("--tbg", bg); pr.parentNode.style.setProperty("--tfg", fg);
-      $("qsHead").innerHTML = `<span class="sh-ti" style="background:${bg};color:${fg}">${catIcon(shopCat)}</span><b>${esc(cleanCatLabel(shopCat))}</b><span>${n ? n + " on your list" : "Tap to add"}</span>`;
       $("npI").placeholder = "Add a new " + cleanCatLabel(shopCat).toLowerCase() + " item"; }
     $("prods").innerHTML = AP(shopCat).map((p, i) => {
       const o = onSet.has(p.toLowerCase()), cu = i >= CATS[shopCat].length;
@@ -3118,7 +3116,7 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
   Object.defineProperty(window, "favDraft", { get: () => favDraft, configurable: true });
   window.favList = () => {
     const favs = S.recipes || [];
-    $("favModalTitle").textContent = "Favourite meals"; $("favModalIco").hidden = false;
+    $("favModalTitle").textContent = "Favourite meals"; { const ic = $("favModalIco"); ic.hidden = false; ic.classList.add("fav-ico"); ic.innerHTML = "⭐"; }
     $("favModalBody").innerHTML = (favs.length ? `<p class="fav-hint">Tap a meal to choose its day.</p><div class="qs-card"><div class="qs-tiles">${favs.map(f => `<button type="button" class="qs-t fav-t" onclick="favPick('${f.id}')"><span class="fav-s">${ico("star")}</span><span class="qs-tn">${esc(f.name)}</span><span class="qs-x" role="button" aria-label="Remove ${ea(f.name)}" onclick="event.stopPropagation();favDel('${f.id}');favList()">${ico("close")}</span></button>`).join("")}</div></div>`
       : `<p class="fav-hint">Save meals you cook often, then add them to any day with one tap.</p>`) +
       `<button type="button" class="qs-done" onclick="favNew()">New favourite</button>`;
@@ -3126,7 +3124,7 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
   };
   window.favNew = () => {
     favDraft = [];
-    $("favModalTitle").textContent = "New favourite"; $("favModalIco").hidden = false;
+    $("favModalTitle").textContent = "New favourite"; { const ic = $("favModalIco"); ic.hidden = false; ic.classList.add("fav-ico"); ic.innerHTML = "⭐"; }
     $("favModalBody").innerHTML = `<div class="fm"><input id="fnName" class="fm-title" type="text" autocomplete="off" placeholder="e.g. Spaghetti bolognese"/><div class="qs-card fav-card"><div class="qs-card-h"><b>Ingredients</b><span id="fnCount"></span></div><div class="fm-ing" id="fnIngs"></div><div class="qs-add"><input id="fnIngIn" type="text" placeholder="Add an ingredient" enterkeyhint="done" autocomplete="off" onkeydown="if(event.key==='Enter'){favIngAdd();event.preventDefault()}"/><button type="button" onclick="favIngAdd()">Add</button></div></div><button type="button" class="p fm-go" onclick="favSaveNew()">Save favourite</button></div>`;
     favIngs();
     openModal("favModal", "fnName");
@@ -3276,9 +3274,9 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
   window.mlAddOpen = d => {
     mlOpenD = d; mlSel = null;
     const favs = S.recipes || [];
-    $("favModalTitle").textContent = mlDayLabel(d);
+    $("favModalTitle").textContent = mlDayLabel(d); { const ic = $("favModalIco"); ic.hidden = false; ic.classList.remove("fav-ico"); ic.innerHTML = ico("meals"); }
     $("favModalBody").innerHTML = `<div class="ing-add" style="margin-top:0"><input id="mlNewIn" type="text" list="mealIdeas" placeholder="Type a dinner" onkeydown="if(event.key==='Enter'){mlNewSave();event.preventDefault()}"/><button type="button" class="p" onclick="mlNewSave()">Add</button></div>` +
-      (favs.length ? `<div class="set-sm" style="margin-top:16px">Favourite meals</div><div class="fav-chips">${favs.map(f => `<button type="button" class="fav-pick" onclick="mlNewFav('${f.id}')">${esc(f.name)}</button>`).join("")}</div>` : "");
+      (favs.length ? `<div class="fm-lbl" style="margin:18px 0 8px">Favourite meals</div><div class="qs-card"><div class="qs-tiles">${favs.map(f => `<button type="button" class="qs-t fav-t" onclick="mlNewFav('${f.id}')"><span class="fav-s">${ico("star")}</span><span class="qs-tn">${esc(f.name)}</span></button>`).join("")}</div></div>` : "");
     openModal("favModal", "mlNewIn");
   };
   const mlStart = (d, t, items) => { S.meals = S.meals || {}; S.meals[d] = { t, i: items.join(", ") }; closeModal("favModal"); save(); mlSel = null; mlOpen(d); };

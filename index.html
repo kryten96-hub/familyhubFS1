@@ -2,7 +2,7 @@
 <html lang="en" data-look="pixel">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261216111800">
+<meta name="app-build" content="20261216180000">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -447,7 +447,7 @@ html[data-theme="dark"] .is-pub-hol .badge { background: rgba(251, 191, 36, 0.12
 #s-cal .day .day-num { width: 32px !important; height: 32px !important; border-radius: 50% !important; }
 #s-cal .day.s .day-num { width: 32px !important; height: 32px !important; border-radius: 50% !important; background: var(--ac) !important; color: var(--on-ac) !important; font-weight: 800 !important; box-shadow: 0 4px 10px color-mix(in srgb, var(--ac) 32%, transparent) !important; }
 #s-cal .cal-ev-card { position: relative !important; overflow: hidden !important; border-radius: 22px !important; padding: 13px 15px 15px 18px !important; }
-#s-cal .cal-ev-card::before { content: "" !important; display: block !important; position: absolute !important; left: 0 !important; top: 16px !important; bottom: 16px !important; width: 5px !important; border-radius: 0 3px 3px 0 !important; background: var(--ev-c, var(--ac)) !important; }
+#s-cal .cal-ev-card::before { content: "" !important; display: block !important; position: absolute !important; left: 0 !important; top: 16px !important; bottom: 16px !important; width: 5px !important; border-radius: 0 !important; background: var(--ev-c, var(--ac)) !important; }
 #s-bins .bin-card { display: flex !important; align-items: center !important; gap: 14px !important; min-height: 114px !important; padding: 16px 18px 16px 14px !important; background: var(--card) !important; border: 1px solid var(--bd) !important; border-radius: 26px !important; box-shadow: 0 8px 22px rgba(31, 41, 82, 0.08) !important; }
 #s-bins .bin-illustration { width: 82px !important; height: 92px !important; min-width: 82px !important; flex: none !important; border-radius: 18px !important; display: grid !important; place-items: center !important; background: color-mix(in srgb, var(--bin-col) 12%, var(--bg)) !important; overflow: hidden !important; }
 #s-bins .bin-illustration svg { width: 66px !important; height: 80px !important; }
@@ -1001,7 +1001,7 @@ html[data-theme="dark"] .sec:not(#s-today) .back-btn { background: var(--ac2) !i
 /* Chores: one pill per chore with the person's avatar on the right */
 #s-chores #chL { display: flex; flex-direction: column; gap: 10px; }
 #s-chores #chL .chore-pill { display: flex !important; align-items: center; gap: 14px; position: relative; overflow: hidden; margin: 0 !important; padding: 14px 16px 14px 22px !important; border-radius: 20px !important; background: var(--card) !important; color: var(--tx) !important; }
-#s-chores #chL .chore-pill::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 5px; border-radius: 0 3px 3px 0; background: var(--nc, var(--ac)); }
+#s-chores #chL .chore-pill::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 5px; border-radius: 0; background: var(--nc, var(--ac)); }
 #s-chores #chL .chore-pill > input[type="checkbox"] { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--nc, var(--ac)); cursor: pointer; }
 #s-chores #chL .chore-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 #s-chores #chL .chore-txt b { font-size: 15.5px; font-weight: 700; color: var(--tx); overflow-wrap: anywhere; }
@@ -1571,6 +1571,16 @@ html body #calCdBox .cd-top { display: flex; align-items: center; justify-conten
 html body #calCdBox .cd-top span { font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mu); }
 html body #calCdBox .cd-link { min-height: 0 !important; padding: 10px 6px !important; margin: -10px -6px !important; line-height: 17px; border: 0 !important; background: transparent !important; box-shadow: none !important; color: var(--ac) !important; font-size: 13.5px !important; font-weight: 700 !important; }
 html[data-theme="dark"] body #calCdBox .cd-link { color: color-mix(in srgb, var(--ac) 55%, #fff) !important; }
+
+/* No coloured edge line on chore cards: the avatar already shows the person colour */
+html body #s-chores #chL .chore-pill::before { display: none !important; content: none !important; }
+
+/* Centre the avatar on the whole event card, not just the part under the time pill */
+html body #s-cal .cal-ev-card { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; }
+html body #s-cal .cal-ev-card .cal-ev-body { display: contents !important; }
+html body #s-cal .cal-ev-card .cal-ev-top { grid-column: 1; }
+html body #s-cal .cal-ev-card .cal-ev-body > .grow { grid-column: 1; min-width: 0; }
+html body #s-cal .cal-ev-card .cal-ev-avs { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0 !important; }
 </style>
 </head>
 <script id="schedule-helpers">

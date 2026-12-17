@@ -2,7 +2,7 @@
 <html lang="en" data-look="pixel">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261217151500">
+<meta name="app-build" content="20261217193500">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -1585,6 +1585,12 @@ html body #s-cal .cal-ev-card .cal-ev-avs { grid-column: 2; grid-row: 1 / span 2
 html body #s-shop .sh-extra .sh-clear { color: var(--dn) !important; }
 html body #s-shop .sh-extra .sh-clear .ms-icon { color: var(--dn); }
 html body #mealModal .ml-rm { display: block !important; margin: 2px auto 0 !important; }
+
+/* Home schedule: every time pill the same width, titles in one straight column */
+html body .sched-shell .sched-pill-row, html body #s-today .sched-pill-row { display: grid !important; grid-template-columns: 94px minmax(0, 1fr) auto; column-gap: 14px !important; align-items: center !important; }
+html body .sched-shell .sched-time-pill, html body #s-today .sched-time-pill { width: 100% !important; min-width: 0 !important; box-sizing: border-box; justify-content: center; gap: 5px !important; padding: 8px 3px !important; margin: 0 !important; font-size: 13.5px !important; }
+html body .sched-shell .sched-row-title, html body #s-today .sched-row-title { grid-column: 2; margin: 0 !important; padding: 0 !important; }
+html body .sched-shell .sched-row-avs, html body #s-today .sched-row-avs { grid-column: 3; }
 </style>
 </head>
 <script id="schedule-helpers">
@@ -4149,7 +4155,7 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     const collectDay = (d, dayLbl) => {
       const it = [];
       dayHolidayNames(d).forEach(n => it.push({ col: "#e0a100", time: "Holiday", t: n, status: dayLbl, statusBg: "#fef3c7", statusFg: "#b45309" }));
-      dayEventList(d, rawOcc, false).forEach(({ e }) => {
+      dayEventList(d, rawOcc, true).forEach(({ e }) => {
         const whoList = whos(e);
         const c = ecSolid(e);
         it.push({ col: c, time: isAll(e) ? "All day" : (e.m || "All day"), t: e.t, status: dayLbl, statusBg: "var(--ac2)", statusFg: "var(--on-ac2)", people: whoList });

@@ -2,7 +2,7 @@
 <html lang="en" data-look="pixel">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261216180000">
+<meta name="app-build" content="20261217151500">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -1581,6 +1581,10 @@ html body #s-cal .cal-ev-card .cal-ev-body { display: contents !important; }
 html body #s-cal .cal-ev-card .cal-ev-top { grid-column: 1; }
 html body #s-cal .cal-ev-card .cal-ev-body > .grow { grid-column: 1; min-width: 0; }
 html body #s-cal .cal-ev-card .cal-ev-avs { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0 !important; }
+
+html body #s-shop .sh-extra .sh-clear { color: var(--dn) !important; }
+html body #s-shop .sh-extra .sh-clear .ms-icon { color: var(--dn); }
+html body #mealModal .ml-rm { display: block !important; margin: 2px auto 0 !important; }
 </style>
 </head>
 <script id="schedule-helpers">
@@ -2075,6 +2079,7 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
   const LG = document.querySelector('link[rel="apple-touch-icon"]').href;
   /* ---------------- 1. VECTOR ICONS ---------------- */
   const ICONS = {
+    trash: '<svg class="fh-line-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15"/><path d="M9.5 7V4.8h5V7"/><path d="M6.5 7l.9 12.2a1.6 1.6 0 0 0 1.6 1.5h6a1.6 1.6 0 0 0 1.6-1.5L17.5 7"/><path d="M10.3 11v5.6M13.7 11v5.6"/></svg>',
     home: '<svg class="fh-line-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3.4 10.7 8.6-7.1 8.6 7.1"/><path d="M5.7 9.4v9.1a1.8 1.8 0 0 0 1.8 1.8h3v-5.1a1.5 1.5 0 0 1 3 0v5.1h3a1.8 1.8 0 0 0 1.8-1.8V9.4"/><path d="m8.7 7.8 3.3-2.7 3.3 2.7"/></svg>',
     people: '<svg class="fh-line-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-2.9 2.9-4.7 5.5-4.7s4.9 1.8 5.5 4.7"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M15.8 15c2.4 0 4.2 1.4 4.7 4"/></svg>',
     gear: '<svg class="fh-line-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.6h4l.6 2.1a6.8 6.8 0 0 1 1.5.9l2.1-.6 2 3.5-1.5 1.6v1.8l1.5 1.6-2 3.5-2.1-.6a6.8 6.8 0 0 1-1.5.9l-.6 2.1h-4l-.6-2.1a6.8 6.8 0 0 1-1.5-.9l-2.1.6-2-3.5 1.5-1.6v-1.8L3.8 9.5l2-3.5 2.1.6a6.8 6.8 0 0 1 1.5-.9L10 3.6Z"/><circle cx="12" cy="12" r="2.7"/></svg>',
@@ -2952,6 +2957,12 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     save();
     toast("Shop finished. Saved to Past shops.");
   };
+  window.shClear = () => {
+    const was = (S.shop || []).slice(), wasOn = { ...(S.usualOn || {}) };
+    if (!was.length) return;
+    S.shop = []; S.usualOn = {}; save();
+    showUndo("Cleared " + was.length + (was.length === 1 ? " item" : " items"), () => { S.shop = was; S.usualOn = wasOn; save(); });
+  };
   window.readdLastShop = idx => {
     const g = (S.lastShop || [])[idx];
     if (!g) return;
@@ -3055,7 +3066,8 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     $("shFin").hidden = !S.shop.length; $("shFin").classList.toggle("off", !done);
     $("shExtra").hidden = false;
     $("shExtra").innerHTML = (open ? `<button type="button" onclick="usualSave()">${ico("bookmark")}Save this list</button>` : "") +
-      ((S.lastShop || []).length ? `<button type="button" onclick="shLast()">${ico("hist")}Past shops</button>` : "") ;
+      ((S.lastShop || []).length ? `<button type="button" onclick="shLast()">${ico("hist")}Past shops</button>` : "") +
+      (S.shop.length ? `<button type="button" class="sh-clear" onclick="shClear()">${ico("trash")}Clear list</button>` : "");
     const anyOpen = cats.some(k => S.shop.some(x => shopCatOf(x) === k) && !shCol[k]);
     $("shTop").innerHTML = S.shop.length ? `<span class="sh-lbl">Aisles</span><span class="sh-links"><button type="button" class="sh-link" onclick="shColAll(${anyOpen})">${anyOpen ? "Collapse all" : "Expand all"}</button></span>` : "";
     const P = S.people || [];
@@ -3220,8 +3232,10 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
       (items.length ? `<div class="qs-tiles">${tiles}</div>` : `<p class="ml-none">No ingredients yet. Add them below.</p>`) +
       `<div class="qs-add"><input id="mlIngIn" type="text" enterkeyhint="done" autocomplete="off" placeholder="Add an ingredient" onkeydown="if(event.key==='Enter'){mlIngAdd();event.preventDefault()}"/><button type="button" onclick="mlIngAdd()">Add</button></div></div>` +
       (nOff ? `<button type="button" class="qs-done" onclick="mlAddAll()">${nOn ? "Add the other " + nOff + " to your list" : "Add all " + nOff + " to your list"}</button>` : `<button type="button" class="qs-done" onclick="closeModal('mealModal')">Done</button>`) +
-      (items.length ? `<button type="button" class="ing-copy" onclick="mlCopy()">Copy list</button>` : "");
+      (items.length ? `<button type="button" class="ing-copy" onclick="mlCopy()">Copy list</button>` : "") +
+      `<button type="button" class="fm-del ml-rm" onclick="mlRemoveOpen()">Remove meal</button>`;
   }
+  window.mlRemoveOpen = () => { const d = mlOpenD; closeModal("mealModal"); mlDel(d); };
   window.mlTile = k => {
     const m = (S.meals || {})[mlOpenD]; if (!m) return;
     const x = mlList(m).list[k]; if (!x) return;

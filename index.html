@@ -2,7 +2,7 @@
 <html lang="en" data-look="pixel">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261217193500">
+<meta name="app-build" content="20261217212500">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -1591,6 +1591,9 @@ html body .sched-shell .sched-pill-row, html body #s-today .sched-pill-row { dis
 html body .sched-shell .sched-time-pill, html body #s-today .sched-time-pill { width: 100% !important; min-width: 0 !important; box-sizing: border-box; justify-content: center; gap: 5px !important; padding: 8px 3px !important; margin: 0 !important; font-size: 13.5px !important; }
 html body .sched-shell .sched-row-title, html body #s-today .sched-row-title { grid-column: 2; margin: 0 !important; padding: 0 !important; }
 html body .sched-shell .sched-row-avs, html body #s-today .sched-row-avs { grid-column: 3; }
+
+html body #qaModal .qs-hint { margin: 10px 2px 0; font-size: 13px; color: var(--mu); text-align: center; }
+html body #qaModal .qs-hint[hidden] { display: none; }
 </style>
 </head>
 <script id="schedule-helpers">
@@ -1862,6 +1865,7 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     <div class="qs-card">
       <div class="qs-tiles" id="prods"></div>
       <div class="qs-add"><input id="npI" type="text" autocomplete="off" onkeydown="if(event.key==='Enter')saveProd()" placeholder="Add a new item"/><button type="button" onclick="saveProd()">Add</button></div>
+      <p class="qs-hint" id="qsHint" hidden>Press and hold your own items to remove them</p>
     </div>
     <button type="button" class="qs-done" id="qaDone" onclick="closeModal('qaModal')">Done</button>
   </div>
@@ -2908,10 +2912,27 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     save();
   };
   window.delProd = j => {
+    const cat = shopCat, was = (S.cprods[cat] || []).slice(), name = was[j];
+    if (name == null) return;
     S.cprods = Object.assign({}, S.cprods);
-    S.cprods[shopCat] = (S.cprods[shopCat] || []).filter((_, x) => x !== j);
+    S.cprods[cat] = was.filter((_, x) => x !== j);
     save();
+    showUndo("Removed " + name + " from Quick select", () => { S.cprods = Object.assign({}, S.cprods); S.cprods[cat] = was; save(); });
   };
+  /* Press and hold one of your own Quick select items to remove it */
+  (() => {
+    let t = null, x0 = 0, y0 = 0;
+    const stop = () => { clearTimeout(t); t = null; };
+    document.addEventListener("pointerdown", e => {
+      const b = e.target.closest && e.target.closest("#prods .qs-t[data-cp]");
+      if (!b) return;
+      x0 = e.clientX; y0 = e.clientY; stop();
+      t = setTimeout(() => { t = null; window.__qsLP = 1; setTimeout(() => { window.__qsLP = 0; }, 700); if (navigator.vibrate) navigator.vibrate(12); delProd(+b.dataset.cp); }, 550);
+    }, true);
+    document.addEventListener("pointermove", e => { if (t && Math.hypot(e.clientX - x0, e.clientY - y0) > 10) stop(); }, true);
+    ["pointerup", "pointercancel", "scroll"].forEach(ev => document.addEventListener(ev, stop, true));
+    document.addEventListener("contextmenu", e => { if (e.target.closest && e.target.closest("#prods .qs-t[data-cp]")) e.preventDefault(); }, true);
+  })();
   window.tick = id => {
     const i = S.shop.find(x => x.id === id);
     if (!i) return;
@@ -3047,8 +3068,9 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
       $("npI").placeholder = "Add a new " + cleanCatLabel(shopCat).toLowerCase() + " item"; }
     $("prods").innerHTML = AP(shopCat).map((p, i) => {
       const o = onSet.has(p.toLowerCase()), cu = i >= CATS[shopCat].length;
-      return `<button type="button" class="qs-t${o ? " on" : ""}" aria-pressed="${o}" onclick="prod(${i})"><span class="qs-box">${o ? ico("check") : ""}</span><span class="qs-tn">${esc(p)}</span>${cu ? `<span class="qs-x" role="button" aria-label="Remove ${ea(p)} from Quick select" onclick="event.stopPropagation();delProd(${i - CATS[shopCat].length})">${ico("close")}</span>` : ""}</button>`;
+      return `<button type="button" class="qs-t${o ? " on" : ""}" aria-pressed="${o}" onclick="if(window.__qsLP){window.__qsLP=0;return}prod(${i})"${cu ? ` data-cp="${i - CATS[shopCat].length}"` : ""}><span class="qs-box">${o ? ico("check") : ""}</span><span class="qs-tn">${esc(p)}</span></button>`;
     }).join("");
+    { const h = $("qsHint"); if (h) h.hidden = !((S.cprods || {})[shopCat] || []).length; }
     { const n = S.shop.filter(x => !x.d).length; $("qaDone").textContent = n ? "Done (" + n + " on your list)" : "Done"; }
     const qn = x => Math.max(1, x.q || 1);
     const open = S.shop.filter(x => !x.d).reduce((n, x) => n + qn(x), 0), done = S.shop.filter(x => x.d).reduce((n, x) => n + qn(x), 0), cats = shCats();

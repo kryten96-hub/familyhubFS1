@@ -2,7 +2,7 @@
 <html lang="en" data-look="pixel">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261217223500">
+<meta name="app-build" content="20261219122000">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -1027,9 +1027,6 @@ html[data-theme="dark"] #s-cal .cal-filter-sel { color: rgb(96, 150, 250) !impor
 #s-today .tile-grid .tile-label { font-size: 15px !important; font-weight: 700 !important; margin: 0 !important; }
 #s-today .tile-grid .tile-meta { display: block !important; font-size: 13px !important; color: var(--mu) !important; margin: 0 !important; line-height: 1.25; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 /* Home uses the same grey background as other pages */
-html:has(#s-today.on), html:has(#s-today.on) body, html:has(#s-today.on) main#scroll-panel { background: #f4f6fb !important; }
-html[data-theme="dark"]:has(#s-today.on), html[data-theme="dark"]:has(#s-today.on) body, html[data-theme="dark"]:has(#s-today.on) main#scroll-panel { background: var(--surface-low) !important; }
-@media (prefers-color-scheme: dark) { html:not([data-theme]):has(#s-today.on), html:not([data-theme]):has(#s-today.on) body, html:not([data-theme]):has(#s-today.on) main#scroll-panel { background: var(--surface-low) !important; } }
 /* Home: slightly deeper blue Schedule panel in dark mode */
 html[data-theme="dark"] body #s-today .sched-shell { background: linear-gradient(135deg, #2c3b8e 0%, #1d2862 100%) !important; box-shadow: 0 8px 22px rgba(0,0,0,.35) !important; }
 @media (prefers-color-scheme: dark) { html:not([data-theme]) body #s-today .sched-shell { background: linear-gradient(135deg, #2c3b8e 0%, #1d2862 100%) !important; box-shadow: 0 8px 22px rgba(0,0,0,.35) !important; } }
@@ -1595,6 +1592,819 @@ html body .sched-shell .sched-row-avs, html body #s-today .sched-row-avs { grid-
 
 html body #confirmModal .cf-body { margin: 0 !important; font-size: 15px !important; line-height: 1.45; color: var(--tx) !important; }
 </style>
+
+<style id="glass-look">
+/* ===== Glass look (Dec 2026): soft glassy cards, rounded icon chips, gentle tinted background ===== */
+:root { --gl-bg: linear-gradient(180deg, rgba(255,255,255,.98), rgba(255,255,255,.76)); --gl-sh: inset 0 1px 0 #fff, 0 8px 20px rgba(40,50,110,.08), 0 1px 2px rgba(40,50,110,.05); --gl-bd: rgba(255,255,255,.85); --gl-in: linear-gradient(180deg, rgba(236,239,252,.8), rgba(246,240,250,.8)); --page-tint: radial-gradient(120% 45% at 0% 0%, #eef0ff 0%, transparent 60%), radial-gradient(100% 40% at 100% 100%, #f6eefb 0%, transparent 60%); }
+html[data-theme="dark"] { --gl-bg: linear-gradient(180deg, color-mix(in srgb, var(--card) 88%, #fff 12%), var(--card)); --gl-sh: inset 0 1px 0 rgba(255,255,255,.07), 0 8px 22px rgba(0,0,0,.32); --gl-bd: rgba(255,255,255,.06); --gl-in: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); --page-tint: radial-gradient(120% 45% at 0% 0%, rgba(90,105,200,.16) 0%, transparent 60%), radial-gradient(100% 40% at 100% 100%, rgba(150,90,190,.10) 0%, transparent 60%); }
+html body main, html body .sec { background: transparent !important; }
+
+/* Cards */
+html body .card:not(.note-card), html body .tile-btn, html body .sh-box, html body #s-meals .mday, html body #s-chores #chL .chore-pill,
+html body .cal-ev-card, html body .cal-card-wrap, html body #s-bins .bin-card, html body .cd-hero-card, html body .gl {
+  background: var(--gl-bg) !important; box-shadow: var(--gl-sh) !important; border: 1px solid var(--gl-bd) !important; }
+
+/* Rounded-square icon chips instead of circles */
+html body .hdr-icon { border-radius: 14px !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 4px 10px rgba(40,50,110,.08) !important; }
+html body .tile-circle { border-radius: 17px !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 3px 8px rgba(40,50,110,.07); }
+
+/* Back pill and bottom bar */
+html body .back-btn { background: var(--gl-bg) !important; box-shadow: var(--gl-sh) !important; border: 1px solid var(--gl-bd) !important; }
+html body #nav { box-shadow: none !important; }
+html body #nav .fh-nav-capsule { box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 10px 26px rgba(40,50,110,.14) !important; }
+html[data-theme="dark"] body #nav .fh-nav-capsule { box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 10px 26px rgba(0,0,0,.4) !important; }
+
+/* Solid highlight row (next thing) */
+html body .gl-hl { background: var(--ac) !important; color: #fff !important; border-radius: 15px; box-shadow: 0 8px 18px color-mix(in srgb, var(--ac) 35%, transparent), inset 0 1px 0 rgba(255,255,255,.18) !important; }
+html[data-theme="dark"] body .gl-hl { color: var(--on-ac) !important; }
+
+/* Schedule: the next thing today gets the solid highlight */
+html body .sched-shell .sched-body .sched-pill-row.is-next, html body #s-today .sched-shell .sched-pill-row.is-next { background: var(--ac) !important; border-radius: 12px !important; box-shadow: 0 0 0 7px var(--ac), 0 12px 22px color-mix(in srgb, var(--ac) 35%, transparent) !important; position: relative; z-index: 1; }
+html body .sched-shell .sched-pill-row.is-next .sched-row-title, html body #s-today .sched-pill-row.is-next .sched-row-title { color: #fff !important; }
+html body .sched-shell .sched-pill-row.is-next .sched-time-pill, html body #s-today .sched-pill-row.is-next .sched-time-pill { background: #fff !important; color: var(--ac) !important; box-shadow: none !important; }
+html body .sched-pill-row.is-next .sched-time-pill svg, html body .sched-pill-row.is-next .sched-time-pill .ms-icon { color: var(--ac) !important; }
+html[data-theme="dark"] body .sched-pill-row.is-next .sched-row-title { color: var(--on-ac) !important; }
+
+/* Settings rows: coloured rounded chip icons */
+html body .set-row .set-chip { width: 38px; height: 38px; border-radius: 12px; flex: none; display: grid; place-items: center; background: var(--cb); color: var(--cf); margin-right: 12px; box-shadow: inset 0 1px 0 rgba(255,255,255,.6); }
+html body .set-row .set-chip svg, html body .set-row .set-chip .ms-icon { width: 19px; height: 19px; }
+html[data-theme="dark"] body .set-row .set-chip { background: color-mix(in srgb, var(--cf) 24%, var(--card)); color: color-mix(in srgb, var(--cf) 55%, #fff); box-shadow: none; }
+
+/* Messages: received bubbles use the card colour in dark mode (were white with pale text) */
+html[data-theme="dark"] body #s-notes #msgBox #noteL .msg-row:not(.note-mine) .note-text, html[data-theme="dark"] body #s-notes #msgBox #noteL .msg-group:not(.note-mine) .msg-row .note-text { background: color-mix(in srgb, var(--card) 80%, #fff 20%) !important; color: var(--tx) !important; }
+
+/* Shopping: aisle cards that open, with a progress ring round the aisle icon */
+html body #s-shop .sh-sec { background: var(--gl-bg) !important; box-shadow: var(--gl-sh) !important; border: 1px solid var(--gl-bd) !important; border-radius: 22px !important; padding: 8px !important; }
+html body #s-shop .sh-sech { padding: 2px 8px 2px 2px !important; gap: 12px !important; min-height: 48px !important; }
+html body #s-shop .sh-pc { position: relative; width: 44px; height: 44px; border-radius: 14px; flex: none; display: grid; place-items: center; background: var(--tbg); color: var(--tfg); }
+html body #s-shop .sh-pc::before { content: ""; position: absolute; inset: -3px; border-radius: 16px; padding: 2.5px; background: conic-gradient(var(--tfg) calc(var(--p) * 1%), color-mix(in srgb, var(--tfg) 14%, transparent) 0); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+html body #s-shop .sh-pc.all { background: var(--tfg); color: #fff; }
+html body #s-shop .sh-pc.all::before { display: none; }
+html body #s-shop .sh-pc svg, html body #s-shop .sh-pc .ms-icon { width: 20px; height: 20px; }
+html body #s-shop .sh-sech b { font-size: 16.5px !important; }
+html body #s-shop .sh-in { margin: 8px 0 0; padding: 6px; border-radius: 18px; background: var(--gl-in); box-shadow: inset 0 1px 2px rgba(40,50,110,.06); }
+html body #s-shop .sh-in .sh-row { background: transparent !important; border-top: 0 !important; min-height: 50px; padding: 0 8px !important; border-radius: 14px; }
+html body #s-shop .sh-in .sh-row input[type=checkbox] { width: 30px !important; height: 30px !important; border-radius: 10px !important; background: var(--card) !important; border: 0 !important; box-shadow: 0 2px 6px rgba(40,50,110,.10) !important; }
+html body #s-shop .sh-in .sh-row input[type=checkbox]:checked { background: var(--tfg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 18px no-repeat !important; box-shadow: none !important; }
+html body #s-shop .sh-in .sh-row input[type=checkbox]::before, html body #s-shop .sh-in .sh-row input[type=checkbox]::after { display: none !important; }
+html body #s-shop .sh-in .shop-other-tip { margin: 4px 8px 6px !important; }
+html[data-theme="dark"] body #s-shop .sh-pc { background: color-mix(in srgb, var(--tfg) 24%, var(--card)); color: color-mix(in srgb, var(--tfg) 55%, #fff); }
+
+/* Meals: day cards that open to show the ingredients */
+html body #s-meals .ml-acc { border-radius: 22px; padding: 8px; background: var(--gl-bg); box-shadow: var(--gl-sh); border: 1px solid var(--gl-bd); }
+html body #s-meals .ml-acc .mday { background: transparent !important; box-shadow: none !important; border: 0 !important; min-height: 56px !important; padding: 2px 8px 2px 2px !important; border-radius: 14px !important; }
+html body #s-meals .ml-acc .mday.today { box-shadow: none !important; }
+html body #s-meals .ml-acc .mday-d { width: 48px !important; height: 48px !important; border-radius: 14px !important; }
+html body #s-meals .ml-chev { margin-left: auto; color: var(--mu); display: grid; transform: rotate(90deg); transition: transform .15s; }
+html body #s-meals .ml-acc.open .ml-chev { transform: rotate(-90deg); }
+html body #s-meals .ml-chev svg, html body #s-meals .ml-chev .ms-icon { width: 18px; height: 18px; }
+html body #s-meals .ml-in { margin: 8px 0 0; padding: 6px; border-radius: 18px; background: var(--gl-in); box-shadow: inset 0 1px 2px rgba(40,50,110,.06); display: flex; flex-direction: column; gap: 2px; }
+html body #s-meals .ml-ing { display: flex !important; align-items: center; gap: 12px; width: 100%; min-height: 48px !important; padding: 6px 8px !important; border: 0 !important; background: transparent !important; box-shadow: none !important; border-radius: 14px !important; color: var(--tx) !important; font-size: 15px !important; font-weight: 600 !important; text-align: left; justify-content: flex-start !important; }
+html body #s-meals .ml-ing.gl-hl { background: var(--ac) !important; color: #fff !important; margin-top: 4px; box-shadow: 0 8px 18px color-mix(in srgb, var(--ac) 35%, transparent) !important; }
+html[data-theme="dark"] body #s-meals .ml-ing.gl-hl { color: var(--on-ac) !important; }
+html body #s-meals .ml-sq { width: 34px; height: 34px; border-radius: 11px; flex: none; display: grid; place-items: center; }
+html body #s-meals .ml-sq svg, html body #s-meals .ml-sq .ms-icon { width: 18px; height: 18px; }
+html body #s-meals .ml-ing.gl-hl .ml-sq { background: #fff; color: var(--ac); }
+html body #s-meals .ml-in-t { flex: 1; min-width: 0; }
+html body #s-meals .ml-ok { width: 24px; height: 24px; border-radius: 50%; background: #e3f3e6; color: #2e7d32; display: grid; place-items: center; flex: none; }
+html body #s-meals .ml-ok svg, html body #s-meals .ml-ok .ms-icon { width: 14px; height: 14px; }
+html[data-theme="dark"] body #s-meals .ml-ok { background: rgba(76,175,80,.22); color: #8fdc96; }
+html body #s-meals .ml-ing:not(.gl-hl) .ml-sq { background: var(--ib); color: var(--if); }
+html[data-theme="dark"] body #s-meals .ml-ing:not(.gl-hl) .ml-sq { background: color-mix(in srgb, var(--if) 24%, var(--card)); color: color-mix(in srgb, var(--if) 55%, #fff); }
+html body #s-meals .ml-none { margin: 8px 10px; font-size: 14px; color: var(--mu); }
+html body #s-meals .ml-more { align-self: center; min-height: 0 !important; margin: 6px 0 2px; padding: 6px 12px !important; border: 0 !important; background: transparent !important; box-shadow: none !important; color: var(--ac) !important; font-weight: 700 !important; font-size: 14px !important; }
+html body #s-meals .ml-acc.empty .mday-add { color: var(--ac); font-weight: 700; }
+html[data-theme="dark"] body #s-meals .ml-more { color: color-mix(in srgb, var(--ac) 55%, #fff) !important; }
+
+/* Chores: one card per person that opens to show their chores */
+html body #s-chores .ch-acc { border-radius: 22px; padding: 8px; margin-bottom: 12px; background: var(--gl-bg); box-shadow: var(--gl-sh); border: 1px solid var(--gl-bd); }
+html body #s-chores .ch-gh { display: flex !important; align-items: center; gap: 12px; width: 100%; min-height: 52px !important; padding: 2px 8px 2px 2px !important; border: 0 !important; background: transparent !important; box-shadow: none !important; text-align: left; justify-content: flex-start !important; color: var(--tx) !important; }
+html body #s-chores .ch-pc { position: relative; width: 44px; height: 44px; border-radius: 14px; flex: none; display: grid; place-items: center; font-size: 12px; font-weight: 800; background: var(--card); color: var(--tx); box-shadow: 0 3px 8px rgba(40,50,110,.08); }
+html body #s-chores .ch-pc::before { content: ""; position: absolute; inset: 4px; border-radius: 11px; padding: 2.5px; background: conic-gradient(var(--gc) calc(var(--p) * 1%), color-mix(in srgb, var(--gc) 16%, transparent) 0); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+html body #s-chores .ch-pc.all { background: color-mix(in srgb, var(--gc) 14%, var(--card)); color: var(--gc); }
+html body #s-chores .ch-pc.all::before { display: none; }
+html body #s-chores .ch-pc svg, html body #s-chores .ch-pc .ms-icon { width: 20px; height: 20px; }
+html body #s-chores .ch-gt { flex: 1; min-width: 0; }
+html body #s-chores .ch-gt b { display: block; font-size: 16.5px; }
+html body #s-chores .ch-gt small { display: block; font-size: 13px; color: var(--mu); font-weight: 600; margin-top: 1px; }
+html body #s-chores .ch-gh .chore-avs { display: flex; }
+html body #s-chores .ch-chev { color: var(--mu); display: grid; transform: rotate(90deg); transition: transform .15s; margin-left: 4px; }
+html body #s-chores .ch-acc.open .ch-chev { transform: rotate(-90deg); }
+html body #s-chores .ch-chev svg, html body #s-chores .ch-chev .ms-icon { width: 18px; height: 18px; }
+html body #s-chores .ch-in { margin: 8px 0 0; padding: 6px; border-radius: 18px; background: var(--gl-in); box-shadow: inset 0 1px 2px rgba(40,50,110,.06); display: flex; flex-direction: column; gap: 2px; }
+html body #s-chores #chL .ch-in .chore-pill { background: transparent !important; box-shadow: none !important; border: 0 !important; margin: 0 !important; padding: 8px !important; min-height: 50px; border-radius: 14px !important; }
+html body #s-chores #chL .ch-in .chore-pill::before { display: none !important; }
+html body #s-chores #chL .ch-in .chore-pill input[type=checkbox] { width: 30px !important; height: 30px !important; border-radius: 10px !important; background: var(--card) !important; border: 0 !important; box-shadow: 0 2px 6px rgba(40,50,110,.10) !important; }
+html body #s-chores #chL .ch-in .chore-pill input[type=checkbox]:checked { background: var(--gc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 18px no-repeat !important; box-shadow: none !important; }
+html body #s-chores #chL .ch-in .chore-pill input[type=checkbox]::before, html body #s-chores #chL .ch-in .chore-pill input[type=checkbox]::after { display: none !important; }
+html[data-theme="dark"] body #s-chores .ch-pc { background: color-mix(in srgb, var(--card) 85%, #fff 15%); }
+
+/* Info: one card per type that opens to show what's saved */
+html body #s-info .info-acc { border-radius: 22px; padding: 8px; margin-bottom: 12px; background: var(--gl-bg); box-shadow: var(--gl-sh); border: 1px solid var(--gl-bd); }
+html body #s-info .info-gh { display: flex !important; align-items: center; gap: 12px; width: 100%; min-height: 52px !important; padding: 2px 8px 2px 2px !important; border: 0 !important; background: transparent !important; box-shadow: none !important; text-align: left; justify-content: flex-start !important; color: var(--tx) !important; }
+html body #s-info .info-pc { width: 44px; height: 44px; border-radius: 14px; flex: none; display: grid; place-items: center; background: var(--cb); color: var(--cf); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 3px 8px rgba(40,50,110,.07); }
+html[data-theme="dark"] body #s-info .info-pc { background: color-mix(in srgb, var(--cf) 24%, var(--card)); color: color-mix(in srgb, var(--cf) 55%, #fff); box-shadow: none; }
+html body #s-info .info-pc svg, html body #s-info .info-pc .ms-icon { width: 21px; height: 21px; }
+html body #s-info .info-gt { flex: 1; min-width: 0; }
+html body #s-info .info-gt b { display: block; font-size: 16.5px; }
+html body #s-info .info-gt small { display: block; font-size: 13px; color: var(--mu); font-weight: 600; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body #s-info .info-chev { color: var(--mu); display: grid; transform: rotate(90deg); transition: transform .15s; }
+html body #s-info .info-acc.open .info-chev { transform: rotate(-90deg); }
+html body #s-info .info-chev svg, html body #s-info .info-chev .ms-icon { width: 18px; height: 18px; }
+html body #s-info .info-in { margin: 8px 0 0; padding: 6px; border-radius: 18px; background: var(--gl-in); box-shadow: inset 0 1px 2px rgba(40,50,110,.06); display: flex; flex-direction: column; gap: 6px; }
+html body #s-info .info-in .card.info-item { padding: 12px 14px !important; border-radius: 15px !important; margin: 0 !important; background: var(--card) !important; box-shadow: 0 2px 6px rgba(40,50,110,.06) !important; border: 0 !important; }
+html body #s-info .info-in .card.info-item.one-ic { padding-right: 60px !important; }
+html body #s-info .info-item > .row b { font-size: 15.5px; }
+
+/* Bin days: next collection card */
+html body #s-bins .bin-lbl { display: block; margin: 2px 4px 10px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--mu); }
+html body #s-bins .bin-lbl + .bin-card, html body #s-bins .bin-next + .bin-lbl { margin-top: 0; }
+html body #s-bins .bin-next { border-radius: 22px; padding: 8px; margin-bottom: 22px; background: var(--gl-bg); box-shadow: var(--gl-sh); border: 1px solid var(--gl-bd); }
+html body #s-bins .bin-nh { display: flex; align-items: center; gap: 12px; padding: 2px 8px 2px 2px; }
+html body #s-bins .bin-nd { width: 48px; height: 48px; border-radius: 14px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; background: var(--ac); color: #fff; }
+html body #s-bins .bin-nd small { font-size: 10px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; opacity: .85; }
+html body #s-bins .bin-nd b { font-size: 18px; font-weight: 800; margin-top: 2px; }
+html[data-theme="dark"] body #s-bins .bin-nd { color: var(--on-ac); }
+html body #s-bins .bin-nt b { display: block; font-size: 16.5px; }
+html body #s-bins .bin-nt small { display: block; font-size: 13px; color: var(--mu); font-weight: 600; margin-top: 1px; }
+html body #s-bins .bin-nin { margin-top: 8px; padding: 6px; border-radius: 18px; background: var(--gl-in); box-shadow: inset 0 1px 2px rgba(40,50,110,.06); }
+html body #s-bins .bin-nr { display: flex; align-items: center; gap: 12px; padding: 7px 8px; }
+html body #s-bins .bin-nsq { width: 34px; height: 34px; border-radius: 11px; flex: none; display: grid; place-items: center; background: color-mix(in srgb, var(--bc) 14%, var(--card)); color: var(--bc); }
+html body #s-bins .bin-nn b { display: block; font-size: 15px; }
+html body #s-bins .bin-nn small { display: block; font-size: 12.5px; color: var(--mu); font-weight: 600; }
+html body #s-today .sched-shell .sched-pill-row.is-next .sched-time-pill *, html body .sched-shell .sched-body .sched-pill-row.is-next .sched-time-pill * { color: var(--ac) !important; stroke: var(--ac) !important; }
+html body .sched-shell .sched-pill-row.is-next .sched-time-pill::before { background: var(--ac) !important; -webkit-mask: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E"); mask: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E"); }
+
+/* ===== Closer to the mock-ups ===== */
+/* Softer lavender page tint */
+:root { --page-tint: radial-gradient(120% 50% at 0% 0%, #e9ecff 0%, transparent 62%), radial-gradient(110% 45% at 100% 100%, #f5ebfb 0%, transparent 62%), linear-gradient(180deg, #f4f5fc, #eff1f9); }
+
+/* Switcher bars (Calendar views, Chores people, Settings choices): glass track, white selected pill with blue text */
+html body #s-cal .seg-group, html body #s-chores .ch-filter:not(.many), html body .set-seg { background: color-mix(in srgb, var(--ac) 7%, var(--card)) !important; border: 0 !important; border-radius: 16px !important; padding: 4px !important; box-shadow: inset 0 1px 2px rgba(40,50,110,.06) !important; }
+html body #s-cal .seg-group .seg-btn, html body #s-chores .ch-filter:not(.many) button, html body .set-seg button { border-radius: 12px !important; color: var(--mu) !important; background: transparent !important; box-shadow: none !important; }
+html body #s-cal .seg-group .seg-btn.on, html body #s-chores .ch-filter:not(.many) button.on, html body .set-seg button.on { background: var(--card) !important; color: var(--ac) !important; box-shadow: 0 3px 8px rgba(40,50,110,.12) !important; }
+html[data-theme="dark"] body #s-cal .seg-group .seg-btn.on, html[data-theme="dark"] body #s-chores .ch-filter:not(.many) button.on, html[data-theme="dark"] body .set-seg button.on { background: color-mix(in srgb, var(--card) 70%, #fff 30%) !important; color: #fff !important; }
+html:not([data-theme="dark"]) body #s-cal .seg-group, html:not([data-theme="dark"]) body #s-chores .ch-filter:not(.many) { background: rgba(255,255,255,.62) !important; box-shadow: inset 0 1px 0 #fff, 0 4px 12px rgba(40,50,110,.07) !important; }
+
+/* Shopping: numbered progress ring like the mock-up, soft blue tick when an aisle is done */
+html body #s-shop .sh-pc { background: var(--card) !important; color: var(--tx) !important; font-size: 12px; font-weight: 800; box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 3px 8px rgba(40,50,110,.08); }
+html body #s-shop .sh-pc::before { inset: 4px !important; border-radius: 11px !important; background: conic-gradient(var(--ac) calc(var(--p) * 1%), color-mix(in srgb, var(--ac) 14%, transparent) 0) !important; }
+html body #s-shop .sh-pc.all { background: linear-gradient(180deg, color-mix(in srgb, var(--ac) 8%, var(--card)), color-mix(in srgb, var(--ac) 16%, var(--card))) !important; color: var(--ac) !important; }
+html[data-theme="dark"] body #s-shop .sh-pc { background: color-mix(in srgb, var(--card) 85%, #fff 15%) !important; }
+html[data-theme="dark"] body #s-shop .sh-pc.all { color: color-mix(in srgb, var(--ac) 55%, #fff) !important; }
+html body #s-shop .sh-in .sh-row input[type=checkbox] { width: 32px !important; height: 32px !important; border-radius: 11px !important; }
+html body #s-shop .sh-sec[style] .sh-in .sh-row input[type=checkbox]:checked, html body #s-chores #chL .ch-in .chore-pill input[type=checkbox]:checked { border-color: transparent !important; background-color: color-mix(in srgb, var(--ac) 12%, var(--card)) !important; background: color-mix(in srgb, var(--ac) 12%, var(--card)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233f51b5' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 17px no-repeat !important; }
+html body #s-shop .sh-in .sh-row.done .sh-n { color: #9aa0b6 !important; }
+html body #s-shop .sh-sech em { font-style: normal; }
+
+/* Chores: frequency on the right of each row, like the mock-up */
+html body #s-chores #chL .ch-in .chore-pill .chore-txt { display: flex !important; flex-direction: row !important; align-items: center; justify-content: space-between; gap: 10px; flex: 1; }
+html body #s-chores #chL .ch-in .chore-pill .chore-txt small { font-size: 13px !important; font-weight: 700 !important; color: var(--mu) !important; margin: 0 !important; flex: none; }
+html body #s-chores #chL .ch-in .chore-pill.is-done .chore-txt b { color: #9aa0b6 !important; }
+html body #s-chores .ch-lbl, html body #s-info .info-lbl2 { display: block; margin: 16px 4px 10px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--mu); }
+
+/* Info: field rows with an icon square and a text action, like the mock-up */
+html body #s-info .info-in .card .info-line { padding: 7px 0 !important; margin: 0 !important; gap: 12px !important; align-items: center !important; }
+html body #s-info .info-lsq { width: 34px; height: 34px; border-radius: 11px; flex: none; display: grid; place-items: center; background: color-mix(in srgb, var(--ac) 9%, var(--card)); color: var(--ac); }
+html[data-theme="dark"] body #s-info .info-lsq { color: color-mix(in srgb, var(--ac) 55%, #fff); }
+html body #s-info .info-lsq svg, html body #s-info .info-lsq .ms-icon { width: 17px; height: 17px; }
+html body #s-info .info-in .card .info-act { position: static !important; transform: none !important; width: auto !important; height: auto !important; margin: 0 !important; padding: 6px 12px !important; border-radius: 999px !important; font-size: 13.5px !important; font-weight: 700 !important; color: var(--ac) !important; background: color-mix(in srgb, var(--ac) 9%, var(--card)) !important; text-decoration: none; }
+html[data-theme="dark"] body #s-info .info-in .card .info-act { color: color-mix(in srgb, var(--ac) 55%, #fff) !important; }
+html body #s-info .info-in .card.info-item.one-ic { padding-right: 14px !important; }
+html body #s-info .info-in .card .info-lines { margin-top: 6px !important; }
+html body #s-info .info-add { display: flex !important; align-items: center; gap: 12px; width: 100%; min-height: 0 !important; padding: 10px 16px 10px 10px !important; border-radius: 22px !important; text-align: left; justify-content: flex-start !important; background: var(--gl-bg) !important; box-shadow: var(--gl-sh) !important; border: 1px solid var(--gl-bd) !important; color: var(--tx) !important; }
+html body #s-info .info-pc.dash { background: transparent !important; border: 1.5px dashed color-mix(in srgb, var(--mu) 45%, transparent); color: var(--mu) !important; box-shadow: none !important; }
+html body #s-info .info-add .info-chev { transform: none; }
+html body #s-info .info-lbl2 { margin-top: 2px !important; }
+
+/* ===== Even closer to the mock-ups ===== */
+html body .sec .sec-head .hdr-icon { width: 46px !important; height: 46px !important; border-radius: 15px !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 6px 14px rgba(40,50,110,.10) !important; }
+html body .sec .sec-head .hdr-icon svg, html body .sec .sec-head .hdr-icon .ms-icon { width: 22px !important; height: 22px !important; }
+html body .sec .sec-head h1 { gap: 12px !important; }
+html body .sec .sec-head .sec-tt { font-size: 25px !important; font-weight: 800 !important; letter-spacing: -.02em !important; line-height: 1.1 !important; }
+html body .sec .sec-head .sec-sub { font-size: 13.5px !important; font-weight: 500 !important; letter-spacing: 0 !important; margin-top: 3px !important; color: var(--mu) !important; }
+html body .sec:not(#s-today) .back-btn { background: rgba(255,255,255,.78) !important; color: var(--ac) !important; border: 0 !important; box-shadow: inset 0 1px 0 #fff, 0 4px 12px rgba(40,50,110,.10) !important; }
+html[data-theme="dark"] body .sec:not(#s-today) .back-btn { background: color-mix(in srgb, var(--card) 85%, #fff 15%) !important; color: #fff !important; box-shadow: 0 4px 12px rgba(0,0,0,.3) !important; }
+/* Meals extras */
+html body #s-meals .ml-tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--ac); background: var(--ac2); padding: 3px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; }
+html[data-theme="dark"] body #s-meals .ml-tag { color: #fff; }
+html body #s-meals .ml-star { color: #e0a100; }
+html body #s-meals .ml-acc .mday-t b { font-size: 16.5px !important; }
+html body #s-meals .ml-acc .mday-t small { font-size: 13px !important; font-weight: 600 !important; }
+html body #s-meals .ml-dash { width: 48px; height: 48px; border-radius: 14px; flex: none; display: grid; place-items: center; border: 1.5px dashed color-mix(in srgb, var(--mu) 45%, transparent); color: var(--mu); }
+html body #s-meals .ml-dash svg, html body #s-meals .ml-dash .ms-icon { width: 20px; height: 20px; }
+html body #s-meals .ml-acc.empty .mday-t b { color: var(--mu) !important; }
+html body #s-meals .ml-go { transform: none !important; }
+
+/* Info: items sit straight in the tinted panel, like the mock-up */
+html body #s-info #infoL .info-in .card.info-item, html body #s-info #infoL .info-in .card.info-item.tap-edit { background: transparent !important; background-image: none !important; box-shadow: none !important; border: 0 !important; padding: 6px 8px !important; }
+html body #s-info .info-in .card.info-item + .card.info-item { border-top: 1px solid color-mix(in srgb, var(--mu) 16%, transparent) !important; border-radius: 0 !important; padding-top: 10px !important; }
+html body #s-info .info-in .card.info-item > .row b { font-size: 13px !important; font-weight: 800 !important; color: var(--mu) !important; }
+html body #s-info .info-in.solo .card.info-item > .row { display: none !important; }
+html body #s-info .info-in.solo .card .info-lines { margin-top: 0 !important; }
+html body #s-info .info-lsq { background: var(--card) !important; box-shadow: 0 2px 6px rgba(40,50,110,.08); }
+
+/* ===== Home, closer to the mock-up ===== */
+html body #s-today .hero-greeting { padding: 18px 18px 16px !important; border-radius: 24px !important; background: linear-gradient(135deg, rgba(255,255,255,.96), rgba(236,240,255,.88) 55%, rgba(253,240,230,.86)) !important; box-shadow: var(--gl-sh) !important; border: 1px solid var(--gl-bd) !important; }
+html[data-theme="dark"] body #s-today .hero-greeting { background: var(--gl-bg) !important; }
+html body #s-today .hero-top { gap: 12px !important; align-items: center !important; }
+html body #s-today .hero-sun { width: 46px !important; height: 46px !important; flex: none; }
+html body #s-today .hero-sun svg, html body #s-today .hero-sun img { width: 46px !important; height: 46px !important; }
+html body #s-today .hero-msg { font-size: 22px !important; line-height: 1.15 !important; font-weight: 800 !important; letter-spacing: -.02em !important; }
+html body #s-today .hero-date { font-size: 13.5px !important; font-weight: 500 !important; margin-top: 3px !important; }
+html body #s-today .hero-pills { margin-top: 14px !important; gap: 8px !important; }
+html body #s-today .hero-pill { min-height: 0 !important; padding: 4px 12px 4px 4px !important; gap: 7px !important; border-radius: 999px !important; background: rgba(255,255,255,.92) !important; box-shadow: 0 3px 8px rgba(40,50,110,.08) !important; border: 0 !important; }
+html[data-theme="dark"] body #s-today .hero-pill { background: color-mix(in srgb, var(--card) 80%, #fff 20%) !important; }
+html body #s-today .hero-pill .av-wrap, html body #s-today .hero-pill .av-wrap > .av, html body #s-today .hero-pill .av-wrap > img { width: 26px !important; height: 26px !important; font-size: 11px !important; }
+html body #s-today .hero-pill-name { font-size: 13px !important; font-weight: 700 !important; }
+html body #s-today .tile-grid { gap: 10px !important; }
+html body #s-today .tile-grid .tile-btn { padding: 14px 6px 13px !important; border-radius: 22px !important; min-height: 0 !important; }
+html body #s-today .tile-grid .tile-circle { width: 46px !important; height: 46px !important; border-radius: 15px !important; margin-bottom: 9px !important; }
+html body #s-today .tile-grid .tile-circle svg, html body #s-today .tile-grid .tile-circle .ms-icon, html body #s-today .tile-grid .tile-circle .ms-icon svg { width: 21px !important; height: 21px !important; }
+html body #s-today .tile-grid .tile-label { font-size: 14.5px !important; font-weight: 800 !important; }
+html body #s-today .tile-grid .tile-meta { font-size: 12px !important; font-weight: 600 !important; margin-top: 2px !important; }
+/* Schedule: plain white time pills with dark text, like the mock-up */
+html body .sched-shell .sched-pill-row:not(.is-next) .sched-time-pill, html body #s-today .sched-shell .sched-pill-row:not(.is-next) .sched-time-pill { background: var(--card) !important; color: var(--tx) !important; box-shadow: 0 2px 6px rgba(40,50,110,.10) !important; font-weight: 800 !important; }
+html body .sched-shell .sched-time-pill::before { display: none !important; }
+html body .sched-shell .sched-time-pill { font-size: 13px !important; font-weight: 800 !important; }
+html body #s-today .sched-shell .sched-body { background: linear-gradient(180deg, rgba(255,255,255,.98), rgba(246,247,255,.95)) !important; }
+html[data-theme="dark"] body #s-today .sched-shell .sched-body { background: var(--card) !important; }
+html[data-theme="dark"] body #s-today .sched-shell .sched-pill-row:not(.is-next) .sched-time-pill { background: rgba(255,255,255,.12) !important; box-shadow: none !important; }
+
+html body #s-today .tile-grid .tile-btn { gap: 1px !important; }
+html body #s-today .tile-grid .tile-circle { margin-bottom: 8px !important; }
+html body #s-today .sched-shell .sched-body { gap: 2px !important; }
+html body .sched-shell .sched-pill-row:not(.is-next), html body #s-today .sched-shell .sched-pill-row:not(.is-next) { background: transparent !important; padding: 6px 8px !important; }
+html body .sched-shell .sched-body .sched-pill-row.is-next, html body #s-today .sched-shell .sched-pill-row.is-next { padding: 6px 8px !important; margin: 2px 0 !important; box-shadow: 0 10px 20px color-mix(in srgb, var(--ac) 32%, transparent) !important; border-radius: 16px !important; }
+
+/* ===== Pop-ups: same glass style as the pages ===== */
+html body .modal-backdrop .modal-card { background: radial-gradient(120% 40% at 0% 0%, #eceffe 0%, transparent 65%), radial-gradient(100% 40% at 100% 100%, #f6eefb 0%, transparent 65%), linear-gradient(180deg, #f6f7fd, #f1f2fa) !important; border: 1px solid rgba(255,255,255,.9) !important; box-shadow: inset 0 1px 0 #fff, 0 24px 60px rgba(20,25,60,.28) !important; border-radius: 28px !important; }
+html body .modal-backdrop .modal-head h3, html body .modal-backdrop .modal-head .fm-title-t { font-size: 21px !important; font-weight: 800 !important; letter-spacing: -.02em !important; }
+html body .modal-backdrop .modal-head .hdr-icon, html body .modal-backdrop .modal-head .set-ico { width: 42px !important; height: 42px !important; border-radius: 14px !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 4px 10px rgba(40,50,110,.10) !important; }
+html body .modal-backdrop .fm-list, html body .modal-backdrop .qs-card, html body .modal-backdrop .qs-a, html body .modal-backdrop .fm-alt { background: linear-gradient(180deg, rgba(255,255,255,.98), rgba(255,255,255,.8)) !important; box-shadow: inset 0 1px 0 #fff, 0 6px 16px rgba(40,50,110,.07) !important; border: 1px solid rgba(255,255,255,.9) !important; border-radius: 20px !important; }
+html body .modal-backdrop .qs-a.on { box-shadow: inset 0 0 0 2px var(--tfg), 0 6px 16px rgba(40,50,110,.07) !important; }
+html body .modal-backdrop input:not([type=checkbox]):not([type=radio]), html body .modal-backdrop textarea { border-radius: 16px !important; box-shadow: inset 0 1px 2px rgba(40,50,110,.06), 0 2px 6px rgba(40,50,110,.05) !important; }
+html body .modal-backdrop .p.fm-go, html body .modal-backdrop .qs-done, html body .modal-backdrop #qaDone { box-shadow: 0 10px 22px color-mix(in srgb, var(--ac) 32%, transparent) !important; }
+html body .modal-backdrop .chip, html body .modal-backdrop .who-chip, html body .modal-backdrop .fm-chips button:not(.on) { box-shadow: 0 3px 8px rgba(40,50,110,.07) !important; }
+html body .modal-backdrop .qs-card .qs-t:not(.on), html body .modal-backdrop .fav-card .qs-t:not(.on) { background: #fff !important; box-shadow: 0 2px 6px rgba(40,50,110,.06) !important; }
+
+html[data-theme="dark"] body .modal-backdrop .modal-card { background: radial-gradient(120% 40% at 0% 0%, rgba(90,105,200,.18) 0%, transparent 65%), linear-gradient(180deg, color-mix(in srgb, var(--bg) 92%, #fff 8%), var(--bg)) !important; border-color: rgba(255,255,255,.07) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 24px 60px rgba(0,0,0,.55) !important; }
+html[data-theme="dark"] body .modal-backdrop .fm-list, html[data-theme="dark"] body .modal-backdrop .qs-card, html[data-theme="dark"] body .modal-backdrop .qs-a, html[data-theme="dark"] body .modal-backdrop .fm-alt { background: var(--gl-bg) !important; border-color: var(--gl-bd) !important; box-shadow: var(--gl-sh) !important; }
+html[data-theme="dark"] body .modal-backdrop .qs-card .qs-t:not(.on), html[data-theme="dark"] body .modal-backdrop .fav-card .qs-t:not(.on) { background: color-mix(in srgb, var(--card) 88%, #fff 12%) !important; box-shadow: none !important; }
+/* Ticked tiles in pop-ups: soft blue with a blue tick, like Shopping and Chores */
+html body .modal-backdrop .qs-t { border-radius: 14px !important; }
+html body .modal-backdrop .qs-t.on { background: color-mix(in srgb, var(--ac) 8%, var(--card)) !important; border-color: color-mix(in srgb, var(--ac) 30%, transparent) !important; color: var(--tx) !important; }
+html body .modal-backdrop .qs-box { width: 24px !important; height: 24px !important; border-radius: 8px !important; border: 0 !important; background: var(--card) !important; box-shadow: 0 1px 4px rgba(40,50,110,.16) !important; color: var(--ac) !important; }
+html body .modal-backdrop .qs-t.on .qs-box { background: color-mix(in srgb, var(--ac) 16%, var(--card)) !important; box-shadow: none !important; color: var(--ac) !important; }
+html body .modal-backdrop .qs-box svg, html body .modal-backdrop .qs-box .ms-icon { width: 15px !important; height: 15px !important; stroke-width: 2.6; }
+html[data-theme="dark"] body .modal-backdrop .qs-t.on { background: color-mix(in srgb, var(--ac) 22%, var(--card)) !important; color: #fff !important; }
+html[data-theme="dark"] body .modal-backdrop .qs-box { background: color-mix(in srgb, var(--card) 70%, #fff 30%) !important; color: #fff !important; }
+html[data-theme="dark"] body .modal-backdrop .qs-t.on .qs-box { background: color-mix(in srgb, var(--ac) 55%, var(--card)) !important; }
+html body .modal-backdrop .fm-list input:not([type=checkbox]):not([type=radio]), html body .modal-backdrop .fm-row input { box-shadow: none !important; }
+
+/* ===== Home: match the mock-up more closely ===== */
+html body #s-today .hero-pills { justify-content: flex-start !important; }
+html body #s-today .hero-greeting .hero-top { justify-content: flex-start !important; text-align: left !important; }
+html body #s-today .hero-greeting { padding: 18px !important; }
+html body #s-today .sched-shell .sched-time-pill { width: auto !important; min-width: 68px !important; padding: 7px 10px !important; justify-self: start !important; }
+html body .sched-shell .sched-pill-row, html body #s-today .sched-pill-row { grid-template-columns: auto minmax(0, 1fr) auto !important; column-gap: 12px !important; }
+
+/* ===== Pop-ups: white glass card with tinted inner panels, like the opening sections on the pages ===== */
+html body .modal-backdrop .modal-card { background: linear-gradient(180deg, #ffffff, #fbfbff 60%, #f7f6fd) !important; }
+html body .modal-backdrop .fm-list, html body .modal-backdrop .qs-card { background: linear-gradient(180deg, rgba(236,239,252,.85), rgba(246,240,250,.85)) !important; box-shadow: inset 0 1px 2px rgba(40,50,110,.07) !important; border: 0 !important; border-radius: 20px !important; }
+html body .modal-backdrop .fm-list .fm-row { border-color: rgba(40,50,110,.07) !important; }
+html body .modal-backdrop input:not([type=checkbox]):not([type=radio]):not(.fm-pick), html body .modal-backdrop textarea { background: #fff !important; }
+html body .modal-backdrop .qs-a { background: #fff !important; }
+html[data-theme="dark"] body .modal-backdrop .modal-card { background: linear-gradient(180deg, color-mix(in srgb, var(--card) 92%, #fff 8%), var(--card)) !important; }
+html[data-theme="dark"] body .modal-backdrop .fm-list, html[data-theme="dark"] body .modal-backdrop .qs-card { background: rgba(255,255,255,.045) !important; }
+html[data-theme="dark"] body .modal-backdrop input:not([type=checkbox]):not([type=radio]):not(.fm-pick), html[data-theme="dark"] body .modal-backdrop textarea, html[data-theme="dark"] body .modal-backdrop .qs-a { background: color-mix(in srgb, var(--card) 85%, #fff 15%) !important; }
+/* Pop-up header icons in each page's own colour */
+html body #evModalIco { background: #e4eefc !important; color: #3a7bd5 !important; }
+html body #siModalIco, html body #qaModalIco { background: #e1f5ea !important; color: #3fae6e !important; }
+html body #favModalIco:not(.fav-ico), html body #mealModal .hdr-icon { background: #fde9dc !important; color: #f0782c !important; }
+html body #chModalIco { background: #efe6fd !important; color: #7c4dcc !important; }
+html body #binModalIco { background: #fbe0e1 !important; color: #e05257 !important; }
+html body #infoModalIco { background: #fdf3d9 !important; color: #e9a620 !important; }
+html body .modal-backdrop .set-ico { background: #eceef5 !important; color: #4a5068 !important; }
+html[data-theme="dark"] body #evModalIco, html[data-theme="dark"] body #siModalIco, html[data-theme="dark"] body #qaModalIco, html[data-theme="dark"] body #chModalIco, html[data-theme="dark"] body #binModalIco, html[data-theme="dark"] body #infoModalIco, html[data-theme="dark"] body #favModalIco:not(.fav-ico) { filter: saturate(1.1); box-shadow: none !important; }
+
+/* Let the tinted background show all the way down, behind the floating bottom bar */
+html { background: var(--page-tint), var(--bg) !important; background-attachment: fixed !important; min-height: 100%; }
+html:not([data-theme="dark"]) { background: radial-gradient(120% 50% at 0% 0%, #e9ecff 0%, transparent 62%), radial-gradient(110% 45% at 100% 100%, #f5ebfb 0%, transparent 62%), linear-gradient(180deg, #f4f5fc, #eff1f9) !important; background-attachment: fixed !important; }
+html body, html body main#scroll-panel { background: transparent !important; }
+
+/* ===== Family Hub blue: tints follow the app's own blue (no lilac/pink) ===== */
+:root { --gl-in: linear-gradient(180deg, rgba(229,238,252,.85), rgba(238,243,251,.85)); }
+html:not([data-theme="dark"]) { background: radial-gradient(120% 50% at 0% 0%, #e2efff 0%, transparent 62%), radial-gradient(110% 45% at 100% 100%, #fdeee4 0%, transparent 60%), linear-gradient(180deg, #f5f8fd, #f1f4fa) !important; background-attachment: fixed !important; }
+html body #s-today .hero-greeting { background: var(--hero-grad, linear-gradient(135deg, #dff1ff 0%, #eef4ff 52%, #fde9dc 100%)) !important; }
+html body .modal-backdrop .fm-list, html body .modal-backdrop .qs-card { background: linear-gradient(180deg, rgba(229,238,252,.9), rgba(238,243,251,.9)) !important; }
+html body .modal-backdrop .modal-card { background: linear-gradient(180deg, #ffffff, #fbfcff 60%, #f6f8fd) !important; }
+html body #s-today .sched-shell { background: var(--sched-grad, linear-gradient(135deg, #3d4fb4 0%, #27357a 100%)) !important; }
+
+/* ===== Refinements ===== */
+/* Calendar day heading as a grey label, like every other page */
+html body #s-cal #selH { font-size: 12px !important; font-weight: 800 !important; letter-spacing: .06em !important; text-transform: uppercase !important; color: var(--mu) !important; margin: 22px 4px 10px !important; }
+/* Reminders On/Off: same switcher look as Light/Dark */
+html body .rem-seg { background: color-mix(in srgb, var(--ac) 7%, var(--card)) !important; border: 0 !important; border-radius: 16px !important; padding: 4px !important; box-shadow: inset 0 1px 2px rgba(40,50,110,.06) !important; }
+html body .rem-seg button { border-radius: 12px !important; color: var(--mu) !important; background: transparent !important; box-shadow: none !important; }
+html body .rem-seg button.on { background: var(--card) !important; color: var(--ac) !important; box-shadow: 0 3px 8px rgba(40,50,110,.12) !important; }
+html[data-theme="dark"] body .rem-seg button.on { background: color-mix(in srgb, var(--card) 70%, #fff 30%) !important; color: #fff !important; }
+/* Done chores: only the name is struck through, not how often it repeats */
+html body #s-chores #chL .ch-in .chore-pill.is-done .chore-txt small { text-decoration: none !important; }
+/* Info: Copy and Call as small soft pills */
+html body #s-info #infoL .info-in .card .info-act { background: #fff !important; box-shadow: 0 2px 6px rgba(40,50,110,.08) !important; }
+html[data-theme="dark"] body #s-info #infoL .info-in .card .info-act { background: color-mix(in srgb, var(--card) 80%, #fff 20%) !important; box-shadow: none !important; }
+/* Bottom bar: glassy like the cards */
+html body #nav .fh-nav-capsule { background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(255,255,255,.84)) !important; border: 1px solid rgba(255,255,255,.9) !important; }
+html[data-theme="dark"] body #nav .fh-nav-capsule { background: linear-gradient(180deg, color-mix(in srgb, var(--card) 88%, #fff 12%), var(--card)) !important; border-color: rgba(255,255,255,.07) !important; }
+
+/* Dark mode: page header icons as soft dark tiles, not bright pastel */
+html[data-theme="dark"] body .sec .sec-head .hdr-icon { background: color-mix(in srgb, currentColor 22%, var(--card)) !important; box-shadow: none !important; border: 0 !important; }
+/* Dark mode: message box matches the other inputs */
+html[data-theme="dark"] body #s-notes input, html[data-theme="dark"] body #s-notes textarea { background: color-mix(in srgb, var(--card) 85%, #fff 15%) !important; color: var(--tx) !important; border-color: transparent !important; }
+
+html[data-theme="dark"] body .sec-head #hdr-bins, html[data-theme="dark"] body .sec-head #hdr-cal, html[data-theme="dark"] body .sec-head #hdr-chores, html[data-theme="dark"] body .sec-head #hdr-info, html[data-theme="dark"] body .sec-head #hdr-meals, html[data-theme="dark"] body .sec-head #hdr-notes, html[data-theme="dark"] body .sec-head #hdr-profile, html[data-theme="dark"] body .sec-head #hdr-settings, html[data-theme="dark"] body .sec-head #hdr-shop { background: color-mix(in srgb, currentColor 22%, var(--card)) !important; box-shadow: none !important; border: 0 !important; }
+html[data-theme="dark"] body #s-notes #msgBox #ccIn.cc-in, html[data-theme="dark"] body #s-notes #ccIn.cc-in { background: color-mix(in srgb, var(--card) 85%, #fff 15%) !important; color: var(--tx) !important; border-color: transparent !important; }
+
+/* ===== Ideas from the inspiration shots ===== */
+/* Greeting: how many things are on today, in a blue pill */
+html body #s-today .hero-count { margin-top: 8px; font-size: 14.5px; font-weight: 600; color: var(--tx); }
+html body #s-today .hero-n { display: inline-block; min-height: 0 !important; padding: 2px 10px !important; margin: 0 2px; border: 0 !important; border-radius: 9px !important; background: var(--ac) !important; color: #fff !important; font: inherit !important; font-weight: 800 !important; box-shadow: 0 4px 10px color-mix(in srgb, var(--ac) 30%, transparent) !important; }
+html[data-theme="dark"] body #s-today .hero-n { color: var(--on-ac) !important; }
+/* Bottom bar: round + on the end, page + buttons tucked away */
+html body #nav .fh-nav-capsule { align-items: center !important; }
+html body #nav .fh-nav-capsule > button.nav-plus { flex: none !important; width: 46px !important; height: 46px !important; min-height: 0 !important; padding: 0 !important; margin-left: 4px !important; border-radius: 50% !important; background: var(--ac) !important; color: #fff !important; display: grid !important; place-items: center !important; box-shadow: 0 6px 14px color-mix(in srgb, var(--ac) 40%, transparent) !important; }
+html body #nav .fh-nav-capsule > button.nav-plus svg, html body #nav .fh-nav-capsule > button.nav-plus .ms-icon { width: 22px !important; height: 22px !important; stroke-width: 2.4; color: #fff; }
+html[data-theme="dark"] body #nav .fh-nav-capsule > button.nav-plus { color: var(--on-ac) !important; }
+html body .fab { visibility: hidden !important; pointer-events: none !important; }
+/* Unread messages: small red count */
+html body #nav .fh-nav-capsule > button { position: relative; }
+html body #nav .nav-count { position: absolute; top: 1px; left: 19px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #e5394b; color: #fff; font-size: 10.5px; font-weight: 800; line-height: 18px; text-align: center; box-shadow: 0 0 0 2px var(--card); }
+html body #nav .nav-count:empty { min-width: 10px; width: 10px; height: 10px; padding: 0; top: 7px; left: 27px; }
+
+/* ===== Exactly like the original mock-ups ===== */
+/* Background and greeting card in the mock-up's soft blue-lilac */
+html:not([data-theme="dark"]) { background: radial-gradient(120% 60% at 0% 0%, #eef0ff 0%, transparent 60%), radial-gradient(90% 50% at 100% 100%, #f6eefb 0%, transparent 60%), linear-gradient(180deg, #f4f5fc, #eef0f8) !important; background-attachment: fixed !important; }
+html body #s-today .hero-greeting { background: linear-gradient(135deg, rgba(255,255,255,.95), rgba(236,240,255,.85) 55%, rgba(253,240,230,.85)) !important; }
+:root { --gl-in: linear-gradient(180deg, rgba(236,239,252,.75), rgba(246,240,250,.75)); }
+html body #s-today .sched-shell { background: linear-gradient(160deg, #4a5cc4, #3443a3) !important; }
+
+/* Calendar: month grid like the mock-up (rounded day squares, solid blue selected day) */
+html body #s-cal .day { border-radius: 12px !important; }
+html body #s-cal .day.today:not(.sel) .dn, html body #s-cal .day.today:not(.sel) { box-shadow: inset 0 0 0 2px var(--ac) !important; border-radius: 12px !important; }
+/* Calendar: event cards with the time as a chip on the left */
+html body #s-cal .cal-ev-card { grid-template-columns: auto minmax(0, 1fr) auto !important; column-gap: 12px !important; align-items: center !important; padding: 12px 14px !important; }
+html body #s-cal .cal-ev-card .cal-ev-top { grid-column: 1 !important; grid-row: 1 / span 2 !important; align-self: center !important; margin: 0 !important; }
+html body #s-cal .cal-ev-card .cal-ev-body > .grow { grid-column: 2 !important; grid-row: 1 / span 2 !important; align-self: center; }
+html body #s-cal .cal-ev-card .cal-ev-avs { grid-column: 3 !important; grid-row: 1 / span 2 !important; }
+html body #s-cal .cal-ev-time { display: grid !important; place-items: center; min-width: 64px; height: 44px; padding: 0 10px !important; border-radius: 14px !important; font-size: 12.5px !important; font-weight: 800 !important; white-space: nowrap; }
+html body #s-cal .cal-ev-title { font-size: 16px !important; font-weight: 700 !important; }
+html body #s-cal .cal-ev-sub { font-size: 12.5px !important; font-weight: 600 !important; color: var(--mu) !important; margin-top: 2px !important; }
+
+/* Bin days: plain rows like the mock-up */
+html body #s-bins .bin-row { display: flex !important; align-items: center; gap: 12px; padding: 12px 14px !important; min-height: 0 !important; border-radius: 22px !important; margin-bottom: 12px !important; }
+html body #s-bins .bin-rsq { width: 44px; height: 44px; border-radius: 14px; flex: none; display: grid; place-items: center; background: color-mix(in srgb, var(--bin-col) 14%, var(--card)); color: var(--bin-col); box-shadow: inset 0 1px 0 rgba(255,255,255,.6); }
+html body #s-bins .bin-rt { flex: 1; min-width: 0; }
+html body #s-bins .bin-rt b { display: block; font-size: 16px; font-weight: 700; }
+html body #s-bins .bin-rt small { display: block; font-size: 12.5px; font-weight: 600; color: var(--mu); margin-top: 2px; }
+html body #s-bins .bin-rw { flex: none; font-size: 12px; font-weight: 800; color: var(--ac); background: color-mix(in srgb, var(--ac) 9%, var(--card)); padding: 4px 9px; border-radius: 999px; }
+html body #s-bins .bin-rw.urgent { color: #fff; background: var(--ac); }
+html body #s-bins .bin-row .set-chev { color: var(--mu); font-size: 20px; }
+html body #s-bins .bin-nr.gl-hl { border-radius: 15px; }
+html body #s-bins .bin-nr.gl-hl .bin-nsq { background: #fff !important; }
+html body #s-bins .bin-nr.gl-hl .bin-nn small { color: rgba(255,255,255,.82) !important; }
+
+/* Settings: every group is rows with coloured chips */
+html body .set-row-static { cursor: default; }
+html body .set-seg.set-seg-sm { margin-left: auto !important; width: auto !important; flex: none; }
+html body .set-seg.set-seg-sm button { padding: 7px 10px !important; font-size: 13px !important; min-height: 0 !important; }
+html body .set-row .pal-name { color: var(--mu); }
+html body #setPalModal .pal-dots { margin-top: 4px; }
+html body #setRemModal .push-opts { padding: 0; }
+
+/* Chores: filter like the mock-up (names only) */
+html body #s-chores .ch-filter:not(.many) button .av { display: none !important; }
+
+/* Info: bold label with the value under it, like the mock-up */
+html body #s-info #infoL .info-in .info-lbl { font-size: 15px !important; font-weight: 700 !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--tx) !important; }
+html body #s-info #infoL .info-in .info-val { font-size: 12.5px !important; font-weight: 600 !important; color: var(--mu) !important; }
+html body #s-info #infoL .info-in .info-val.masked { letter-spacing: 2px; }
+
+/* Messages: the chat sits in a soft tinted panel, like the mock-up */
+html body #s-notes #msgBox { background: var(--gl-in) !important; border-radius: 24px !important; box-shadow: inset 0 1px 2px rgba(40,50,110,.06) !important; padding: 14px 12px !important; }
+
+/* Unticked boxes show a faint rounded square inside, like the mock-up */
+html body #s-shop .sh-sec[style] .sh-in .sh-row input[type=checkbox]:not(:checked), html body #s-chores #chL .ch-in .chore-pill input[type=checkbox]:not(:checked) { background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171a2b' stroke-width='1.9'%3E%3Crect x='5' y='5' width='14' height='14' rx='3.5'/%3E%3C/svg%3E") center / 16px no-repeat !important; }
+html[data-theme="dark"] body #s-shop .sh-sec[style] .sh-in .sh-row input[type=checkbox]:not(:checked), html[data-theme="dark"] body #s-chores #chL .ch-in .chore-pill input[type=checkbox]:not(:checked) { background: color-mix(in srgb, var(--card) 80%, #fff 20%) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e6e8f2' stroke-width='1.9'%3E%3Crect x='5' y='5' width='14' height='14' rx='3.5'/%3E%3C/svg%3E") center / 16px no-repeat !important; }
+
+/* ===== Best of every round: one final look ===== */
+/* Tints are worked out from the chosen colour scheme, so Classic Indigo gives the soft blue-lilac of the mock-ups and every other scheme gets its own matching tint */
+html:not([data-theme="dark"]) { background: radial-gradient(120% 60% at 0% 0%, color-mix(in srgb, var(--ac) 11%, #f6f7fd) 0%, transparent 60%), radial-gradient(90% 50% at 100% 100%, #fbeef0 0%, transparent 60%), linear-gradient(180deg, color-mix(in srgb, var(--ac) 3%, #f6f7fb), color-mix(in srgb, var(--ac) 5%, #f1f2f7)) !important; background-attachment: fixed !important; }
+:root { --gl-in: linear-gradient(180deg, color-mix(in srgb, var(--ac) 8%, #fbfbfe), color-mix(in srgb, var(--ac) 5%, #faf7fc)); }
+html[data-theme="dark"] { --gl-in: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); }
+/* Greeting card: the scheme's own gradient (blue to peach for Classic Indigo) */
+html body #s-today .hero-greeting { background: var(--hero-grad, linear-gradient(135deg, rgba(255,255,255,.95), rgba(236,240,255,.85) 55%, rgba(253,240,230,.85))) !important; }
+html[data-theme="dark"] body #s-today .hero-greeting { background: var(--gl-bg) !important; }
+/* Schedule card follows the colour scheme */
+html body #s-today .sched-shell { background: linear-gradient(160deg, color-mix(in srgb, var(--ac) 90%, #fff 10%), color-mix(in srgb, var(--ac) 78%, #000 22%)) !important; }
+/* Pop-up inner panels use the same tint as the pages */
+html body .modal-backdrop .fm-list, html body .modal-backdrop .qs-card { background: var(--gl-in) !important; }
+html[data-theme="dark"] body .modal-backdrop .fm-list, html[data-theme="dark"] body .modal-backdrop .qs-card { background: rgba(255,255,255,.045) !important; }
+/* Bin rows: wheelie-bin picture in the icon square */
+html body #s-bins .bin-rsq { background: color-mix(in srgb, var(--bin-col) 10%, var(--card)) !important; overflow: hidden; }
+html body #s-bins .bin-rsq svg { width: 30px !important; height: 34px !important; }
+
+/* ===== Final polish ===== */
+/* Type: calmer headings, aligned numbers, smoother text */
+html body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+html body h1, html body .top-brand-title, html body .hero-msg { font-weight: 700 !important; letter-spacing: -0.028em !important; }
+html body .sec-head h1 + *, html body .sec-head .mu { letter-spacing: -0.005em; }
+html body .sched-time-pill, html body .cal-ev-time, html body .day, html body .sh-pc, html body .ch-pc, html body .bin-next b, html body time, html body .ml-day { font-variant-numeric: tabular-nums; }
+/* Back button: lighter, smaller, same everywhere */
+html body .back-btn { height: 36px !important; min-height: 36px !important; padding: 0 14px 0 9px !important; background: color-mix(in srgb, var(--card) 82%, transparent) !important; color: var(--tx) !important; border: 1px solid var(--bd) !important; box-shadow: 0 2px 8px rgba(24,28,46,.06) !important; font-weight: 600 !important; font-size: 13.5px !important; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+html body .back-btn .ms-icon { color: var(--ac); }
+/* Action tiles on Shopping and Meals: soft tinted icons in the page colour, not solid blocks */
+html body #s-shop .sh-box .sh-bi { background: #e1f5ea !important; color: #2f9a5d !important; }
+html body #s-meals .sh-box .sh-bi { background: #fde9dc !important; color: #e06a1f !important; width: 34px; height: 34px; border-radius: 11px; }
+html[data-theme="dark"] body #s-shop .sh-box .sh-bi { background: #173828 !important; color: #86efac !important; }
+html[data-theme="dark"] body #s-meals .sh-box .sh-bi { background: #422616 !important; color: #fdba74 !important; }
+html body .sh-box { font-weight: 600 !important; }
+/* Calendar: weekends in blue text only, no boxed columns */
+html body #s-cal .day.wknd:not(.s):not(.r) { background: transparent !important; }
+html body #s-cal .grid .h.wknd, html body #s-cal .day.wknd:not(.s):not(.r) { color: color-mix(in srgb, var(--ac) 85%, #2563eb) !important; }
+/* Skip this date: a quiet text link */
+html body .cal-ev-skip { background: transparent !important; color: var(--ac) !important; padding: 2px 0 !important; min-height: 28px !important; box-shadow: none !important; font-weight: 600 !important; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--ac) 35%, transparent); }
+/* Fade content out behind the bottom bar so nothing peeks under it */
+html body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: calc(110px + env(safe-area-inset-bottom, 0px)); pointer-events: none; z-index: 60; background: linear-gradient(180deg, rgba(240,241,248,0) 0%, rgba(240,241,248,.86) 52%, rgba(240,241,248,.97) 100%); }
+html[data-theme="dark"] body::after { background: linear-gradient(180deg, rgba(17,19,26,0) 0%, rgba(17,19,26,.86) 52%, rgba(17,19,26,.97) 100%); }
+/* Touch feedback and keyboard focus */
+html body button:focus-visible, html body a:focus-visible, html body [tabindex]:focus-visible { outline: 2px solid var(--ac) !important; outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  html body .sh-box, html body .tile-btn, html body .bin-row, html body .ml-acc, html body .set-row, html body .cal-ev-card { transition: transform .16s cubic-bezier(.2,.8,.2,1), box-shadow .16s ease; }
+  html body .sh-box:active, html body .bin-row:active, html body .cal-ev-card:active { transform: scale(.985); }
+}
+/* Softer section labels */
+html body h2.sec-lbl, html body .sh-lbl { letter-spacing: .06em; }
+html[data-theme="dark"] body #s-cal .grid .h.wknd, html[data-theme="dark"] body #s-cal .day.wknd:not(.s):not(.r) { color: #9db8ff !important; }
+
+/* ===== Feedback round: Home, Schedule, selectors, aisles, bins, theme pop-up ===== */
+html body #s-today .hero-pills { justify-content: center !important; }
+html body #s-today .hero-top > div:last-child { align-self: center; }
+/* Schedule: calm rows on the white panel, the next thing gets a filled time chip */
+html body #s-today .sched-shell .sched-seg button.on, html body .sched-shell .sched-seg button.on:not(.sched-time-pill) { background: #fff !important; color: var(--ac) !important; box-shadow: 0 2px 8px rgba(0,0,0,.12) !important; }
+html[data-theme="dark"] body #s-today .sched-shell .sched-seg button.on { color: #3443a3 !important; }
+html body #s-today .sched-shell .sched-pill-row, html body .sched-shell .sched-body .sched-pill-row { background: transparent !important; box-shadow: none !important; margin: 0 !important; padding: 10px 6px !important; border-radius: 0 !important; }
+html body #s-today .sched-shell .sched-pill-row + .sched-pill-row { border-top: 1px solid var(--bd) !important; }
+html body #s-today .sched-shell .sched-pill-row .sched-row-title { color: var(--tx) !important; font-weight: 600 !important; }
+html body #s-today .sched-shell .sched-pill-row .sched-time-pill { background: color-mix(in srgb, var(--ac) 10%, var(--card)) !important; color: var(--ac) !important; box-shadow: none !important; border: 0 !important; }
+html body #s-today .sched-shell .sched-pill-row.is-soon .sched-time-pill { background: var(--ac) !important; color: #fff !important; }
+html[data-theme="dark"] body #s-today .sched-shell .sched-pill-row .sched-time-pill { background: rgba(255,255,255,.1) !important; color: var(--tx) !important; }
+html[data-theme="dark"] body #s-today .sched-shell .sched-pill-row.is-soon .sched-time-pill { background: var(--ac) !important; color: var(--on-ac) !important; }
+/* Selector bars on Calendar and Chores: tinted track so the white pill stands out */
+html body #s-cal .cal-toolbar .seg-group, html body #s-cal .seg-group, html body #s-chores .ch-filter { background: color-mix(in srgb, var(--ac) 9%, #eceef6) !important; border: 1px solid color-mix(in srgb, var(--ac) 10%, transparent) !important; box-shadow: inset 0 1px 2px rgba(24,28,46,.06) !important; }
+html body #s-cal .seg-group > button.on, html body #s-chores .ch-filter > button.on { background: #fff !important; color: var(--ac) !important; box-shadow: 0 2px 8px rgba(24,28,46,.12) !important; }
+html body #s-cal .seg-group > button:not(.on), html body #s-chores .ch-filter > button:not(.on) { color: #4a5068 !important; background: transparent !important; }
+html[data-theme="dark"] body #s-cal .seg-group, html[data-theme="dark"] body #s-chores .ch-filter { background: rgba(255,255,255,.06) !important; border-color: rgba(255,255,255,.08) !important; }
+html[data-theme="dark"] body #s-cal .seg-group > button.on, html[data-theme="dark"] body #s-chores .ch-filter > button.on { background: rgba(255,255,255,.16) !important; color: #fff !important; }
+html[data-theme="dark"] body #s-cal .seg-group > button:not(.on), html[data-theme="dark"] body #s-chores .ch-filter > button:not(.on) { color: var(--mu) !important; }
+/* Shopping aisles: aisle icon on the left, progress ring on the right */
+html body #s-shop .sh-sech.sh-sech2 { display: flex !important; align-items: center; gap: 12px; }
+html body #s-shop .sh-sech2 .sh-aic { width: 40px; height: 40px; border-radius: 13px; flex: none; display: grid; place-items: center; background: var(--tbg); color: var(--tfg); }
+html body #s-shop .sh-sech2 .sh-aic .ms-icon, html body #s-shop .sh-sech2 .sh-aic svg { width: 22px !important; height: 22px !important; }
+html body #s-shop .sh-sech2 > b { flex: 1; min-width: 0; text-align: left; }
+html body #s-shop .sh-sech2 .sh-pc { margin: 0 !important; order: 0; }
+/* Bins: next card shows the bins as pictures; rows show the date on the right */
+html body #s-bins .bin-nchips { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 8px 6px; }
+html body #s-bins .bin-nchip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; border-radius: 14px; background: color-mix(in srgb, var(--bc) 10%, var(--card)); }
+html body #s-bins .bin-nchip svg { width: 22px !important; height: 26px !important; }
+html body #s-bins .bin-nchip b { font-size: 14px; font-weight: 600; }
+html body #s-bins .bin-rdate { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--mu); white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* Light or dark pop-up */
+html body #setThemeModal .theme-list { display: flex; flex-direction: column; gap: 0; padding: 4px 6px !important; }
+html body #setThemeModal .theme-opt { display: flex !important; align-items: center; justify-content: space-between; width: 100%; padding: 12px 10px !important; min-height: 56px; background: transparent !important; color: var(--tx) !important; border: 0 !important; border-radius: 14px !important; text-align: left; box-shadow: none !important; }
+html body #setThemeModal .theme-opt + .theme-opt { border-top: 1px solid var(--bd) !important; border-radius: 0 !important; }
+html body #setThemeModal .theme-opt span { display: flex; flex-direction: column; }
+html body #setThemeModal .theme-opt b { font-size: 15px; font-weight: 600; }
+html body #setThemeModal .theme-opt small { font-size: 12.5px; color: var(--mu); font-weight: 400; }
+html body #setThemeModal .theme-opt i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--bd-strong); flex: none; }
+html body #setThemeModal .theme-opt.on i { border: 7px solid var(--ac); }
+
+/* stronger versions so older rules don't win */
+html:not([data-theme="dark"]) body #s-chores div.ch-filter.ch-filter { background: color-mix(in srgb, var(--ac) 9%, #eceef6) !important; border: 1px solid color-mix(in srgb, var(--ac) 10%, transparent) !important; box-shadow: inset 0 1px 2px rgba(24,28,46,.06) !important; }
+html:not([data-theme="dark"]) body #s-chores div.ch-filter.ch-filter > button.on { background: #fff !important; color: var(--ac) !important; box-shadow: 0 2px 8px rgba(24,28,46,.12) !important; }
+html:not([data-theme="dark"]) body #s-chores div.ch-filter.ch-filter > button:not(.on) { background: transparent !important; color: #4a5068 !important; box-shadow: none !important; }
+html[data-theme="dark"] body #s-chores div.ch-filter.ch-filter { background: rgba(255,255,255,.06) !important; border-color: rgba(255,255,255,.08) !important; }
+html[data-theme="dark"] body #s-chores div.ch-filter.ch-filter > button.on { background: rgba(255,255,255,.16) !important; color: #fff !important; }
+html[data-theme="dark"] body #s-chores div.ch-filter.ch-filter > button:not(.on) { color: var(--mu) !important; }
+html body #s-today .sched-shell .sched-body .sched-pill-row.sched-pill-row:not(.is-next) .sched-time-pill { background: color-mix(in srgb, var(--ac) 10%, var(--card)) !important; color: var(--ac) !important; box-shadow: none !important; border: 0 !important; }
+html body #s-today .sched-shell .sched-body .sched-pill-row.sched-pill-row:not(.is-next) .sched-time-pill * { color: var(--ac) !important; }
+html body #s-today .sched-shell .sched-body .sched-pill-row.is-soon:not(.is-next) .sched-time-pill, html body #s-today .sched-shell .sched-body .sched-pill-row.is-soon:not(.is-next) .sched-time-pill * { background: var(--ac) !important; color: #fff !important; }
+html[data-theme="dark"] body #s-today .sched-shell .sched-body .sched-pill-row.sched-pill-row:not(.is-next) .sched-time-pill { background: rgba(255,255,255,.1) !important; color: var(--tx) !important; }
+html[data-theme="dark"] body #s-today .sched-shell .sched-body .sched-pill-row.sched-pill-row:not(.is-next) .sched-time-pill * { color: var(--tx) !important; }
+html[data-theme="dark"] body #s-today .sched-shell .sched-body .sched-pill-row.is-soon:not(.is-next) .sched-time-pill { background: var(--ac) !important; color: var(--on-ac) !important; }
+
+/* Bin days: back to the earlier big bin cards */
+html body #s-bins .bin-card.bin-classic { display: flex !important; align-items: center; gap: 16px; padding: 16px !important; margin-bottom: 12px !important; border-radius: 26px !important; min-height: 0 !important; }
+html body #s-bins .bin-classic .bin-illustration { width: 82px !important; height: 90px !important; min-width: 82px !important; border-radius: 20px !important; display: grid !important; place-items: center !important; background: color-mix(in srgb, var(--bin-col) 12%, var(--card)) !important; }
+html body #s-bins .bin-classic .bin-illustration svg { width: 62px !important; height: 76px !important; }
+html body #s-bins .bin-classic .bin-details h2 { margin: 0 0 4px !important; font-size: 17px !important; font-weight: 700 !important; }
+html body #s-bins .bin-classic .bin-date { font-size: 15px; font-weight: 600; color: var(--tx); }
+html body #s-bins .bin-classic .bin-frequency { font-size: 14px; color: var(--mu); margin-top: 3px; }
+html body #s-bins .bin-classic .bin-countdown { margin-top: 10px; padding: 5px 13px; font-size: 13px; font-weight: 700; text-transform: none; letter-spacing: 0; border-radius: 999px; background: var(--ac2); color: var(--on-ac2); }
+html body #s-bins .bin-classic .bin-countdown.urgent { background: #fef3c7; color: #a14a06; }
+/* Info: bigger, easier-to-read text inside the boxes */
+html body #s-info #infoL .info-in .info-lbl { font-size: 15.5px !important; }
+html body #s-info #infoL .info-in .info-val { font-size: 15px !important; font-weight: 500 !important; color: color-mix(in srgb, var(--tx) 78%, var(--mu)) !important; margin-top: 2px; }
+html body #s-info .info-in .card.info-item > .row b { font-size: 14px !important; font-weight: 700 !important; }
+html body #s-info .info-in .info-act { font-size: 14px !important; }
+html body #s-chores .ch-lbl { margin-bottom: -2px !important; }
+
+/* ===== Home back to the bigger, earlier sizes ===== */
+html body #s-today .hero-greeting { padding: 20px 18px 18px !important; border-radius: 28px !important; }
+html body #s-today .hero-msg { font-size: 26px !important; font-weight: 800 !important; line-height: 1.15 !important; letter-spacing: -0.03em !important; }
+html body #s-today .hero-date { font-size: 13.5px !important; font-weight: 600 !important; margin-top: 4px !important; }
+html body #s-today .hero-top { gap: 16px !important; align-items: center !important; }
+html body #s-today .hero-sun, html body #s-today .hero-sun svg, html body #s-today .hero-sun .ms-icon { width: 56px !important; height: 56px !important; }
+html body #s-today .hero-pills { margin-top: 18px !important; gap: 8px !important; justify-content: center !important; }
+html body #s-today .hero-pill { padding: 5px 13px 5px 5px !important; min-height: 42px !important; background: #fff !important; box-shadow: 0 4px 12px rgba(31,41,82,.08) !important; }
+html[data-theme="dark"] body #s-today .hero-pill { background: var(--card) !important; }
+html body #s-today .hero-pill .av { width: 32px !important; height: 32px !important; font-size: 14px !important; }
+html body #s-today .hero-pill-name { font-size: 14px !important; }
+html body #s-today .tile-grid { gap: 12px !important; }
+html body #s-today .tile-grid .tile-btn { padding: 16px 8px 15px !important; gap: 6px !important; min-height: 140px !important; }
+html body #s-today .tile-grid .tile-circle { width: 58px !important; height: 58px !important; border-radius: 50% !important; margin: 0 0 4px !important; }
+html body #s-today .tile-grid .tile-circle .ms-icon, html body #s-today .tile-grid .tile-circle svg { width: 27px !important; height: 27px !important; }
+html body #s-today .tile-grid .tile-label { font-size: 15px !important; font-weight: 700 !important; }
+/* Schedule: bright blue time pills with a clock, white rows */
+html body #s-today .sched-shell .sched-body { gap: 8px !important; }
+html body #s-today .sched-shell .sched-body .sched-pill-row.sched-pill-row:not(.is-next) { padding: 9px 11px !important; border-radius: 13px !important; gap: 14px !important; border-top: 0 !important; }
+html body #s-today .sched-shell .sched-body .sched-pill-row.sched-pill-row:not(.is-next) + .sched-pill-row { border-top: 0 !important; }
+html body #s-today .sched-shell .sched-body .sched-pill-row.sched-pill-row:not(.is-next) .sched-time-pill,
+html body #s-today .sched-shell .sched-body .sched-pill-row.is-soon:not(.is-next) .sched-time-pill { background: #3b82f6 !important; color: #fff !important; font-weight: 600 !important; padding: 8px 12px 8px 10px !important; min-width: 94px; border-radius: 9px !important; display: inline-flex !important; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 4px 10px rgba(59,130,246,.28) !important; }
+html body #s-today .sched-shell .sched-body .sched-pill-row.sched-pill-row:not(.is-next) .sched-time-pill * { color: #fff !important; }
+html body #s-today .sched-shell .sched-body .sched-pill-row:not(.is-next) .sched-time-pill::before { content: ""; width: 15px; height: 15px; flex: none; background: #fff; -webkit-mask: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E"); mask: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E"); }
+html body #s-today .sched-shell .sched-body .sched-pill-row .sched-row-title { font-weight: 500 !important; font-size: 16px !important; }
+html[data-theme="dark"] body #s-today .sched-shell .sched-body .sched-pill-row.sched-pill-row:not(.is-next) .sched-time-pill { background: #3b82f6 !important; color: #fff !important; }
+html[data-theme="dark"] body #s-today .sched-shell .sched-body .sched-pill-row.sched-pill-row:not(.is-next) .sched-time-pill * { color: #fff !important; }
+html body #s-today .sched-shell .sched-body .sched-pill-row.sched-pill-row:not(.is-next) .sched-time-pill::before { display: block !important; }
+html body #s-today .tile-grid .tile-btn .tile-circle .ms-icon, html body #s-today .tile-grid .tile-btn .tile-circle .ms-icon svg, html body #s-today .tile-grid .tile-btn .tile-circle svg { width: 27px !important; height: 27px !important; }
+
+/* Calendar "Everyone" picker: pill button + pop-up, matching the selector bars */
+html body #s-cal .cal-who-btn { display: inline-flex !important; align-items: center; gap: 7px; height: 36px; min-height: 36px !important; padding: 0 10px 0 7px !important; border-radius: 999px !important; background: color-mix(in srgb, var(--ac) 9%, #eceef6) !important; border: 1px solid color-mix(in srgb, var(--ac) 10%, transparent) !important; color: var(--tx) !important; font-size: 13.5px !important; font-weight: 600 !important; box-shadow: none !important; max-width: 100%; }
+html body #s-cal .cal-who-btn .av { box-shadow: 0 0 0 2px #fff; }
+html body #s-cal .cal-who-ic { width: 24px; height: 24px; border-radius: 50%; background: #fff; color: var(--ac); display: grid; place-items: center; box-shadow: 0 1px 4px rgba(24,28,46,.1); }
+html body #s-cal .cal-who-ic .ms-icon, html body #s-cal .cal-who-ic svg { width: 15px !important; height: 15px !important; }
+html body #s-cal .cal-who-chev { color: var(--ac); display: inline-grid; }
+html body #s-cal .cal-who-chev .ms-icon, html body #s-cal .cal-who-chev svg { width: 16px !important; height: 16px !important; }
+html[data-theme="dark"] body #s-cal .cal-who-btn { background: rgba(255,255,255,.07) !important; border-color: rgba(255,255,255,.1) !important; }
+html[data-theme="dark"] body #s-cal .cal-who-ic { background: rgba(255,255,255,.14); color: #fff; }
+html[data-theme="dark"] body #s-cal .cal-who-btn .av { box-shadow: 0 0 0 2px var(--card); }
+html body #calWhoModal .theme-list { display: flex; flex-direction: column; padding: 4px 6px !important; }
+html body #calWhoModal .cal-who-opt { display: flex !important; align-items: center; justify-content: space-between; width: 100%; min-height: 56px; padding: 10px !important; background: transparent !important; color: var(--tx) !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+html body #calWhoModal .cal-who-opt + .cal-who-opt { border-top: 1px solid var(--bd) !important; }
+html body #calWhoModal .cal-who-l { display: flex; align-items: center; gap: 12px; }
+html body #calWhoModal .cal-who-l b { font-size: 15.5px; font-weight: 600; }
+html body #calWhoModal .cal-who-all { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--ac2); color: var(--ac); }
+html body #calWhoModal .cal-who-all .ms-icon, html body #calWhoModal .cal-who-all svg { width: 19px !important; height: 19px !important; }
+html body #calWhoModal .cal-who-opt i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--bd-strong); flex: none; }
+html body #calWhoModal .cal-who-opt.on i { border: 7px solid var(--ac); }
+html body #hdr-calwho { background: #e4eefc !important; color: #3a7bd5 !important; }
+/* Bottom bar: no blurred fade, it slides away on scroll instead (as before) */
+html body::after, html[data-theme="dark"] body::after { content: none !important; display: none !important; }
+html body #s-cal .cal-who-chev svg { transform: rotate(90deg); }
+/* Meals: "on your list" ticks — solid green so they read clearly */
+html body #s-meals .ml-ok { width: 26px !important; height: 26px !important; background: #16a34a !important; color: #fff !important; box-shadow: 0 2px 6px rgba(22,163,74,.3); }
+html body #s-meals .ml-ok .ms-icon, html body #s-meals .ml-ok svg { width: 16px !important; height: 16px !important; }
+html body #s-meals .ml-ok svg, html body #s-meals .ml-ok svg * { stroke: #fff !important; stroke-width: 3 !important; }
+html[data-theme="dark"] body #s-meals .ml-ok { background: #22c55e !important; color: #06240f !important; }
+html[data-theme="dark"] body #s-meals .ml-ok svg, html[data-theme="dark"] body #s-meals .ml-ok svg * { stroke: #06240f !important; }
+html body #s-cal #calFilterSlot .cal-who-btn { flex: none !important; width: auto !important; white-space: nowrap; padding: 0 11px 0 6px !important; gap: 7px !important; overflow: visible; }
+html body #s-cal #calFilterSlot .cal-who-btn > span { flex: none; }
+html body #s-cal .cal-month-nav { grid-template-columns: max-content 1fr max-content !important; }
+html body #s-cal .cal-month-nav .cal-month-title { text-align: center; }
+html body #s-cal #calFilterSlot { min-width: max-content; }
+/* Meals buttons: soft blue like the rest of the app (orange stays on the page icon only) */
+html body #s-meals .sh-box .sh-bi { background: var(--ac2) !important; color: var(--ac) !important; }
+html[data-theme="dark"] body #s-meals .sh-box .sh-bi { background: color-mix(in srgb, var(--ac) 22%, var(--card)) !important; color: #c7d0ff !important; }
+
+/* ===== Round: hello box, flat background, Shopping buttons, Everyone pill, Agenda labels, spacing ===== */
+/* One flat background colour */
+html:not([data-theme="dark"]) { background: #f2f3f8 !important; background-image: none !important; }
+html[data-theme="dark"] { background: #11131a !important; background-image: none !important; }
+/* Bigger hello box */
+html body #s-today .hero-greeting { padding: 28px 20px 24px !important; min-height: 0; }
+html body #s-today .hero-msg { font-size: 29px !important; }
+html body #s-today .hero-date { font-size: 14.5px !important; margin-top: 6px !important; }
+html body #s-today .hero-sun, html body #s-today .hero-sun svg, html body #s-today .hero-sun .ms-icon { width: 66px !important; height: 66px !important; }
+html body #s-today .hero-top { gap: 18px !important; }
+html body #s-today .hero-pills { margin-top: 22px !important; }
+html body #s-today .hero-pill { min-height: 46px !important; padding: 6px 15px 6px 6px !important; }
+html body #s-today .hero-pill .av { width: 34px !important; height: 34px !important; }
+html body #s-today .hero-pill-name { font-size: 15px !important; }
+/* Shopping buttons: soft blue icons like Meals */
+html body #s-shop .sh-box .sh-bi { background: var(--ac2) !important; color: var(--ac) !important; }
+html[data-theme="dark"] body #s-shop .sh-box .sh-bi { background: color-mix(in srgb, var(--ac) 22%, var(--card)) !important; color: #c7d0ff !important; }
+/* Smaller Everyone pill */
+html body #s-cal #calFilterSlot .cal-who-btn { height: 30px !important; min-height: 30px !important; padding: 0 9px 0 4px !important; gap: 5px !important; font-size: 12.5px !important; }
+html body #s-cal #calFilterSlot .cal-who-btn .av { width: 20px !important; height: 20px !important; font-size: 10px !important; }
+html body #s-cal .cal-who-ic { width: 21px !important; height: 21px !important; }
+html body #s-cal .cal-who-ic svg, html body #s-cal .cal-who-ic .ms-icon { width: 13px !important; height: 13px !important; }
+html body #s-cal .cal-who-chev svg, html body #s-cal .cal-who-chev .ms-icon { width: 14px !important; height: 14px !important; }
+/* Agenda: grey capital labels instead of pills */
+html body #s-cal #agL h2.ag-h { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; display: block !important; width: auto !important; color: var(--mu) !important; font-size: 12px !important; font-weight: 800 !important; letter-spacing: .06em !important; text-transform: uppercase !important; margin: 22px 4px 10px !important; border-radius: 0 !important; }
+html body #s-cal #agL h2.ag-h:first-child { margin-top: 4px !important; }
+/* Same spacing round every grey label: 22px above, 10px below */
+html body #s-chores .ch-lbl { margin-top: 8px !important; margin-bottom: -2px !important; }
+html body #s-cal .cal-day-bar { margin-top: 4px !important; margin-bottom: 0 !important; }
+html body #s-cal .cal-day-bar #selH, html body #s-cal .cal-day-bar h2 { margin-top: 0 !important; }
+html body #s-cal .cal-day-bar { margin-top: 8px !important; }
+html body #s-cal #agL h2.ag-h:first-child { margin-top: 10px !important; }
+
+/* ===== Pop-up polish ===== */
+/* Option pills: tinted when not chosen so they read as buttons */
+html body .modal-backdrop .fm-pills .fm-pill:not(.on), html body .modal-backdrop .it-types button:not(.on) { background: color-mix(in srgb, var(--ac) 7%, #f1f2f7) !important; border: 1px solid color-mix(in srgb, var(--ac) 8%, transparent) !important; box-shadow: none !important; color: var(--tx) !important; }
+html body .modal-backdrop .fm-pills .fm-pill.on, html body .modal-backdrop .it-types button.on { box-shadow: 0 4px 12px color-mix(in srgb, var(--ac) 30%, transparent) !important; }
+html[data-theme="dark"] body .modal-backdrop .fm-pills .fm-pill:not(.on), html[data-theme="dark"] body .modal-backdrop .it-types button:not(.on) { background: rgba(255,255,255,.07) !important; border-color: rgba(255,255,255,.08) !important; }
+/* Text boxes: one look everywhere — soft border, accent ring when typing */
+html body .modal-backdrop input:not([type=checkbox]):not([type=radio]):not([type=range]), html body .modal-backdrop textarea { border: 1.5px solid var(--bd-strong) !important; background: var(--fld) !important; box-shadow: none !important; }
+html body .modal-backdrop input:not([type=checkbox]):not([type=radio]):focus, html body .modal-backdrop textarea:focus { border-color: var(--ac) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--ac) 16%, transparent) !important; }
+html body .modal-backdrop .fm-list input, html body .modal-backdrop .fm-row input { border-color: transparent !important; background: transparent !important; }
+html body .modal-backdrop .fm-list input:focus, html body .modal-backdrop .fm-row input:focus { box-shadow: none !important; }
+/* Main button: same height and weight in every pop-up */
+html body .modal-backdrop .fm-save, html body .modal-backdrop .modal-card button.p.fm-wide, html body .modal-backdrop .fm-go { min-height: 52px !important; font-size: 15.5px !important; font-weight: 700 !important; border-radius: 26px !important; }
+/* Pop-up header: title size and close button target */
+html body .modal-backdrop .modal-head h3 { font-size: 20px !important; letter-spacing: -0.02em !important; }
+html body .modal-backdrop .modal-head > button.x { width: 40px !important; height: 40px !important; min-width: 40px !important; border-radius: 50% !important; background: color-mix(in srgb, var(--ac) 6%, #f1f2f7) !important; color: var(--mu) !important; }
+html[data-theme="dark"] body .modal-backdrop .modal-head > button.x { background: rgba(255,255,255,.08) !important; }
+/* Only show Archive when editing saved info */
+html body #infoDelBtn[style*="none"] { display: none !important; }
+/* Agenda first label */
+html body #s-cal #agL > h2.ag-h:first-child { margin-top: 20px !important; }
+html body #s-cal .cal-day-bar { margin-bottom: -6px !important; margin-top: 6px !important; }
+
+/* ===== Round: selector spacing, compact Everyone pill, bin number, no lines in pop-ups ===== */
+/* 26px from a selector or button row to the grey heading below it, everywhere */
+html body #s-chores .ch-lbl { margin-top: 12px !important; }
+html body #s-cal .cd-top { margin-top: 26px !important; margin-bottom: 10px !important; }
+html body #s-cal #calCdBox { margin-top: 0 !important; padding-top: 0 !important; }
+html body #s-cal #agL > h2.ag-h:first-child { margin-top: 26px !important; }
+html body #s-shop .sh-top, html body #s-meals .sh-top { margin-top: 26px !important; }
+/* Everyone pill: icon/avatar + arrow only, so the month name sits in the middle */
+html body #s-cal .cal-month-nav { grid-template-columns: 1fr auto 1fr !important; }
+html body #s-cal #calFilterSlot { min-width: 0 !important; }
+html body #s-cal #calFilterSlot .cal-who-btn > span:not(.cal-who-ic):not(.cal-who-chev) { display: none !important; }
+html body #s-cal #calFilterSlot .cal-who-btn { padding: 0 7px 0 4px !important; gap: 3px !important; height: 30px !important; }
+/* Bin number centred in its box */
+html body .modal-backdrop input#bNum, html body .modal-backdrop .fm-row input[type="text"].fm-num, html body .modal-backdrop .bin-num-in { text-align: center !important; }
+/* No faint lines between rows inside pop-ups */
+html body .modal-backdrop .fm-list > *, html body .modal-backdrop .fm-list > * + *, html body .modal-backdrop .fm-row, html body .modal-backdrop .fm-row + .fm-row, html body .modal-backdrop .theme-opt + .theme-opt, html body .modal-backdrop .cal-who-opt + .cal-who-opt { border-top: 0 !important; border-bottom: 0 !important; box-shadow: none; }
+html body .modal-backdrop .fm-list hr, html body .modal-backdrop .fm-sep { display: none !important; }
+html body .modal-backdrop #binNo, html body .modal-backdrop input#binNo.fm-inline { text-align: center !important; padding-left: 10px !important; padding-right: 10px !important; }
+
+/* ===== Round: ticks, Home sizes as before, holidays, bins ===== */
+/* Meals ticks a little further in from the edge */
+html body #s-meals .ml-ok { margin-right: 8px !important; }
+/* Home: every box back to the earlier sizes */
+html body #s-today .hero-greeting { padding: 20px 18px 18px !important; border-radius: 28px !important; }
+html body #s-today .hero-msg { font-size: 26px !important; line-height: 1.15 !important; }
+html body #s-today .hero-date { font-size: 13.5px !important; margin-top: 4px !important; }
+html body #s-today .hero-sun, html body #s-today .hero-sun svg, html body #s-today .hero-sun .ms-icon { width: 56px !important; height: 56px !important; }
+html body #s-today .hero-top { gap: 16px !important; }
+html body #s-today .hero-pills { margin-top: 18px !important; }
+html body #s-today .hero-pill { min-height: 42px !important; padding: 5px 13px 5px 5px !important; }
+html body #s-today .hero-pills .hero-pill .av, html body #s-today .hero-pill .av-wrap .av { width: 30px !important; height: 30px !important; font-size: 13.5px !important; }
+html body #s-today .hero-pill-name { font-size: 14px !important; }
+/* Calendar holidays: plain white card with a straight rose line, like events */
+html body #s-cal #agL .card.row.is-pub-hol, html body #s-cal .ev-card.is-pub-hol { background: var(--card) !important; border: 1px solid var(--bd) !important; color: var(--tx) !important; position: relative; overflow: hidden; padding-left: 18px !important; }
+html body #s-cal #agL .card.row.is-pub-hol::before, html body #s-cal .ev-card.is-pub-hol::before { content: "" !important; display: block !important; position: absolute !important; left: 0 !important; top: 14px !important; bottom: 14px !important; width: 5px !important; border-radius: 0 !important; background: #e05268 !important; }
+html body #s-cal .is-pub-hol b { color: var(--tx) !important; font-weight: 700 !important; }
+html body #s-cal .is-pub-hol::after { content: "Holiday"; margin-left: auto; font-size: 12.5px; font-weight: 600; color: #c23a52; background: #fdeaee; padding: 4px 10px; border-radius: 999px; }
+html body #s-cal .is-pub-hol .hol-ic { display: none; }
+html[data-theme="dark"] body #s-cal #agL .card.row.is-pub-hol, html[data-theme="dark"] body #s-cal .ev-card.is-pub-hol { background: var(--card) !important; border-color: var(--bd) !important; }
+html[data-theme="dark"] body #s-cal .is-pub-hol b { color: var(--tx) !important; }
+html[data-theme="dark"] body #s-cal .is-pub-hol::after { color: #ffb3c0; background: rgba(224,82,104,.18); }
+/* Bin days: same card shape and heading style as the other pages */
+html body #s-bins .bin-lbl { display: block; margin: 0 4px 10px !important; }
+html body #s-bins .bin-card.bin-classic { border-radius: 22px !important; padding: 14px !important; }
+html body #s-bins .bin-classic .bin-illustration { border-radius: 16px !important; width: 76px !important; height: 84px !important; min-width: 76px !important; }
+html body #s-bins .bin-classic .bin-details h2 { font-size: 16.5px !important; }
+html body #s-bins .bin-classic .bin-countdown { font-size: 12.5px !important; padding: 4px 11px !important; }
+html body #s-bins .bin-add { margin-top: 2px; }
+
+/* Add a bin card uses the Info "Add something" look */
+html body #s-bins .info-pc { width: 44px; height: 44px; border-radius: 14px; flex: none; display: grid; place-items: center; background: var(--cb); color: var(--cf); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 3px 8px rgba(40,50,110,.07); }
+html[data-theme="dark"] body #s-bins .info-pc { background: color-mix(in srgb, var(--cf) 24%, var(--card)); color: color-mix(in srgb, var(--cf) 55%, #fff); box-shadow: none; }
+html body #s-bins .info-pc svg, html body #s-bins .info-pc .ms-icon { width: 21px; height: 21px; }
+html body #s-bins .info-gt { flex: 1; min-width: 0; }
+html body #s-bins .info-gt b { display: block; font-size: 16.5px; }
+html body #s-bins .info-gt small { display: block; font-size: 13px; color: var(--mu); font-weight: 600; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body #s-bins .info-chev { color: var(--mu); display: grid; transform: rotate(90deg); transition: transform .15s; }
+html body #s-bins .info-acc.open .info-chev { transform: rotate(-90deg); }
+html body #s-bins .info-chev svg, html body #s-bins .info-chev .ms-icon { width: 18px; height: 18px; }
+html body #s-bins .info-add { display: flex !important; align-items: center; gap: 12px; width: 100%; min-height: 0 !important; padding: 10px 16px 10px 10px !important; border-radius: 22px !important; text-align: left; justify-content: flex-start !important; background: var(--gl-bg) !important; box-shadow: var(--gl-sh) !important; border: 1px solid var(--gl-bd) !important; color: var(--tx) !important; }
+html body #s-bins .info-pc.dash { background: transparent !important; border: 1.5px dashed color-mix(in srgb, var(--mu) 45%, transparent); color: var(--mu) !important; box-shadow: none !important; }
+html body #s-bins .info-add .info-chev { transform: none; }
+html body #s-today .hero-pill .av-wrap { width: 30px !important; height: 30px !important; flex: none !important; position: relative; }
+html body #s-today .hero-pill { gap: 8px !important; }
+
+/* ===== Home exactly as the 17 Dec version ===== */
+html body #s-today .hero-pills { gap: 6px !important; }
+html body #s-today .hero-pills .hero-pill { padding: 5px 12px 5px 5px !important; gap: 7px !important; border: 1px solid rgba(24,28,46,.05) !important; min-height: 42px !important; }
+html body #s-today .hero-pills .hero-pill .hero-pill-name { font-size: 13px !important; line-height: 13px !important; }
+html body #s-today .hero-pills .hero-pill .av { font-size: 14.4px !important; }
+html[data-theme="dark"] body #s-today .hero-pills .hero-pill { border-color: rgba(255,255,255,.06) !important; }
+/* Schedule: fixed time column, so every pill is the same width */
+html body #s-today .sched-shell .sched-body .sched-pill-row.sched-pill-row:not(.is-next) { display: grid !important; grid-template-columns: 100px minmax(0, 1fr) auto !important; column-gap: 14px !important; }
+html body #s-today .sched-shell .sched-body .sched-pill-row.sched-pill-row:not(.is-next) .sched-time-pill { width: 100% !important; min-width: 0 !important; box-sizing: border-box !important; padding: 8px 4px !important; justify-content: center !important; white-space: nowrap !important; font-size: 13.5px !important; gap: 5px !important; }
+html body #s-today .tile-grid .tile-btn .tile-meta { font-size: 13px !important; font-weight: 700 !important; margin-top: 0 !important; }
+html body #s-info .info-gh .info-pc .ms-icon, html body #s-info .info-gh .info-pc svg { width: 23px !important; height: 23px !important; }
+
+/* ===== Profile refine ===== */
+html body #s-profile .ch-filter { background: color-mix(in srgb, var(--ac) 9%, #eceef6) !important; border: 1px solid color-mix(in srgb, var(--ac) 10%, transparent) !important; border-radius: 999px !important; padding: 4px !important; gap: 2px !important; box-shadow: inset 0 1px 2px rgba(24,28,46,.06) !important; }
+html body #s-profile .ch-filter > button { background: transparent !important; color: #4a5068 !important; box-shadow: none !important; border: 0 !important; min-height: 36px !important; }
+html body #s-profile .ch-filter > button.on { background: #fff !important; color: var(--ac) !important; box-shadow: 0 2px 8px rgba(24,28,46,.12) !important; }
+html body #s-profile .ch-filter > .pf-add { color: var(--ac) !important; border: 0 !important; font-weight: 700 !important; margin-left: auto; }
+html[data-theme="dark"] body #s-profile .ch-filter { background: rgba(255,255,255,.06) !important; border-color: rgba(255,255,255,.08) !important; }
+html[data-theme="dark"] body #s-profile .ch-filter > button { color: var(--mu) !important; }
+html[data-theme="dark"] body #s-profile .ch-filter > button.on { background: rgba(255,255,255,.16) !important; color: #fff !important; }
+html[data-theme="dark"] body #s-profile .ch-filter > .pf-add { color: #c7d0ff !important; }
+html body #s-profile .pf-hero .av { box-shadow: 0 0 0 4px rgba(255,255,255,.85), 0 8px 18px rgba(24,28,46,.12); }
+html[data-theme="dark"] body #s-profile .pf-hero .av { box-shadow: 0 0 0 4px rgba(255,255,255,.12); }
+html body #s-profile .set-row .set-chip { flex: none; }
+html body #s-profile .set-row .set-tx small { display: block; font-size: 13px; color: var(--mu); font-weight: 500; margin-top: 1px; }
+html body #s-profile .pf-ini { font-weight: 800; font-size: 16px; color: #fff !important; display: grid; place-items: center; }
+html body #s-profile .pf-opt .pf-emo { font-size: 22px; margin-right: 10px; }
+html body #s-profile .pf-opt .pf-thumb { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; margin-right: 10px; }
+html body #s-profile .pf-radio { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--bd-strong); flex: none; margin-left: auto; box-sizing: border-box; }
+html body #s-profile .pf-radio.on { border: 7px solid var(--ac); }
+html body #s-profile .pf-opt .pf-emo + .pf-radio, html body #s-profile .pf-opt .pf-thumb + .pf-radio { margin-left: 0; }
+html body #s-profile .pf-opt .pf-emo, html body #s-profile .pf-opt .pf-thumb { margin-left: auto; }
+/* Chores: frequency text a little in from the edge */
+html body #s-chores .chore-txt > small { margin-right: 8px !important; }
+html body #s-profile #profL > .ch-filter { margin: 0 0 16px !important; width: auto !important; }
+html[data-theme="dark"] body #s-profile .set-chip.pf-ini { background: var(--cb) !important; color: #fff !important; }
+html body #s-chores #chL .chore-txt > small, html body #s-chores .chore-pill .chore-txt > small { padding-right: 8px !important; }
+
+/* ===== Profile, Settings-style ===== */
+html body #s-profile .set-row .set-tx small { display: block; font-size: 13.5px; color: var(--mu); font-weight: 500; margin-top: 2px; }
+html body #s-profile .pf-cur { overflow: hidden; font-weight: 800; font-size: 16px; color: #fff !important; display: grid; place-items: center; }
+html body #s-profile .pf-cur img, html body #profModal .set-chip img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+html body .pf-cur-e { font-size: 20px; line-height: 1; }
+html[data-theme="dark"] body #s-profile .set-chip.pf-cur { background: var(--cb) !important; }
+html body #s-profile .pf-swatch { width: 22px; height: 22px; border-radius: 50%; margin-left: auto; margin-right: 6px; box-shadow: 0 0 0 2px var(--card), 0 0 0 3px var(--bd-strong); flex: none; }
+html body #profModal .pf-pick-list { display: flex; flex-direction: column; padding: 4px 6px !important; }
+html body #profModal .pf-pick { display: flex !important; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 10px !important; background: transparent !important; border: 0 !important; box-shadow: none !important; color: var(--tx) !important; text-align: left; border-radius: 14px !important; }
+html body #profModal .pf-pick .set-chip { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--cb); color: var(--cf); flex: none; overflow: hidden; }
+html body #profModal .pf-pick .set-chip svg { width: 21px; height: 21px; }
+html body #profModal .pf-ini-l { color: #fff; font-size: 17px; font-weight: 800; }
+html body #profModal .pf-pick-t { display: flex; flex-direction: column; flex: 1; }
+html body #profModal .pf-pick-t b { font-size: 15.5px; font-weight: 600; }
+html body #profModal .pf-pick-t small { font-size: 13px; color: var(--mu); font-weight: 500; }
+html body #profModal .pf-pick i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--bd-strong); flex: none; box-sizing: border-box; }
+html body #profModal .pf-pick.on i { border: 7px solid var(--ac); }
+html body #profModal .pf-cols-pop { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; justify-items: center; padding: 14px 8px; background: var(--gl-in) !important; border-radius: 18px; }
+html body #profModal .pf-cols-pop .col-dot { width: 36px; height: 36px; }
+
+/* ===== Profile people row + emoji categories ===== */
+html body #s-profile .pf-people { display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px 6px; margin: 0 0 14px; }
+html body #s-profile .pf-person { flex: none; display: flex !important; flex-direction: column; align-items: center; gap: 6px; width: 72px; padding: 0 !important; min-height: 0 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; color: var(--mu) !important; }
+html body #s-profile .pf-person-av { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; border: 2.5px solid transparent; transition: border-color .15s ease; }
+html body #s-profile .pf-person-av .av { width: 52px !important; height: 52px !important; font-size: 22px !important; }
+html body #s-profile .pf-person.on .pf-person-av { border-color: var(--pc, var(--ac)); box-shadow: 0 6px 14px rgba(24,28,46,.12); }
+html body #s-profile .pf-person-n { font-size: 13px; font-weight: 600; max-width: 72px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html body #s-profile .pf-person.on .pf-person-n { color: var(--tx); font-weight: 700; }
+html body #s-profile .pf-add-c { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; border: 1.5px dashed var(--bd-strong); color: var(--ac); background: color-mix(in srgb, var(--ac) 6%, var(--card)); }
+html body #s-profile .pf-add-c svg, html body #s-profile .pf-add-c .ms-icon { width: 22px !important; height: 22px !important; }
+html body #s-profile .pf-person-add .pf-person-n { color: var(--ac); }
+/* Emoji categories: tinted pills, the chosen one filled */
+html body #profModal .pf-cats { display: flex !important; gap: 8px !important; overflow-x: auto; padding: 2px 2px 12px !important; background: transparent !important; border: 0 !important; box-shadow: none !important; flex-wrap: nowrap !important; }
+html body #profModal .pf-cats > button { flex: none !important; min-height: 38px !important; padding: 0 15px !important; border-radius: 999px !important; border: 1px solid color-mix(in srgb, var(--ac) 10%, transparent) !important; background: color-mix(in srgb, var(--ac) 9%, #eef0f6) !important; color: var(--tx) !important; box-shadow: none !important; font-weight: 600 !important; font-size: 14px !important; }
+html body #profModal .pf-cats > button.on { background: var(--ac) !important; color: #fff !important; border-color: var(--ac) !important; box-shadow: 0 4px 12px color-mix(in srgb, var(--ac) 30%, transparent) !important; }
+html[data-theme="dark"] body #profModal .pf-cats > button:not(.on) { background: rgba(255,255,255,.08) !important; border-color: rgba(255,255,255,.08) !important; }
+html body #profModal .av-grid .av-opt.on { border-color: var(--ac) !important; box-shadow: 0 0 0 2px var(--ac) !important; }
+html body #profModal .pf-cats { flex-wrap: wrap !important; overflow: visible !important; }
+html body #profModal .pf-cats { margin: 0 0 4px !important; padding: 2px 0 12px !important; }
+
+/* ===== Chores rows laid out like Meals ingredients ===== */
+html body #s-chores #chL .ch-in .chore-pill { min-height: 48px !important; height: auto !important; padding: 6px 8px !important; gap: 12px !important; border-radius: 14px !important; }
+html body #s-chores #chL .ch-in .chore-pill input[type=checkbox] { width: 34px !important; height: 34px !important; min-height: 34px !important; border-radius: 11px !important; }
+html body #s-chores #chL .chore-txt { gap: 10px !important; align-items: center; }
+html body #s-chores #chL .chore-txt > b { font-size: 15px !important; font-weight: 500 !important; line-height: 1.3 !important; }
+html body #s-chores #chL .chore-txt > small { font-size: 13px !important; font-weight: 600 !important; color: var(--mu) !important; }
+html body #s-chores #chL .chore-pill.is-done .chore-txt > b { font-weight: 500 !important; }
+/* Meals ingredient names: same regular weight */
+html body #s-meals .ml-ing .ml-in-t { font-weight: 500 !important; }
+
+/* Emoji categories as tiles, like Quick select */
+html body #profModal .pf-cat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 14px; }
+html body #profModal .pf-cat { display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 76px !important; padding: 10px 4px !important; border-radius: 18px !important; background: var(--card) !important; border: 1.5px solid var(--bd) !important; box-shadow: 0 3px 10px rgba(24,28,46,.06) !important; color: var(--tx) !important; }
+html body #profModal .pf-cat-ic { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; font-size: 20px; background: color-mix(in srgb, var(--ac) 9%, #f1f2f7); }
+html body #profModal .pf-cat-n { font-size: 13.5px; font-weight: 600; }
+html body #profModal .pf-cat.on { border-color: var(--ac) !important; background: color-mix(in srgb, var(--ac) 6%, var(--card)) !important; box-shadow: 0 4px 12px color-mix(in srgb, var(--ac) 18%, transparent) !important; }
+html body #profModal .pf-cat.on .pf-cat-n { color: var(--ac); font-weight: 700; }
+html[data-theme="dark"] body #profModal .pf-cat-ic { background: rgba(255,255,255,.08); }
+html[data-theme="dark"] body #profModal .pf-cat.on .pf-cat-n { color: #c7d0ff; }
+</style>
 </head>
 <script id="schedule-helpers">
 function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m)return t||'';let h=+m[1];const mi=m[2];const ap=h>=12?'PM':'AM';h=h%12;if(h===0)h=12;return h+':'+mi+' '+ap;}
@@ -1609,7 +2419,7 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
   <!-- CALENDAR SECTION -->
   <section class="sec" id="s-cal">
     <div class="sec-head">
-      <h1><span class="hdr-icon" id="hdr-cal"></span> <span class="sec-tt">Calendar<small class="sec-sub">Family schedule</small></span></h1>
+      <h1><span class="hdr-icon" id="hdr-cal"></span> <span class="sec-tt">Calendar<small class="sec-sub">Everyone’s plans</small></span></h1>
       <button class="back-btn" aria-label="Back to Home" onclick="tab('today')" id="bk-cal"></button>
     </div>
     <div id="calBar" class="cal-toolbar"></div>
@@ -1640,7 +2450,7 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
   <!-- SHOPPING SECTION -->
   <section class="sec" id="s-shop">
     <div class="sec-head">
-      <h1><span class="hdr-icon" id="hdr-shop"></span> <span class="sec-tt">Shopping list<small class="sec-sub">Tap to tick off</small></span></h1>
+      <h1><span class="hdr-icon" id="hdr-shop"></span> <span class="sec-tt">Shopping list<small class="sec-sub" id="shopSub">Tap to tick off</small></span></h1>
       <button class="back-btn" aria-label="Back to Home" onclick="tab('today')" id="bk-shop"></button>
     </div>
     <div class="sh-boxes" id="shBoxes"></div>
@@ -1655,7 +2465,7 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
   <!-- MEALS SECTION -->
   <section class="sec" id="s-meals">
     <div class="sec-head">
-      <h1><span class="hdr-icon" id="hdr-meals"></span> <span class="sec-tt">Meals<small class="sec-sub">Weekly dinner plan</small></span></h1>
+      <h1><span class="hdr-icon" id="hdr-meals"></span> <span class="sec-tt">Meals<small class="sec-sub">Plan the week’s dinners</small></span></h1>
       <button class="back-btn" aria-label="Back to Home" onclick="tab('today')" id="bk-meals"></button>
     </div>
     <div class="sh-boxes ml-boxes" id="mlBoxes"></div>
@@ -1677,7 +2487,7 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
   <!-- BINS SECTION -->
   <section class="sec" id="s-bins">
     <div class="sec-head">
-      <h1><span class="hdr-icon" id="hdr-bins"></span> <span class="sec-tt">Bin days<small class="sec-sub">Next collections</small></span></h1>
+      <h1><span class="hdr-icon" id="hdr-bins"></span> <span class="sec-tt">Bin days<small class="sec-sub" id="binsSub">Next collections</small></span></h1>
       <button class="back-btn" aria-label="Back to Home" onclick="tab('today')" id="bk-bins"></button>
     </div>
     <div id="binL"></div>
@@ -1687,7 +2497,7 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
   <!-- IMPORTANT INFO SECTION -->
   <section class="sec" id="s-info">
     <div class="sec-head">
-      <h1><span class="hdr-icon" id="hdr-info"></span> <span class="sec-tt">Important info<small class="sec-sub">Pinned family details</small></span></h1>
+      <h1><span class="hdr-icon" id="hdr-info"></span> <span class="sec-tt">Info<small class="sec-sub">Handy things to keep</small></span></h1>
       <button class="back-btn" aria-label="Back to Home" onclick="tab('today')" id="bk-info"></button>
     </div>
     <div id="infoL"></div>
@@ -1727,54 +2537,32 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     <div class="settings-group">
       <h2>Family</h2>
       <div class="card set-list">
-        <button type="button" class="set-row" onclick="openModal('setSyncModal')"><span class="set-tx"><b id="setSyncT">Family sync</b><small id="setSyncS"></small></span><span id="setSyncB"></span><span class="set-chev" aria-hidden="true">›</span></button>
-        <button type="button" class="set-row" onclick="openModal('setMeModal')"><span class="set-tx"><b id="setMeT">This phone</b><small id="setMeS">Change who uses this phone</small></span><span class="set-chev" aria-hidden="true">›</span></button>
+        <button type="button" class="set-row" onclick="openModal('setSyncModal')"><span class="set-chip" data-i="people" style="--cb:#e3f3e6;--cf:#2e7d32"></span><span class="set-tx"><b id="setSyncT">Family sync</b><small id="setSyncS"></small></span><span id="setSyncB"></span><span class="set-chev" aria-hidden="true">›</span></button>
+        <button type="button" class="set-row" onclick="openModal('setMeModal')"><span class="set-chip" data-i="phone" style="--cb:#efe9fb;--cf:#6a3fc1"></span><span class="set-tx"><b id="setMeT">This phone</b><small id="setMeS">Change who uses this phone</small></span><span class="set-chev" aria-hidden="true">›</span></button>
       </div>
     </div>
 
     <div class="settings-group">
       <h2>Appearance</h2>
-      <div class="card">
-        <div class="set-sm">Light or dark mode</div>
-        <div class="set-seg" role="group" aria-label="Light or dark mode">
-          <button type="button" data-theme-choice="auto" onclick="setThemeMode('auto')">Auto</button>
-          <button type="button" data-theme-choice="light" onclick="setThemeMode('light')">Light</button>
-          <button type="button" data-theme-choice="dark" onclick="setThemeMode('dark')">Dark</button>
-        </div>
-        <div class="set-sm" style="margin-top:16px;display:flex;justify-content:space-between;gap:8px">Colour scheme<span id="palName" class="pal-name"></span></div>
-        <div class="pal-dots" id="paletteChips">
-          <button class="pal-opt on" data-pal="pixel" aria-label="Classic Indigo" style="--sw:#3f51b5" onclick="setThemePalette('pixel')"><span class="pal-swatch" style="background:#3f51b5"></span>Classic Indigo</button>
-          <button class="pal-opt" data-pal="kraken" aria-label="Purple Kraken" style="--sw:#5a189a" onclick="setThemePalette('kraken')"><span class="pal-swatch" style="background:#5a189a"></span>Purple Kraken</button>
-          <button class="pal-opt" data-pal="amazon" aria-label="Sunset Orange" style="--sw:#d97706" onclick="setThemePalette('amazon')"><span class="pal-swatch" style="background:#d97706"></span>Sunset Orange</button>
-          <button class="pal-opt" data-pal="ebay" aria-label="Fire Red" style="--sw:#dc2626" onclick="setThemePalette('ebay')"><span class="pal-swatch" style="background:#dc2626"></span>Fire Red</button>
-          <button class="pal-opt" data-pal="googletv" aria-label="Ocean Blue" style="--sw:#2563eb" onclick="setThemePalette('googletv')"><span class="pal-swatch" style="background:#2563eb"></span>Ocean Blue</button>
-          <button class="pal-opt" data-pal="googlehealth" aria-label="Lagoon Teal" style="--sw:#0d9488" onclick="setThemePalette('googlehealth')"><span class="pal-swatch" style="background:#0d9488"></span>Lagoon Teal</button>
-          <button class="pal-opt" data-pal="forest" aria-label="Forest Green" style="--sw:#15803d" onclick="setThemePalette('forest')"><span class="pal-swatch" style="background:#15803d"></span>Forest Green</button>
-          <button class="pal-opt" data-pal="berry" aria-label="Berry Pink" style="--sw:#be185d" onclick="setThemePalette('berry')"><span class="pal-swatch" style="background:#be185d"></span>Berry Pink</button>
-        </div>
+      <div class="card set-list">
+        <button type="button" class="set-row" onclick="openModal('setThemeModal')"><span class="set-chip" data-i="moon" style="--cb:#e6effd;--cf:#2f6fd6"></span><span class="set-tx"><b>Light or dark</b><small id="themeName">Auto</small></span><span class="set-chev" aria-hidden="true">›</span></button>
+        <button type="button" class="set-row" onclick="openModal('setPalModal')"><span class="set-chip" data-i="palette" style="--cb:#fdebdc;--cf:#e8711a"></span><span class="set-tx"><b>Colour scheme</b><small id="palName" class="pal-name"></small></span><span class="set-chev" aria-hidden="true">›</span></button>
       </div>
     </div>
 
     <div class="settings-group">
       <h2>Reminders</h2>
-      <div class="card">
-        <div class="push-opts" id="pushOpts">
-          <div class="mu" id="remState" style="margin-bottom:10px">Get a notification for events where you choose “Remind me”.</div>
-          <div class="rem-seg" role="group" aria-label="Reminders"><button type="button" id="remOnB" onclick="remToggle(true)">On</button><button type="button" id="remOffB" onclick="remToggle(false)">Off</button></div>
-          <div class="mu" id="remNote" style="margin:6px 2px 2px;color:var(--dn)"></div>
-          <label class="push-opt"><span><b>Bin night</b><small>7pm the evening before collection</small></span><input type="checkbox" class="sw" data-pref="bins" onchange="setPushPref(this)"/></label>
-          <label class="push-opt"><span><b>Morning summary</b><small>7am, a list of today’s events</small></span><input type="checkbox" class="sw" data-pref="morning" onchange="setPushPref(this)"/></label>
-          <label class="push-opt"><span><b>Message alerts</b><small>When someone else posts or replies</small></span><input type="checkbox" class="sw" data-pref="msgs" onchange="setPushPref(this)"/></label>
-        </div>
+      <div class="card set-list">
+        <button type="button" class="set-row" onclick="openModal('setRemModal')"><span class="set-chip" data-i="bell" style="--cb:#fdf4dc;--cf:#c98a00"></span><span class="set-tx"><b>Reminders</b><small id="remRowS">Off</small></span><span class="set-chev" aria-hidden="true">›</span></button>
       </div>
     </div>
 
     <div class="settings-group">
       <h2>App and data</h2>
       <div class="card set-list">
-        <button type="button" class="set-row" onclick="openModal('setBkModal')"><span class="set-tx"><b>Backup and restore</b><small>Save a copy to Drive or Files</small></span><span class="set-chev" aria-hidden="true">›</span></button>
-        <button type="button" class="set-row" onclick="openModal('setVerModal')"><span class="set-tx"><b>App version</b><small id="setVerS">Check for updates</small></span><span class="set-chev" aria-hidden="true">›</span></button>
-        <button type="button" class="set-row set-danger" onclick="openWipe()"><span class="set-tx"><b>Wipe all data</b><small>Clears everything for the whole family</small></span><span class="set-chev" aria-hidden="true">›</span></button>
+        <button type="button" class="set-row" onclick="openModal('setBkModal')"><span class="set-chip" data-i="archive" style="--cb:#e6effd;--cf:#2f6fd6"></span><span class="set-tx"><b>Backup and restore</b><small>Save a copy to Drive or Files</small></span><span class="set-chev" aria-hidden="true">›</span></button>
+        <button type="button" class="set-row" onclick="openModal('setVerModal')"><span class="set-chip" data-i="timer" style="--cb:#eceef5;--cf:#4a5068"></span><span class="set-tx"><b>App version</b><small id="setVerS">Check for updates</small></span><span class="set-chev" aria-hidden="true">›</span></button>
+        <button type="button" class="set-row set-danger" onclick="openWipe()"><span class="set-chip" data-i="trash" style="--cb:#fde7e7;--cf:#c62828"></span><span class="set-tx"><b>Wipe all data</b><small>Clears everything for the whole family</small></span><span class="set-chev" aria-hidden="true">›</span></button>
       </div>
     </div>
   </section>
@@ -1803,6 +2591,57 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
   <div class="modal-card set-sheet fm-card" role="dialog" aria-modal="true" aria-labelledby="setCdModalT">
     <div class="modal-head"><h3 id="setCdModalT"><span class="hdr-icon set-ico" style="width:36px;height:36px"></span> <span>Countdowns</span></h3><button type="button" class="x" aria-label="Close" onclick="closeModal('setCdModal')"></button></div>
     <div class="fm" id="cdSettings"></div>
+  </div>
+</div>
+<div class="modal-backdrop" id="calWhoModal" onclick="if(event.target===this)closeModal('calWhoModal')">
+  <div class="modal-card set-sheet fm-card" role="dialog" aria-modal="true" aria-labelledby="calWhoModalT">
+    <div class="modal-head"><h3 id="calWhoModalT"><span class="hdr-icon" id="hdr-calwho"></span> <span>Show plans for</span></h3><button type="button" class="x" aria-label="Close" onclick="closeModal('calWhoModal')"></button></div>
+    <div class="fm"><div class="fm-list theme-list" id="calWhoList"></div></div>
+  </div>
+</div>
+<div class="modal-backdrop" id="setThemeModal" onclick="if(event.target===this)closeModal('setThemeModal')">
+  <div class="modal-card set-sheet fm-card" role="dialog" aria-modal="true" aria-labelledby="setThemeModalT">
+    <div class="modal-head"><h3 id="setThemeModalT"><span class="hdr-icon set-ico" style="width:36px;height:36px"></span> <span>Light or dark</span></h3><button type="button" class="x" aria-label="Close" onclick="closeModal('setThemeModal')"></button></div>
+    <div class="fm">
+      <div class="fm-list theme-list">
+        <button type="button" class="theme-opt" data-theme-choice="auto" onclick="setThemeMode('auto');closeModal('setThemeModal')"><span><b>Auto</b><small>Follows your phone</small></span><i aria-hidden="true"></i></button>
+        <button type="button" class="theme-opt" data-theme-choice="light" onclick="setThemeMode('light');closeModal('setThemeModal')"><span><b>Light</b><small>Always light</small></span><i aria-hidden="true"></i></button>
+        <button type="button" class="theme-opt" data-theme-choice="dark" onclick="setThemeMode('dark');closeModal('setThemeModal')"><span><b>Dark</b><small>Always dark</small></span><i aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop" id="setPalModal" onclick="if(event.target===this)closeModal('setPalModal')">
+  <div class="modal-card set-sheet fm-card" role="dialog" aria-modal="true" aria-labelledby="setPalModalT">
+    <div class="modal-head"><h3 id="setPalModalT"><span class="hdr-icon set-ico" style="width:36px;height:36px"></span> <span>Colour scheme</span></h3><button type="button" class="x" aria-label="Close" onclick="closeModal('setPalModal')"></button></div>
+    <div class="fm">
+      <p class="fm-note">Pick the main colour for buttons, highlights and the Schedule card.</p>
+        <div class="pal-dots" id="paletteChips">
+          <button class="pal-opt on" data-pal="pixel" aria-label="Classic Indigo" style="--sw:#3f51b5" onclick="setThemePalette('pixel')"><span class="pal-swatch" style="background:#3f51b5"></span>Classic Indigo</button>
+          <button class="pal-opt" data-pal="kraken" aria-label="Purple Kraken" style="--sw:#5a189a" onclick="setThemePalette('kraken')"><span class="pal-swatch" style="background:#5a189a"></span>Purple Kraken</button>
+          <button class="pal-opt" data-pal="amazon" aria-label="Sunset Orange" style="--sw:#d97706" onclick="setThemePalette('amazon')"><span class="pal-swatch" style="background:#d97706"></span>Sunset Orange</button>
+          <button class="pal-opt" data-pal="ebay" aria-label="Fire Red" style="--sw:#dc2626" onclick="setThemePalette('ebay')"><span class="pal-swatch" style="background:#dc2626"></span>Fire Red</button>
+          <button class="pal-opt" data-pal="googletv" aria-label="Ocean Blue" style="--sw:#2563eb" onclick="setThemePalette('googletv')"><span class="pal-swatch" style="background:#2563eb"></span>Ocean Blue</button>
+          <button class="pal-opt" data-pal="googlehealth" aria-label="Lagoon Teal" style="--sw:#0d9488" onclick="setThemePalette('googlehealth')"><span class="pal-swatch" style="background:#0d9488"></span>Lagoon Teal</button>
+          <button class="pal-opt" data-pal="forest" aria-label="Forest Green" style="--sw:#15803d" onclick="setThemePalette('forest')"><span class="pal-swatch" style="background:#15803d"></span>Forest Green</button>
+          <button class="pal-opt" data-pal="berry" aria-label="Berry Pink" style="--sw:#be185d" onclick="setThemePalette('berry')"><span class="pal-swatch" style="background:#be185d"></span>Berry Pink</button>
+        </div>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop" id="setRemModal" onclick="if(event.target===this)closeModal('setRemModal')">
+  <div class="modal-card set-sheet fm-card" role="dialog" aria-modal="true" aria-labelledby="setRemModalT">
+    <div class="modal-head"><h3 id="setRemModalT"><span class="hdr-icon set-ico" style="width:36px;height:36px"></span> <span>Reminders</span></h3><button type="button" class="x" aria-label="Close" onclick="closeModal('setRemModal')"></button></div>
+    <div class="fm">
+        <div class="push-opts" id="pushOpts">
+          <div class="mu" id="remState" style="margin-bottom:10px">Get a notification for events where you choose “Remind me”.</div>
+          <div class="rem-seg" role="group" aria-label="Reminders"><button type="button" id="remOnB" onclick="remToggle(true)">On</button><button type="button" id="remOffB" onclick="remToggle(false)">Off</button></div>
+          <div class="mu" id="remNote" style="margin:6px 2px 2px;color:var(--dn)"></div>
+          <label class="push-opt"><span><b>Bin night</b><small>7pm the evening before collection</small></span><input type="checkbox" class="sw" data-pref="bins" onchange="setPushPref(this)"/></label>
+          <label class="push-opt"><span><b>Morning summary</b><small>7am, a list of today’s events</small></span><input type="checkbox" class="sw" data-pref="morning" onchange="setPushPref(this)"/></label>
+          <label class="push-opt"><span><b>Message alerts</b><small>When someone else posts or replies</small></span><input type="checkbox" class="sw" data-pref="msgs" onchange="setPushPref(this)"/></label>
+        </div>
+    </div>
   </div>
 </div>
 <div class="modal-backdrop" id="setBkModal" onclick="if(event.target===this)closeModal('setBkModal')">
@@ -2090,6 +2929,23 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
   const LG = document.querySelector('link[rel="apple-touch-icon"]').href;
   /* ---------------- 1. VECTOR ICONS ---------------- */
   const ICONS = {
+    camera: '<svg class="fh-line-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5a2 2 0 0 1 2-2h2l1.5-2h5L16 6.5h2a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.4"/></svg>',
+    smile: '<svg class="fh-line-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.2c.9 1.3 2.1 2 3.5 2s2.6-.7 3.5-2"/><path d="M9.3 9.6h.01M14.7 9.6h.01"/></svg>',
+    cake: '<svg class="fh-line-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 20h15"/><path d="M5.5 20v-6.5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2V20"/><path d="M5.5 15.5c1.2 1 2.4 1 3.6 0s2.4-1 3.6 0 2.4 1 3.6 0 1.6-.7 2.2-.5"/><path d="M12 11.5V8"/><path d="M12 5.2c.8.7.8 1.6 0 2.3-.8-.7-.8-1.6 0-2.3z"/></svg>',
+
+    router: '<svg class="fh-line-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="13" width="18" height="7" rx="2.2"/><path d="M7 16.5h.01M10.5 16.5h.01"/><path d="M17 13V9"/><path d="M13.6 6.6a4.8 4.8 0 0 1 6.8 0"/><path d="M15.3 8.3a2.4 2.4 0 0 1 3.4 0"/></svg>',
+    book: '<svg class="fh-line-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h11a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6z"/><path d="M6 3.5v17"/><path d="M4 7.5h3.5M4 12h3.5M4 16.5h3.5"/><circle cx="12.8" cy="10" r="2.1"/><path d="M9.8 15.6c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4"/></svg>',
+    key: '<svg class="fh-line-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="14.5" r="4"/><path d="M10.9 11.6 19 3.5"/><path d="M16 6.5l2.5 2.5"/><path d="M13.6 8.9l2 2"/></svg>',
+    bank: '<svg class="fh-line-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5 12 4l8.5 5.5"/><path d="M5 9.5h14"/><path d="M6.5 10v7M10 10v7M14 10v7M17.5 10v7"/><path d="M4 20h16"/></svg>',
+    mappin: '<svg class="fh-line-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>',
+    sticky: '<svg class="fh-line-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a1 1 0 0 1 1 1v9.5L14.5 20H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14.5 20v-4.5a1 1 0 0 1 1-1H20"/><path d="M8 9h8M8 12.5h5"/></svg>',
+
+    moon: '<svg class="fh-line-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>',
+    palette: '<svg class="fh-line-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.8 1.2-1.6-.4-1 .3-2 1.4-2H17a4 4 0 0 0 4-4C21 7 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="11" r="1"/></svg>',
+    bell: '<svg class="fh-line-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>',
+    wifi: '<svg class="fh-line-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a13 13 0 0 1 18 0"/><path d="M6 12.5a8.5 8.5 0 0 1 12 0"/><path d="M9 16a4 4 0 0 1 6 0"/><path d="M12 19.5h.01"/></svg>',
+    lock: '<svg class="fh-line-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="11" width="13" height="9" rx="2.5"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>',
+    card: '<svg class="fh-line-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="12" rx="2.5"/><path d="M3.5 10h17M7 14.5h3"/></svg>',
     trash: '<svg class="fh-line-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15"/><path d="M9.5 7V4.8h5V7"/><path d="M6.5 7l.9 12.2a1.6 1.6 0 0 0 1.6 1.5h6a1.6 1.6 0 0 0 1.6-1.5L17.5 7"/><path d="M10.3 11v5.6M13.7 11v5.6"/></svg>',
     home: '<svg class="fh-line-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3.4 10.7 8.6-7.1 8.6 7.1"/><path d="M5.7 9.4v9.1a1.8 1.8 0 0 0 1.8 1.8h3v-5.1a1.5 1.5 0 0 1 3 0v5.1h3a1.8 1.8 0 0 0 1.8-1.8V9.4"/><path d="m8.7 7.8 3.3-2.7 3.3 2.7"/></svg>',
     people: '<svg class="fh-line-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-2.9 2.9-4.7 5.5-4.7s4.9 1.8 5.5 4.7"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M15.8 15c2.4 0 4.2 1.4 4.7 4"/></svg>',
@@ -2295,16 +3151,28 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     ["settings", "gear", "Settings"]
   ];
   function renderNav() {
-    if (curTab === "notes") markSectionSeen("notes");
+    if (curTab === "notes") { markSectionSeen("notes"); try { localStorage.setItem("fam-notes-seen", String(Date.now())); } catch (e) {} }
+    else { try { if (!localStorage.getItem("fam-notes-seen")) localStorage.setItem("fam-notes-seen", String(Date.now())); } catch (e) {} }
     const hasNewMsg = curTab !== "notes" && hasNewInSection("notes");
     const me = meP();
     $("nav").innerHTML = NAV_TABS.map(([k, ic, lbl]) => {
       const isActive = curTab === k;
       const graphic = ico(ic);
-      const badge = (k === "notes" && hasNewMsg) ? `<span class="note-badge">New</span>` : "";
+      const un = k === "notes" && curTab !== "notes" ? notesUnread() : 0;
+      const badge = (k === "notes" && (un || hasNewMsg)) ? `<span class="nav-count">${un ? (un > 9 ? "9+" : un) : ""}</span>` : "";
       return `<button type="button" data-k="${k}" class="${isActive ? "on" : ""}" aria-current="${isActive ? "page" : "false"}" onclick="tab('${k}')"><b>${graphic}</b>${lbl}${badge}</button>`;
-    }).join("");
+    }).join("") + `<button type="button" class="nav-plus" aria-label="Add" onclick="navPlus()">${ico("plus")}</button>`;
   }
+  /* Unread messages: written by someone else since you last opened Messages on this phone */
+  function notesUnread() {
+    let seen = 0; try { seen = +localStorage.getItem("fam-notes-seen") || 0; } catch (e) {}
+    if (!seen) return 0;
+    const me = (meP() || {}).id; let n = 0;
+    (S.notes || []).forEach(x => { if (x.p !== me && Date.parse(x.ts) > seen) n++; (x.replies || []).forEach(r => { if (r.p !== me && Date.parse(r.ts) > seen) n++; }); });
+    return n;
+  }
+  /* The + in the bottom bar adds whatever fits the page you're on */
+  window.navPlus = () => { const f = [...document.querySelectorAll(".fab")].find(x => getComputedStyle(x).display !== "none"); if (f) f.click(); else openQuickAdd(); };
   window.tab = function(k) {
     if (k === "chores") setTimeout(() => chFit(), 0);
     curTab = k;
@@ -2320,6 +3188,7 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     else root.dataset.theme = m;
     try { localStorage.setItem("fam-theme-mode", m); } catch (e) {}
     document.querySelectorAll("[data-theme-choice]").forEach(b => b.classList.toggle("on", b.dataset.themeChoice === m));
+    const tn = document.getElementById("themeName"); if (tn) tn.textContent = m === "dark" ? "Dark" : m === "light" ? "Light" : "Auto";
   };
   window.setThemePalette = function(m, silent) {
     const THEME_MAP = {
@@ -2487,6 +3356,12 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
   const dl = d => { const n = dd(T(), d); return [n < 0 ? "overdue" : n === 0 ? "today" : n === 1 ? "tomorrow" : "in " + n + " days", n <= 7]; };
   window.setCv = v => { cv = v; render(); };
   window.setFp = id => { fp = id; render(); };
+  window.calWhoOpen = () => {
+    const L = [{ id: "", n: "Everyone" }, ...(S.people || [])];
+    $("calWhoList").innerHTML = L.map(p => `<button type="button" class="theme-opt cal-who-opt${fp === p.id ? " on" : ""}" onclick="closeModal('calWhoModal');setFp('${p.id}')"><span class="cal-who-l">${p.id ? av(p, 34) : `<span class="cal-who-all">${ico("people")}</span>`}<b>${esc(p.n)}</b></span><i aria-hidden="true"></i></button>`).join("");
+    const hi = $("hdr-calwho"); if (hi && !hi.innerHTML) hi.innerHTML = ico("people");
+    openModal("calWhoModal");
+  };
   window.mv = n => { cur.setMonth(cur.getMonth() + n); render(); };
   window.pick = s => { sel = s; if (!eid) { $("eD").value = s; $("eE").value = ""; rA = rB = null; } render(); };
   window.cancelR = () => { rs = null; render(); };
@@ -2657,11 +3532,13 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
   function evRow(e, o) {
     o = o || { start: e.d, end: e.e || e.d };
     const col = ecSolid(e);
-    const timeStr = isAll(e) ? "All day" : (e.m ? fmt12(e.m) + (e.m2 ? " - " + fmt12(e.m2) : "") : "All day");
+    const timeStr = isAll(e) ? "All day" : (e.m ? fmt12(e.m) : "All day");
+    const rangeStr = !isAll(e) && e.m && e.m2 ? fmt12(e.m) + " – " + fmt12(e.m2) : "";
     const who = whos(e);
-    const bigAvs = who.length ? `<div class="cal-ev-avs">${avStack(who, 38)}</div>` : "";
+    const bigAvs = who.length ? `<div class="cal-ev-avs">${avStack(who, 30)}</div>` : "";
     const rg = o.end !== o.start ? fmt(o.start) + " → " + fmt(o.end) : "";
     const subParts = [
+      rangeStr,
       e.n ? "📍 " + esc(e.n) : "",
       rg ? esc(rg) : "",
       e.r && e.r !== "n" ? "Repeats " + RN[e.r] + (e.u ? " until " + fmt(e.u) : "") : ""
@@ -2694,22 +3571,22 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
         if (!k || seenDayNames.has(k)) return false;
         seenDayNames.add(k);
         return true;
-      }).map(y => `<div class="card row is-pub-hol"><b class="grow">${esc(y)}</b></div>`).join("");
+      }).map(y => `<div class="card row is-pub-hol"><span class="hol-ic" aria-hidden="true"></span><b class="grow">${esc(y)}</b></div>`).join("");
       const evCards = ev.filter(() => true).map(e => {
         const who = whos(e);
         const col = ecSolid(e);
         const rightAvs = who.length ? `<div class="cal-ev-avs">${avStack(who, 38)}</div>` : "";
         return `<div class="card row tap-edit" role="button" tabindex="0" aria-label="Open ${ea(e.t)}" data-ev-col="1" data-open="ev|${e.id}" data-swipe-del="ev|${e.id}" style="--ag-c:${col}"><div class="grow"><b>${esc(e.t)}</b><div class="mu">${esc(tm(e) + pn(e))}</div></div>${rightAvs}</div>`;
       }).join("");
-      h += `<h2>${fmt(d)}${x >= 0 ? " · " + dl(d)[0] : ""}</h2>` + holCards + evCards;
+      h += `<h2 class="ag-h">${fmt(d)}${x >= 0 ? " · " + dl(d)[0] : ""}</h2>` + holCards + evCards;
     }
     return h || `<p class="mu">Nothing planned.</p>`;
   }
   function renderCalendar() {
     renderP();
     const today = T();
-    const filterSel = `<select class="cal-filter-sel" aria-label="Filter by family member" onchange="setFp(this.value)"><option value="">Everyone</option>` +
-      (S.people || []).map(p => `<option value="${p.id}" ${fp === p.id ? "selected" : ""}>${esc(p.n)}</option>`).join("") + `</select>`;
+    const fpP = (S.people || []).find(p => p.id === fp);
+    const filterSel = `<button type="button" class="cal-who-btn" aria-haspopup="dialog" aria-label="Showing ${fpP ? ea(fpP.n) : "everyone"}. Change" onclick="calWhoOpen()">${fpP ? av(fpP, 22) : `<span class="cal-who-ic">${ico("people")}</span>`}<span>${fpP ? esc(fpP.n) : "Everyone"}</span><span class="cal-who-chev">${ico("chevR")}</span></button>`;
     $("calBar").innerHTML = `<div class="seg-group">` +
       [["m", "Month"], ["w", "Week"], ["a", "Agenda"], ["c", "Countdown"]].map(([k, l]) => `<button type="button" class="seg-btn ${cv === k ? "on" : ""}" onclick="setCv('${k}')">${l}</button>`).join("") +
       `</div>`;
@@ -2742,7 +3619,7 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
       g += `<div class="day ${isWknd ? "wknd" : ""} ${d.getMonth() !== cur.getMonth() ? "o" : ""} ${s === today ? "t" : ""} ${s === sel ? "s" : ""} ${s === rs ? "r" : ""} ${rA && rB && s >= rA && s <= rB ? "g" : ""}" data-s="${s}"><span class="day-num">${d.getDate()}</span><div class="day-dots">${dots}</div>${spanHtml}</div>`;
     }
     $("grid").innerHTML = g;
-    $("selH").textContent = sel === today ? "Today’s events" : fmt(sel);
+    $("selH").textContent = pd(sel).toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" });
     if (rs) {
       $("hint").style.display = "flex";
       $("hint").className = "card row";
@@ -3022,7 +3899,8 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
   let shOpenQ = null, shArrOn = false, shCol = {};
   try { shCol = JSON.parse(localStorage.getItem("fam-shop-col") || "{}") || {}; } catch (e) {}
   const shColSave = () => { try { localStorage.setItem("fam-shop-col", JSON.stringify(shCol)); } catch (e) {} };
-  window.shTog = i => { const k = [...CK, OT][i]; shCol[k] = !shCol[k]; shColSave(); renderShop(); };
+  window.shTog = (i, was) => { const k = [...CK, OT][i]; shCol[k] = !was; shColSave(); renderShop(); };
+  const shColOf = (k, all) => shCol[k] === undefined ? all : !!shCol[k];
   window.shColAll = v => { [...CK, OT].forEach(k => { shCol[k] = v; }); shColSave(); renderShop(); };
   const shCats = () => { const order = getAisleOrder().map(norm); return [...CK, OT].sort((a, b) => { const ia = order.indexOf(norm(cleanCatLabel(a))), ib = order.indexOf(norm(cleanCatLabel(b))); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); }); };
   window.shQty = id => { shOpenQ = shOpenQ === id ? null : id; renderShop(); };
@@ -3111,11 +3989,12 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
       return;
     }
     $("shFin").hidden = !S.shop.length; $("shFin").classList.toggle("off", !done);
+    { const el = $("shopSub"), n = S.shop.length, tk = S.shop.filter(x => x.d).length; if (el) el.textContent = n ? n + (n === 1 ? " item" : " items") + " · " + tk + " ticked" : "Tap + to add items"; }
     $("shExtra").hidden = false;
     $("shExtra").innerHTML = (open ? `<button type="button" onclick="usualSave()">${ico("bookmark")}Save this list</button>` : "") +
       ((S.lastShop || []).length ? `<button type="button" onclick="shLast()">${ico("hist")}Past shops</button>` : "") +
       (S.shop.length ? `<button type="button" class="sh-clear" onclick="shClear()">${ico("trash")}Clear list</button>` : "");
-    const anyOpen = cats.some(k => S.shop.some(x => shopCatOf(x) === k) && !shCol[k]);
+    const anyOpen = cats.some(k => { const it = S.shop.filter(x => shopCatOf(x) === k); return it.length && !shColOf(k, it.every(x => x.d)); });
     $("shTop").innerHTML = S.shop.length ? `<span class="sh-lbl">Aisles</span><span class="sh-links"><button type="button" class="sh-link" onclick="shColAll(${anyOpen})">${anyOpen ? "Collapse all" : "Expand all"}</button></span>` : "";
     const P = S.people || [];
     const h = cats.map(k => {
@@ -3131,8 +4010,8 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
             : (qn > 1 ? `<span class="sh-q">×${qn}</span>` : "") + (who ? `<span class="sh-who" title="Ticked by ${ea(who.n)}">${av(who, 22)}</span>` : "")}
         </div>`; }).join("");
       const tip = k === OT ? `<p class="shop-other-tip">Press and hold an item to move it to the right section</p>` : "";
-      const col = !!shCol[k], ki = [...CK, OT].indexOf(k);
-      return `<div class="sh-sec${col ? " is-col" : ""}" style="--tfg:${fg}"><button type="button" class="sh-sech" aria-expanded="${!col}" onclick="shTog(${ki})"><span class="sh-ti" style="background:${bg};color:${fg}">${catIcon(k)}</span><b>${esc(cleanCatLabel(k))}</b><em>${left ? left + " to get" : "All got"}</em><span class="sh-chev">${ico("chevR")}</span></button>${col ? "" : tip + rows}</div>`;
+      const ki = [...CK, OT].indexOf(k), got = it.filter(x => x.d).length, all = got === it.length, col = shColOf(k, all);
+      return `<div class="sh-sec${col ? " is-col" : ""}" style="--tfg:${fg};--tbg:${bg}"><button type="button" class="sh-sech sh-sech2" aria-expanded="${!col}" onclick="shTog(${ki},${col})"><span class="sh-aic">${catIcon(k)}</span><b>${esc(cleanCatLabel(k))}</b><span class="sh-pc${all ? " all" : ""}" style="--p:${Math.round(got / it.length * 100)}" aria-label="${got} of ${it.length} got">${all ? ico("check") : got + "/" + it.length}</span><span class="sh-chev">${ico("chevR")}</span></button>${col ? "" : `<div class="sh-in">${tip + rows}</div>`}</div>`;
     }).join("");
     $("shopL").innerHTML = h || `<div class="empty-box"><div class="empty-ico">${ico("shop")}</div><b>Your list is empty</b><p>Tap + to add an item, or tap one of the suggestions above.</p></div>`;
     const last = S.lastShop || [];
@@ -3249,6 +4128,16 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
   };
   window.copyText = copyText;
   let mlOpenD = null, mlSel = null, mlAdding = false;
+  const mlExp = new Set([T()]);
+  window.mlExpTog = d => { mlExp.has(d) ? mlExp.delete(d) : mlExp.add(d); renderMeals(); };
+  window.mlIngTog = (d, j) => {
+    const m = (S.meals || {})[d]; if (!m) return;
+    const x = mlItems(m)[j]; if (!x) return;
+    if (onShopList(x)) S.shop = (S.shop || []).filter(y => !(!y.d && y.t.toLowerCase() === x.toLowerCase()));
+    else shopAdd(x, 1);
+    save();
+  };
+  window.mlAddAllD = d => { mlOpenD = d; mlAddAll(); };
   const mlList = m => { const it = mlItems(m); return it.length ? { list: it, sug: false } : (m && m.ns) ? { list: [], sug: false } : { list: MEAL_SUG[((m && m.t) || "").toLowerCase()] || [], sug: true }; };
   const mlEx = m => new Set(((m && m.x) || []).map(x => String(x).toLowerCase()));
   const mlCommitSug = m => { const L = mlList(m); if (L.sug) m.i = L.list.filter(x => mlSel.has(x.toLowerCase()) || onShopList(x)).join(", "); };
@@ -3390,8 +4279,21 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
       const [tb, tf] = ["var(--ac2)", "var(--ac)"];
       if (mlEdOn) { rows += `<div class="mday ml-ed-row" style="--tbg:${tb};--tfg:${tf}"><span class="mday-d"><small>${dt.toLocaleDateString(undefined, { weekday: "short" })}</small><b>${dt.getDate()}</b></span>` +
           (m.t ? `<span class="mday-t"><b>${esc(m.t)}</b></span><button type="button" class="sh-mv" aria-label="Move ${ea(m.t)} up a day" ${i ? "" : "disabled"} onclick="mlSwap(${i},-1)">${ico("chevR")}</button><button type="button" class="sh-mv dn" aria-label="Move ${ea(m.t)} down a day" ${i < 6 ? "" : "disabled"} onclick="mlSwap(${i},1)">${ico("chevR")}</button><button type="button" class="sh-mv ml-del" aria-label="Remove ${ea(m.t)}" onclick="mlDel('${d}')">${ico("close")}</button>` : `<span class="mday-t"><small>No dinner</small></span>`) + `</div>`; continue; }
-      rows += `<button type="button" class="mday${d === t ? " today" : ""}" style="--tbg:${tb};--tfg:${tf}" onclick="mlOpen('${d}')"><span class="mday-d"><small>${dt.toLocaleDateString(undefined, { weekday: "short" })}</small><b>${dt.getDate()}</b></span>` +
-        (m.t ? `<span class="mday-t"><b>${esc(m.t)}</b><small>${sub}</small></span><span class="set-chev" aria-hidden="true">›</span>` : `<span class="mday-add">+ Add dinner</span>`) + `</button>`;
+      const op = !!m.t && mlExp.has(d), dch = `<span class="mday-d"><small>${dt.toLocaleDateString(undefined, { weekday: "short" })}</small><b>${dt.getDate()}</b></span>`;
+      if (!m.t) { rows += `<div class="ml-acc empty"><button type="button" class="mday" onclick="mlOpen('${d}')"><span class="ml-dash">${ico("plus")}</span><span class="mday-t"><b>${dt.toLocaleDateString(undefined, { weekday: "long" })} ${dt.getDate()}</b><small>${d === t ? "Nothing planned tonight" : "No dinner planned"}</small></span><span class="ml-chev ml-go" aria-hidden="true">${ico("chevR")}</span></button></div>`; continue; }
+      const fav = (S.recipes || []).some(r => (r.name || "").toLowerCase() === m.t.toLowerCase()), onN = items.filter(x => onShopList(x)).length;
+      const sub2 = !items.length ? sub : items.length + (items.length === 1 ? " ingredient" : " ingredients") + " · " + (onN === items.length ? "all on list" : onN ? onN + " on list" : "none on list yet");
+      let inner = "";
+      if (op) {
+        const on = items.map(x => onShopList(x)), nOff = items.filter((x, j) => !on[j]).length;
+        inner = `<div class="ml-in">` + (items.length ? items.map((x, j) => { const [ib, ifg] = shTint(catOf(x));
+            return `<button type="button" class="ml-ing${on[j] ? " on" : ""}" onclick="mlIngTog('${d}',${j})" aria-pressed="${on[j]}"><span class="ml-sq" style="--ib:${ib};--if:${ifg}">${catIcon(catOf(x))}</span><span class="ml-in-t">${esc(x)}</span>${on[j] ? `<span class="ml-ok" aria-label="On your list">${ico("check")}</span>` : ""}</button>`; }).join("") +
+            (nOff ? `<button type="button" class="ml-ing gl-hl" onclick="mlAddAllD('${d}')"><span class="ml-sq">${ico("plus")}</span><span class="ml-in-t">${nOff === items.length ? "Add all " + nOff + " to your list" : "Add the other " + nOff + " to your list"}</span></button>` : "")
+          : `<p class="ml-none">${MEAL_SUG[m.t.toLowerCase()] ? "Choose from suggested ingredients" : "No ingredients yet"}</p>`) +
+          `<button type="button" class="ml-more" onclick="mlOpen('${d}')">${items.length ? "Edit meal" : "Add ingredients"}</button></div>`;
+      }
+      rows += `<div class="ml-acc${op ? " open" : ""}"><button type="button" class="mday${d === t ? " today" : ""}" style="--tbg:${tb};--tfg:${tf}" aria-expanded="${op}" onclick="mlExpTog('${d}')">${dch}` +
+        `<span class="mday-t"><b>${esc(m.t)}${fav ? ` <span class="ml-star" aria-label="Favourite">★</span>` : ""}${d === t ? ` <span class="ml-tag">Tonight</span>` : ""}</b><small>${sub2}</small></span><span class="ml-chev" aria-hidden="true">${ico("chevR")}</span></button>${inner}</div>`;
     }
     $("mlD").innerHTML = h + `<div class="mday-list">${rows}</div>`;
     if ($("mealModal") && $("mealModal").classList.contains("on")) renderMealSheet();
@@ -3508,10 +4410,13 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     if (cf.offsetWidth && [...cf.children].some(b => b.scrollWidth > b.clientWidth + 1)) cf.classList.add("many");
   };
   window.addEventListener("resize", () => chFit());
+  const chOpen = {};
+  window.chGrp = (k, v) => { chOpen[k] = v; renderChores(); };
   function renderChores() {
     if (purgeOld()) setTimeout(save, 0);
     { const P = S.people || [], ns = P.map(p => p.n); const el = $("choresSub");
-      if (el) el.textContent = !ns.length ? "For the whole family" : "For " + (ns.length === 1 ? ns[0] : ns.slice(0, -1).join(", ") + " and " + ns[ns.length - 1]); }
+      const td = (S.chores || []).filter(c => !chD(c)).length;
+      if (el) el.textContent = !(S.chores || []).length ? "For the whole family" : td ? td + " to do this week" : "All done this week"; }
     const list = S.chores || [], P = S.people || [];
     if (!list.length) {
       $("chL").innerHTML = `<div class="empty-box"><div class="empty-ico">${ico("chores")}</div><b>No chores yet</b><p>Tap Add below to set up daily, weekly, or one-off household chores.</p></div>`;
@@ -3528,14 +4433,17 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
       const groups = [...P.map(p => ({ key: p.id, ps: [p] })), ...multi, { key: "", ps: [] }];
       if (chF && !P.some(p => p.id === chF)) chF = "";
       const fp = P.length > 1 ? `<div class="ch-filter" role="group" aria-label="Show chores for">${[{ id: "", n: "Everyone" }, ...P].map(p => `<button type="button" class="${chF === p.id ? "on" : ""}" onclick="chFilter('${p.id}')">${p.id ? av(p, 22) : ""}${esc(p.n)}</button>`).join("")}</div>` : "";
-      $("chL").innerHTML = fp + groups.map(g => {
+      $("chL").innerHTML = fp + `<span class="ch-lbl">By person</span>` + groups.map(g => {
         const l = list.filter(c => keyOf(c) === g.key && (!chF || !chPeople(c).length || chPeople(c).some(p => p.id === chF)));
         if (!l.length) return "";
         const name = !g.ps.length ? "Anyone" : (g.ps.length > 1 && g.ps.length === P.length ? "All family" : g.ps.map(p => p.n).join(" and "));
         const who = !g.ps.length ? "Anyone" : (g.ps.length > 1 && g.ps.length === P.length ? "Everyone" : g.ps.map(p => p.n).join(" & "));
         const avs = g.ps.length ? `<span class="chore-avs">${g.ps.map(p => av(p, 34)).join("")}</span>` : "";
-        return l.map(c => { const done = chD(c), freq = { d: "Daily", w: "Weekly", n: "Once" }[c.r] || "";
-          return `<div class="card chore-pill tap-edit${done ? " is-done" : ""}" role="button" tabindex="0" aria-label="Open ${ea(c.t)}" style="--nc:${g.ps.length === 1 ? g.ps[0].c : "var(--ac)"}" data-swipe-del="chores|${c.id}" data-open="chores|${c.id}"><input type="checkbox" aria-label="Done" ${done ? "checked" : ""} onchange="chTick('${c.id}')"><span class="chore-txt"><b>${esc(c.t)}</b><small>${freq || esc(who)}</small></span>${avs}</div>`; }).join("");
+        const nd = l.filter(c => chD(c)).length, all = nd === l.length, op = chOpen[g.key] != null ? chOpen[g.key] : !all;
+        const gc = g.ps.length === 1 ? g.ps[0].c : "var(--ac)", gk = g.key.replace(/'/g, "");
+        const head = `<button type="button" class="ch-gh" aria-expanded="${op}" onclick="chGrp('${gk}',${!op})"><span class="ch-pc${all ? " all" : ""}" style="--p:${Math.round(nd / l.length * 100)}">${all ? ico("check") : nd + "/" + l.length}</span><span class="ch-gt"><b>${esc(name)}</b><small>${all ? "All done" : (l.length - nd) + " left this week"}</small></span>${avs}<span class="ch-chev">${ico("chevR")}</span></button>`;
+        return `<div class="ch-acc${op ? " open" : ""}" style="--gc:${gc}">` + head + (op ? `<div class="ch-in">` + l.map(c => { const done = chD(c), freq = { d: "Daily", w: "Weekly", f: "Every 2 weeks", m: "Monthly", n: "Once" }[c.r] || "";
+          return `<div class="chore-pill tap-edit${done ? " is-done" : ""}" role="button" tabindex="0" aria-label="Open ${ea(c.t)}" style="--nc:${g.ps.length === 1 ? g.ps[0].c : "var(--ac)"}" data-swipe-del="chores|${c.id}" data-open="chores|${c.id}"><input type="checkbox" aria-label="Done" ${done ? "checked" : ""} onchange="chTick('${c.id}')"><span class="chore-txt"><b>${esc(c.t)}</b><small>${freq || esc(who)}</small></span></div>`; }).join("") + `</div>` : "") + `</div>`;
       }).join("");
     }
     chFit();
@@ -3616,11 +4524,18 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     const cname = b => binColourName(b.c || "#2f7de1").toLowerCase();
     const names = outs.map(cname), lst = names.length > 1 ? names.slice(0, -1).join(", ") + " and " + names[names.length - 1] : names[0];
     const banner = outs.length ? `<div class="bin-banner"><span class="bin-banner-ic">${outs.map(b => `<svg viewBox="0 0 40 44" width="18" height="22" aria-hidden="true"><rect x="6" y="9" width="28" height="33" rx="4" fill="${b.c || "#2f7de1"}"/><rect x="3" y="4" width="34" height="7" rx="3" fill="${b.c || "#2f7de1"}"/></svg>`).slice(0, 3).join("")}</span><div><b>Put the ${esc(lst)} bin${outs.length > 1 ? "s" : ""} out tonight</b><small>${esc(outs.map(b => b.n).join(" and "))} ${outs.length > 1 ? "are" : "is"} collected tomorrow</small></div></div>` : "";
-    $("binL").innerHTML = banner + [...(S.bins || [])].map(b => ({ b, d: nextBin(b) })).sort((x, y) => x.d - y.d).map(({ b, d }) => {
+    let nextH = "";
+    { const L = (S.bins || []).map(b => ({ b, d: nextBin(b) })).filter(x => x.d && !isNaN(x.d)).sort((x, y) => x.d - y.d);
+      if (L.length) { const d0 = iso(L[0].d), grp = L.filter(x => iso(x.d) === d0), dd = pd(d0), diff = Math.round((dd - pd(today)) / DAY);
+        const when = diff <= 0 ? "Collection is today" : diff === 1 ? "Put out tonight" : "Put out " + pd(addD(d0, -1)).toLocaleDateString(undefined, { weekday: "long" }) + " night";
+        nextH = `<div class="sh-lbl bin-lbl">Next collection</div><div class="bin-next"><div class="bin-nh"><span class="bin-nd"><small>${dd.toLocaleDateString(undefined, { weekday: "short" })}</small><b>${dd.getDate()}</b></span><span class="bin-nt"><b>${dd.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })}</b><small>${when}</small></span></div>` +
+          `<div class="bin-nchips">${grp.map(({ b }) => `<span class="bin-nchip" style="--bc:${b.c || "#2f7de1"}">${wheelieBinSvg(b.c || "#2f7de1")}<b>${esc(b.n)}</b></span>`).join("")}</div></div><div class="sh-lbl bin-lbl">Your bins</div>`; } }
+    { const el = $("binsSub"); if (el) { const L2 = (S.bins || []).map(b => nextBin(b)).filter(d => d && !isNaN(d)).sort((a, b) => a - b); el.textContent = L2.length ? "Next: " + L2[0].toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "short" }) : "Next collections"; } }
+    $("binL").innerHTML = banner + ((S.bins || []).length ? `<div class="sh-lbl bin-lbl">Your bins</div>` : "") + [...(S.bins || [])].map(b => ({ b, d: nextBin(b) })).sort((x, y) => x.d - y.d).map(({ b, d }) => {
       const diff = Math.round((d - pd(today)) / DAY);
       const w = diff === 0 ? "Today" : diff === 1 ? "Tomorrow" : "In " + diff + " days";
       const c = b.c || "#2f7de1";
-      return `<article class="bin-card tap-edit" role="button" tabindex="0" aria-label="Open ${ea(b.n)}" style="--bin-col:${c}" data-swipe-del="bins|${b.id}" data-open="bins|${b.id}"><div class="bin-illustration">${wheelieBinSvg(c)}</div><div class="bin-details"><h2>${esc(b.n)}</h2><div class="bin-date">${fmt(iso(d))}</div><div class="bin-frequency">${esc(binColourName(c))} · ${b.r === 1 ? "every week" : "every " + b.r + " weeks"}</div><span class="bin-countdown ${diff <= 1 ? "urgent" : ""}">${w}</span></div></article>`;
+      return `<article class="bin-card bin-classic tap-edit" role="button" tabindex="0" aria-label="Open ${ea(b.n)}" style="--bin-col:${c}" data-swipe-del="bins|${b.id}" data-open="bins|${b.id}"><div class="bin-illustration">${wheelieBinSvg(c)}</div><div class="bin-details"><h2>${esc(b.n)}</h2><div class="bin-date">${fmt(iso(d))}</div><div class="bin-frequency">${esc(binColourName(c))} · ${b.r === 1 ? "every week" : "every " + b.r + " weeks"}</div><span class="bin-countdown ${diff <= 1 ? "urgent" : ""}">${w}</span></div></article>`;
     }).join("") || `<div class="empty-box"><div class="empty-ico">${ico("recycle")}</div><b>No collection days yet</b><p>Tap Add below to set up your household bins and collection reminders.</p></div>`;
   }
   /* ---------------- 11. IMPORTANT INFO ---------------- */
@@ -3733,11 +4648,12 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
       if (it) { it.t = t; it.b = b; it.k = infoKind; }
     } else {
       (S.info || (S.info = [])).push({ id: uid(), t, b, k: infoKind });
+      { const kk = ["wifi", "contact", "login", "account", "address"].includes(infoKind) ? infoKind : "other"; if (infoShut.delete(kk)) infoShutSave(); }
     }
     infoEditId = null;
     closeModal("infoModal");
     save();
-    toast("Saved to Important info");
+    toast("Saved to Info");
   };
   window.infoDelFromModal = () => {
     const id = infoEditId; infoEditId = null;
@@ -3810,22 +4726,41 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
       if (k === "tel") { location.href = "tel:" + a; return; }
       infoCopyLine(a, +n);
     };
+  let infoShut = new Set();
+  try { infoShut = new Set(JSON.parse(localStorage.getItem("fam-info-shut") || "[]")); } catch (e) {}
+  const infoShutSave = () => { try { localStorage.setItem("fam-info-shut", JSON.stringify([...infoShut])); } catch (e) {} };
+  window.infoGrp = k => { infoShut.has(k) ? infoShut.delete(k) : infoShut.add(k); infoShutSave(); renderInfo(); };
     function renderInfo() {
     const telOf = t => { const m = String(t || "").match(/(?:\+44\s?|0)(?:\d[\s-]?){9,10}\d?/); return m ? m[0].replace(/[\s-]/g, "") : ""; };
-    const active = (S.info || []).map(i => {
+    const kinds = ["wifi", "contact", "login", "account", "address", "other"];
+    const KN = { wifi: ["WiFi", "router", "#e6effd", "#2f6fd6"], contact: ["Contacts", "book", "#e3f3e6", "#2e7d32"], login: ["Logins", "key", "#efe9fb", "#6a3fc1"], account: ["Accounts", "bank", "#fdf4dc", "#c98a00"], address: ["Addresses", "mappin", "#fdebdc", "#e8711a"], other: ["Other", "sticky", "#eceef5", "#4a5068"] };
+    const kindOf = i => kinds.includes(i.k) ? i.k : "other";
+    window.infoReveal = (btn, id, n) => {
+      const v = btn.closest(".info-line").querySelector(".info-val");
+      if (v.classList.contains("masked")) { v.textContent = v.dataset.v; v.classList.remove("masked"); btn.textContent = "Copy"; btn.setAttribute("aria-label", "Copy"); }
+      else infoCopyLine(id, n);
+    };
+    const cardOf = i => {
       const lines = String(i.b || "").split("\n").filter(x => x.trim());
       const rows = lines.map((l, n) => { const p = infoLine(l), tel = telOf(p.v);
         const lp = tel ? `tel|${tel}` : `copy|${i.id}|${n}`;
         const nm = ea(p.k || i.t);
         const isPw = /pass|wi-?fi key|network key/i.test(p.k) || (!p.k && lines.length === 1 && /password|passcode/i.test(i.t));
-        const btn = !tel && !isPw ? "" : tel ? `<a class="info-ic" href="tel:${ea(tel)}" onclick="event.stopPropagation()" aria-label="Call ${nm}">${ico("phone")}</a>`
-          : `<button type="button" class="info-ic" onclick="event.stopPropagation();infoCopyLine('${i.id}',${n})" aria-label="Copy ${nm}">${ico("copy")}</button>`;
-        return `<div class="info-line" data-lp="${ea(lp)}"><div class="info-lt">${p.k ? `<span class="info-lbl">${esc(p.k)}</span>` : ""}<span class="info-val">${esc(p.v)}</span></div>${btn}</div>`; }).join("");
+        const btn = tel ? `<a class="info-ic info-act" href="tel:${ea(tel)}" onclick="event.stopPropagation()" aria-label="Call ${nm}">Call</a>`
+          : isPw ? `<button type="button" class="info-ic info-act" onclick="event.stopPropagation();infoReveal(this,'${i.id}',${n})" aria-label="Show ${nm}">Show</button>`
+          : `<button type="button" class="info-ic info-act" onclick="event.stopPropagation();infoCopyLine('${i.id}',${n})" aria-label="Copy ${nm}">Copy</button>`;
+        const lk = (p.k || "").toLowerCase(), lic = tel || /phone|tel|mobile/.test(lk) ? "phone" : isPw ? "lock" : /network|wifi|ssid|box/.test(lk) ? "wifi" : /user|email|login/.test(lk) ? "user" : /address|postcode/.test(lk) ? "home" : /account|card|sort/.test(lk) ? "card" : "info";
+        return `<div class="info-line" data-lp="${ea(lp)}"><span class="info-lsq">${ico(lic)}</span><div class="info-lt">${p.k ? `<span class="info-lbl">${esc(p.k)}</span>` : ""}<span class="info-val${isPw ? " masked" : ""}" data-v="${ea(p.v)}">${isPw ? "•".repeat(Math.min(10, Math.max(6, p.v.length))) : esc(p.v)}</span></div>${btn}</div>`; }).join("");
       const nIc = (rows.match(/class="info-ic"/g) || []).length;
-      return `<div class="card tap-edit${nIc === 1 ? " one-ic" : ""}" role="button" tabindex="0" aria-label="Open ${ea(i.t)}" data-swipe-del="info|${i.id}" data-open="info|${i.id}"><div class="row"><b class="grow">${esc(i.t)}</b></div>${rows ? `<div class="info-lines">${rows}</div>` : ""}</div>`;
-    }).join("");
+      return `<div class="card info-item tap-edit${nIc === 1 ? " one-ic" : ""}" role="button" tabindex="0" aria-label="Open ${ea(i.t)}" data-swipe-del="info|${i.id}" data-open="info|${i.id}"><div class="row"><b class="grow">${esc(i.t)}</b></div>${rows ? `<div class="info-lines">${rows}</div>` : ""}</div>`;
+    };
+    const present = kinds.filter(k => (S.info || []).some(i => kindOf(i) === k));
+    const active = present.map(k => { const its = (S.info || []).filter(i => kindOf(i) === k), [nm, ic, bg, fg] = KN[k], op = !infoShut.has(k);
+      return `<div class="info-acc${op ? " open" : ""}"><button type="button" class="info-gh" aria-expanded="${op}" onclick="infoGrp('${k}')"><span class="info-pc" style="--cb:${bg};--cf:${fg}">${ico(ic)}</span><span class="info-gt"><b>${nm}</b><small>${esc(its.map(i => i.t).join(" · "))}</small></span><span class="info-chev">${ico("chevR")}</span></button>` +
+        (op ? `<div class="info-in${its.length === 1 ? " solo" : ""}">${its.map(cardOf).join("")}</div>` : "") + `</div>`; }).join("") +
+      "";
     const empty = `<div class="empty-box"><div class="empty-ico">${ico("info")}</div><b>No important info yet</b><p>Store Wi-Fi details, doctors, school contacts, and emergency numbers.</p></div>`;
-    $("infoL").innerHTML = active || empty;
+    $("infoL").innerHTML = active ? `<span class="info-lbl2">Saved</span>` + active : empty;
   }
     /* ---------------- 12. NOTES, REPLIES & ARCHIVE ---------------- */
   let noteEditId = null, noteAuthorId = "", openReplyBoxes = {}, replyAuthorByNote = {};
@@ -4080,11 +5015,28 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
   };
   window.pInitial = () => { const p = vP(); if (!p) return; delete p.pic; p.av = ""; save(); };
   const pfOpen = (title, html, focus) => { $("profModalT").textContent = title; $("profModalB").innerHTML = html; openModal("profModal", focus); };
+  const PF_COLN = { "#2f7de1": "Blue", "#3f51b5": "Indigo", "#0097a7": "Turquoise", "#00897b": "Teal", "#3a9a4a": "Green", "#689f38": "Lime", "#fbc02d": "Yellow", "#f57c00": "Orange", "#e64a19": "Burnt orange", "#d32f2f": "Red", "#e0447c": "Pink", "#ad1457": "Raspberry", "#8e44ad": "Purple", "#455a64": "Slate", "#7b1fa2": "Purple", "#1e88e5": "Blue", "#43a047": "Green" };
+  window.PF_COLN = PF_COLN;
+  window.pfPicOpen = () => {
+    const p = vP(); if (!p) return;
+    const cur = p.pic ? "pic" : p.av ? "av" : "ini";
+    const opt = (k, chip, t, sub, on) => `<button type="button" class="pf-pick${cur === k ? " on" : ""}" onclick="${on}">${chip}<span class="pf-pick-t"><b>${t}</b><small>${sub}</small></span><i aria-hidden="true"></i></button>`;
+    pfOpen("Picture", `<div class="fm-list pf-pick-list">` +
+      opt("pic", `<span class="set-chip" style="--cb:#e3f3e6;--cf:#2e7d32">${p.pic ? `<img src="${ea(p.pic)}" alt="">` : ico("camera")}</span>`, p.pic ? "Change photo" : "Photo", "From your phone", "closeModal('profModal');document.getElementById('picF').click()") +
+      opt("av", `<span class="set-chip" style="--cb:#fdf4dc;--cf:#c98a00">${p.av ? `<span class="pf-cur-e">${p.av}</span>` : ico("smile")}</span>`, "Emoji", "Pick a fun one", "pfEmoji()") +
+      opt("ini", `<span class="set-chip" style="--cb:${p.c};--cf:#fff"><b class="pf-ini-l">${esc((p.n || "?").trim().charAt(0).toUpperCase())}</b></span>`, "Initial", "Their first letter", "pInitial();closeModal('profModal')") +
+      `</div>`);
+  };
+  window.pfColOpen = () => {
+    const p = vP(); if (!p) return;
+    const cols = COLS.includes(p.c) ? COLS : [p.c, ...COLS.slice(0, 13)];
+    pfOpen("Colour", `<p class="fm-note">Used for their initial, events, chores and messages.</p><div class="pf-cols pf-cols-pop">${cols.map(c => `<button type="button" class="col-dot ${p.c === c ? "on" : ""}" style="background:${c}" onclick="pEdit('c','${c}');closeModal('profModal')" aria-label="${ea(PF_COLN[c] || "Colour")}"></button>`).join("")}</div>`);
+  };
   window.pfEmoji = () => {
     const p = vP(); if (!p) return;
     const cat = AVS[avCat] || AVS[0];
-    const html = `<div class="ch-filter pf-cats">${AVS.map((c, i) => `<button type="button" class="${i === avCat ? "on" : ""}" onclick="pfCat(${i})">${esc(c[0])}</button>`).join("")}</div><div class="av-grid">${cat[1].map(e => `<button type="button" class="av-opt ${p.av === e && !p.pic ? "on" : ""}" onclick="pfPick('${e}')">${e}</button>`).join("")}</div>`;
-    if ($("profModal").classList.contains("on")) { $("profModalB").innerHTML = html; } else pfOpen("Choose an emoji", html);
+    const html = `<div class="pf-cat-grid">${AVS.map((c, i) => `<button type="button" class="pf-cat${i === avCat ? " on" : ""}" aria-pressed="${i === avCat}" onclick="pfCat(${i})"><span class="pf-cat-ic">${c[1][0]}</span><span class="pf-cat-n">${esc(String(c[0]).split(" ")[0])}</span></button>`).join("")}</div><div class="av-grid">${cat[1].map(e => `<button type="button" class="av-opt ${p.av === e && !p.pic ? "on" : ""}" onclick="pfPick('${e}')">${e}</button>`).join("")}</div>`;
+    if ($("profModal").classList.contains("on")) { $("profModalT").textContent = "Choose an emoji"; $("profModalB").innerHTML = html; } else pfOpen("Choose an emoji", html);
   };
   window.pfCat = i => { avCat = i; pfEmoji(); };
   window.pfPick = e => { pEdit("av", e); closeModal("profModal"); };
@@ -4100,31 +5052,29 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     const cols = COLS.includes(p.c) ? COLS : [p.c, ...COLS.slice(0, 13)];
     const dob = p.dob ? pd(p.dob).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }) : "Not set";
     $("profL").innerHTML = `
-      <div class="ch-filter">${P.map(q => `<button type="button" class="${q.id === p.id ? "on" : ""}" onclick="viewPer('${q.id}')">${av(q, 22)}${esc(q.n)}</button>`).join("")}<button type="button" class="pf-add" onclick="profAddPerson()">+ Add</button></div>
+      <div class="pf-people" role="group" aria-label="Choose a family member">${P.map(q => `<button type="button" class="pf-person${q.id === p.id ? " on" : ""}" aria-pressed="${q.id === p.id}" onclick="viewPer('${q.id}')"><span class="pf-person-av" style="--pc:${q.c}">${av(q, 52)}</span><span class="pf-person-n">${esc(q.n)}</span></button>`).join("")}<button type="button" class="pf-person pf-person-add" onclick="profAddPerson()"><span class="pf-person-av"><span class="pf-add-c">${ico("plus")}</span></span><span class="pf-person-n">Add</span></button></div>
       <div class="row add-person-row" id="apRow" style="display:none;gap:8px;margin:0 0 12px"><input id="apN" type="text" maxlength="24" placeholder="Name" style="flex:1" onkeydown="if(event.key==='Enter')profAddSave()"/><button class="p" onclick="profAddSave()">Add</button></div>
       <div class="pf-hero">${av(p, 72)}<div><div class="prof-name">${esc(p.n)}</div>${isMe ? '<span class="pf-badge">This phone is set to you</span>' : (P.some(q => q.id === meId()) ? "" : `<button class="chip" onclick="setMe('${p.id}')">Use this phone as ${esc(p.n)}</button>`)}</div></div>
       <input id="picF" type="file" accept="image/*" hidden onchange="pPic(this)"/>
       <h2 class="pf-h">Details</h2>
       <div class="card set-list">
-        <button type="button" class="set-row" onclick="pfName()"><span class="set-tx"><b>Name</b></span><span class="pf-val">${esc(p.n)}</span>${chev}</button>
-        <button type="button" class="set-row" onclick="pfBday()"><span class="set-tx"><b>Birthday</b></span><span class="pf-val">${esc(dob)}</span>${chev}</button>
+        <button type="button" class="set-row" onclick="pfName()"><span class="set-chip" style="--cb:#e6effd;--cf:#2f6fd6">${ico("user")}</span><span class="set-tx"><b>Name</b><small>${esc(p.n)}</small></span>${chev}</button>
+        <button type="button" class="set-row" onclick="pfBday()"><span class="set-chip" style="--cb:#fde7ee;--cf:#d63d6b">${ico("cake")}</span><span class="set-tx"><b>Birthday</b><small>${esc(dob)}</small></span>${chev}</button>
       </div>
-      <h2 class="pf-h">Photo or avatar</h2>
+      <h2 class="pf-h">Appearance</h2>
       <div class="card set-list">
-        <button type="button" class="set-row" onclick="document.getElementById('picF').click()"><span class="set-tx"><b>${p.pic ? "Change photo" : "Upload a photo"}</b></span>${p.pic ? `<img class="pf-thumb" src="${ea(p.pic)}" alt="In use">` : ""}${chev}</button>
-        <button type="button" class="set-row" onclick="pfEmoji()"><span class="set-tx"><b>Choose an emoji</b></span>${p.av && !p.pic ? `<span class="pf-emo" aria-label="In use">${p.av}</span>` : ""}${chev}</button>
-        <button type="button" class="set-row" onclick="pInitial()"><span class="set-tx"><b>Use initial</b></span>${!p.av && !p.pic ? tick : ""}</button>
+        <button type="button" class="set-row" onclick="pfPicOpen()"><span class="set-chip pf-cur" style="--cb:${p.c};--cf:#fff">${p.pic ? `<img src="${ea(p.pic)}" alt="">` : (p.av ? `<span class="pf-cur-e">${p.av}</span>` : esc((p.n || "?").trim().charAt(0).toUpperCase()))}</span><span class="set-tx"><b>Picture</b><small>${p.pic ? "Photo" : p.av ? "Emoji" : "Initial"}</small></span>${chev}</button>
+        <button type="button" class="set-row" onclick="pfColOpen()"><span class="set-chip" style="--cb:#fdebdc;--cf:#e8711a">${ico("palette")}</span><span class="set-tx"><b>Colour</b><small>${esc(PF_COLN[p.c] || "Custom")}</small></span><span class="pf-swatch" style="background:${p.c}"></span>${chev}</button>
       </div>
-      <h2 class="pf-h">Colour</h2>
-      <p class="pf-note">Used for their initial, events, chores and messages.</p>
-      <div class="card pf-cols">${cols.map(c => `<button type="button" class="col-dot ${p.c === c ? "on" : ""}" style="background:${c}" onclick="pEdit('c','${c}')" aria-label="Choose colour"></button>`).join("")}</div>
-      <div class="card set-list" style="margin-top:22px"><button type="button" class="set-row" onclick="profRemovePerson('${p.id}')"><span class="set-tx"><b style="color:var(--dn)">Remove ${esc(p.n)}</b><small>Takes them off Family Hub on every phone</small></span>${chev}</button></div>`;
+      <h2 class="pf-h">Manage</h2>
+      <div class="card set-list"><button type="button" class="set-row" onclick="profRemovePerson('${p.id}')"><span class="set-chip" style="--cb:#fde8e8;--cf:#d32f2f">${ico("trash")}</span><span class="set-tx"><b style="color:var(--dn)">Remove ${esc(p.n)}</b><small>Takes them off Family Hub on every phone</small></span>${chev}</button></div>`;
     if ($("profModal").classList.contains("on") && $("profModalT").textContent === "Choose an emoji") pfEmoji();
   }
   /* ---------------- 14. HOME DASHBOARD & COUNTDOWNS ---------------- */
   const CD_DEF = { bd: true, pt: true, an: true, xm: true, bh: true, hol: false, max: 4, cats: [] };
   const cdCfg = () => Object.assign({}, CD_DEF, S.cdSet || {});
   const cdSave = c => { S.cdSet = c; save(); renderCdSettings(); };
+  document.querySelectorAll(".set-chip[data-i]").forEach(e => { e.innerHTML = ico(e.dataset.i); });
   window.openCdSet = () => { renderCdSettings(); const h = document.querySelector("#setCdModal .hdr-icon"); if (h) h.innerHTML = ico("timer"); openModal("setCdModal"); };
   window.cdSet = (k, v) => { const c = cdCfg(); c[k] = v; cdSave(c); };
   window.cdCatOn = (id, v) => { const c = cdCfg(); c.cats = c.cats.map(x => x.id === id ? Object.assign({}, x, { on: v }) : x); cdSave(c); };
@@ -4212,10 +5162,13 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     const activeDate = schedTab === "today" ? t : t1;
     const activeLbl = schedTab === "today" ? "Today" : "Tomorrow";
     const schedItems = schedTab ? collectDay(activeDate, activeLbl) : [];
+    const todayN = collectDay(t, "Today").length;
+    const nowHM = (() => { const n = new Date(); return String(n.getHours()).padStart(2, "0") + ":" + String(n.getMinutes()).padStart(2, "0"); })();
+    const nextIdx = schedTab === "today" ? schedItems.findIndex(x => /^\d\d:\d\d$/.test(x.time) && x.time >= nowHM) : -1;
     const schedRowsHtml = schedItems.length ? schedItems.map((x, i) => {
       const timeBg = x.isBin ? x.col : ["#3b82f6","#22a55b","#ef4444","#f59e0b"][i%4];
       const rowAvs = (x.people && x.people.length) ? `<div class="sched-row-avs">${avStack(x.people, 30)}</div>` : "";
-      return `<div class="sched-pill-row${x.isBin ? " is-bin-row" : ""}"><span class="sched-time-pill" style="--pill-c:${timeBg};background:${timeBg} !important">${esc(fmt12(x.time))}</span><span class="sched-row-title">${esc(x.t)}</span>${rowAvs}</div>`;
+      return `<div class="sched-pill-row${x.isBin ? " is-bin-row" : ""}${i === nextIdx ? " is-soon" : ""}"><span class="sched-time-pill">${esc(fmt12(x.time))}</span><span class="sched-row-title">${esc(x.t)}</span>${rowAvs}</div>`;
     }).join("") : `<div class="sched-empty">Nothing planned ${activeLbl.toLowerCase()}</div>`;
 
     const pillsHtml = P.map(q => { const on = isOnline(q.id); return `<button type="button" class="hero-pill" onclick="viewPer('${q.id}');tab('profile')"><span class="av-wrap">${av(q, 32)}<span class="pres ${on ? "on" : "off"}"></span></span><span class="hero-pill-info"><span class="hero-pill-name">${esc(q.n)}</span><span class="hero-pill-sub ${on ? "on" : "off"}">${on ? "Online" : "Offline"}</span></span></button>`; }).join("");
@@ -4259,7 +5212,7 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
       <div class="tile-grid">
         ${tile("cal", "cal", "--c-cal-bg", "--c-cal-fg", "Calendar", wkCount ? wkCount + " this week" : "Free week")}
         ${tile("shop", "shop", "--c-shop-bg", "--c-shop-fg", "Shopping", open ? open + " to get" : "All clear")}
-        ${tile("meals", "meals", "--c-meals-bg", "--c-meals-fg", "Meals", meal || "Plan dinners")}
+        ${tile("meals", "meals", "--c-meals-bg", "--c-meals-fg", "Meals", meal ? (meal.length <= 12 ? meal + " tonight" : meal) : "Plan dinners")}
         ${tile("chores", "chores", "--c-chore-bg", "--c-chore-fg", "Chores", chores ? chores + " to do" : "All done")}
         ${tile("bins", "bins", "--c-bins-bg", "--c-bins-fg", "Bin days", nb ? fmt(iso(nb.d)) : "Not set")}
         ${tile("info", "info", "--c-info-bg", "--c-info-fg", "Info", infoCount ? infoCount + " saved" : "Important")}
@@ -4604,6 +5557,7 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
   };
   function renderReminders() {
     const onB = $("remOnB"), offB = $("remOffB"), note = $("remNote"), box = $("pushOpts");
+    { const rs = $("remRowS"); if (rs) setTimeout(() => { rs.textContent = onB && onB.classList.contains("on") ? "On" : "Off"; }, 0); }
     if (!onB) return;
     const g = ("Notification" in window) && Notification.permission === "granted" && !remOff();
     onB.classList.toggle("on", g); offB.classList.toggle("on", !g);
@@ -4925,6 +5879,7 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
     document.querySelectorAll("[data-theme-choice]").forEach(b => b.classList.toggle("on", b.dataset.themeChoice === mode));
     document.querySelectorAll("#paletteChips button").forEach(b => b.classList.toggle("on", b.dataset.pal === palette));
     const pn = document.getElementById("palName"), pb = document.querySelector("#paletteChips .on"); if (pn) pn.textContent = pb ? pb.getAttribute("aria-label") : "";
+    const tn = document.getElementById("themeName"); if (tn) tn.textContent = mode === "dark" ? "Dark" : mode === "light" ? "Light" : "Auto";
   }
   window.setThemeMode = function(m){ try{ localStorage.setItem("fam-theme-mode", m); }catch(e){} apply(); };
   window.setThemePalette = function(m, silent){ try{ localStorage.setItem("fam-palette", m); }catch(e){} apply(); if(!silent && window.toast) toast("Theme updated"); };

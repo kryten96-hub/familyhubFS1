@@ -2,11 +2,11 @@
 <html lang="en" data-look="pixel">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261220112000">
+<meta name="app-build" content="20261220112500">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f3f8"/>
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fb"/>
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11131a"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
@@ -59,7 +59,7 @@ html body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: graysc
 html body::after { position: fixed; left: 0; right: 0; bottom: 0; height: calc(110px + env(safe-area-inset-bottom, 0px)); pointer-events: none; z-index: 60; background: linear-gradient(180deg, rgba(240,241,248,0) 0%, rgba(240,241,248,.86) 52%, rgba(240,241,248,.97) 100%); }
 html[data-theme="dark"] body::after { background: linear-gradient(180deg, rgba(17,19,26,0) 0%, rgba(17,19,26,.86) 52%, rgba(17,19,26,.97) 100%); }
 html body::after, html[data-theme="dark"] body::after { content: none; display: none; }
-html:not([data-theme="dark"]) { background: #f2f3f8; background-image: none; }
+html:not([data-theme="dark"]) { background: #f4f6fb; background-image: none; }
 html.fh-locked body { overflow: hidden; }
 
 /* ===================== ICONS ===================== */
@@ -5208,7 +5208,7 @@ function fmt12(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'').trim());if(!m
       var panel = document.getElementById('scroll-panel');
       var c = panel ? getComputedStyle(panel).backgroundColor : '';
       if (!c || c === 'rgba(0, 0, 0, 0)') c = cs.backgroundColor;
-      if (!c || c === 'rgba(0, 0, 0, 0)') c = root.dataset.theme === 'dark' ? '#11131a' : '#f2f3f8';
+      if (!c || c === 'rgba(0, 0, 0, 0)') c = root.dataset.theme === 'dark' ? '#11131a' : '#f4f6fb';
       document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', c); m.removeAttribute('media'); });
     } catch (e) {}
   }

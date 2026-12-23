@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261223102935">
+<meta name="app-build" content="20261223104248">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -1284,8 +1284,8 @@ div.bcl { padding: 6px 8px 6px 14px; }
 .bcl-c { flex: none; padding: 8px 12px; border-radius: 14px; background: var(--soft); color: var(--tx); font-size: 13px; font-weight: 700; }
 button.bcl { width: 100%; text-align: left; font: inherit; }
 .row .rin { margin: 0 !important; padding: 0 !important; width: auto !important; min-width: 0; flex: 1 1 auto !important; }
-#pcErr { margin: 8px 4px 10px; min-height: 0; font-size: 13.5px; font-weight: 600; color: #e5484d; }
-#pcErr:empty { margin: 4px 0; }
+#pcErr, #icsErr { margin: 8px 4px 10px; min-height: 0; font-size: 13.5px; font-weight: 600; color: #e5484d; }
+#pcErr:empty, #icsErr:empty { margin: 4px 0; }
 
 </style>
 </head>
@@ -1488,10 +1488,13 @@ function dayItems(d) {
 }
 
 /* ---------- 6. Bins, meals and chores ---------- */
-const binOn = (b, d) => d >= b.a && dd(b.a, d) % (b.r * 7) === 0;
+/* A bin can carry its exact dates from the council's calendar (b.ds); outside those dates the repeat pattern is used */
+const binFeedOn = b => Array.isArray(b.ds) && b.ds.length;
+const binOn = (b, d) => binFeedOn(b) && d <= b.ds[b.ds.length - 1] ? b.ds.includes(d) : d >= b.a && dd(b.a, d) % (b.r * 7) === 0;
 const binsOn = d => (S.bins || []).filter(b => binOn(b, d));
 function nextBin(b) {
-  const t = T(); if (b.a >= t) return b.a;
+  const t = T(); if (binFeedOn(b)) { const n = b.ds.find(d => d >= t); if (n) return n; }
+  if (b.a >= t) return b.a;
   const p = b.r * 7; return addD(b.a, Math.ceil(dd(b.a, t) / p) * p);
 }
 const mealItems = m => ((m && m.i) || "").split(",").map(s => s.trim()).filter(Boolean);
@@ -2679,9 +2682,9 @@ function renderBins() {
   const tl = B.length ? `<div class="dayhead"><b>Your bins</b></div><div class="list">${B.map(bt).join("")}</div>` : `<div class="nothing">No bins yet. Tap + to add each bin and its collection day.</div>`;
   const A = S.binArea;
   let hw = "";
-  if (B.length) { const d = B[0].d, wk = addD(d, -((pd(d).getDay() + 6) % 7)); for (let i = 0; i < 7 && !hw; i++) { const x = addD(wk, i), n = hols(x).find(k => !/eve$/i.test(k)); if (n) hw = n; } }
+  if (B.length && !binFeedOn(B[0].b)) { const d = B[0].d, wk = addD(d, -((pd(d).getDay() + 6) % 7)); for (let i = 0; i < 7 && !hw; i++) { const x = addD(wk, i), n = hols(x).find(k => !/eve$/i.test(k)); if (n) hw = n; } }
   const warn = hw ? `<div class="bhw"><span class="pi">${ic("cal")}</span><span><b>Bank holiday week</b><small>${esc(hw)} is that week, so your collection may move. Check the council site to be sure.</small></span></div>` : "";
-  const link = A && A.name ? `<div class="bcl"><a class="bcl-a" href="${esc(binSearch(A))}" target="_blank" rel="noopener">${ic("search")}<span><b>Check on council site</b><small>${esc(A.name)} · ${esc(A.pc)}</small></span></a><button type="button" class="bcl-c" onclick="binArea()">Change</button></div>`
+  const link = A && A.name ? `<div class="bcl"><a class="bcl-a" href="${esc(binSearch(A))}" target="_blank" rel="noopener">${ic("search")}<span><b>Check on council site</b><small>${S.binFeed && !S.binFeedErr ? "Dates synced · " + esc(A.name) : esc(A.name) + " · " + esc(A.pc)}</small></span></a><button type="button" class="bcl-c" onclick="binArea()">Change</button></div>`
     : `<button type="button" class="bcl" onclick="binArea()">${ic("search")}<span><b>Find your council's bin days</b><small>Add your postcode to link to your council</small></span><i>${ic("chev")}</i></button>`;
   $("p-bins").innerHTML = hero + warn + tl + link + (!B.length ? "" : `<div class="ptip"><span class="pi">${ic("bell")}</span><span><b>Never miss a bin day</b><small>Turn on reminders in Settings and you'll get a nudge the night before.</small></span></div>`);
 }
@@ -2906,7 +2909,9 @@ async function findCouncil(pc) {
 }
 window.binArea = () => {
   const A = S.binArea || {};
-  setSheet("bin", "Bins", "Your council", "Finds your council's bin collection page", `<div class="rows"><label class="row"><span class="ic">${ic("search")}</span><input type="text" class="rin" id="pcIn" placeholder="Your postcode, e.g. NE1 8QH" value="${esc(A.pc || "")}" autocomplete="postal-code" autocapitalize="characters" oninput="document.getElementById('pcErr').textContent=''" onkeydown="if(event.key==='Enter')binAreaGo()"/></label></div><p class="lg-err" id="pcErr"></p>${A.name ? `<p class="hint">Currently: ${esc(A.name)}</p>` : ""}` + cta("Find my council", "binAreaGo()") + (A.pc ? `<button type="button" class="del" onclick="binAreaOff()">Remove postcode</button>` : ""));
+  setSheet("bin", "Bins", "Your council", "Finds your council's bin collection page", `<div class="rows"><label class="row"><span class="ic">${ic("search")}</span><input type="text" class="rin" id="pcIn" placeholder="Your postcode, e.g. NE1 8QH" value="${esc(A.pc || "")}" autocomplete="postal-code" autocapitalize="characters" oninput="document.getElementById('pcErr').textContent=''" onkeydown="if(event.key==='Enter')binAreaGo()"/></label></div><p class="lg-err" id="pcErr"></p>${A.name ? `<p class="hint">Currently: ${esc(A.name)}</p>` : ""}` + cta("Find my council", "binAreaGo()") + (A.pc ? `<button type="button" class="del" onclick="binAreaOff()">Remove postcode</button>` : "") +
+    `<div class="k" style="margin-top:22px">Council bin calendar</div><p class="hint">Optional. If your council gives you a calendar link (.ics), paste it here and the app will use its exact dates, including holiday changes.</p><div class="rows"><label class="row"><span class="ic">${ic("cal")}</span><input type="url" class="rin" id="icsIn" placeholder="https://…ics" value="${esc(S.binFeed || "")}" autocomplete="off" oninput="document.getElementById('icsErr').textContent=''"/></label></div><p class="lg-err" id="icsErr"></p>` +
+    `<button type="button" class="pill lime" style="margin-top:12px" onclick="binFeedSet()">${S.binFeed ? "Update calendar" : "Use this calendar"}</button>${S.binFeed ? ` <button type="button" class="link" style="margin-left:12px" onclick="binFeedOff()">Stop using it</button>` : ""}`);
   setTimeout(() => { const i = $("pcIn"); if (i) i.focus(); }, 300);
 };
 window.binAreaGo = async () => {
@@ -2918,6 +2923,37 @@ window.binAreaGo = async () => {
   finally { if (b) b.disabled = false; }
 };
 window.binAreaOff = () => { delete S.binArea; save(); closeSheet(); };
+/* Council bin calendar (.ics link): exact collection dates for each bin, refreshed once a day by whichever phone opens the app */
+function parseIcs(txt) {
+  const out = []; String(txt).replace(/\r?\n[ \t]/g, "").split(/BEGIN:VEVENT/).slice(1).forEach(v => {
+    const d = (/DTSTART[^:\n]*:(\d{4})(\d{2})(\d{2})/.exec(v) || []), t = (/\nSUMMARY[^:\n]*:([^\r\n]*)/.exec("\n" + v) || [])[1] || "";
+    if (d[1]) out.push({ d: d[1] + "-" + d[2] + "-" + d[3], t: t.replace(/\\,/g, ",").trim() });
+  });
+  return out.sort((a, b) => a.d < b.d ? -1 : 1);
+}
+const BIN_WORDS = [["recycl", /recycl/i], ["garden", /garden|green waste/i], ["food", /food/i], ["glass", /glass/i], ["waste", /general|refuse|rubbish|residual|household waste|^waste/i]];
+function binKind(text) { const k = BIN_WORDS.find(([, r]) => r.test(text)); return k ? k[0] : ""; }
+async function binFeedSync(quiet) {
+  const url = S.binFeed; if (!url) return false;
+  try {
+    const txt = await fetch(url, { cache: "no-store" }).then(r => { if (!r.ok) throw 0; return r.text(); });
+    const ev = parseIcs(txt); if (!ev.length) throw 0;
+    let matched = 0;
+    (S.bins || []).forEach(b => { const k = binKind(b.n); const ds = k ? ev.filter(e => binKind(e.t) === k).map(e => e.d) : []; if (ds.length) { b.ds = ds; matched++; } else delete b.ds; });
+    S.binFeedAt = new Date().toISOString(); S.binFeedErr = matched ? "" : "No events matched your bins' names"; save(); if (!quiet) toast(matched ? "Bin dates updated from the council" : S.binFeedErr);
+    return true;
+  } catch (x) { if (!quiet) toast("Couldn't read the council calendar. Try again later."); return false; }
+}
+window.binFeedSync = binFeedSync;
+window.binFeedSet = async () => {
+  const v = (($("icsIn") || {}).value || "").trim(), e = $("icsErr");
+  if (!/^https:\/\/\S+$/.test(v)) { if (e) e.textContent = "Paste the full calendar link, starting https://"; return; }
+  S.binFeed = v; const ok = await binFeedSync(true);
+  if (ok && !S.binFeedErr) { closeSheet(); toast("Bin dates now come from your council's calendar"); render(); }
+  else if (e) e.textContent = ok ? "That calendar's bins didn't match your bins' names (e.g. Waste, Recycling)." : "Couldn't read that link. Check it and try again.";
+};
+window.binFeedOff = () => { delete S.binFeed; delete S.binFeedAt; delete S.binFeedErr; (S.bins || []).forEach(b => delete b.ds); save(); closeSheet(); };
+setTimeout(() => { if (S.binFeed && (!S.binFeedAt || Date.now() - Date.parse(S.binFeedAt) > 864e5)) binFeedSync(true).then(ok => ok && render()); }, 4000);
 /* Appearance */
 window.setTheme = () => { setSheet("moon", "Settings", "Appearance", "Auto follows your phone", ""); thDraw(); };
 function thDraw() { const m = ls.get("fam-theme-mode", "auto"); sheetBody(`<div class="seg">${[["light", "Light"], ["dark", "Dark"], ["auto", "Auto"]].map(([k, l]) => `<button type="button" class="${m === k ? "on" : ""}" onclick="thSet('${k}')">${l}</button>`).join("")}</div>` + cta("Done", "closeSheet()")); }

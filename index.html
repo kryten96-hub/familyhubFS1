@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261223105603">
+<meta name="app-build" content="20261223194337">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -1287,6 +1287,69 @@ button.bcl { width: 100%; text-align: left; font: inherit; }
 #pcErr, #icsErr { margin: 8px 4px 10px; min-height: 0; font-size: 13.5px; font-weight: 600; color: #e5484d; }
 #pcErr:empty, #icsErr:empty { margin: 4px 0; }
 
+/* ---------- Home: Next + Coming up boxes ---------- */
+.tdX { display: grid; grid-template-columns: 1.1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.tdX .lb { position: relative; min-height: 228px; border-radius: 24px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; text-align: left; background: var(--ink); color: #fff; box-shadow: 0 12px 26px rgba(20,21,43,.22); font: inherit; }
+:root[data-theme="dark"] .tdX .lb { background: #23254a; }
+.tdX .fz { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 14px; background: rgba(212,243,107,.14); border: 1px solid rgba(212,243,107,.35); color: var(--lime); font-size: 12.5px; font-weight: 700; }
+.tdX .fz svg.i { width: 14px; height: 14px; }
+.tdX .lb-b { display: block; width: 100%; }
+.tdX .lb-b small { display: block; font-size: 12px; font-weight: 800; color: var(--lime); }
+.tdX .lb-b b { display: block; margin: 2px 0 8px; font-size: 20px; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+.tdX .lb .stack .av { box-shadow: 0 0 0 2px var(--ink); }
+.tdX .rb, .tdW { min-width: 0; display: flex; flex-direction: column; padding: 14px 12px 10px; border-radius: 24px; background: var(--card); box-shadow: var(--shc); }
+.tdW { margin-bottom: 16px; padding: 14px 16px 10px; }
+.rb-h { display: flex; align-items: center; margin: 0 2px 8px; }
+.tdX .rb-h b { font-size: 15px; font-weight: 800; }
+.rt { display: flex; align-items: center; gap: 10px; padding: 5px 0; min-width: 0; }
+.tdW .rt + .rt { border-top: 1px solid var(--line); padding-top: 8px; }
+.dtile { flex: none; width: 42px; height: 44px; border-radius: 13px; background: var(--soft); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+.dtile small { font-size: 9.5px; font-weight: 800; color: var(--mu); }
+.dtile b { margin-top: 2px; font-size: 17px; font-weight: 800; }
+.dtile.on { background: var(--lime); }
+.dtile.on small { color: var(--ink); font-size: 9px; }
+.rt-x { flex: 1; min-width: 0; overflow: hidden; }
+.rt-x b { display: block; font-size: 13.5px; font-weight: 700; line-height: 1.2; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.rt-x small { font-size: 12px; font-weight: 600; color: var(--mu); }
+.tdW .rt-x b { font-size: 14.5px; }
+.rb-all { margin-top: auto; align-self: flex-start; display: flex; align-items: center; gap: 2px; padding: 6px 2px 0; font-size: 13px; font-weight: 800; color: var(--tx); background: none; }
+.rb-all svg.i { width: 15px; height: 15px; }
+.rb-e { margin: 4px 2px; font-size: 13px; font-weight: 600; color: var(--mu); }
+.w-ico { width: 44px; height: 44px; margin-right: 12px; border-radius: 14px; display: grid; place-items: center; background: var(--lime); color: var(--ink); flex: none; }
+.w-ico svg.i { width: 22px; height: 22px; }
+.w-t { flex: 1; min-width: 0; }
+.w-t b { display: block; font-size: 18px; font-weight: 800; }
+.w-t small { font-size: 13px; font-weight: 600; color: var(--mu); }
+.tdW .rb-h .link { display: flex; align-items: center; }
+.tdbin { display: flex; align-items: center; gap: 10px; margin: -4px 0 16px; padding: 10px 12px 10px 16px; border-radius: 18px; background: var(--card); box-shadow: var(--shc); }
+.tdbin .dt { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.tdbin .tm { font-size: 13px; font-weight: 800; color: var(--peri); }
+.tdbin .tt { flex: 1; min-width: 0; font-size: 14.5px; font-weight: 700; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+/* Coming up tiles: all lime */
+.dtile, .dtile.on, .dtile.tm { background: var(--lime); }
+.dtile small, .dtile b { color: var(--ink); }
+.rb-all.link { display: inline-flex; align-items: center; gap: 2px; }
+/* Next box with the event's photo */
+.tdX .lb { overflow: hidden; }
+.tdX .lb > * { position: relative; z-index: 1; }
+.tdX .lb .lb-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.tdX .lb.ph::after { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(20,21,43,.15) 25%, rgba(20,21,43,.9) 100%); }
+.tdX .lb.ph .fz { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.3); color: #fff; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.tdX .lb.ph .stack .av { box-shadow: 0 0 0 2px rgba(0,0,0,.35); }
+
+/* Today card: date tiles, no lines */
+.tdr .nxc { flex: none; padding: 3px 9px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 11.5px; font-weight: 800; }
+.today .tdl { gap: 10px; padding: 6px 0 8px; }
+.today .tdr.tl { border-top: 0; min-height: 0; padding: 0; }
+.tdr.tl .tx2 { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.tdr.tl .tx2 b { font-size: 15px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tdr.tl .tx2 small { font-size: 12.5px; font-weight: 600; color: var(--mu); }
+.dtile.bn { color: #fff; }
+.dtile.bn svg.i { width: 20px; height: 20px; }
+.td-q { margin: 6px 0 0; font-size: 13px; font-weight: 700; color: var(--mu); }
+/* light photos: a little shade at the top too, so the chip stays readable */
+.tdX .lb.ph::after { background: linear-gradient(180deg, rgba(20,21,43,.38) 0%, rgba(20,21,43,.06) 30%, rgba(20,21,43,.12) 45%, rgba(20,21,43,.9) 100%); }
+
 </style>
 </head>
 <body>
@@ -1810,19 +1873,51 @@ function heroCard() {
   return `<button type="button" class="t t-hero quiet" onclick="go('cal')"><span class="t-k">${ic("moon")}Nothing on soon</span>${tileGo}<div class="big">Your week ahead</div><div class="week">${days}</div></button>`;
 }
 const qtile = (k, icon, label, c, badge) => `<button type="button" class="qt q-${c}" onclick="go('${k}')"><span class="qi">${ic(icon)}</span><b>${label}</b>${badge !== "" ? `<i>${badge}</i>` : ""}</button>`;
+/* Home: "Next" box for what's coming up today, beside a "Coming up" box with date tiles; one box on days with nothing on */
+/* stock photos for the Next box when an event has no photo of its own, and on days with nothing on.
+   One a day, the same for everyone; Christmas ones only in December, snowy/cosy ones Nov-Feb. */
+const STOCK = [["millennium-rainbow"], ["green-hills"], ["rainy-alley"], ["bamburgh"], ["umbrella-lights"], ["tree-sunrise"], ["tyne-bridge"],
+  ["island-beach"], ["coloured-lights"], ["lake-morning"], ["millennium-green"], ["forest-walk"], ["amble-harbour"], ["tree-shore"], ["millennium-blue"],
+  ["cosy-tea", "w"], ["snow-sunset", "w"], ["snow-mountains", "w"], ["xmas-fireplace", "x"], ["xmas-baubles", "x"]];
+/* your own photos for places you go a lot: used before anything found online; alternates by day */
+const PLACES = { birmingham: ["birmingham-bull", "birmingham-selfridges"], london: ["london-st-pauls"] };
+function placePic(title, d) {
+  const w = String(title || "").toLowerCase(), k = Object.keys(PLACES).find(p => new RegExp("\\b" + p + "\\b").test(w));
+  if (!k) return ""; const L = PLACES[k], n = Math.floor(pd(d).getTime() / 864e5);
+  return "photos/" + L[((n % L.length) + L.length) % L.length] + ".jpg";
+}
+function stockPic(d) {
+  const m = pd(d).getMonth(), pool = STOCK.filter(([, k]) => !k || (k === "x" ? m === 11 : m >= 10 || m <= 1));
+  const n = Math.floor(pd(d).getTime() / 864e5);
+  return "photos/" + pool[((n % pool.length) + pool.length) % pool.length][0] + ".jpg";
+}
 function todayCard() {
   const t = T(), t1 = addD(t, 1), hr = new Date().getHours(), now = nowHM(), done = ls.get("fam-bin-done", "");
-  let d = t, lbl = "Today", items = dayItems(t);
-  const left = items.filter(r => !(/^\d\d:\d\d$/.test(r.time) && (r.e && r.e.m2 ? r.e.m2 : r.time) < now));
-  if (hr >= 17 && !left.length && dayItems(t1).length) { d = t1; lbl = "Tomorrow"; items = dayItems(t1); }
-  const rows = [];
+  const ended = r => /^\d\d:\d\d$/.test(r.time) && (r.e && r.e.m2 ? r.e.m2 : r.time) < now;
+  const up = [], seen = new Set();
+  for (let i = 0; i <= 21 && up.length < 6; i++) {
+    const d = addD(t, i);
+    dayItems(d).forEach(r => { if (i === 0 && ended(r)) return; const k = r.e ? r.e.id : r.t + d; if (seen.has(k)) return; seen.add(k); up.push({ d, r }); });
+  }
+  const today = up.filter(x => x.d === t && !x.r.hol), nx = today.find(x => /^\d\d:\d\d$/.test(x.r.time)) || today[0];
+  const later = up.filter(x => x !== nx);
+  const when = r => r.time === "All day" ? "All day" : fmt12(r.time).replace(":00", "").replace(" PM", "pm").replace(" AM", "am");
+  const tile = d => d === t ? `<span class="dtile"><small>TODAY</small></span>` : d === t1 ? `<span class="dtile"><small>TMRW</small></span>` : `<span class="dtile"><small>${esc(dayName(d, { weekday: "short" }).toUpperCase())}</small><b>${pd(d).getDate()}</b></span>`;
+  const row = x => `<div class="rt">${tile(x.d)}<span class="rt-x"><b>${esc(x.r.t)}</b><small>${esc(when(x.r))}</small></span></div>`;
+  let bin = "";
   const binNight = hr >= 15 && binsOn(t1).length && done !== t1, binMorn = hr < 10 && binsOn(t).length && done !== t;
-  if (binNight || binMorn) { const bd = binNight ? t1 : t, bl = binsOn(bd); rows.push(`<div class="tdr bin"><i class="dt" style="background:${bl[0].c || "#2f7de1"}"></i><span class="tm">${binNight ? "Tonight" : "Now"}</span><span class="tt">Bins out · ${esc(bl.map(b => b.n).join(" and "))}</span><button type="button" class="pill ink sm" onclick="binDone('${bd}')">${ic("tick")}Done</button></div>`); }
-  items.forEach(r => { const past = d === t && /^\d\d:\d\d$/.test(r.time) && (r.e && r.e.m2 ? r.e.m2 : r.time) < now;
-    rows.push(`<div class="tdr${past ? " past" : ""}"><i class="dt" style="background:${r.hol ? "#e0a100" : r.e ? evCol(r.e) : "var(--peri)"}"></i><span class="tm">${r.time === "All day" ? "All day" : fmt12(r.time)}</span><span class="tt">${esc(r.t)}</span>${r.people && r.people.length ? stack(r.people, 22) : ""}</div>`); });
-  let empty = "";
-  if (!rows.length) { for (let i = 1; i <= 14; i++) { const x = dayItems(addD(t, i)).find(z => !z.hol); if (x) { empty = `Nothing on today. Next: ${esc(x.t)}, ${i === 1 ? "tomorrow" : dayName(addD(t, i), { weekday: "long" })}`; break; } } empty = empty || "Nothing planned. Enjoy the quiet!"; }
-  return `<div class="today"><div class="td-h"><span class="ico">${ic("cal")}</span><span class="tx"><b>${lbl}</b><small>${esc(dayName(d, { weekday: "short", day: "numeric", month: "short" }))}</small></span><button type="button" class="link" onclick="go('cal')">View calendar ${ic("chev")}</button></div>${rows.length ? `<div class="tdl">${rows.slice(0, 5).join("")}${rows.length > 5 ? `<button type="button" class="more" onclick="go('cal')">+${rows.length - 5} more</button>` : ""}</div>` : `<p class="td-e">${empty}</p>`}</div>`;
+  if (binNight || binMorn) { const bd = binNight ? t1 : t, bl = binsOn(bd); bin = `<div class="tdbin"><i class="dt" style="background:${bl[0].c || "#2f7de1"}"></i><span class="tm">${binNight ? "Tonight" : "Now"}</span><span class="tt">Bins out · ${esc(bl.map(b => b.n).join(" and "))}</span><button type="button" class="pill ink sm" onclick="binDone('${bd}')">${ic("tick")}Done</button></div>`; }
+  let chip, title, ppl = "";
+  if (nx) {
+    const started = /^\d\d:\d\d$/.test(nx.r.time) && nx.r.time <= now;
+    chip = nx.r.time === "All day" ? "All day" : started ? "On now" : "Next · " + when(nx.r);
+    title = nx.r.t; ppl = nx.r.people && nx.r.people.length ? stack(nx.r.people, 26) : "";
+  } else { chip = "Free day"; title = "Nothing on today"; }
+  const own = nx && nx.r.e ? placePic(nx.r.t, t) || pix("ev", nx.r.t) : "", stock = stockPic(t), pu = own || stock;
+  /* if the event's own photo fails, fall back to the stock one; if that fails too, plain black */
+  const err = own ? `if(!this.dataset.s){this.dataset.s=1;this.src='${stock}'}else{this.parentNode.classList.remove('ph');this.remove()}` : `this.parentNode.classList.remove('ph');this.remove()`;
+  return `<div class="tdX"><button type="button" class="lb ph" onclick="go('cal')"><img class="lb-img" src="${esc(pu)}" alt="" onerror="${err}"/><span class="fz">${ic(nx ? "clock" : "cal")}${chip}</span><span class="lb-b"><small>Today</small><b>${esc(title)}</b>${ppl}</span></button>` +
+    `<div class="rb"><div class="rb-h"><b>Coming up</b></div>${later.slice(0, 3).map(row).join("") || `<p class="rb-e">Nothing planned</p>`}<button type="button" class="link rb-all" onclick="go('cal')">See all ${ic("chev")}</button></div></div>${bin}`;
 }
 window.binOut = d => { const was = ls.get("fam-bin-done", ""); if (was === d) { ls.set("fam-bin-done", ""); render(); toast("Marked as not out yet"); } else { ls.set("fam-bin-done", d); render(); toast("Bins marked as out", () => { ls.set("fam-bin-done", was); render(); }); } };
 /* sync status on Home: shows who is signed in and that changes are saving to the family */
@@ -1911,6 +2006,32 @@ async function wikiPic(q, need) {
   for (const x of pg) { if (!x.thumbnail) continue; const have = pwords(x.title), hit = want.filter(w => have.includes(w)).length; if (want.length && hit / want.length >= .6) return x.thumbnail.source; }
   return "";
 }
+/* events: try the whole title, then the main thing in it ("Stephen in London" -> London, "Dobbies to see Santa" -> Dobbies) */
+function evTerms(t) {
+  const fam = new Set((S.people || []).flatMap(p => String(p.n || "").toLowerCase().split(/\s+/)));
+  const skip = new Set("trip day night party lunch dinner tea breakfast meeting at to in on the and with for of".split(" "));
+  const rel = /^(uncle|aunt|auntie|aunty|nan|nana|nanna|gran|grandma|grandad|grandpa|cousin|mum|dad)$/i;
+  const words = String(t || "").replace(/[^\p{L}\p{N}'’ &-]+/gu, " ").split(/\s+/).filter(Boolean);
+  const out = [];
+  /* "Dobbies to see Santa": what you're going to see comes first */
+  const v = words.findIndex(w => /^(see|visit|watch|meet)$/i.test(w));
+  const head = v < 0 ? words : words.slice(0, v);
+  if (v >= 0) { const rest = words.slice(v + 1).filter(w => !fam.has(w.toLowerCase())); while (rest.length && /^(the|a|an)$/i.test(rest[0])) rest.shift(); if (rest.length) out.push(rest.join(" ").replace(/['’]s\b/g, "")); }
+  /* then the main named thing: "Stephen in London" -> London */
+  let cur = [];
+  const flush = () => { if (cur.length) out.push(cur.join(" ")); cur = []; };
+  head.forEach((w, n) => { const b = w.toLowerCase().replace(/['’]s$/, "");
+    if (n && rel.test(head[n - 1])) return flush();               /* uncle Alan: a person, not a place */
+    if (/^\p{Lu}/u.test(w) && !fam.has(b) && !skip.has(b) && !rel.test(w)) cur.push(w.replace(/['’]s$/, "")); else flush(); });
+  flush();
+  return [...new Set(out)].slice(0, 2);
+}
+async function evPicFind(t) {
+  const u = await wikiPic(t); if (u) return u;
+  for (const q of evTerms(t)) { if (q.toLowerCase() === String(t).toLowerCase()) continue; const v = await wikiPic(q); if (v) return v; }
+  return "";
+}
+(() => { if (ls.get("fh2-pix-v2", "")) return; Object.keys(PIX).forEach(k => { if (k.startsWith("ev:") && PIX[k] === "") delete PIX[k]; }); ls.set("fh2-pix-v2", "1"); try { pixSave(); } catch (e) {} })();
 async function mealPic(t) {
   const want = pwords(t); let best = null;
   for (const q of [t, ...[...want].sort((a, b) => b.length - a.length)].slice(0, 4)) {
@@ -1927,7 +2048,7 @@ function pix(k, t) {
   const key = pixKey(k, t); if (key in PIX) return PIX[key] === "-" ? "" : PIX[key];
   if (!pixBusy[key] && navigator.onLine !== false) {
     pixBusy[key] = 1;
-    (k === "meal" ? mealPic(t) : wikiPic(t)).then(u => { PIX[key] = u || ""; pixSave(); if (u) { clearTimeout(pixT); pixT = setTimeout(() => { if (!document.querySelector("#sheet")) render(); }, 200); } }).catch(() => {});
+    (k === "meal" ? mealPic(t) : k === "ev" ? evPicFind(t) : wikiPic(t)).then(u => { PIX[key] = u || ""; pixSave(); if (u) { clearTimeout(pixT); pixT = setTimeout(() => { if (!document.querySelector("#sheet")) render(); }, 200); } }).catch(() => {});
   }
   return "";
 }

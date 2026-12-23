@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261223095522">
+<meta name="app-build" content="20261223102935">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -1274,6 +1274,18 @@ div.sh-title.vlong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-or
 .bnx-p { width: 120px; height: 132px; flex: none; border-radius: 20px; display: grid; place-items: center; color: #fff; background: var(--bc); position: relative; overflow: hidden; box-shadow: 0 10px 22px rgba(20,21,43,.18); }
 .bnx-p svg.i { width: 40px; height: 40px; }
 .bnx-p img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Bins: council link with a Change button */
+div.bcl { padding: 6px 8px 6px 14px; }
+.bcl-a { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; padding: 6px 0; }
+.bcl-a > svg.i { width: 38px; height: 38px; padding: 10px; box-sizing: border-box; flex: none; border-radius: 12px; background: var(--lime); color: var(--ink); }
+.bcl-a span { flex: 1; min-width: 0; }
+.bcl-a b { display: block; font-size: 15px; font-weight: 800; }
+.bcl-a small { display: block; font-size: 12.5px; font-weight: 600; color: var(--mu); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bcl-c { flex: none; padding: 8px 12px; border-radius: 14px; background: var(--soft); color: var(--tx); font-size: 13px; font-weight: 700; }
+button.bcl { width: 100%; text-align: left; font: inherit; }
+.row .rin { margin: 0 !important; padding: 0 !important; width: auto !important; min-width: 0; flex: 1 1 auto !important; }
+#pcErr { margin: 8px 4px 10px; min-height: 0; font-size: 13.5px; font-weight: 600; color: #e5484d; }
+#pcErr:empty { margin: 4px 0; }
 
 </style>
 </head>
@@ -2665,11 +2677,12 @@ function renderBins() {
   }
   const bt = ({ b, d }) => { const n = dd(t, d); return `<div class="li" role="button" tabindex="0" onclick="binOpen('${b.id}')"><span class="binsq" style="background:${binCol(b)}">${ic("bin")}</span><span class="tx"><b>${esc(b.n)}</b><small>${esc(dayName(d))} ${pd(d).getDate()} · ${n === 0 ? "today" : n === 1 ? "tomorrow" : "in " + n + " days"} · ${({ 1: "weekly", 2: "fortnightly", 4: "4-weekly" })[b.r] || every(b.r).toLowerCase()}</small></span>${(on => `<button type="button" class="bout${on ? " on" : ""}" onclick="event.stopPropagation();binOut('${d}')">${on ? ic("tick") + "Out" : "Mark out"}</button>`)(ls.get("fam-bin-done", "") === d)}</div>`; };
   const tl = B.length ? `<div class="dayhead"><b>Your bins</b></div><div class="list">${B.map(bt).join("")}</div>` : `<div class="nothing">No bins yet. Tap + to add each bin and its collection day.</div>`;
-  const COUNCIL = "https://new.newcastle.gov.uk/recycling-waste/check-your-bin-collection-day";
+  const A = S.binArea;
   let hw = "";
   if (B.length) { const d = B[0].d, wk = addD(d, -((pd(d).getDay() + 6) % 7)); for (let i = 0; i < 7 && !hw; i++) { const x = addD(wk, i), n = hols(x).find(k => !/eve$/i.test(k)); if (n) hw = n; } }
   const warn = hw ? `<div class="bhw"><span class="pi">${ic("cal")}</span><span><b>Bank holiday week</b><small>${esc(hw)} is that week, so your collection may move. Check the council site to be sure.</small></span></div>` : "";
-  const link = `<a class="bcl" href="${COUNCIL}" target="_blank" rel="noopener">${ic("search")}<span><b>Check on council site</b><small>Newcastle City Council bin days</small></span><i>${ic("chev")}</i></a>`;
+  const link = A && A.name ? `<div class="bcl"><a class="bcl-a" href="${esc(binSearch(A))}" target="_blank" rel="noopener">${ic("search")}<span><b>Check on council site</b><small>${esc(A.name)} · ${esc(A.pc)}</small></span></a><button type="button" class="bcl-c" onclick="binArea()">Change</button></div>`
+    : `<button type="button" class="bcl" onclick="binArea()">${ic("search")}<span><b>Find your council's bin days</b><small>Add your postcode to link to your council</small></span><i>${ic("chev")}</i></button>`;
   $("p-bins").innerHTML = hero + warn + tl + link + (!B.length ? "" : `<div class="ptip"><span class="pi">${ic("bell")}</span><span><b>Never miss a bin day</b><small>Turn on reminders in Settings and you'll get a nudge the night before.</small></span></div>`);
 }
 
@@ -2874,6 +2887,37 @@ function pxDraw() { const on = pixOn(); sheetBody(`<div class="rows"><div class=
 window.pixSet = v => { ls.set("fh2-pix-off", v ? "" : "1"); pxDraw(); render(); };
 window.pixClear = () => { Object.keys(PIX).forEach(k => delete PIX[k]); Object.keys(pixBusy).forEach(k => delete pixBusy[k]); pixSave(); pxDraw(); render(); toast("Pictures will be found again"); };
 const setSheet = (icon, tag, title, sub, body) => sheet({ c: "ink", icon, tag, title, sub, body });
+/* Bins: the family's postcode finds their council's bin collection page (free lookups, no key needed) */
+const pcNorm = v => String(v || "").toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/^(.+)(\d[A-Z]{2})$/, "$1 $2");
+const pcOk = v => /^[A-Z]{1,2}\d[A-Z\d]? \d[A-Z]{2}$/.test(pcNorm(v));
+/* GOV.UK's links to council pages can be out of date, so the app searches the web for the council's bin-day page instead */
+const BIN_LINKS = [[/^Newcastle (upon Tyne|City Council)$/i, "https://new.newcastle.gov.uk/recycling-waste/check-your-bin-collection-day"]];   /* councils with a known, checked bin-day page */
+const binSearch = A => (BIN_LINKS.find(([r]) => r.test(A.name)) || [])[1] || "https://www.google.com/search?q=" + encodeURIComponent(A.name + (/council/i.test(A.name) ? "" : " council") + " bin collection day");
+const slugify = t => String(t).toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+async function findCouncil(pc) {
+  const p = pcNorm(pc);
+  const r = await fetch("https://api.postcodes.io/postcodes/" + encodeURIComponent(p.replace(" ", ""))).then(x => x.json()).catch(() => null);
+  if (!r || r.status !== 200 || !r.result) throw new Error(r && r.status === 404 ? "That postcode wasn't found. Check it and try again." : "Couldn't look that up. Check your connection and try again.");
+  const d = r.result, district = d.admin_district || "", country = d.country || "";
+  let name = district, slug = slugify(district);
+  const gov = await fetch("https://www.gov.uk/api/local-authority?postcode=" + encodeURIComponent(p.replace(" ", ""))).then(x => x.ok ? x.json() : null).catch(() => null);
+  if (gov && gov.local_authority) { name = gov.local_authority.name || name; slug = gov.local_authority.slug || slug; }
+  return { pc: p, name: name || district, country };
+}
+window.binArea = () => {
+  const A = S.binArea || {};
+  setSheet("bin", "Bins", "Your council", "Finds your council's bin collection page", `<div class="rows"><label class="row"><span class="ic">${ic("search")}</span><input type="text" class="rin" id="pcIn" placeholder="Your postcode, e.g. NE1 8QH" value="${esc(A.pc || "")}" autocomplete="postal-code" autocapitalize="characters" oninput="document.getElementById('pcErr').textContent=''" onkeydown="if(event.key==='Enter')binAreaGo()"/></label></div><p class="lg-err" id="pcErr"></p>${A.name ? `<p class="hint">Currently: ${esc(A.name)}</p>` : ""}` + cta("Find my council", "binAreaGo()") + (A.pc ? `<button type="button" class="del" onclick="binAreaOff()">Remove postcode</button>` : ""));
+  setTimeout(() => { const i = $("pcIn"); if (i) i.focus(); }, 300);
+};
+window.binAreaGo = async () => {
+  const v = ($("pcIn") || {}).value || "", e = $("pcErr");
+  if (!pcOk(v)) { if (e) e.textContent = "That doesn't look like a UK postcode."; return; }
+  const b = document.querySelector("#sheet .cta"); if (b) b.disabled = true; if (e) e.textContent = "";
+  try { S.binArea = await findCouncil(v); save(); closeSheet(); toast("Linked to " + S.binArea.name); }
+  catch (x) { if (e) e.textContent = x.message; }
+  finally { if (b) b.disabled = false; }
+};
+window.binAreaOff = () => { delete S.binArea; save(); closeSheet(); };
 /* Appearance */
 window.setTheme = () => { setSheet("moon", "Settings", "Appearance", "Auto follows your phone", ""); thDraw(); };
 function thDraw() { const m = ls.get("fam-theme-mode", "auto"); sheetBody(`<div class="seg">${[["light", "Light"], ["dark", "Dark"], ["auto", "Auto"]].map(([k, l]) => `<button type="button" class="${m === k ? "on" : ""}" onclick="thSet('${k}')">${l}</button>`).join("")}</div>` + cta("Done", "closeSheet()")); }

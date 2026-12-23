@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261223104248">
+<meta name="app-build" content="20261223105603">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -2936,7 +2936,9 @@ function binKind(text) { const k = BIN_WORDS.find(([, r]) => r.test(text)); retu
 async function binFeedSync(quiet) {
   const url = S.binFeed; if (!url) return false;
   try {
-    const txt = await fetch(url, { cache: "no-store" }).then(r => { if (!r.ok) throw 0; return r.text(); });
+    /* read it directly if the council allows it, otherwise through the app's own Netlify helper (/api/ics) */
+    const get = u => fetch(u, { cache: "no-store" }).then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => { if (!/BEGIN:VCALENDAR/i.test(t)) throw 0; return t; });
+    const txt = await get(url).catch(() => get("/api/ics?url=" + encodeURIComponent(url)));
     const ev = parseIcs(txt); if (!ev.length) throw 0;
     let matched = 0;
     (S.bins || []).forEach(b => { const k = binKind(b.n); const ds = k ? ev.filter(e => binKind(e.t) === k).map(e => e.d) : []; if (ds.length) { b.ds = ds; matched++; } else delete b.ds; });

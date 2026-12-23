@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261222182848">
+<meta name="app-build" content="20261223095522">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -1263,6 +1263,17 @@ div.sh-title.vlong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-or
 .hb-head .v3logo { font-size: 24px; gap: 10px; letter-spacing: -.02em; }
 .hb-head .lg2 { width: 40px; height: 40px; border-radius: 12px; }
 .hb-head .lg2 svg { width: 25px; height: 25px; }
+/* Bins: next collection with a photo (bins.jpg: kalhh, bins-blue.jpg: Hans, both Pixabay Content License) */
+.bnx { display: flex; gap: 14px; align-items: center; padding: 16px; border-radius: 24px; background: var(--card); box-shadow: var(--shc); margin-bottom: 16px; }
+.bnx-t { flex: 1; min-width: 0; }
+.bnx small { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; color: var(--tx); }
+.bnx small i { width: 12px; height: 12px; border-radius: 4px; flex: none; }
+.bnx b { display: block; margin: 4px 0 8px; font-size: 24px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+.bnx .in { display: inline-block; background: var(--lime); color: var(--ink); padding: 4px 10px; border-radius: 12px; font-size: 12.5px; font-weight: 800; }
+.bnx .hacts { margin-top: 10px; display: flex; }
+.bnx-p { width: 120px; height: 132px; flex: none; border-radius: 20px; display: grid; place-items: center; color: #fff; background: var(--bc); position: relative; overflow: hidden; box-shadow: 0 10px 22px rgba(20,21,43,.18); }
+.bnx-p svg.i { width: 40px; height: 40px; }
+.bnx-p img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 </style>
 </head>
@@ -2639,6 +2650,8 @@ window.chDel = () => { const i = S.chores.findIndex(x => x.id === ch.id); if (i 
 /* ---------- 20. Bins ---------- */
 const binNo = () => { const v = S.binNo; return typeof v === "string" ? v : (origFamily() ? "36A" : ""); };
 const binCol = b => b.c || "#2f7de1";
+/* photo for the next-collection card: the blue bins photo for a blue bin, the green bins photo for any other */
+const binPic = b => { const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(binCol(b)) || []; const [r, g, bl] = [1, 2, 3].map(i => parseInt(m[i] || "0", 16)); return bl > r && bl > g ? "bins-blue.jpg" : "bins.jpg"; };
 const binColName = c => (BIN_COLS.find(([h]) => h.toLowerCase() === String(c).toLowerCase()) || [, "Household"])[1];
 const every = r => r === 1 ? "Every week" : r === 2 ? "Every 2 weeks" : "Every " + r + " weeks";
 function renderBins() {
@@ -2648,7 +2661,7 @@ function renderBins() {
     const d = B[0].d, on = B.filter(x => x.d === d).map(x => x.b), n = dd(t, d), eve = addD(d, -1), doneFlag = ls.get("fam-bin-done", "") === d;
     const btn = doneFlag ? `<span class="pill ink">${ic("tick")}Done</span>` : n <= 1 ? `<button type="button" class="pill ink" onclick="binDone('${d}')">${ic("tick")}${n === 1 ? "Put out tonight" : "Mark as out"}</button>` : `<span class="pill ink">Put out ${esc(dayName(eve))} night</span>`;
     const when = (n === 0 ? "Today" : n === 1 ? "Tomorrow" : esc(dayName(d, { weekday: "long" }))) + " " + esc(pd(d).toLocaleDateString(undefined, { day: "numeric", month: "short" }));
-    hero = pageHero("bins", { sub: "Put out " + B[0].b.n.toLowerCase() + " " + (dd(t, B[0].d) <= 1 ? (dd(t, B[0].d) === 1 ? "tonight" : "now") : dayName(addD(B[0].d, -1), { weekday: "long" }) + " night"), card: `<div class="v3b"><svg class="scene" viewBox="0 0 320 150" aria-hidden="true"><ellipse cx="160" cy="141" rx="120" ry="9" fill="#14152b" opacity=".07"/><path d="M40 140c10-40 40-30 30-70 20 20 30 40 20 70z" fill="#9bd6ad"/><path d="M280 140c-10-40-40-30-30-70-20 20-30 40-20 70z" fill="#9bd6ad"/><path d="M70 140c8-26 24-22 18-48 14 14 18 30 12 48z" fill="#5fb87a"/><path d="M250 140c-8-26-24-22-18-48-14 14-18 30-12 48z" fill="#5fb87a"/><g fill="#fff" opacity=".9"><circle cx="62" cy="40" r="10"/><circle cx="76" cy="38" r="13"/><circle cx="246" cy="30" r="9"/><circle cx="258" cy="28" r="12"/></g></svg>${binSvg(binCol(on[0]), binNo(), "big")}<small>Next collection</small><b>${when}</b><span class="in">${n === 0 ? "Today" : n === 1 ? "Tomorrow" : "In " + n + " days"} · ${esc(on.map(b => b.n).join(" and "))}</span><div class="hacts">${btn}</div></div>` });
+    hero = pageHero("bins", { sub: "Put out " + B[0].b.n.toLowerCase() + " " + (dd(t, B[0].d) <= 1 ? (dd(t, B[0].d) === 1 ? "tonight" : "now") : dayName(addD(B[0].d, -1), { weekday: "long" }) + " night"), card: `<div class="bnx"><div class="bnx-t"><small><i style="background:${binCol(on[0])}"></i>Next collection</small><b>${when}</b><span class="in">${n > 1 ? "In " + n + " days · " : ""}${esc(on.map(b => b.n).join(" and "))}</span><div class="hacts">${btn}</div></div><div class="bnx-p" style="--bc:${binCol(on[0])}">${ic("bin")}<img src="${binPic(on[0])}" alt="" loading="lazy" onerror="this.remove()"/></div></div>` });
   }
   const bt = ({ b, d }) => { const n = dd(t, d); return `<div class="li" role="button" tabindex="0" onclick="binOpen('${b.id}')"><span class="binsq" style="background:${binCol(b)}">${ic("bin")}</span><span class="tx"><b>${esc(b.n)}</b><small>${esc(dayName(d))} ${pd(d).getDate()} · ${n === 0 ? "today" : n === 1 ? "tomorrow" : "in " + n + " days"} · ${({ 1: "weekly", 2: "fortnightly", 4: "4-weekly" })[b.r] || every(b.r).toLowerCase()}</small></span>${(on => `<button type="button" class="bout${on ? " on" : ""}" onclick="event.stopPropagation();binOut('${d}')">${on ? ic("tick") + "Out" : "Mark out"}</button>`)(ls.get("fam-bin-done", "") === d)}</div>`; };
   const tl = B.length ? `<div class="dayhead"><b>Your bins</b></div><div class="list">${B.map(bt).join("")}</div>` : `<div class="nothing">No bins yet. Tap + to add each bin and its collection day.</div>`;

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261223194337">
+<meta name="app-build" content="20261223200208">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -1349,6 +1349,9 @@ button.bcl { width: 100%; text-align: left; font: inherit; }
 .td-q { margin: 6px 0 0; font-size: 13px; font-weight: 700; color: var(--mu); }
 /* light photos: a little shade at the top too, so the chip stays readable */
 .tdX .lb.ph::after { background: linear-gradient(180deg, rgba(20,21,43,.38) 0%, rgba(20,21,43,.06) 30%, rgba(20,21,43,.12) 45%, rgba(20,21,43,.9) 100%); }
+/* stronger shade behind the name on busy photos */
+.tdX .lb.ph::after { background: linear-gradient(180deg, rgba(20,21,43,.38) 0%, rgba(20,21,43,.06) 28%, rgba(20,21,43,.2) 48%, rgba(20,21,43,.78) 72%, rgba(20,21,43,.95) 100%); }
+.tdX .lb.ph .lb-b b { text-shadow: 0 1px 8px rgba(0,0,0,.35); }
 
 </style>
 </head>
@@ -1895,12 +1898,14 @@ function todayCard() {
   const t = T(), t1 = addD(t, 1), hr = new Date().getHours(), now = nowHM(), done = ls.get("fam-bin-done", "");
   const ended = r => /^\d\d:\d\d$/.test(r.time) && (r.e && r.e.m2 ? r.e.m2 : r.time) < now;
   const up = [], seen = new Set();
-  for (let i = 0; i <= 21 && up.length < 6; i++) {
+  for (let i = 0; i <= 21 && up.length < 10; i++) {
     const d = addD(t, i);
     dayItems(d).forEach(r => { if (i === 0 && ended(r)) return; const k = r.e ? r.e.id : r.t + d; if (seen.has(k)) return; seen.add(k); up.push({ d, r }); });
   }
   const today = up.filter(x => x.d === t && !x.r.hol), nx = today.find(x => /^\d\d:\d\d$/.test(x.r.time)) || today[0];
-  const later = up.filter(x => x !== nx);
+  let holN = 0;   /* bank holidays: at most one in Coming up, so family plans aren't pushed out (they all still show in Calendar) */
+  let later = up.filter(x => x !== nx && (!x.r.hol || holN++ < 1));
+  if (later.length < 3) { const more = up.filter(x => x !== nx && x.r.hol && !later.includes(x)).slice(0, 3 - later.length); later = up.filter(x => later.includes(x) || more.includes(x)); }   /* quiet week: fill the gaps with holidays */
   const when = r => r.time === "All day" ? "All day" : fmt12(r.time).replace(":00", "").replace(" PM", "pm").replace(" AM", "am");
   const tile = d => d === t ? `<span class="dtile"><small>TODAY</small></span>` : d === t1 ? `<span class="dtile"><small>TMRW</small></span>` : `<span class="dtile"><small>${esc(dayName(d, { weekday: "short" }).toUpperCase())}</small><b>${pd(d).getDate()}</b></span>`;
   const row = x => `<div class="rt">${tile(x.d)}<span class="rt-x"><b>${esc(x.r.t)}</b><small>${esc(when(x.r))}</small></span></div>`;

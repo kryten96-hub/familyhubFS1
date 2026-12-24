@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261224100308">
+<meta name="app-build" content="20261224105413">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -458,10 +458,6 @@ button.row { text-align: left;}
 .t.bt.tall .can { left: 50%; right: auto; bottom: -8px; width: 76px; height: 86px; margin-left: -38px; display: grid; place-items: center;}
 .t.bt .can b { position: relative; font-size: 17px; font-weight: 800; letter-spacing: .02em; margin-top: 6px;}
 /* wheelie bins */
-.wbin { position: absolute; pointer-events: none; filter: drop-shadow(0 6px 10px rgba(20, 21, 43, .18));}
-.wbin.tile { left: 50%; bottom: 14px; width: 108px; height: 134px; margin-left: -54px;}
-.wbin.hero { right: 18px; bottom: 16px; width: 96px; height: 119px;}
-.wbin.home { right: 16px; bottom: 12px; width: 70px; height: 87px;}
 .grid.pg.bins { grid-auto-rows: 290px;}
 .grid.pg.bins .t.bt { grid-row: auto;}
 
@@ -589,7 +585,6 @@ div.today { padding: 14px 16px 10px; border-radius: 24px; background: var(--card
 .aisle .li { min-height: 48px; padding: 6px 2px; background: var(--card);}
 .aisle .li + .li, .aisle .ah + .li { border-top: 1px solid var(--line);}
 :root[data-theme="dark"] .aisle .ah .ai { background: color-mix(in srgb, var(--tf) 24%, transparent); color: color-mix(in srgb, var(--tf) 45%, #fff);}
-.mdays { margin-bottom: 14px;}
 .banner { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 16px; border-radius: 22px; margin-bottom: 12px; text-align: left;}
 .banner .bi { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; color: #fff; flex: none;}
 .banner .bi svg.i { width: 21px; height: 21px;}
@@ -869,12 +864,6 @@ div.sh-title.vlong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-or
 .ithck.on > i svg.i { width: 26px !important; height: 26px !important; stroke-width: 3.2;}
 :root[data-theme="dark"] .ithck.on > i { background: color-mix(in srgb, #000 45%, transparent) !important;}
 .step2 button.bin { color: var(--tx) !important;}
-.tip { display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 12px; margin: 2px 0 14px; border-radius: 18px; background: color-mix(in srgb, var(--lime) 40%, var(--card));}
-:root[data-theme="dark"] .tip { background: color-mix(in srgb, var(--lime) 14%, var(--card));}
-.tip .ti { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: var(--ink); color: var(--lime); flex: none;}
-.tip .ti svg.i { width: 18px; height: 18px; stroke-width: 3;}
-.tip .tx { flex: 1; min-width: 0;} .tip b { display: block; font-size: 14px;} .tip small { color: var(--mu); font-size: 12.5px; font-weight: 600;}
-.tip .pill.sm2 { height: 32px; padding: 0 12px; font-size: 12.5px; background: var(--card); color: var(--tx);}
 .notme { display: block; margin: -4px auto 6px; padding: 8px 12px; background: none; font-size: 13px; font-weight: 700; color: var(--lnk, var(--tx)); text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 2px; text-underline-offset: 4px;}
 .cdh { margin-top: 2px;}
 .fam-rows .prow.mine { display: flex; align-items: center; gap: 10px;}
@@ -909,7 +898,6 @@ div.sh-title.vlong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-or
 :root .sb-again .add { background: var(--ink); color: var(--lime);}
 :root #p-shop .addbar.top > svg.i { color: var(--peri);}
 :root #p-shop .addbar .qsb { background: var(--lime); color: var(--ink);}
-:root .tip .ti { background: var(--peri); color: #fff;}
 
 /* ---------- 34. Info redesign options; centred empty meal icon ---------- */
 .iwifi { position: relative; padding: 16px 18px; border-radius: 24px; background: var(--ink); color: #fff; margin-bottom: 18px; box-shadow: 0 14px 30px rgba(20,21,43,.2); cursor: pointer;}
@@ -1302,20 +1290,20 @@ button.bcl { width: 100%; text-align: left; font: inherit;}
 /* Meals: bigger food photos, as before */
 
 /* Calendar Up next: photo card with the name over a dark shade; plain black if no photo */
-.upn2 { position: relative; display: flex; flex-direction: column; justify-content: space-between; width: 100%; min-height: 190px; padding: 14px 16px 16px; margin-bottom: 14px; border-radius: 24px; overflow: hidden; background: var(--ink); color: #fff; text-align: left; box-shadow: 0 14px 30px rgba(20,21,43,.2); }
-.upn2 > * { position: relative; z-index: 1; }
-.upn2 .lb-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
-.upn2.ph::after { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(20,21,43,.4) 0%, rgba(20,21,43,.05) 30%, rgba(20,21,43,.25) 50%, rgba(20,21,43,.92) 100%); }
-.upn2 .fz { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; font-size: 13px; font-weight: 800; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.3); color: #fff; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-.upn2:not(.ph) .fz { background: rgba(212,243,107,.14); border-color: rgba(212,243,107,.35); color: var(--lime); }
-.upn2 .fz svg.i { width: 15px; height: 15px; }
-.upn2 .u-b { margin-top: 26px; }
-.upn2 .u-b > b { display: block; font-size: 24px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; text-shadow: 0 1px 8px rgba(0,0,0,.35); }
-.upn2 .u-b > small { display: block; margin-top: 3px; font-size: 13.5px; font-weight: 700; color: rgba(255,255,255,.85); }
-.upn2 .u-r { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
-.upn2 em { font-style: normal; display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 12.5px; font-weight: 800; }
-.upn2 em svg.i { width: 13px; height: 13px; }
-.upn2 .stack { margin-left: auto; }
+.upn2 { position: relative; display: flex; flex-direction: column; justify-content: space-between; width: 100%; min-height: 190px; padding: 14px 16px 16px; margin-bottom: 14px; border-radius: 24px; overflow: hidden; background: var(--ink); color: #fff; text-align: left; box-shadow: 0 14px 30px rgba(20,21,43,.2);}
+.upn2 > * { position: relative; z-index: 1;}
+.upn2 .lb-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;}
+.upn2.ph::after { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(20,21,43,.4) 0%, rgba(20,21,43,.05) 30%, rgba(20,21,43,.25) 50%, rgba(20,21,43,.92) 100%);}
+.upn2 .fz { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; font-size: 13px; font-weight: 800; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.3); color: #fff; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);}
+.upn2:not(.ph) .fz { background: rgba(212,243,107,.14); border-color: rgba(212,243,107,.35); color: var(--lime);}
+.upn2 .fz svg.i { width: 15px; height: 15px;}
+.upn2 .u-b { margin-top: 26px;}
+.upn2 .u-b > b { display: block; font-size: 24px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; text-shadow: 0 1px 8px rgba(0,0,0,.35);}
+.upn2 .u-b > small { display: block; margin-top: 3px; font-size: 13.5px; font-weight: 700; color: rgba(255,255,255,.85);}
+.upn2 .u-r { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px;}
+.upn2 em { font-style: normal; display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 12.5px; font-weight: 800;}
+.upn2 em svg.i { width: 13px; height: 13px;}
+.upn2 .stack { margin-left: auto;}
 
 /* Meals: photo-first cards under day headings (restored) */
 .mdays { margin-bottom: 14px;}
@@ -1339,42 +1327,56 @@ button.bcl { width: 100%; text-align: left; font: inherit;}
 :root[data-theme="dark"] #p-meals .mday.now {color:var(--lime)!important}
 :root[data-theme="dark"] #p-meals .mcard.empty .thumb { color: var(--lime) !important;}
 /* Meals date headings the same size as Calendar's */
-.mdays .mday { font-size: 15.5px; font-weight: 800; margin: 16px 4px 10px; }
-.mdays .mday:first-child { margin-top: 4px; }
+.mdays .mday { font-size: 15.5px; font-weight: 800; margin: 16px 4px 10px;}
+.mdays .mday:first-child { margin-top: 4px;}
 /* faces sit a little further in from the card edge */
-.agenda.v2 .ag > .stack { margin-right: 12px; }
+.agenda.v2 .ag > .stack { margin-right: 12px;}
 /* Calendar export button: a plain card, no dashed lime line */
-#p-cal .ghost-btn.exp { display: flex; align-items: center; justify-content: center; gap: 8px; border: 0 !important; background: var(--card) !important; box-shadow: var(--shc); color: var(--tx); }
-#p-cal .ghost-btn.exp svg.i { width: 18px; height: 18px; color: var(--peri); }
-:root[data-theme="dark"] #p-cal .ghost-btn.exp svg.i { color: #c3c3ff; }
-#p-cal .cd > .stack { margin-right: 10px; }
+#p-cal .ghost-btn.exp { display: flex; align-items: center; justify-content: center; gap: 8px; border: 0 !important; background: var(--card) !important; box-shadow: var(--shc); color: var(--tx);}
+#p-cal .ghost-btn.exp svg.i { width: 18px; height: 18px; color: var(--peri);}
+:root[data-theme="dark"] #p-cal .ghost-btn.exp svg.i { color: #c3c3ff;}
+#p-cal .cd > .stack { margin-right: 10px;}
 /* Meals: Edit week is a pencil button in the header; lime tick while editing */
-#p-meals .round.on { background: var(--lime); color: var(--ink); }
+#p-meals .round.on { background: var(--lime); color: var(--ink);}
 
 /* chore tick: fills lime, then the card fades out */
-.ag.chc .ctk.go, :root[data-theme="dark"] .ag.chc .ctk.go { background: var(--lime); border-color: var(--lime); color: var(--ink); animation: tkpop .3s ease; }
-.ag.chc.going { transition: opacity .25s ease .3s, transform .25s ease .3s; opacity: 0; transform: translateX(12px); }
+.ag.chc .ctk.go, :root[data-theme="dark"] .ag.chc .ctk.go { background: var(--lime); border-color: var(--lime); color: var(--ink); animation: tkpop .3s ease;}
+.ag.chc.going { transition: opacity .25s ease .3s, transform .25s ease .3s; opacity: 0; transform: translateX(12px);}
 @keyframes tkpop { 0% { transform: scale(.85); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
 
 /* Shopping: picture, name, round tick on the right; no lines, counts or tip */
-.aisle .li.si2 { border-top: 0 !important; padding: 6px 4px; gap: 12px; }
-.aisle .li.si2 .ithck { pointer-events: none; }
-.aisle .li.si2 .tx { text-align: left; padding: 0; background: none; display: flex; align-items: baseline; gap: 6px; }
-.aisle .li.si2 .tx small { font-weight: 800; color: var(--peri); }
-.aisle .li.si2 .ctk { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 2.5px solid color-mix(in srgb, var(--ink) 26%, var(--card)); background: var(--card); color: color-mix(in srgb, var(--ink) 24%, var(--card)); display: grid; place-items: center; }
-:root[data-theme="dark"] .aisle .li.si2 .ctk { border-color: color-mix(in srgb, #fff 30%, var(--card)); color: color-mix(in srgb, #fff 25%, var(--card)); }
-.aisle .li.si2 .ctk svg.i { width: 17px; height: 17px; stroke-width: 3; }
-.aisle .li.si2 .ctk.on, .aisle .li.si2 .ctk.go, :root[data-theme="dark"] .aisle .li.si2 .ctk.on, :root[data-theme="dark"] .aisle .li.si2 .ctk.go { background: var(--lime); border-color: var(--lime); color: var(--ink); }
-.aisle .li.si2 .ctk.go:not(.on) { animation: tkpop .3s ease; }
-.aisle .li.si2.done .tx b { text-decoration: line-through; color: var(--mu); }
-.aisle .li.si2.done .ithck { opacity: .5; }
+.aisle .li.si2 { border-top: 0 !important; padding: 6px 4px; gap: 12px;}
+.aisle .li.si2 .ithck { pointer-events: none;}
+.aisle .li.si2 .tx { text-align: left; padding: 0; background: none; display: flex; align-items: baseline; gap: 6px;}
+.aisle .li.si2 .tx small { font-weight: 800; color: var(--peri);}
+.aisle .li.si2 .ctk { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 2.5px solid color-mix(in srgb, var(--ink) 26%, var(--card)); background: var(--card); color: color-mix(in srgb, var(--ink) 24%, var(--card)); display: grid; place-items: center;}
+:root[data-theme="dark"] .aisle .li.si2 .ctk { border-color: color-mix(in srgb, #fff 30%, var(--card)); color: color-mix(in srgb, #fff 25%, var(--card));}
+.aisle .li.si2 .ctk svg.i { width: 17px; height: 17px; stroke-width: 3;}
+.aisle .li.si2 .ctk.on, .aisle .li.si2 .ctk.go, :root[data-theme="dark"] .aisle .li.si2 .ctk.on, :root[data-theme="dark"] .aisle .li.si2 .ctk.go { background: var(--lime); border-color: var(--lime); color: var(--ink);}
+.aisle .li.si2 .ctk.go:not(.on) { animation: tkpop .3s ease;}
+.aisle .li.si2.done .tx b { text-decoration: line-through; color: var(--mu);}
+.aisle .li.si2.done .ithck { opacity: .5;}
 
 /* Shopping quantity: a chip in its own column, just left of the tick (picture badge kept for the mock-up) */
-.aisle .li.si2 .ithck { position: relative; overflow: visible; }
-.aisle .li.si2 .qb { display: none; position: absolute; top: -6px; right: -6px; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 99px; background: var(--ink); color: var(--lime); font-style: normal; font-size: 12px; font-weight: 800; place-items: center; box-shadow: 0 0 0 2.5px var(--card); }
-.aisle .li.si2 .qc { flex: none; min-width: 40px; height: 28px; padding: 0 10px; border-radius: 99px; background: color-mix(in srgb, var(--peri) 14%, var(--card)); color: var(--peri); font-size: 13px; font-weight: 800; display: grid; place-items: center; }
-:root[data-theme="dark"] .aisle .li.si2 .qc { background: color-mix(in srgb, var(--peri) 26%, var(--card)); color: #c3c3ff; }
-.aisle .li.si2.done .qc, .aisle .li.si2.done .qb { opacity: .5; }
+.aisle .li.si2 .ithck { position: relative; overflow: visible;}
+.aisle .li.si2 .qc { flex: none; min-width: 40px; height: 28px; padding: 0 10px; border-radius: 99px; background: color-mix(in srgb, var(--peri) 14%, var(--card)); color: var(--peri); font-size: 13px; font-weight: 800; display: grid; place-items: center;}
+:root[data-theme="dark"] .aisle .li.si2 .qc { background: color-mix(in srgb, var(--peri) 26%, var(--card)); color: #c3c3ff;}
+.aisle .li.si2.done .qc { opacity: .5;}
+
+/* "Did you mean ...?" under the name box in pop-ups */
+.sheet .spell { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; padding: 6px 8px 6px 12px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 13.5px; font-weight: 600; box-shadow: 0 6px 14px rgba(0,0,0,.18); }
+.sheet .spell[hidden] { display: none; }
+.sheet .spell b { font-weight: 800; }
+.sheet .spell i { display: grid; place-items: center; width: 22px; height: 22px; margin-left: 2px; border-radius: 50%; background: rgba(20,21,43,.12); }
+.sheet .spell i svg.i { width: 13px; height: 13px; }
+/* keep the spelling chip's words dark on lime (the pop-up header makes text white) */
+.sheet .sh-hero .spell, .sheet .sh-hero .spell span, .sheet .sh-hero .spell b, .sheet .sh-hero .spell i { color: var(--ink) !important; }
+.sheet .sh-hero .spell { background: var(--lime) !important; }
+/* shopping: Done top right once something's been added */
+.sheet .sh-bar .sh-done { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px 0 12px; margin-left: auto; border-radius: 99px; background: var(--lime); color: var(--ink) !important; font-size: 15px; font-weight: 800; box-shadow: 0 6px 14px rgba(0,0,0,.2); }
+.sheet .sh-bar .sh-done svg.i { width: 17px; height: 17px; stroke-width: 3; }
+.sheet .sh-bar .sh-x[hidden] { display: none; }
+.sheet .sh-bar .sh-done { padding: 0 18px; }
 
 </style>
 </head>
@@ -1822,6 +1824,7 @@ window.plus = () => {
   const firstFree = () => { for (let i = 0; i < 7; i++) { const d = addD(T(), i); if (!((S.meals || {})[d] || {}).t) return d; } return T(); };
   ({ cal: () => evOpen("", cal.sel), shop: () => shOpen(""), meals: () => mlNew(firstFree()), chores: () => chOpen(""), bins: () => binOpen(""), memo: () => noteOpen(""), info: () => infoOpen(""), notes: () => { const e = $("msgIn"); if (e) { e.focus(); scrollEnd(); } } }[page] || quickAdd)();
 };
+window.quickAdd = () => { qa = "shop"; sheet({ c: "ink", icon: "plus", tag: "Quick add", input: true, ph: "What do you need?", title: "", body: "" }); $("shTitle").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); qaGo(); } }); qaDraw(); };
 /* hide the bottom bar while scrolling down, bring it back when scrolling up */
 let lastY = 0;
 document.addEventListener("DOMContentLoaded", () => $("scroll").addEventListener("scroll", e => { const y = e.target.scrollTop; $("nav").classList.toggle("hide", page !== "notes" && y > lastY && y > 80); lastY = y; }, { passive: true }));
@@ -1835,6 +1838,61 @@ function toast(msg, undo) {
 window.toast = toast;
 /* Sheets: every pop-up is a sheet with a coloured header in its section's colour */
 const GRAD = { cal: "var(--peri-grad)", ink: "var(--ink-grad)", meal: "radial-gradient(120% 140% at 100% 0%,#ffcf8a 0%,#ff8a4c 50%,#d4543a 100%)", shop: "radial-gradient(120% 140% at 100% 0%,#8fe0a8 0%,#3fb56d 45%,#22914f 100%)", chore: "radial-gradient(120% 140% at 100% 0%,#c9b4ff 0%,#9a74ff 45%,#7c4dff 100%)", bin: "radial-gradient(120% 140% at 100% 0%,#eefaa8 0%,#dcf57a 45%,#c9ea4f 100%)", info: "radial-gradient(120% 140% at 100% 0%,#ffe7a0 0%,#ffd15c 45%,#f5b800 100%)", msg: "radial-gradient(120% 140% at 100% 0%,#a9ccff 0%,#5b9bff 45%,#2f6fe0 100%)" };
+/* Spelling: "Did you mean ...?" under the name box in pop-ups. No online service: it checks against a list of everyday
+   family words plus the words already used in this family's own events, shopping, meals and chores. */
+const SPELL_BASE = ("birthday birthdays anniversary party parties christmas easter halloween bonfire wedding christening funeral holiday holidays " +
+  "vacation caravan camping trip cruise flight airport hotel weekend away school term nursery college exam exams assembly nativity sports class " +
+  "parents evening homework uniform swimming football rugby cricket tennis netball gymnastics dance dancing ballet karate judo cubs scouts beavers brownies guides " +
+  "training practice match game lesson lessons piano guitar drums violin music choir drama club party sleepover playdate cinema theatre panto pantomime " +
+  "concert festival market museum zoo aquarium park beach seaside walk picnic barbecue restaurant takeaway lunch dinner breakfast brunch tea supper " +
+  "appointment dentist doctor doctors hospital clinic optician opticians vet vets haircut hairdresser barber physio vaccine check checkup service garage mot " +
+  "work meeting office conference interview shift deadline delivery collection collect pickup drop return library church visit visiting " +
+  "grandma grandad grandpa granny nana nanna uncle auntie aunty cousin mum dad brother sister family friends neighbour neighbours " +
+  "bins recycling garden shopping groceries supermarket bank post office pharmacy prescription " +
+  "clean cleaning hoover vacuum dust dusting wash washing laundry ironing dishes dishwasher tidy bedroom bathroom kitchen toilet windows bins " +
+  "empty fill feed walk water plants lawn mow hedge cut repair fix paint repaint decorate change beds sheets towels fridge oven cupboard cupboards " +
+  "milk bread butter cheese eggs yoghurt cream juice coffee teabags sugar flour rice pasta cereal porridge beans soup tomatoes potatoes carrots onions onion " +
+  "garlic peppers mushrooms lettuce cucumber broccoli cauliflower cabbage spinach peas sweetcorn apples apple bananas banana oranges grapes strawberries " +
+  "blueberries lemons lemon melon pears chicken beef mince sausages bacon ham pork lamb fish salmon tuna prawns turkey gravy stock ketchup mayonnaise " +
+  "biscuits crisps chocolate sweets cake cakes pizza chips burgers nuggets wraps tortillas noodles curry chilli lasagne bolognese spaghetti risotto " +
+  "roast stew casserole pie salad sandwich sandwiches toast omelette tacos stir fry fajitas kebab shepherds cottage toad hole bangers mash " +
+  "shampoo conditioner toothpaste soap toilet roll kitchen nappies wipes batteries bulbs foil clingfilm bags " +
+  "today tomorrow monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october november december " +
+  "morning afternoon evening night the and with for from at to in on of our my his her their new next last every week weeks month day days year").split(/\s+/);
+let SPELL = null;
+const spellWords = () => {
+  if (SPELL) return SPELL;
+  const own = [...(S.events || []).map(e => e.t), ...(S.shop || []).map(x => x.t), ...Object.values(S.meals || {}).map(m => m && m.t), ...(S.chores || []).map(c => c.t),
+    ...P().map(p => p.n), ...Object.values(CATS || {}).flat()].filter(Boolean).join(" ").toLowerCase().match(/[a-z']+/g) || [];
+  return SPELL = new Set([...SPELL_BASE, ...own.map(w => w.replace(/'s$|’s$/, ""))]);
+};
+const editDist = (a, b) => { const m = a.length, n = b.length; if (Math.abs(m - n) > 2) return 9; let p = Array.from({ length: n + 1 }, (_, j) => j), pp = null;
+  for (let i = 1; i <= m; i++) { const c = [i]; for (let j = 1; j <= n; j++) { c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    if (pp && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c[j] = Math.min(c[j], pp[j - 2] + 1); } pp = p; p = c; } return p[n]; };
+window.spellFix = spellFix;
+function spellFix(text) {   /* returns { from, to } for the first word that looks misspelt, or null */
+  const known = spellWords(), list = [...known];
+  for (const m of text.matchAll(/[A-Za-z]+/g)) {
+    const w = m[0], lw = w.toLowerCase(); if (lw.length < 4 || known.has(lw) || known.has(lw.replace(/s$/, ""))) continue;
+    const lim = lw.length >= 7 ? 2 : 1; let best = null, bd = 9, tie = false;
+    for (const k of list) { if (Math.abs(k.length - lw.length) > lim) continue; const d = editDist(lw, k); if (d < bd) { bd = d; best = k; tie = false; } else if (d === bd && k !== best) tie = true; }
+    if (best && bd <= lim && !tie) { const to = w[0] === w[0].toUpperCase() ? best[0].toUpperCase() + best.slice(1) : best; return { from: w, to, at: m.index }; }
+  }
+  return null;
+}
+function spellWatch(inp) {
+  SPELL = null;   /* rebuild from the latest family data */
+  let t = null, said = new Set();
+  const chip = document.createElement("button"); chip.type = "button"; chip.className = "spell"; chip.hidden = true; inp.after(chip);
+  const check = () => { const f = spellFix(inp.value); if (!f || said.has(f.from.toLowerCase())) { chip.hidden = true; return; }
+    chip.innerHTML = `<span>Did you mean <b>${esc(f.to)}</b>?</span><i aria-label="No">${ic("x")}</i>`; chip.hidden = false;
+    chip.onclick = e => { if (e.target.closest("i")) { said.add(f.from.toLowerCase()); chip.hidden = true; return; }
+      inp.value = inp.value.slice(0, f.at) + f.to + inp.value.slice(f.at + f.from.length); chip.hidden = true;
+      inp.dispatchEvent(new Event("input", { bubbles: true }));   /* runs the pop-up's own logic (e.g. birthday -> type and yearly repeat) */
+      inp.focus(); }; };
+  inp.addEventListener("input", () => { clearTimeout(t); t = setTimeout(check, 450); });
+  inp.addEventListener("blur", () => setTimeout(check, 50));
+}
 function sheet(o) {
   closeSheet(true); document.querySelectorAll(".sheet").forEach(x => x.remove());   /* also any still sliding away */
   const el = document.createElement("div");
@@ -1844,6 +1902,7 @@ function sheet(o) {
     (o.sub ? `<div class="sh-sub">${esc(o.sub)}</div>` : "") + `</div><div class="sh-body">${o.body || ""}</div>`;
   document.body.appendChild(el);
   const tt = el.querySelector(".sh-title"); if (tt) { const fit = () => { const n = (tt.value !== undefined ? tt.value : tt.textContent).length; tt.classList.toggle("long", n > 16); tt.classList.toggle("vlong", n > 24); }; fit(); tt.addEventListener("input", fit); }
+  if (o.input && tt) spellWatch(tt);
   requestAnimationFrame(() => { el.classList.add("on"); $("sheetDim").classList.add("on"); });
   if (!(history.state && history.state.sheet)) history.pushState({ sheet: 1, page: (history.state || {}).page }, "");
   if (o.input && o.focus !== false) setTimeout(() => $("shTitle").focus(), 300);
@@ -1860,14 +1919,6 @@ const cta = (label, fn) => `<button type="button" class="cta" onclick="${fn}">${
 
 /* ---------- 11. Home: one smart card at the top, shortcut tiles that never move ---------- */
 /* A wheelie bin drawn in its own colour, with the house number on the front */
-const binLight = c => { const x = parseInt(String(c).slice(1), 16); return ((x >> 16 & 255) * 299 + (x >> 8 & 255) * 587 + (x & 255) * 114) / 1000 > 170; };
-const binSvg = (c, no, cls) => `<svg class="wbin ${cls || ""}" viewBox="0 0 100 124" aria-hidden="true">` +
-  `<rect x="30" y="2" width="40" height="9" rx="4.5" fill="${c}"/><rect x="30" y="2" width="40" height="9" rx="4.5" fill="#000" opacity=".28"/>` +
-  `<path d="M16 24 H84 L78 106 Q77.5 110 73 110 H27 Q22.5 110 22 106 Z" fill="${c}"/>` +
-  `<path d="M16 24 H84 L83.4 32 H16.6 Z" fill="#000" opacity=".16"/>` +
-  `<rect x="8" y="10" width="84" height="15" rx="5" fill="${c}"/><rect x="8" y="20" width="84" height="5" rx="2.5" fill="#000" opacity=".18"/>` +
-  `<circle cx="27" cy="112" r="10" fill="#1d1e33"/><circle cx="27" cy="112" r="4" fill="#8a8ca6"/><circle cx="73" cy="112" r="10" fill="#1d1e33"/><circle cx="73" cy="112" r="4" fill="#8a8ca6"/>` +
-  (no ? `<text x="50" y="74" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="17" fill="${binLight(c) ? "#14152b" : "#fff"}">${esc(no)}</text>` : "") + `</svg>`;
 const tileGo = `<span class="t-go">${ic("arrow")}</span>`;
 const num = (n, s) => `<div class="t-n"><b>${n}</b><span>${esc(s)}</span></div>`;
 const hrow = r => `<div class="hrow"><span class="tm">${esc(r.time === "All day" ? "All day" : fmt12(r.time))}</span><span class="tt">${esc(r.t)}</span>${r.people.length ? stack(r.people, 24) : ""}</div>`;
@@ -2091,12 +2142,6 @@ let pixT2 = 0;
 window.shPicOff = () => { const x = (S.shop || []).find(y => y.id === shop.add.id); if (!x) return; const k = pixKey("ing3", x.t); PIX[k + "!"] = PIX[k]; PIX[k] = "-"; pixSave(); shDraw(); render(); toast("Picture removed for " + x.t); };
 window.shPicOn = () => { const x = (S.shop || []).find(y => y.id === shop.add.id); if (!x) return; const k = pixKey("ing3", x.t); PIX[k] = PIX[k + "!"]; delete PIX[k + "!"]; pixSave(); shDraw(); render(); };
 const itemThumb = (t, k) => { const u = itemPic(t); return `<span class="ith" style="${tintVars(k)}">${u ? `<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()"/>` : `<b>${catEmoji(k)}</b>`}</span>`; };
-function evPic(e, d) { const u = placePic(e.t, d) || pix("ev", e.t); return u ? imgTag(u, "upx") : evArt(e, d); }
-function evArt(e, d) {
-  const txt = (e.t || "") + " " + (e.n || ""), hit = (ART_RULES.find(([, re]) => re.test(txt)) || [ART_TYPE[e.y] || "cal"])[0];
-  const extra = hit === "cal" ? `<text x="60" y="64" text-anchor="middle" font-family="Poppins,sans-serif" font-size="24" font-weight="800" fill="#14152b">${pd(d).getDate()}</text>` : "";
-  return `<svg class="evart" viewBox="0 0 120 84" aria-hidden="true">${ART[hit]}${extra}</svg>`;
-}
 /* ---------- 13. Calendar ---------- */
 const COL = { event: "#78909c", birthday: "#8e44ad", holiday: "#e08a1e", appointment: "#00a6a6", school: "#795548", work: "#5c6bc0" };
 const TYPES = [["event", "📌", "Event"], ["birthday", "🎂", "Birthday"], ["holiday", "✈️", "Holiday"], ["appointment", "🩺", "Appointment"], ["school", "🎒", "School"], ["work", "💼", "Work"]];
@@ -2169,7 +2214,6 @@ function renderCal() {
       return `<button type="button" class="upn2 ph" onclick="evOpen('${nxt.e.id}','${nxt.d}')"><img class="lb-img" src="${esc(pu)}" alt="" onerror="${err}"/><span class="fz">${ic("clock")}Up next</span><span class="u-b"><b>${esc(nxt.e.t)}</b><small>${esc(when)}</small><span class="u-r">${cd ? `<em>${ic("star")}${cd.days} ${cd.days === 1 ? "day" : "days"} to ${esc(cd.t)}</em>` : ""}${ppl.length ? stack(ppl, 26) : ""}</span></span></button>`; })() : "") +
     `<div class="seg">${views}</div>${body}`;
 }
-window.calToday = () => { cal.view = cal.view === "count" || cal.view === "list" ? "week" : cal.view; ls.set("fh2-cal-view2", cal.view); calPick(T()); };
 window.calView = v => { cal.view = v; ls.set("fh2-cal-view2", v); render(); };
 window.calFp = id => { cal.fp = id; closeSheet(); render(); };
 window.calWho = () => sheet({ c: "cal", icon: "people", tag: "Calendar filter", title: "Show events for", body: `<div class="list">${[["", "Everyone", `<span class="ic" style="background:var(--soft)">${ic("people")}</span>`], ...P().map(p => [p.id, p.n, av(p, 40)])].map(([id, n, a]) => `<button type="button" class="li" onclick="calFp('${id}')">${a}<span class="tx"><b>${esc(n)}</b></span><span class="ck${cal.fp === id ? " on" : ""}">${ic("tick")}</span></button>`).join("")}</div>` });
@@ -2461,7 +2505,7 @@ function renderShop() {
   const secs = present.filter(k => !shop.f || k === shop.f).map(k => {
     const it = L.filter(x => shopCatOf(x) === k).sort((a, b) => a.d - b.d), got = it.filter(x => x.d).length, full = got === it.length, shut = full ? !shOpenFull.includes(catLabel(k)) : fold.includes(catLabel(k));
     return `<div class="aisle${shut ? " shut" : ""}${full ? " full" : ""}" style="${tintVars(k)}"><button type="button" class="ah" aria-expanded="${!shut}" onclick="shFold(${cats.indexOf(k)})"><span class="ai">${ic(AISLE_IC(k))}</span><b>${esc(catLabel(k))}</b>${full ? `<span class="n">${ic("tick")}Got</span>` : ""}<span class="cv">${ic("chev")}</span></button>${shut ? "" : it.map(x => {
-      return `<div class="li si2${x.d ? " done" : ""}" data-swipe="shop|${x.id}"><span class="ithck">${itemThumb(x.t, k)}${qn(x) > 1 ? `<em class="qb">${qn(x)}</em>` : ""}</span><button type="button" class="tx" onclick="shOpen('${x.id}')"><b>${esc(x.t)}</b></button>${qn(x) > 1 ? `<span class="qc">×${qn(x)}</span>` : ""}<button type="button" class="ctk${x.d ? " on" : ""}" aria-label="${(x.d ? "Untick " : "Tick ") + esc(x.t)}" onclick="shTickGo(this,'${x.id}')">${ic("tick")}</button></div>`;
+      return `<div class="li si2${x.d ? " done" : ""}" data-swipe="shop|${x.id}"><span class="ithck">${itemThumb(x.t, k)}</span><button type="button" class="tx" onclick="shOpen('${x.id}')"><b>${esc(x.t)}</b></button>${qn(x) > 1 ? `<span class="qc">×${qn(x)}</span>` : ""}<button type="button" class="ctk${x.d ? " on" : ""}" aria-label="${(x.d ? "Untick " : "Tick ") + esc(x.t)}" onclick="shTickGo(this,'${x.id}')">${ic("tick")}</button></div>`;
     }).join("")}</div>`;
   }).join("");
   const empty = `<div class="nothing">Your list is empty. Tap + to add things, or use Quick select.</div>`;
@@ -2483,7 +2527,6 @@ let shOpenFull = [], shAgainList = [];
 window.shAgain = i => { const t = shAgainList[i]; if (!t) return; const before = (S.shop || []).length, got = shopAdd(t, 1); save(); toast(S.shop.length > before ? t + " added" : "Already on: " + got.t, () => { const j = S.shop.findIndex(x => x.id === got.id); if (j >= 0 && S.shop.length > before) { S.shop.splice(j, 1); save(); } }); };
 window.shFold = i => { const k = shCats()[i], l = catLabel(k), it = (S.shop || []).filter(x => shopCatOf(x) === k); if (it.length && it.every(x => x.d)) { shOpenFull = shOpenFull.includes(l) ? shOpenFull.filter(x => x !== l) : [...shOpenFull, l]; render(); return; } let f = []; try { f = JSON.parse(ls.get("fh2-shop-fold", "[]")); } catch (e) {} f = f.includes(l) ? f.filter(x => x !== l) : [...f, l]; ls.set("fh2-shop-fold", JSON.stringify(f)); render(); };
 window.shF = i => { shop.f = i === "" ? "" : shCats()[+i]; render(); };
-window.tipDone = () => { ls.set("fh2-hint-tick", "1"); const e = document.querySelector("#p-shop .tip"); if (e) e.remove(); };
 window.shTick = id => { if (!ls.get("fh2-hint-tick", "")) ls.set("fh2-hint-tick", "1"); const x = (S.shop || []).find(y => y.id === id); if (!x) return; x.d = x.d ? 0 : 1; if (x.d) { x.by = (me() || {}).id || ""; x.at = Date.now(); } else { delete x.by; delete x.at; } save(); toast((x.d ? "Ticked " : "Unticked ") + x.t, () => { x.d = x.d ? 0 : 1; if (!x.d) { delete x.by; delete x.at; } save(); }); };
 window.shQuick = () => {
   const el = $("shIn"), v = noEmoji(el.value); if (!v) { if (el.value.trim()) toast("Emojis can't be added as items"); return; }
@@ -2534,7 +2577,10 @@ function shDraw() {
   sheetBody(added + picRow + `<div class="rows"><label class="row"><span class="ic" style="background:var(--c-shop-bg);color:var(--c-shop)">${ic("sort")}</span>Aisle<select onchange="shAisle(this.value)">${a.manual ? "" : `<option value=""${a.k ? "" : " selected"}>Auto</option>`}${shCats().map((c, i) => `<option value="${i}"${a.manual && c === k ? " selected" : ""}>${esc(catLabel(c))}</option>`).join("")}</select></label>` +
     `<div class="row"><span class="ic" style="background:var(--c-shop-bg);color:var(--c-shop)">${ic("plus")}</span>How many<span class="step2" style="margin-left:auto">${a.q <= 1 ? (a.id ? `<button type="button" aria-label="Remove from list" class="bin" onclick="shDel()">${ic("trash")}</button>` : `<button type="button" aria-label="Fewer" disabled>−</button>`) : `<button type="button" aria-label="Fewer" onclick="shQ(-1)">${ic("minus")}</button>`}<b>${a.q}</b><button type="button" aria-label="More" onclick="shQ(1)">${ic("plus")}</button></span></div></div>` +
     (a.id ? cta("Save changes", "shSave()") + `<button type="button" class="del" onclick="shDel()">Delete item</button>`
-      : `<div class="duo">${a.added.length ? `<button type="button" class="btn2" onclick="closeSheet()">Done</button>` : ""}${cta("Add item", "shSave()")}</div>`));
+      : cta("Add item", "shSave()")));
+  /* once something's been added, a lime Done sits top right where the close button was */
+  const bar = document.querySelector("#sheet .sh-bar"), x = bar && bar.querySelector(".sh-x");
+  if (bar && !a.id && a.added.length && !bar.querySelector(".sh-done")) { const d = document.createElement("button"); d.type = "button"; d.className = "sh-done"; d.textContent = "Done"; d.onclick = () => closeSheet(); bar.appendChild(d); if (x) x.hidden = true; }
 }
 window.shAisle = v => { shop.add.manual = v !== ""; shop.add.k = v === "" ? catOf($("shTitle").value || "") : shCats()[+v]; shDraw(); };
 window.shQ = n => { shop.add.q = Math.max(1, shop.add.q + n); shDraw(); };
@@ -2644,7 +2690,6 @@ function renderMeals() {
     (!meals.edit && !need ? `<button type="button" class="banner b-meal" onclick="favList()"><span class="bi">${ic("pot")}</span><span class="tx"><b>Plan meals</b><small>${"Pick from your favourites"}</small></span><span class="go">${ic("chev")}</span></button>` : "");
 }
 
-window.mlMissing = d => { const add = mealItems(S.meals[d]).filter(x => !onList(x)), before = S.shop.slice(); add.forEach(a => shopAdd(a, 1)); save(); toast((add.length === 1 ? add[0] : add.length + " ingredients") + " added to shopping", () => { S.shop = before; save(); }); };
 window.mlGo = w => { meals.w = w; render(); };
 window.mlWk = n => { meals.w = n ? addD(meals.w, 7 * n) : wkStart(T()); render(); };
 window.mlEdit = () => { meals.edit = !meals.edit; render(); };
@@ -2753,7 +2798,7 @@ function renderChores() {
   const leftWk = late.length + today.length + week.length, dnWk = wkN, fr = dnWk + leftWk ? dnWk / (dnWk + leftWk) : 1, CR = 2 * Math.PI * 34;
   const ring = `<div class="chr"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="10"/><circle cx="42" cy="42" r="34" fill="none" stroke="var(--lime)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${CR}" stroke-dashoffset="${CR * (1 - fr)}" transform="rotate(-90 42 42)"/></svg><span><b>${dnWk}</b><small>done</small></span></div>`;
   const hero = `<div class="chh">${ring}<div class="chh-t"><small>${chores.f ? esc((person(chores.f) || {}).n || "") + "'s jobs" : "To do"}</small><b>${open.length ? open.length + " to do" : "All done"}</b><span>${late.length ? `<u class="bad">${late.length} late</u> · ` : ""}${today.length ? today.length + " today · " : ""}${wkN} done this week</span></div></div>`;
-  $("p-chores").innerHTML = pageHero("chores", { right: roundBtn("plus", "Add a job", "chOpen()") }) + hero + chips + sec("Late", late, "late") + sec("Today", today) + sec("This week", week) + sec("Later", later) + (open.length ? "" : `<div class="nothing">Nothing left to do. Tap + to add a job.</div>`);
+  $("p-chores").innerHTML = pageHero("chores", {}) + hero + chips + sec("Late", late, "late") + sec("Today", today) + sec("This week", week) + sec("Later", later) + (open.length ? "" : `<div class="nothing">Nothing left to do. Tap + to add a job.</div>`);
 }
 /* tick: the circle fills lime with a tick, then the chore goes */
 window.shTickGo = (b, id) => { if (b.classList.contains("go")) return; b.classList.add("go"); setTimeout(() => shTick(id), b.classList.contains("on") ? 0 : 380); };
@@ -3019,8 +3064,6 @@ function renderSettings() {
     `<div class="sgh">App settings</div><div class="rows">${srow("moon", "msg", "Appearance", themeName(), "setTheme()")}${srow("bell", "info", "Reminders", remOn() ? "On" : "Off", "setRem()")}${srow("finger", "shop", "App lock", L.on ? "On" : "Off", "setLock()", L.on ? "Fingerprint or face" : "")}${srow("star", "meal", "Pictures", pixOn() ? "On" : "Off", "setPix()", "Photos for meals and events")}</div>` +
     `<div class="sgh">Your data</div><div class="rows">${srow("download", "msg", "Backup and restore", "", "setBk()", "Save a copy to Drive or Files")}${srow("refresh", "msg", "App version", "", "setVer()")}${srow("trash", "red", "Wipe all data", "", "setWipe()")}</div>`;
 }
-window.famSheet = () => menuSheet("msg", "people", "Family", "Manage family members", [...P().map(p => ["user", p.n, `pfOpen('${p.id}')`, p.id === meId() ? "You" : ""]), ["plus", "Add someone", "pfAdd()", ""]]);
-window.helpSheet = () => setSheet("help", "Help", "Help & Support", "Quick tips", `<div class="hint" style="line-height:1.6">Tap anything to edit it. Swipe an item left to delete it, with Undo. Swipe from the left edge to go back. Pull a pop-up down to close it. Family sync keeps everyone's phones up to date.</div>`);
 window.setPix = () => { setSheet("star", "Settings", "Pictures", "Free photos for meals and Up next", ""); pxDraw(); };
 function pxDraw() { const on = pixOn(); sheetBody(`<div class="rows"><div class="row"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("star")}</span>Show pictures${tog(on, "pixSet(this.checked)")}</div></div><p class="hint">Meal names are looked up on TheMealDB and Wikipedia, and event names on Wikipedia, to find a photo. Nothing else is sent. Pictures are saved on this phone. You can remove any picture from its pop-up.</p>` + (Object.keys(PIX).length ? `<button type="button" class="ghost-btn" onclick="pixClear()">Look up all pictures again</button>` : "")); }
 window.pixSet = v => { ls.set("fh2-pix-off", v ? "" : "1"); pxDraw(); render(); };
@@ -3339,7 +3382,6 @@ function runSearch() {
 }
 window.srGo = (k, d, id) => { closeSheet(true); if (d) { cal.sel = d; cal.month = d.slice(0, 7) + "-01"; } go(k); if (id) setTimeout(() => infoOpen(id), 50); };
 let qa = "shop";
-window.quickAdd = () => { qa = "shop"; sheet({ c: "ink", icon: "plus", tag: "Quick add", input: true, ph: "What do you need?", title: "", body: "" }); $("shTitle").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); qaGo(); } }); qaDraw(); };
 function qaDraw() {
   const usual = [...new Set([...(S.usual || []), "Milk", "Bread", "Eggs", "Bananas"])].filter(x => !onList(x)).slice(0, 8);
   sheetBody(`<div class="seg">${[["shop", "Shopping"], ["event", "Event"], ["chore", "Chore"]].map(([k, l]) => `<button type="button" class="${qa === k ? "on" : ""}" onclick="qaKind('${k}')">${l}</button>`).join("")}</div>` +

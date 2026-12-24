@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261224112809">
+<meta name="app-build" content="20261224151417">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -1377,6 +1377,12 @@ button.bcl { width: 100%; text-align: left; font: inherit;}
 .sheet .sh-bar .sh-done svg.i { width: 17px; height: 17px; stroke-width: 3; }
 .sheet .sh-bar .sh-x[hidden] { display: none; }
 .sheet .sh-bar .sh-done { padding: 0 18px; }
+/* Bins: the next-collection card is black like the top card on other pages */
+.bnx { background: var(--ink); color: #fff; box-shadow: 0 14px 30px rgba(20,21,43,.25); }
+:root[data-theme="dark"] .bnx { background: #23254a; box-shadow: none; }
+.bnx small { color: rgba(255,255,255,.75); }
+.bnx b { color: #fff; }
+.bnx .hacts .pill, .bnx .hacts button { background: var(--lime) !important; color: var(--ink) !important; }
 
 </style>
 </head>
@@ -1583,8 +1589,8 @@ function dayItems(d) {
 const binFeedOn = b => Array.isArray(b.ds) && b.ds.length;
 const binOn = (b, d) => binFeedOn(b) && d <= b.ds[b.ds.length - 1] ? b.ds.includes(d) : d >= b.a && dd(b.a, d) % (b.r * 7) === 0;
 const binsOn = d => (S.bins || []).filter(b => binOn(b, d));
-function nextBin(b) {
-  const t = T(); if (binFeedOn(b)) { const n = b.ds.find(d => d >= t); if (n) return n; }
+function nextBin(b, from) {   /* the bin's first collection on or after "from" (default today) */
+  const t = from || T(); if (binFeedOn(b)) { const n = b.ds.find(d => d >= t); if (n) return n; }
   if (b.a >= t) return b.a;
   const p = b.r * 7; return addD(b.a, Math.ceil(dd(b.a, t) / p) * p);
 }
@@ -1979,7 +1985,7 @@ function syncPillUpdate() { const e = $("spill"); if (!e) return; const [l, c] =
 window.syncWhy = () => setSheet("cloud", "Family sync", "This is a preview copy", "Opened from your phone's files", `<div class="hint" style="line-height:1.6">This copy was opened from your phone's files, so it can't sign in or save to the family. Upload it to GitHub and open it from familyhubfs.netlify.app instead. It then picks up your sign-in and everything syncs as normal.</div>` + cta("OK", "closeSheet()"));
 window.addEventListener("online", syncPillUpdate); window.addEventListener("offline", syncPillUpdate);
 /* Home, card style: dark feature card, a row of this week's dinners, big cards for what needs doing */
-window.binDone = d => { event.stopPropagation(); ls.set("fam-bin-done", d); render(); toast("Bins done 👍"); };
+window.binDone = d => { event.stopPropagation(); const was = ls.get("fam-bin-done", ""); ls.set("fam-bin-done", d); render(); toast("Bins done 👍", () => { ls.set("fam-bin-done", was); render(); }); };
 function renderHome() {
   const t = T(), hr = new Date().getHours(), m = me();
   const greet = hr < 4 ? "Evening" : hr < 12 ? "Morning" : hr < 18 ? "Afternoon" : "Evening";
@@ -2853,16 +2859,20 @@ const binPic = b => { const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.ex
 const binColName = c => (BIN_COLS.find(([h]) => h.toLowerCase() === String(c).toLowerCase()) || [, "Household"])[1];
 const every = r => r === 1 ? "Every week" : r === 2 ? "Every 2 weeks" : "Every " + r + " weeks";
 function renderBins() {
-  const t = T(), B = (S.bins || []).map(b => ({ b, d: nextBin(b) })).sort((x, y) => x.d.localeCompare(y.d));
+  /* once a bin's been put out, it moves on to its following collection, so the next bin up takes the top card */
+  const t = T(), out = ls.get("fam-bin-done", ""), B = (S.bins || []).map(b => { const d = nextBin(b); return { b, d: d === out ? nextBin(b, addD(d, 1)) : d, was: d === out ? d : "" }; }).sort((x, y) => x.d.localeCompare(y.d));
   let hero = pageHero("bins", { sub: "Add each bin with +" });
   if (B.length) {
     const d = B[0].d, on = B.filter(x => x.d === d).map(x => x.b), n = dd(t, d), eve = addD(d, -1), doneFlag = ls.get("fam-bin-done", "") === d;
-    const btn = doneFlag ? `<span class="pill ink">${ic("tick")}Done</span>` : n <= 1 ? `<button type="button" class="pill ink" onclick="binDone('${d}')">${ic("tick")}${n === 1 ? "Put out tonight" : "Mark as out"}</button>` : `<span class="pill ink">Put out ${esc(dayName(eve))} night</span>`;
-    const when = (n === 0 ? "Today" : n === 1 ? "Tomorrow" : esc(dayName(d, { weekday: "long" }))) + " " + esc(pd(d).toLocaleDateString(undefined, { day: "numeric", month: "short" }));
-    hero = pageHero("bins", { sub: "Put out " + B[0].b.n.toLowerCase() + " " + (dd(t, B[0].d) <= 1 ? (dd(t, B[0].d) === 1 ? "tonight" : "now") : dayName(addD(B[0].d, -1), { weekday: "long" }) + " night"), card: `<div class="bnx"><div class="bnx-t"><small><i style="background:${binCol(on[0])}"></i>Next collection</small><b>${when}</b><span class="in">${n > 1 ? "In " + n + " days · " : ""}${esc(on.map(b => b.n).join(" and "))}</span><div class="hacts">${btn}</div></div><div class="bnx-p" style="--bc:${binCol(on[0])}">${ic("bin")}<img src="${binPic(on[0])}" alt="" decoding="async" fetchpriority="high" width="480" height="520" onerror="this.remove()"/></div></div>` });
+    const btn = doneFlag ? "" : n <= 1 ? `<button type="button" class="pill ink" onclick="binDone('${d}')">${ic("tick")}${n === 1 ? "Mark as put out" : "Mark as out"}</button>` : `<span class="pill ink">Put out ${esc(dayName(eve))} night</span>`;
+    const date = esc(pd(d).toLocaleDateString(undefined, { day: "numeric", month: "short" })), when = n === 0 ? "Collected today" : n === 1 ? "Collected tomorrow" : esc(dayName(d, { weekday: "long" })) + " " + date;
+    const names = on.map(b => b.n.toLowerCase()), what = names.join(" and ") + (names.length > 1 ? " bins" : " bin"), whatCap = what[0].toUpperCase() + what.slice(1);
+    hero = pageHero("bins", { sub: "Put out " + B[0].b.n.toLowerCase() + " " + (dd(t, B[0].d) <= 1 ? (dd(t, B[0].d) === 1 ? "tonight" : "now") : dayName(addD(B[0].d, -1), { weekday: "long" }) + " night"), card: `<div class="bnx"><div class="bnx-t"><small><i style="background:${binCol(on[0])}"></i>${esc(whatCap)}</small><b>${when}</b><span class="in">${n > 1 ? "In " + n + " days" : esc(dayName(d, { weekday: "short" })) + " " + date}</span>${btn ? `<div class="hacts">${btn}</div>` : ""}</div><div class="bnx-p" style="--bc:${binCol(on[0])}">${ic("bin")}<img src="${binPic(on[0])}" alt="" decoding="async" fetchpriority="high" width="480" height="520" onerror="this.remove()"/></div></div>` });
   }
-  const bt = ({ b, d }) => { const n = dd(t, d); return `<div class="li" role="button" tabindex="0" onclick="binOpen('${b.id}')"><span class="binsq" style="background:${binCol(b)}">${ic("bin")}</span><span class="tx"><b>${esc(b.n)}</b><small>${esc(dayName(d))} ${pd(d).getDate()} · ${n === 0 ? "today" : n === 1 ? "tomorrow" : "in " + n + " days"} · ${({ 1: "weekly", 2: "fortnightly", 4: "4-weekly" })[b.r] || every(b.r).toLowerCase()}</small></span>${(on => `<button type="button" class="bout${on ? " on" : ""}" onclick="event.stopPropagation();binOut('${d}')">${on ? ic("tick") + "Out" : "Mark out"}</button>`)(ls.get("fam-bin-done", "") === d)}</div>`; };
-  const tl = B.length ? `<div class="dayhead"><b>Your bins</b></div><div class="list">${B.map(bt).join("")}</div>` : `<div class="nothing">No bins yet. Tap + to add each bin and its collection day.</div>`;
+  const bt = ({ b, d }) => { const n = dd(t, d); return `<div class="li" role="button" tabindex="0" onclick="binOpen('${b.id}')"><span class="binsq" style="background:${binCol(b)}">${ic("bin")}</span><span class="tx"><b>${esc(b.n)}</b><small>${esc(dayName(d))} ${pd(d).getDate()} ${esc(pd(d).toLocaleDateString(undefined, { month: "short" }))} · ${n === 0 ? "today" : n === 1 ? "tomorrow" : "in " + n + " days"} · ${({ 1: "weekly", 2: "fortnightly", 4: "4-weekly" })[b.r] || every(b.r).toLowerCase()}</small></span></div>`; };
+  /* the list shows what comes after the top card: the bin on the card shows its following collection, so nothing repeats */
+  const top = B.length ? B[0].d : "", L = B.map(x => x.d === top ? { b: x.b, d: nextBin(x.b, addD(x.d, 1)) } : x).sort((x, y) => x.d.localeCompare(y.d));
+  const tl = B.length ? `<div class="dayhead"><b>Coming up after</b></div><div class="list">${L.map(bt).join("")}</div>` : `<div class="nothing">No bins yet. Tap + to add each bin and its collection day.</div>`;
   const A = S.binArea;
   let hw = "";
   if (B.length && !binFeedOn(B[0].b)) { const d = B[0].d, wk = addD(d, -((pd(d).getDay() + 6) % 7)); for (let i = 0; i < 7 && !hw; i++) { const x = addD(wk, i), n = hols(x).find(k => !/eve$/i.test(k)); if (n) hw = n; } }

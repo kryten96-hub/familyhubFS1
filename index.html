@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261224105413">
+<meta name="app-build" content="20261224112809">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -2847,6 +2847,8 @@ window.chDel = () => { const i = S.chores.findIndex(x => x.id === ch.id); if (i 
 const binNo = () => { const v = S.binNo; return typeof v === "string" ? v : (origFamily() ? "36A" : ""); };
 const binCol = b => b.c || "#2f7de1";
 /* photo for the next-collection card: the blue bins photo for a blue bin, the green bins photo for any other */
+/* fetch the bin photos and today's photo of the day once at start-up, so they show instantly later */
+setTimeout(() => { try { ["bins.jpg", "bins-blue.jpg", stockPic(T())].forEach(u => { const i = new Image(); i.decoding = "async"; i.src = u; }); } catch (e) {} }, 400);
 const binPic = b => { const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(binCol(b)) || []; const [r, g, bl] = [1, 2, 3].map(i => parseInt(m[i] || "0", 16)); return bl > r && bl > g ? "bins-blue.jpg" : "bins.jpg"; };
 const binColName = c => (BIN_COLS.find(([h]) => h.toLowerCase() === String(c).toLowerCase()) || [, "Household"])[1];
 const every = r => r === 1 ? "Every week" : r === 2 ? "Every 2 weeks" : "Every " + r + " weeks";
@@ -2857,7 +2859,7 @@ function renderBins() {
     const d = B[0].d, on = B.filter(x => x.d === d).map(x => x.b), n = dd(t, d), eve = addD(d, -1), doneFlag = ls.get("fam-bin-done", "") === d;
     const btn = doneFlag ? `<span class="pill ink">${ic("tick")}Done</span>` : n <= 1 ? `<button type="button" class="pill ink" onclick="binDone('${d}')">${ic("tick")}${n === 1 ? "Put out tonight" : "Mark as out"}</button>` : `<span class="pill ink">Put out ${esc(dayName(eve))} night</span>`;
     const when = (n === 0 ? "Today" : n === 1 ? "Tomorrow" : esc(dayName(d, { weekday: "long" }))) + " " + esc(pd(d).toLocaleDateString(undefined, { day: "numeric", month: "short" }));
-    hero = pageHero("bins", { sub: "Put out " + B[0].b.n.toLowerCase() + " " + (dd(t, B[0].d) <= 1 ? (dd(t, B[0].d) === 1 ? "tonight" : "now") : dayName(addD(B[0].d, -1), { weekday: "long" }) + " night"), card: `<div class="bnx"><div class="bnx-t"><small><i style="background:${binCol(on[0])}"></i>Next collection</small><b>${when}</b><span class="in">${n > 1 ? "In " + n + " days · " : ""}${esc(on.map(b => b.n).join(" and "))}</span><div class="hacts">${btn}</div></div><div class="bnx-p" style="--bc:${binCol(on[0])}">${ic("bin")}<img src="${binPic(on[0])}" alt="" loading="lazy" onerror="this.remove()"/></div></div>` });
+    hero = pageHero("bins", { sub: "Put out " + B[0].b.n.toLowerCase() + " " + (dd(t, B[0].d) <= 1 ? (dd(t, B[0].d) === 1 ? "tonight" : "now") : dayName(addD(B[0].d, -1), { weekday: "long" }) + " night"), card: `<div class="bnx"><div class="bnx-t"><small><i style="background:${binCol(on[0])}"></i>Next collection</small><b>${when}</b><span class="in">${n > 1 ? "In " + n + " days · " : ""}${esc(on.map(b => b.n).join(" and "))}</span><div class="hacts">${btn}</div></div><div class="bnx-p" style="--bc:${binCol(on[0])}">${ic("bin")}<img src="${binPic(on[0])}" alt="" decoding="async" fetchpriority="high" width="480" height="520" onerror="this.remove()"/></div></div>` });
   }
   const bt = ({ b, d }) => { const n = dd(t, d); return `<div class="li" role="button" tabindex="0" onclick="binOpen('${b.id}')"><span class="binsq" style="background:${binCol(b)}">${ic("bin")}</span><span class="tx"><b>${esc(b.n)}</b><small>${esc(dayName(d))} ${pd(d).getDate()} · ${n === 0 ? "today" : n === 1 ? "tomorrow" : "in " + n + " days"} · ${({ 1: "weekly", 2: "fortnightly", 4: "4-weekly" })[b.r] || every(b.r).toLowerCase()}</small></span>${(on => `<button type="button" class="bout${on ? " on" : ""}" onclick="event.stopPropagation();binOut('${d}')">${on ? ic("tick") + "Out" : "Mark out"}</button>`)(ls.get("fam-bin-done", "") === d)}</div>`; };
   const tl = B.length ? `<div class="dayhead"><b>Your bins</b></div><div class="list">${B.map(bt).join("")}</div>` : `<div class="nothing">No bins yet. Tap + to add each bin and its collection day.</div>`;

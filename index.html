@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261224012318">
+<meta name="app-build" content="20261224100308">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -1356,6 +1356,26 @@ button.bcl { width: 100%; text-align: left; font: inherit;}
 .ag.chc.going { transition: opacity .25s ease .3s, transform .25s ease .3s; opacity: 0; transform: translateX(12px); }
 @keyframes tkpop { 0% { transform: scale(.85); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
 
+/* Shopping: picture, name, round tick on the right; no lines, counts or tip */
+.aisle .li.si2 { border-top: 0 !important; padding: 6px 4px; gap: 12px; }
+.aisle .li.si2 .ithck { pointer-events: none; }
+.aisle .li.si2 .tx { text-align: left; padding: 0; background: none; display: flex; align-items: baseline; gap: 6px; }
+.aisle .li.si2 .tx small { font-weight: 800; color: var(--peri); }
+.aisle .li.si2 .ctk { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 2.5px solid color-mix(in srgb, var(--ink) 26%, var(--card)); background: var(--card); color: color-mix(in srgb, var(--ink) 24%, var(--card)); display: grid; place-items: center; }
+:root[data-theme="dark"] .aisle .li.si2 .ctk { border-color: color-mix(in srgb, #fff 30%, var(--card)); color: color-mix(in srgb, #fff 25%, var(--card)); }
+.aisle .li.si2 .ctk svg.i { width: 17px; height: 17px; stroke-width: 3; }
+.aisle .li.si2 .ctk.on, .aisle .li.si2 .ctk.go, :root[data-theme="dark"] .aisle .li.si2 .ctk.on, :root[data-theme="dark"] .aisle .li.si2 .ctk.go { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+.aisle .li.si2 .ctk.go:not(.on) { animation: tkpop .3s ease; }
+.aisle .li.si2.done .tx b { text-decoration: line-through; color: var(--mu); }
+.aisle .li.si2.done .ithck { opacity: .5; }
+
+/* Shopping quantity: a chip in its own column, just left of the tick (picture badge kept for the mock-up) */
+.aisle .li.si2 .ithck { position: relative; overflow: visible; }
+.aisle .li.si2 .qb { display: none; position: absolute; top: -6px; right: -6px; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 99px; background: var(--ink); color: var(--lime); font-style: normal; font-size: 12px; font-weight: 800; place-items: center; box-shadow: 0 0 0 2.5px var(--card); }
+.aisle .li.si2 .qc { flex: none; min-width: 40px; height: 28px; padding: 0 10px; border-radius: 99px; background: color-mix(in srgb, var(--peri) 14%, var(--card)); color: var(--peri); font-size: 13px; font-weight: 800; display: grid; place-items: center; }
+:root[data-theme="dark"] .aisle .li.si2 .qc { background: color-mix(in srgb, var(--peri) 26%, var(--card)); color: #c3c3ff; }
+.aisle .li.si2.done .qc, .aisle .li.si2.done .qb { opacity: .5; }
+
 </style>
 </head>
 <body>
@@ -2440,8 +2460,8 @@ function renderShop() {
   const fold = (() => { try { return JSON.parse(ls.get("fh2-shop-fold", "[]")); } catch (e) { return []; } })();
   const secs = present.filter(k => !shop.f || k === shop.f).map(k => {
     const it = L.filter(x => shopCatOf(x) === k).sort((a, b) => a.d - b.d), got = it.filter(x => x.d).length, full = got === it.length, shut = full ? !shOpenFull.includes(catLabel(k)) : fold.includes(catLabel(k));
-    return `<div class="aisle${shut ? " shut" : ""}${full ? " full" : ""}" style="${tintVars(k)}"><button type="button" class="ah" aria-expanded="${!shut}" onclick="shFold(${cats.indexOf(k)})"><span class="ai">${ic(AISLE_IC(k))}</span><b>${esc(catLabel(k))}</b><span class="n">${full ? ic("tick") + "Got" : got + "/" + it.length}</span><span class="cv">${ic("chev")}</span></button>${shut ? "" : it.map(x => {
-      return `<div class="li${x.d ? " done" : ""} pick" data-swipe="shop|${x.id}"><button type="button" class="ithck${x.d ? " on" : ""}" aria-label="${(x.d ? "Untick " : "Tick ") + esc(x.t)}" onclick="shTick('${x.id}')">${itemThumb(x.t, k)}<i>${ic("tick")}</i></button><button type="button" class="tx" onclick="shOpen('${x.id}')"><b>${esc(x.t)}</b></button>${qn(x) > 1 ? `<span class="qp">×${qn(x)}</span>` : ""}</div>`;
+    return `<div class="aisle${shut ? " shut" : ""}${full ? " full" : ""}" style="${tintVars(k)}"><button type="button" class="ah" aria-expanded="${!shut}" onclick="shFold(${cats.indexOf(k)})"><span class="ai">${ic(AISLE_IC(k))}</span><b>${esc(catLabel(k))}</b>${full ? `<span class="n">${ic("tick")}Got</span>` : ""}<span class="cv">${ic("chev")}</span></button>${shut ? "" : it.map(x => {
+      return `<div class="li si2${x.d ? " done" : ""}" data-swipe="shop|${x.id}"><span class="ithck">${itemThumb(x.t, k)}${qn(x) > 1 ? `<em class="qb">${qn(x)}</em>` : ""}</span><button type="button" class="tx" onclick="shOpen('${x.id}')"><b>${esc(x.t)}</b></button>${qn(x) > 1 ? `<span class="qc">×${qn(x)}</span>` : ""}<button type="button" class="ctk${x.d ? " on" : ""}" aria-label="${(x.d ? "Untick " : "Tick ") + esc(x.t)}" onclick="shTickGo(this,'${x.id}')">${ic("tick")}</button></div>`;
     }).join("")}</div>`;
   }).join("");
   const empty = `<div class="nothing">Your list is empty. Tap + to add things, or use Quick select.</div>`;
@@ -2456,8 +2476,6 @@ function renderShop() {
     `<div class="sb-hero"><span class="art" aria-hidden="true">${ic("cart")}<em>${open}</em></span><div class="tx"><small>${hasT ? "Shopping now" : "This shop"}</small><b>${tot ? (open ? open + (open === 1 ? " item" : " items") + " to get" : "All in the trolley") : "List is empty"}</b><span>${tot ? aisles + (aisles === 1 ? " aisle" : " aisles") + (done ? " · " + pc + "% done" : "") : "Add things below or use Quick select"}</span>${tot ? `<i class="pb"><u style="width:${pc}%"></u></i>` : ""}</div>${""}</div>` +
     `<div class="addbar top">${ic("cart")}<input id="shIn" placeholder="Add an item…" enterkeyhint="send" autocomplete="off" onkeydown="if(event.key==='Enter'){shQuick();event.preventDefault()}"/><button type="button" class="qsb" aria-label="Quick select" onclick="shQS()">${ic("grid")}</button></div>` +
     (shAgainList.length ? `<div class="hb-h"><b>Buy again</b><button type="button" class="link" onclick="shPast()">Past shops</button></div><div class="hb-row sb-again">${shAgainList.map((t, i) => { const k = shopCatOf({ t }); return `<button type="button" class="hb-dish" onclick="shAgain(${i})"><span class="ph" style="${tintVars(k)};background:var(--tb)">${(u => u ? `<img class="px ing" src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()"/>` : catEmoji(k))(itemPic(t, "medium"))}<i class="add">${ic("plus")}</i></span><b>${esc(t)}</b><small>${esc(catLabel(k).split(" and ")[0])}</small></button>`; }).join("")}</div>` : "") +
-    (tot && !ls.get("fh2-hint-tick", "") ? `<div class="tip" role="note"><span class="ti">${ic("tick")}</span><span class="tx"><b>Tap a picture to tick it off</b><small>Tap the name to edit it</small></span><button type="button" class="pill sm2" onclick="tipDone()">Got it</button></div>` : "") +
-    `<div class="hb-h"><b>Your list</b>${present.length > 1 ? `<button type="button" class="link" onclick="shSort()">Sort aisles</button>` : ""}</div>` +
     (secs || empty) +
     (done ? `<button type="button" class="cta still" onclick="shFinish()">Finish shop · ${done} ticked<i>${ic("tick")}</i></button>` : "");
 }
@@ -2738,6 +2756,7 @@ function renderChores() {
   $("p-chores").innerHTML = pageHero("chores", { right: roundBtn("plus", "Add a job", "chOpen()") }) + hero + chips + sec("Late", late, "late") + sec("Today", today) + sec("This week", week) + sec("Later", later) + (open.length ? "" : `<div class="nothing">Nothing left to do. Tap + to add a job.</div>`);
 }
 /* tick: the circle fills lime with a tick, then the chore goes */
+window.shTickGo = (b, id) => { if (b.classList.contains("go")) return; b.classList.add("go"); setTimeout(() => shTick(id), b.classList.contains("on") ? 0 : 380); };
 window.chTickGo = (b, id) => { if (b.classList.contains("go")) return; b.classList.add("go"); const card = b.closest(".ag"); if (card) card.classList.add("going"); setTimeout(() => chTick(id), 550); };
 window.chF = id => { chores.f = id; render(); };
 window.chTick = id => {

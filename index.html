@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261223200208">
+<meta name="app-build" content="20261224012318">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -163,37 +163,18 @@ button:active { transform: scale(.985);}
 .t-n { display: flex; align-items: baseline; gap: 6px; margin-top: 12px;}
 .t-n b { font-size: 28px; font-weight: 800; letter-spacing: -.03em; line-height: 1;}
 .t-n span { font-size: 12.5px; font-weight: 600; opacity: .65;}
-.t-hero.bin { background: var(--lime); color: var(--ink);}
-.t-hero.bin .t-go { background: rgba(20, 21, 43, .08);}
-.t-hero { grid-column: span 2; grid-row: span 2; padding: 16px; color: #fff; background: var(--peri-grad);}
-.t-hero.quiet { background: var(--ink-grad);}
-.t-hero.quiet .t-k { color: var(--lime);}
-.t-hero .t-go { background: rgba(255, 255, 255, .2);}
 .big { position: relative; margin-top: 12px; font-size: 34px; font-weight: 800; letter-spacing: -.035em; line-height: 1.08; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere;}
 .big.long { font-size: 26px;}
 .sub { position: relative; margin-top: 6px; font-size: 14.5px; font-weight: 500; opacity: .85;}
-.t-hero.bin .sub { color: var(--lime-tx); opacity: 1;}
 .ppl { position: absolute; left: 16px; bottom: 14px; --ring: #6a62f8;}
-.foot { position: absolute; right: 16px; bottom: 16px; font-size: 13px; font-weight: 700; opacity: .9;}
-.hrows { display: flex; flex-direction: column; gap: 7px; margin-top: 12px;}
 .hrow { display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 6px 12px; border-radius: 14px; background: rgba(255, 255, 255, .16); --ring: #6a62f8;}
 .hrow .tm { flex: none; width: 62px; font-size: 12.5px; font-weight: 700; opacity: .85;}
 .hrow .tt { min-width: 0; font-size: 15px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
 .hrow .stack { margin-left: auto;}
 .more { font-size: 12.5px; font-weight: 700; opacity: .85; padding-left: 4px;}
-.done-btn { position: absolute; left: 16px; bottom: 14px; z-index: 2; height: 40px; padding: 0 16px; border-radius: 20px; background: var(--ink); color: var(--lime); font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 6px;}
-.done-btn svg.i { width: 17px; height: 17px; stroke-width: 3;}
 .can { position: absolute; right: 18px; bottom: -6px; width: 70px; height: 88px; border-radius: 12px 12px 16px 16px; pointer-events: none;}
 .can::before { content: ""; position: absolute; left: -6px; right: -6px; top: -12px; height: 16px; border-radius: 8px; background: inherit; filter: brightness(.85);}
 .week { position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; gap: 6px;}
-.wd { flex: 1; height: 52px; border-radius: 14px; background: rgba(255, 255, 255, .06); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 700;}
-.wd small { font: inherit; opacity: .7;}
-.wd i { width: 7px; height: 7px; border-radius: 50%;}
-.wd.has { background: rgba(255, 255, 255, .14);}
-.wd.has i { background: var(--lime);}
-.t-bot { position: absolute; left: 16px; right: 16px; bottom: 14px;}
-.t-bot small { display: block; font-size: 12px; font-weight: 600; opacity: .85;}
-.t-bot b { display: block; font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; overflow-wrap: anywhere;}
 .pick { display: inline-flex; align-items: center; height: 30px; margin-top: 8px; padding: 0 12px; border-radius: 15px; background: #fff; color: #d4543a; font-size: 12.5px; font-weight: 700;}
 .t-msg { grid-column: span 2; flex-direction: row; align-items: center; gap: 12px;}
 .t-msg .ic { flex: none; width: 40px; height: 40px; border-radius: 14px; display: grid; place-items: center; background: var(--c-msg-bg); color: var(--c-msg);}
@@ -337,7 +318,7 @@ html.locked #scroll, html.locked #nav { visibility: hidden;}
 .ck svg.i { width: 15px; height: 15px; stroke-width: 3.2;}
 .ck.on { background: var(--ink); color: var(--lime); box-shadow: none;}
 :root[data-theme="dark"] .ck.on { color: var(--ink);}
-.qp { flex: none; height: 26px; padding: 0 10px; border-radius: 13px; background: var(--c-msg-bg); color: var(--c-msg); font-size: 13px; font-weight: 800; display: inline-flex; align-items: center;}
+.qp { flex: none; background: var(--c-msg-bg); color: var(--c-msg);}
 .step { flex: none; display: inline-flex; align-items: center; gap: 6px;}
 .step button { width: 32px; height: 32px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; font-size: 18px; font-weight: 700;}
 .step button svg.i { width: 16px; height: 16px;}
@@ -460,9 +441,7 @@ button.row { text-align: left;}
 .t.tall { grid-row: span 2;}
 .t.long { grid-column: span 2;}
 .t.big { grid-column: span 2; grid-row: span 2;}
-.t .t-bot b { font-size: 19px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;}
-.t.tall .t-bot b, .t.big .t-bot b { font-size: 22px; -webkit-line-clamp: 3;}
-.t .t-bot small, .t .ts { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 600; opacity: .65; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+.t .ts { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 600; opacity: .65; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
 .t.long .t-n, .t:not(.tall):not(.big) .t-n { margin-top: auto;}
 .t-n b { white-space: nowrap;}
 .t.ink { background: var(--ink-grad); color: #fff;}
@@ -473,19 +452,9 @@ button.row { text-align: left;}
 .t.bt .t-k { color: var(--tx); letter-spacing: .03em;}
 .t.bt .t-n b { font-size: 24px;}
 .t.bt .can { right: 14px; width: 54px; height: 66px; opacity: .95;}
-.t.wf .t-bot b { font-size: 26px;}
-.t.wf .t-bot small { opacity: .75;}
 .t.wf .hacts { margin-top: 12px;}
 .plan { font-size: 13px; font-weight: 700; color: var(--c-meal); padding-right: 4px;}
-.t:not(.tall):not(.big) .t-bot { position: static; margin-top: auto;}
-.t:not(.tall):not(.big) .t-bot b { -webkit-line-clamp: 1;}
-.t.bt .t-bot b { font-size: 26px;}
-.t.bt.tall .t-bot { right: 16px; bottom: 84px;}
 :root[data-theme="dark"] .t.ink { box-shadow: 0 0 0 1px rgba(255, 255, 255, .09);}
-.t:not(.tall):not(.big) .t-bot b { font-size: 16.5px;}
-.t.bt:not(.tall) .t-bot b { font-size: 22px;}
-.t.bt.tall .t-bot { position: static; margin-top: 10px;}
-.t.bt.tall .t-bot b { font-size: 24px; -webkit-line-clamp: 1;}
 .t.bt.tall .can { left: 50%; right: auto; bottom: -8px; width: 76px; height: 86px; margin-left: -38px; display: grid; place-items: center;}
 .t.bt .can b { position: relative; font-size: 17px; font-weight: 800; letter-spacing: .02em; margin-top: 6px;}
 /* wheelie bins */
@@ -538,34 +507,6 @@ button.row { text-align: left;}
 .scrollx .chip svg.i { width: 14px; height: 14px; stroke-width: 3;}
 
 /* ---------- 21. Quick select (aisle grid + tick tiles, like the old app) ---------- */
-.qsg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px;}
-.qsa { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 11px 4px 10px; border-radius: 20px; background: var(--card); font-size: 12px; font-weight: 700; color: var(--tx);}
-.qsa .ti { width: 38px; height: 38px; border-radius: 13px; display: grid; place-items: center; background: var(--tb); color: var(--tf);}
-.qsa .ti svg.i { width: 20px; height: 20px;}
-.qsa b { font-weight: 700; white-space: nowrap;}
-.qsa.on { background: var(--tb); box-shadow: inset 0 0 0 2px var(--tf);}
-.qsa i { position: absolute; top: 6px; right: 7px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 10px; background: var(--tf); color: #fff; font: 800 10.5px/19px var(--font, inherit); font-style: normal; text-align: center;}
-.qsl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; border-radius: var(--r-card); background: color-mix(in srgb, var(--tb) 70%, var(--page)); margin-bottom: 12px;}
-.qsi { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 8px 12px; border-radius: 16px; background: var(--card); color: var(--tx); font-weight: 600; font-size: 14.5px; text-align: left; overflow-wrap: anywhere;}
-.qsi .ck2 { width: 22px; height: 22px; border-radius: 7px; flex: none; display: grid; place-items: center; color: transparent; box-shadow: inset 0 0 0 2px var(--mu2);}
-.qsi .ck2 svg.i { width: 13px; height: 13px; stroke-width: 3.4;}
-.qsi.on { box-shadow: inset 0 0 0 2px var(--tf);}
-.qsi.on .ck2 { background: var(--tf); color: #fff; box-shadow: none;}
-.qsi .qn { margin-left: auto; font-size: 12.5px; font-weight: 800; color: var(--tf);}
-.qsi.rm { box-shadow: inset 0 0 0 2px var(--danger); color: var(--danger);}
-.qsi.rm .ck2 { box-shadow: none; color: var(--danger);}
-.qsw { position: relative;}
-:root[data-theme="dark"] .qsa .ti { background: color-mix(in srgb, var(--tf) 24%, transparent); color: color-mix(in srgb, var(--tf) 45%, #fff);}
-:root[data-theme="dark"] .qsa.on { background: color-mix(in srgb, var(--tf) 18%, var(--card)); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--tf) 60%, #fff);}
-:root[data-theme="dark"] .qsl { background: color-mix(in srgb, var(--tf) 12%, var(--page));}
-:root[data-theme="dark"] .qsi.on { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--tf) 60%, #fff);}
-:root[data-theme="dark"] .qsi .qn, :root[data-theme="dark"] .qsm2 { color: color-mix(in srgb, var(--tf) 50%, #fff);}
-.qsi .nm { min-width: 0;}
-.qsm2 { position: absolute; right: 8px; top: 50%; width: 30px; height: 30px; margin-top: -15px; border-radius: 50%; display: grid; place-items: center; background: var(--tb); color: var(--tf); font-size: 18px; font-weight: 800; line-height: 1;}
-:root[data-theme="dark"] .qsm2 { background: color-mix(in srgb, var(--tf) 24%, transparent);}
-.qsi .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; overflow-wrap: normal;}
-.qsi .ck2 b { color: #fff; font-size: 12.5px; font-weight: 800; line-height: 1;}
-.qsi.on { padding-right: 44px;}
 
 /* ---------- 22. New look: plain headers, white cards with soft shadows, progress, pictures ---------- */
 :root { --shc: 0 6px 22px rgba(20, 21, 43, .07);}
@@ -598,14 +539,6 @@ button.row { text-align: left;}
 .thumb.empty svg.i { width: 22px; height: 22px;}
 .v3d { display: block; margin: 0 0 1px !important; font-size: 11.5px !important; font-weight: 800 !important; letter-spacing: .04em; text-transform: uppercase; color: var(--mu) !important;}
 .v3d.now { color: var(--c-meal) !important;}
-.v3b { position: relative; overflow: hidden; text-align: center; padding: 16px 16px 20px; border-radius: 26px; background: linear-gradient(180deg, var(--c-msg-bg) 0%, var(--card) 72%); box-shadow: var(--shc); margin-bottom: 16px;}
-.v3b .scene { display: block; width: 100%; height: 150px;}
-.v3b .wbin.big { position: absolute; left: 50%; top: 18px; width: 106px; height: 131px; margin-left: -53px;}
-.v3b small { display: block; font-weight: 800; font-size: 14px;}
-.v3b b { display: block; font-size: 27px; font-weight: 800; letter-spacing: -.02em;}
-.v3b .in { display: inline-block; margin-top: 6px; padding: 4px 12px; border-radius: 12px; background: var(--c-shop-bg); color: var(--c-shop); font-weight: 800; font-size: 13px;}
-.v3b .hacts { justify-content: center; margin-top: 14px;}
-.v3b .pill.ink { background: var(--ink); color: var(--lime);}
 /* Home: logo, illustration and soft section tiles */
 .v3logo { display: flex; align-items: center; gap: 8px; height: 40px; font-weight: 800; font-size: 17px; letter-spacing: -.01em;}
 .v3logo svg { width: 30px; height: 30px;}
@@ -613,35 +546,14 @@ button.row { text-align: left;}
 #p-home .h-top > div:not(.h-acts) { z-index: 1; margin-top: 8px;}
 #p-home .h-top .h-acts { position: absolute; right: 0;}
 #p-home .h-top .h-acts .round { background: var(--card); box-shadow: var(--shc);}
-#p-home .t-hero { background: var(--card) !important; color: var(--tx) !important;}
-#p-home .t-hero::before, #p-home .t-hero::after { display: none !important;}
-#p-home .t-hero .t-k { color: var(--peri);}
-:root[data-theme="dark"] #p-home .t-hero .t-k { color: #aab2ff;}
 #p-home .t .t-go { background: rgba(20, 21, 43, .06); color: var(--tx);}
 :root[data-theme="dark"] #p-home .t .t-go { background: rgba(255, 255, 255, .08);}
 
 /* ---------- 23. Closer to the design: Today card, square tiles, agenda, aisle cards, day cards, grouped lists ---------- */
 div.today { padding: 14px 16px 10px; border-radius: 24px; background: var(--card); box-shadow: var(--shc); margin-bottom: 16px;}
-.td-h { display: flex; align-items: center; gap: 12px; margin-bottom: 6px;}
-.td-h .ico { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; background: var(--c-msg-bg); color: var(--peri); flex: none;}
-.td-h .ico svg.i { width: 21px; height: 21px;}
-.td-h .tx { flex: 1; min-width: 0;}
-.td-h b { display: block; font-size: 17px; font-weight: 800;}
-.td-h small { display: block; font-size: 13px; color: var(--mu); font-weight: 600;}
-.td-h .link { display: inline-flex; align-items: center; gap: 4px; background: none; font-size: 13px; width: auto;}
-.td-h .link svg.i { width: 15px; height: 15px;}
-.tdl { display: flex; flex-direction: column;}
-.tdr { display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 4px 0;}
-.tdr + .tdr { border-top: 1px solid var(--line);}
-.tdr .dt { width: 10px; height: 10px; border-radius: 50%; flex: none;}
-.tdr .tm { width: 66px; flex: none; font-size: 13.5px; font-weight: 600; color: var(--mu);}
-.tdr .tt { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
-.tdr.past { opacity: .45;}
-.tdr.bin .tt { font-weight: 800;}
 .pill.sm { height: 30px; padding: 0 12px; font-size: 12.5px;}
 .pill.sm svg.i { width: 14px; height: 14px;}
 .today .more { font-size: 13px; font-weight: 700; color: var(--peri); padding: 6px 0 4px; text-align: left;}
-.td-e { margin: 6px 0 8px; color: var(--mu); font-weight: 600; font-size: 14px;}
 .qtiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px;}
 .qt { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; aspect-ratio: 1 / .92; border-radius: 22px; background: var(--qb); box-shadow: var(--shc); font-size: 14px; font-weight: 800; color: var(--tx);}
 .qt .qi { width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; background: var(--qf); color: #fff;}
@@ -651,16 +563,6 @@ div.today { padding: 14px 16px 10px; border-radius: 24px; background: var(--card
 .q-chore { --qb: var(--c-chore-bg); --qf: #7c4dff;} .q-info { --qb: var(--c-info-bg); --qf: #e0a100;} .q-bin { --qb: color-mix(in srgb, var(--lime) 40%, var(--card)); --qf: #6b8a10;}
 .grid.hm { grid-auto-rows: auto;}
 .grid.hm .t-msg { grid-column: 1 / -1; min-height: 78px;}
-.upn { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; padding: 16px; border-radius: 22px; background: var(--card); box-shadow: var(--shc); margin-bottom: 14px; text-align: left; overflow: hidden;}
-.upn .tx { flex: 1; min-width: 0; position: relative; z-index: 1;}
-.upn small { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--peri);}
-.upn small svg.i { width: 14px; height: 14px;}
-.upn .tx > b { display: block; margin-top: 4px; font-size: 19px; font-weight: 800; letter-spacing: -.02em;}
-.upn .tx > span { display: block; font-size: 13px; color: var(--mu); font-weight: 600; margin-top: 2px;}
-.upn em { display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; padding: 4px 10px; border-radius: 12px; background: var(--c-info-bg); color: var(--c-info); font-style: normal; font-size: 12px; font-weight: 800;}
-.upn em svg.i { width: 13px; height: 13px;}
-.upn .evart { position: relative !important; inset: auto !important; width: 110px !important; height: 82px !important; flex: none;}
-:root[data-theme="dark"] .upn small { color: #aab2ff;}
 .agenda { padding: 4px 14px; border-radius: 22px; background: var(--card); box-shadow: var(--shc); margin-bottom: 16px;}
 .ag { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 8px 0; text-align: left; background: var(--card);}
 .ag + .ag { border-top: 1px solid var(--line);}
@@ -688,12 +590,6 @@ div.today { padding: 14px 16px 10px; border-radius: 24px; background: var(--card
 .aisle .li + .li, .aisle .ah + .li { border-top: 1px solid var(--line);}
 :root[data-theme="dark"] .aisle .ah .ai { background: color-mix(in srgb, var(--tf) 24%, transparent); color: color-mix(in srgb, var(--tf) 45%, #fff);}
 .mdays { margin-bottom: 14px;}
-.mday { margin: 14px 4px 6px; font-size: 13px; font-weight: 800; color: var(--tx);}
-.mday:first-child { margin-top: 2px;}
-.mday.now { color: var(--c-meal);}
-.li.mcard { border-radius: 20px; background: var(--card); box-shadow: var(--shc); padding: 10px 14px 10px 10px;}
-.mcard .thumb { width: 64px; height: 56px;}
-.mcard.empty b { color: var(--mu); font-weight: 600;}
 .banner { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 16px; border-radius: 22px; margin-bottom: 12px; text-align: left;}
 .banner .bi { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; color: #fff; flex: none;}
 .banner .bi svg.i { width: 21px; height: 21px;}
@@ -703,15 +599,11 @@ div.today { padding: 14px 16px 10px; border-radius: 24px; background: var(--card
 .banner .go { color: var(--mu2); display: grid;}
 .b-meal { background: var(--c-chore-bg);} .b-meal .bi { background: #7c4dff;}
 .b-shop { background: var(--c-shop-bg);} .b-shop .bi { background: #2fb45a;}
-.v3b { background: none !important; box-shadow: none !important; padding-top: 16px;}
-.v3b small { margin-top: 10px;}
 .sgh { margin: 20px 4px 8px; font-size: 16px; font-weight: 800;}
 
 /* ---------- 24. Real pictures (meals, Up next, pop-ups) ---------- */
 .thumb { position: relative; overflow: hidden;}
 .thumb .px { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;}
-.mcard .thumb.ph { width: 76px !important; height: 64px !important; border-radius: 16px; box-shadow: 0 6px 14px rgba(20,21,43,.14);}
-.upn .upx { width: 112px; height: 96px; flex: none; border-radius: 18px; object-fit: cover; box-shadow: 0 10px 22px rgba(20,21,43,.2); position: relative; z-index: 1;}
 .pxs { position: relative; margin: 2px 0 14px;}
 .pxs img { display: block; width: 100%; height: 180px; object-fit: cover; border-radius: 20px; box-shadow: 0 10px 24px rgba(20,21,43,.16);}
 .pxs .pill { position: absolute; right: 10px; bottom: 10px; background: rgba(20,21,43,.72); color: #fff; backdrop-filter: blur(6px);}
@@ -742,8 +634,6 @@ div.today { padding: 14px 16px 10px; border-radius: 24px; background: var(--card
 .link, .today .more { text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 3px; text-underline-offset: 4px;}
 :root[data-theme="dark"] .link, :root[data-theme="dark"] .today .more { text-decoration-color: color-mix(in srgb, var(--lime) 45%, transparent);}
 .ghost-btn { border-color: color-mix(in srgb, var(--lime) 80%, var(--line)) !important;}
-.upn small, #p-home .t-hero .t-k { color: var(--lnk) !important;}
-.upn small svg.i { color: var(--acc);}
 /* selected and "on" states: ink with lime text by day, lime with ink text at night */
 .seg button.on, .chip.on, .tiles .chip.on, .c-people .chip.on, .strip button.on, .mgrid button.on span, .ck.on, .cta, :root[data-theme="dark"] .cta { background: var(--acc) !important; color: var(--acc-on) !important;}
 :root[data-theme="dark"] .cta i { background: var(--ink); color: var(--lime);}
@@ -761,7 +651,6 @@ div.today { padding: 14px 16px 10px; border-radius: 24px; background: var(--card
 #nav .badge { background: var(--lime); color: var(--ink); box-shadow: 0 0 0 2px var(--ink);}
 /* progress */
 /* Today card icon and Messages */
-.td-h .ico { background: var(--lime) !important; color: var(--ink) !important;}
 .mine .bub, .msgs .mine .bub { background: var(--ink) !important; color: #fff !important;}
 .mine .bub.rep { background: color-mix(in srgb, var(--ink) 82%, var(--page)) !important;}
 :root[data-theme="dark"] .mine .bub, :root[data-theme="dark"] .msgs .mine .bub { background: var(--lime) !important; color: var(--ink) !important;}
@@ -773,7 +662,6 @@ div.today { padding: 14px 16px 10px; border-radius: 24px; background: var(--card
 .pill.lime { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 12%, transparent);}
 :focus-visible { outline: 3px solid var(--lime); outline-offset: 2px;}
 .mgrid button.today.on span { color: var(--acc-on) !important; box-shadow: none !important;}
-:root[data-theme="dark"] .v3b .pill.ink, :root[data-theme="dark"] .tdr .pill.ink { background: var(--lime); color: var(--ink);}
 .bout { flex: none; height: 32px; padding: 0 12px; border-radius: 16px; display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 700; background: var(--soft); color: var(--tx);}
 .bout svg.i { width: 14px; height: 14px; stroke-width: 3;}
 .bout.on { background: var(--acc); color: var(--acc-on);}
@@ -879,7 +767,7 @@ div.sh-title.vlong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-or
 :root[data-theme="dark"] .hb-dish .ph { background: var(--card) !important;}
 .b-shop { --bb: var(--c-shop-bg); --bf: #2fb45a;}
 .q-chat { --qf: var(--peri);}
-.hb-head .v3logo { white-space: nowrap; font-size: 17px; flex: none;}
+.hb-head .v3logo { white-space: nowrap; flex: none;}
 .hb-head .spill b { white-space: nowrap;}
 .hb-row { scroll-padding-inline: 20px;}
 .hb-dish:first-child { margin-left: 0;}
@@ -997,10 +885,7 @@ div.sh-title.vlong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-or
 :root #p-notes .v3h { margin-bottom: 10px;}
 /* meals */
 :root .plan { color: var(--peri);}
-:root .mday.now { color: var(--peri);}
-:root .mday.now + .mcard { box-shadow: 0 0 0 2.5px var(--lime), var(--shc);}
-:root .mcard.empty .thumb { background: color-mix(in srgb, var(--peri) 10%, var(--card)) !important; color: var(--peri);}
-:root #p-meals .mcard .tx b svg, :root #p-meals .fav, :root #p-meals .star { color: var(--peri) !important;}
+:root #p-meals .fav, :root #p-meals .star { color: var(--peri) !important;}
 :root .banner.b-meal { background: var(--ink); color: #fff;}
 :root .banner.b-meal .bi { background: var(--lime); color: var(--ink);}
 :root .banner.b-meal small { color: rgba(255,255,255,.65);}
@@ -1025,7 +910,6 @@ div.sh-title.vlong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-or
 :root #p-shop .addbar.top > svg.i { color: var(--peri);}
 :root #p-shop .addbar .qsb { background: var(--lime); color: var(--ink);}
 :root .tip .ti { background: var(--peri); color: #fff;}
-:root #p-meals .mcard .thumb { background: color-mix(in srgb, var(--peri) 9%, var(--card)) !important;}
 
 /* ---------- 34. Info redesign options; centred empty meal icon ---------- */
 .iwifi { position: relative; padding: 16px 18px; border-radius: 24px; background: var(--ink); color: #fff; margin-bottom: 18px; box-shadow: 0 14px 30px rgba(20,21,43,.2); cursor: pointer;}
@@ -1048,8 +932,6 @@ div.sh-title.vlong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-or
 .icall svg.i { width: 18px; height: 18px;}
 .irow .go { color: var(--mu2); display: grid;}
 /* meals: the pot icon on an empty day is big and centred */
-.mcard.empty .thumb { display: grid !important; place-items: center !important; padding: 0 !important; line-height: 1;}
-.mcard.empty .thumb svg.i { width: 34px; height: 34px; margin: 0;}
 
 /* ---------- 35. Countdown in the lime, blue and ink palette (v2) ---------- */
 :root .cd .n { background: color-mix(in srgb, var(--peri) 12%, var(--card)); color: var(--peri);}
@@ -1062,23 +944,16 @@ div.sh-title.vlong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-or
 :root[data-theme="dark"] .cd:nth-of-type(3n) .n { background: color-mix(in srgb, var(--lime) 22%, var(--card)); color: var(--lime);}
 :root[data-theme="dark"] .cd.first { background: #23254a;}
 :root[data-theme="dark"] .cd.first .n { background: var(--lime); color: var(--ink);}
-:root .upn em { background: var(--lime); color: var(--ink);}
-:root .upn em svg.i { color: var(--ink);}
 
 /* ---------- 36. Shopping and Meals in indigo (black and lime) (v2) ---------- */
 :root .aisle .qp {background:var(--ink)!important;color:var(--lime)!important}
 :root .aisle .ah .ai {background:var(--ink)!important;color:var(--lime)!important}
 :root .ithck .ith {background:var(--soft)!important;box-shadow:inset 0 0 0 1.5px var(--line)!important}
 :root .sb-again .ph {background:var(--soft)!important}
-:root #p-meals .mcard .thumb {background:var(--soft)!important;color:var(--ink)!important}
 :root #p-meals .plan {background:var(--ink);color:var(--lime)!important;padding:7px 14px!important;border-radius:16px}
-:root #p-meals .mday.now {color:var(--ink)!important}
-:root #p-meals .mcard .tx b svg {color:var(--ink)!important}
 :root[data-theme="dark"] .aisle .qp, :root[data-theme="dark"] .aisle .ah .ai {background:var(--lime)!important;color:var(--ink)!important}
 :root[data-theme="dark"] #p-meals .plan {background:var(--lime);color:var(--ink)!important}
-:root[data-theme="dark"] #p-meals .mday.now {color:var(--lime)!important}
 :root[data-theme="dark"] .iav[style*="var(--ink)"] { background: #33366a !important;}
-:root[data-theme="dark"] #p-meals .mcard.empty .thumb { color: var(--lime) !important;}
 
 /* ---------- 37. Settings and pop-up rows in the app palette (v2) ---------- */
 :root .rows .row .ic { background: color-mix(in srgb, var(--peri) 12%, var(--card)) !important; color: var(--peri) !important;}
@@ -1124,16 +999,10 @@ div.sh-title.vlong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-or
 .t-msg .mgo svg.i { width: 18px; height: 18px;}
 
 /* ---------- 40. Bins in the app palette (v2) ---------- */
-:root #p-bins .v3b { background: var(--card) !important; box-shadow: var(--shc) !important; padding: 16px 16px 20px;}
-:root #p-bins .v3b .scene path:nth-of-type(1), :root #p-bins .v3b .scene path:nth-of-type(2) { fill: color-mix(in srgb, var(--lime) 70%, var(--card));}
-:root #p-bins .v3b .scene path:nth-of-type(3), :root #p-bins .v3b .scene path:nth-of-type(4) { fill: color-mix(in srgb, var(--peri) 55%, var(--card));}
-:root #p-bins .v3b .scene g { fill: color-mix(in srgb, var(--peri) 14%, var(--card)); opacity: 1;}
-:root #p-bins .v3b .in { background: var(--lime); color: var(--ink);}
 :root #p-bins .dayhead b { font-size: 15.5px; letter-spacing: 0; text-transform: none; color: var(--tx); font-weight: 800;}
 :root #p-bins .bout { background: var(--ink); color: var(--lime);}
 :root #p-bins .bout.on { background: var(--lime); color: var(--ink);}
 :root[data-theme="dark"] #p-bins .bout { background: var(--lime); color: var(--ink);}
-:root[data-theme="dark"] #p-bins .v3b { background: var(--card) !important;}
 :root .t-msg .mx .who { display: inline !important;}
 :root .t-msg .mt b { color: var(--tx) !important; font-size: 16px !important; margin: 0 !important;}
 :root .t-msg .mx { display: block !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
@@ -1166,12 +1035,6 @@ div.sh-title.vlong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-or
 :root[data-theme="dark"] .ptip { background: color-mix(in srgb, var(--peri) 16%, var(--card));}
 
 /* ---------- 42. Bins: bank holiday warning and council link (v2) ---------- */
-.bhw { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; margin: 0 0 18px; border-radius: 20px; background: var(--ink); color: #fff; box-shadow: 0 12px 26px rgba(20,21,43,.18);}
-:root[data-theme="dark"] .bhw { background: #23254a;}
-.bhw .pi { width: 38px; height: 38px; flex: none; border-radius: 12px; display: grid; place-items: center; background: var(--lime); color: var(--ink);}
-.bhw .pi svg.i { width: 18px; height: 18px;}
-.bhw b { display: block; font-size: 14.5px; font-weight: 800; color: var(--lime);}
-.bhw small { display: block; margin-top: 2px; font-size: 13px; font-weight: 500; line-height: 1.4; color: rgba(255,255,255,.8);}
 .bcl { display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin: 0 0 12px; border-radius: 20px; background: var(--card); box-shadow: var(--shc); color: var(--tx); text-decoration: none;}
 .bcl > svg.i { width: 38px; height: 38px; padding: 10px; box-sizing: border-box; flex: none; border-radius: 12px; background: var(--lime); color: var(--ink);}
 .bcl span { flex: 1; min-width: 0;}
@@ -1181,7 +1044,6 @@ div.sh-title.vlong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-or
 
 /* ---------- 43. Final tweaks: messages icon, Up next label (v2) ---------- */
 :root .t-msg .ic { background: var(--lime) !important; color: var(--ink) !important;}
-:root .upn small { text-transform: none !important; letter-spacing: 0 !important; font-size: 13px !important;}
 
 /* ---------- 44. Sign-in page (v2) ---------- */
 #login { position: fixed; inset: 0; z-index: 300; overflow-y: auto; background: var(--page); display: flex; flex-direction: column; padding-bottom: calc(24px + env(safe-area-inset-bottom)); font-family: inherit;}
@@ -1232,17 +1094,7 @@ div.sh-title.vlong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-or
 .cfil button.on i { background: var(--lime); color: var(--ink);}
 :root[data-theme="dark"] .cfil button.on { background: var(--lime); color: var(--ink);}
 :root[data-theme="dark"] .cfil button.on i { background: var(--ink); color: var(--lime);}
-#p-chores .li.cb .tx small { display: flex; align-items: center; gap: 4px;}
-#p-chores .li.cb .tx small svg.i { width: 13px; height: 13px; color: var(--peri); flex: none;}
-.cdue { flex: none; margin-left: 8px; padding: 4px 10px; border-radius: 12px; font-style: normal; font-size: 12.5px; font-weight: 800; background: color-mix(in srgb, var(--peri) 13%, var(--card)); color: var(--peri); white-space: nowrap;}
-.cdue.now { background: var(--lime); color: var(--ink);}
-.cdue.late { background: color-mix(in srgb, #e5484d 12%, var(--card)); color: #e5484d;}
 .dayhead.late b { color: #e5484d !important;}
-.dtog { width: 100%; background: none; padding: 0; margin-top: 8px;}
-.dtog span { display: inline-flex; align-items: center; gap: 4px;}
-.dch { display: grid; transform: rotate(90deg); transition: transform .2s;}
-.dch.o { transform: rotate(-90deg);}
-.dch svg.i { width: 16px; height: 16px;}
 .list.dn .li { opacity: .7;}
 .cfil button.on > svg.i { background: rgba(255,255,255,.14); color: var(--lime);}
 :root[data-theme="dark"] .cfil button.on > svg.i { background: rgba(20,21,43,.12); color: var(--ink);}
@@ -1255,103 +1107,254 @@ div.sh-title.vlong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-or
 .chr span { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;}
 .chr b { font-size: 19px; font-weight: 800; line-height: 1;}
 .chr small { margin-top: 3px; font-size: 10px; font-weight: 700; color: rgba(255,255,255,.65);}
-.row .rin { flex: 1; min-width: 0; border: 0; background: none; font: inherit; font-size: 15px; font-weight: 600; color: var(--tx); outline: none; padding: 0;}
+.row .rin { border: 0; background: none; font: inherit; font-size: 15px; font-weight: 600; color: var(--tx); outline: none;}
 .row .rin::placeholder { color: var(--mu); font-weight: 500;}
 .row .rin { text-align: left !important;}
 #p-home .h-top .hph { background-color: var(--ink);}
 /* Home: bigger Family Hub heading */
-.hb-head .v3logo { font-size: 24px; gap: 10px; letter-spacing: -.02em; }
-.hb-head .lg2 { width: 40px; height: 40px; border-radius: 12px; }
-.hb-head .lg2 svg { width: 25px; height: 25px; }
+.hb-head .v3logo { font-size: 24px; gap: 10px; letter-spacing: -.02em;}
+.hb-head .lg2 { width: 40px; height: 40px; border-radius: 12px;}
+.hb-head .lg2 svg { width: 25px; height: 25px;}
 /* Bins: next collection with a photo (bins.jpg: kalhh, bins-blue.jpg: Hans, both Pixabay Content License) */
-.bnx { display: flex; gap: 14px; align-items: center; padding: 16px; border-radius: 24px; background: var(--card); box-shadow: var(--shc); margin-bottom: 16px; }
-.bnx-t { flex: 1; min-width: 0; }
-.bnx small { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; color: var(--tx); }
-.bnx small i { width: 12px; height: 12px; border-radius: 4px; flex: none; }
-.bnx b { display: block; margin: 4px 0 8px; font-size: 24px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
-.bnx .in { display: inline-block; background: var(--lime); color: var(--ink); padding: 4px 10px; border-radius: 12px; font-size: 12.5px; font-weight: 800; }
-.bnx .hacts { margin-top: 10px; display: flex; }
-.bnx-p { width: 120px; height: 132px; flex: none; border-radius: 20px; display: grid; place-items: center; color: #fff; background: var(--bc); position: relative; overflow: hidden; box-shadow: 0 10px 22px rgba(20,21,43,.18); }
-.bnx-p svg.i { width: 40px; height: 40px; }
-.bnx-p img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.bnx { display: flex; gap: 14px; align-items: center; padding: 16px; border-radius: 24px; background: var(--card); box-shadow: var(--shc); margin-bottom: 16px;}
+.bnx-t { flex: 1; min-width: 0;}
+.bnx small { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; color: var(--tx);}
+.bnx small i { width: 12px; height: 12px; border-radius: 4px; flex: none;}
+.bnx b { display: block; margin: 4px 0 8px; font-size: 24px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15;}
+.bnx .in { display: inline-block; background: var(--lime); color: var(--ink); padding: 4px 10px; border-radius: 12px; font-size: 12.5px; font-weight: 800;}
+.bnx .hacts { margin-top: 10px; display: flex;}
+.bnx-p { width: 120px; height: 132px; flex: none; border-radius: 20px; display: grid; place-items: center; color: #fff; background: var(--bc); position: relative; overflow: hidden; box-shadow: 0 10px 22px rgba(20,21,43,.18);}
+.bnx-p svg.i { width: 40px; height: 40px;}
+.bnx-p img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;}
 /* Bins: council link with a Change button */
-div.bcl { padding: 6px 8px 6px 14px; }
-.bcl-a { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; padding: 6px 0; }
-.bcl-a > svg.i { width: 38px; height: 38px; padding: 10px; box-sizing: border-box; flex: none; border-radius: 12px; background: var(--lime); color: var(--ink); }
-.bcl-a span { flex: 1; min-width: 0; }
-.bcl-a b { display: block; font-size: 15px; font-weight: 800; }
-.bcl-a small { display: block; font-size: 12.5px; font-weight: 600; color: var(--mu); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.bcl-c { flex: none; padding: 8px 12px; border-radius: 14px; background: var(--soft); color: var(--tx); font-size: 13px; font-weight: 700; }
-button.bcl { width: 100%; text-align: left; font: inherit; }
-.row .rin { margin: 0 !important; padding: 0 !important; width: auto !important; min-width: 0; flex: 1 1 auto !important; }
-#pcErr, #icsErr { margin: 8px 4px 10px; min-height: 0; font-size: 13.5px; font-weight: 600; color: #e5484d; }
-#pcErr:empty, #icsErr:empty { margin: 4px 0; }
+div.bcl { padding: 6px 8px 6px 14px;}
+.bcl-a { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; padding: 6px 0;}
+.bcl-a > svg.i { width: 38px; height: 38px; padding: 10px; box-sizing: border-box; flex: none; border-radius: 12px; background: var(--lime); color: var(--ink);}
+.bcl-a span { flex: 1; min-width: 0;}
+.bcl-a b { display: block; font-size: 15px; font-weight: 800;}
+.bcl-a small { display: block; font-size: 12.5px; font-weight: 600; color: var(--mu); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+.bcl-c { flex: none; padding: 8px 12px; border-radius: 14px; background: var(--soft); color: var(--tx); font-size: 13px; font-weight: 700;}
+button.bcl { width: 100%; text-align: left; font: inherit;}
+.row .rin { margin: 0 !important; padding: 0 !important; width: auto !important; min-width: 0; flex: 1 1 auto !important;}
+#pcErr, #icsErr { margin: 8px 4px 10px; min-height: 0; font-size: 13.5px; font-weight: 600; color: #e5484d;}
+#pcErr:empty, #icsErr:empty { margin: 4px 0;}
 
 /* ---------- Home: Next + Coming up boxes ---------- */
-.tdX { display: grid; grid-template-columns: 1.1fr 1fr; gap: 12px; margin-bottom: 16px; }
-.tdX .lb { position: relative; min-height: 228px; border-radius: 24px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; text-align: left; background: var(--ink); color: #fff; box-shadow: 0 12px 26px rgba(20,21,43,.22); font: inherit; }
-:root[data-theme="dark"] .tdX .lb { background: #23254a; }
-.tdX .fz { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 14px; background: rgba(212,243,107,.14); border: 1px solid rgba(212,243,107,.35); color: var(--lime); font-size: 12.5px; font-weight: 700; }
-.tdX .fz svg.i { width: 14px; height: 14px; }
-.tdX .lb-b { display: block; width: 100%; }
-.tdX .lb-b small { display: block; font-size: 12px; font-weight: 800; color: var(--lime); }
-.tdX .lb-b b { display: block; margin: 2px 0 8px; font-size: 20px; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
-.tdX .lb .stack .av { box-shadow: 0 0 0 2px var(--ink); }
-.tdX .rb, .tdW { min-width: 0; display: flex; flex-direction: column; padding: 14px 12px 10px; border-radius: 24px; background: var(--card); box-shadow: var(--shc); }
-.tdW { margin-bottom: 16px; padding: 14px 16px 10px; }
-.rb-h { display: flex; align-items: center; margin: 0 2px 8px; }
-.tdX .rb-h b { font-size: 15px; font-weight: 800; }
-.rt { display: flex; align-items: center; gap: 10px; padding: 5px 0; min-width: 0; }
-.tdW .rt + .rt { border-top: 1px solid var(--line); padding-top: 8px; }
-.dtile { flex: none; width: 42px; height: 44px; border-radius: 13px; background: var(--soft); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
-.dtile small { font-size: 9.5px; font-weight: 800; color: var(--mu); }
-.dtile b { margin-top: 2px; font-size: 17px; font-weight: 800; }
-.dtile.on { background: var(--lime); }
-.dtile.on small { color: var(--ink); font-size: 9px; }
-.rt-x { flex: 1; min-width: 0; overflow: hidden; }
-.rt-x b { display: block; font-size: 13.5px; font-weight: 700; line-height: 1.2; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.rt-x small { font-size: 12px; font-weight: 600; color: var(--mu); }
-.tdW .rt-x b { font-size: 14.5px; }
-.rb-all { margin-top: auto; align-self: flex-start; display: flex; align-items: center; gap: 2px; padding: 6px 2px 0; font-size: 13px; font-weight: 800; color: var(--tx); background: none; }
-.rb-all svg.i { width: 15px; height: 15px; }
-.rb-e { margin: 4px 2px; font-size: 13px; font-weight: 600; color: var(--mu); }
-.w-ico { width: 44px; height: 44px; margin-right: 12px; border-radius: 14px; display: grid; place-items: center; background: var(--lime); color: var(--ink); flex: none; }
-.w-ico svg.i { width: 22px; height: 22px; }
-.w-t { flex: 1; min-width: 0; }
-.w-t b { display: block; font-size: 18px; font-weight: 800; }
-.w-t small { font-size: 13px; font-weight: 600; color: var(--mu); }
-.tdW .rb-h .link { display: flex; align-items: center; }
-.tdbin { display: flex; align-items: center; gap: 10px; margin: -4px 0 16px; padding: 10px 12px 10px 16px; border-radius: 18px; background: var(--card); box-shadow: var(--shc); }
-.tdbin .dt { width: 10px; height: 10px; border-radius: 50%; flex: none; }
-.tdbin .tm { font-size: 13px; font-weight: 800; color: var(--peri); }
-.tdbin .tt { flex: 1; min-width: 0; font-size: 14.5px; font-weight: 700; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.tdX { display: grid; grid-template-columns: 1.1fr 1fr; gap: 12px; margin-bottom: 16px;}
+.tdX .lb { position: relative; min-height: 228px; border-radius: 24px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; text-align: left; background: var(--ink); color: #fff; box-shadow: 0 12px 26px rgba(20,21,43,.22); font: inherit;}
+:root[data-theme="dark"] .tdX .lb { background: #23254a;}
+.tdX .fz { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 14px; background: rgba(212,243,107,.14); border: 1px solid rgba(212,243,107,.35); color: var(--lime); font-size: 12.5px; font-weight: 700;}
+.tdX .fz svg.i { width: 14px; height: 14px;}
+.tdX .lb-b { display: block; width: 100%;}
+.tdX .lb-b small { display: block; font-size: 12px; font-weight: 800; color: var(--lime);}
+.tdX .lb-b b { display: block; margin: 2px 0 8px; font-size: 20px; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere;}
+.tdX .lb .stack .av { box-shadow: 0 0 0 2px var(--ink);}
+.tdX .rb { min-width: 0; display: flex; flex-direction: column; padding: 14px 12px 10px; border-radius: 24px; background: var(--card); box-shadow: var(--shc);}
+.rb-h { display: flex; align-items: center; margin: 0 2px 8px;}
+.tdX .rb-h b { font-size: 15px; font-weight: 800;}
+.rt { display: flex; align-items: center; gap: 10px; padding: 5px 0; min-width: 0;}
+.dtile { flex: none; width: 42px; height: 44px; border-radius: 13px; background: var(--soft); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1;}
+.dtile small { font-size: 9.5px; font-weight: 800; color: var(--mu);}
+.dtile b { margin-top: 2px; font-size: 17px; font-weight: 800;}
+.dtile.on { background: var(--lime);}
+.dtile.on small { color: var(--ink); font-size: 9px;}
+.rt-x { flex: 1; min-width: 0; overflow: hidden;}
+.rt-x b { display: block; font-size: 13.5px; font-weight: 700; line-height: 1.2; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;}
+.rt-x small { font-size: 12px; font-weight: 600; color: var(--mu);}
+.rb-all { margin-top: auto; align-self: flex-start; display: flex; align-items: center; gap: 2px; padding: 6px 2px 0; font-size: 13px; font-weight: 800; color: var(--tx); background: none;}
+.rb-all svg.i { width: 15px; height: 15px;}
+.rb-e { margin: 4px 2px; font-size: 13px; font-weight: 600; color: var(--mu);}
+.tdbin { display: flex; align-items: center; gap: 10px; margin: -4px 0 16px; padding: 10px 12px 10px 16px; border-radius: 18px; background: var(--card); box-shadow: var(--shc);}
+.tdbin .dt { width: 10px; height: 10px; border-radius: 50%; flex: none;}
+.tdbin .tm { font-size: 13px; font-weight: 800; color: var(--peri);}
+.tdbin .tt { flex: 1; min-width: 0; font-size: 14.5px; font-weight: 700; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;}
 /* Coming up tiles: all lime */
-.dtile, .dtile.on, .dtile.tm { background: var(--lime); }
-.dtile small, .dtile b { color: var(--ink); }
-.rb-all.link { display: inline-flex; align-items: center; gap: 2px; }
+.dtile, .dtile.on, .dtile.tm { background: var(--lime);}
+.dtile small, .dtile b { color: var(--ink);}
+.rb-all.link { display: inline-flex; align-items: center; gap: 2px;}
 /* Next box with the event's photo */
-.tdX .lb { overflow: hidden; }
-.tdX .lb > * { position: relative; z-index: 1; }
-.tdX .lb .lb-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
-.tdX .lb.ph::after { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(20,21,43,.15) 25%, rgba(20,21,43,.9) 100%); }
-.tdX .lb.ph .fz { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.3); color: #fff; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-.tdX .lb.ph .stack .av { box-shadow: 0 0 0 2px rgba(0,0,0,.35); }
+.tdX .lb { overflow: hidden;}
+.tdX .lb > * { position: relative; z-index: 1;}
+.tdX .lb .lb-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;}
+.tdX .lb.ph::after { content: ""; position: absolute; inset: 0; z-index: 0;}
+.tdX .lb.ph .fz { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.3); color: #fff; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);}
+.tdX .lb.ph .stack .av { box-shadow: 0 0 0 2px rgba(0,0,0,.35);}
 
 /* Today card: date tiles, no lines */
-.tdr .nxc { flex: none; padding: 3px 9px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 11.5px; font-weight: 800; }
-.today .tdl { gap: 10px; padding: 6px 0 8px; }
-.today .tdr.tl { border-top: 0; min-height: 0; padding: 0; }
-.tdr.tl .tx2 { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.tdr.tl .tx2 b { font-size: 15px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tdr.tl .tx2 small { font-size: 12.5px; font-weight: 600; color: var(--mu); }
-.dtile.bn { color: #fff; }
-.dtile.bn svg.i { width: 20px; height: 20px; }
-.td-q { margin: 6px 0 0; font-size: 13px; font-weight: 700; color: var(--mu); }
+.dtile.bn { color: #fff;}
+.dtile.bn svg.i { width: 20px; height: 20px;}
 /* light photos: a little shade at the top too, so the chip stays readable */
-.tdX .lb.ph::after { background: linear-gradient(180deg, rgba(20,21,43,.38) 0%, rgba(20,21,43,.06) 30%, rgba(20,21,43,.12) 45%, rgba(20,21,43,.9) 100%); }
 /* stronger shade behind the name on busy photos */
-.tdX .lb.ph::after { background: linear-gradient(180deg, rgba(20,21,43,.38) 0%, rgba(20,21,43,.06) 28%, rgba(20,21,43,.2) 48%, rgba(20,21,43,.78) 72%, rgba(20,21,43,.95) 100%); }
-.tdX .lb.ph .lb-b b { text-shadow: 0 1px 8px rgba(0,0,0,.35); }
+.tdX .lb.ph::after { background: linear-gradient(180deg, rgba(20,21,43,.38) 0%, rgba(20,21,43,.06) 28%, rgba(20,21,43,.2) 48%, rgba(20,21,43,.78) 72%, rgba(20,21,43,.95) 100%);}
+.tdX .lb.ph .lb-b b { text-shadow: 0 1px 8px rgba(0,0,0,.35);}
+
+/* Calendar day list: separate cards, lime time tiles, no lines or dots */
+.agenda.v2 { padding: 0; background: none; box-shadow: none; display: flex; flex-direction: column; gap: 10px;}
+.agenda.v2 .ag { min-height: 0; padding: 12px 14px; gap: 12px; border-radius: 20px; background: var(--card); box-shadow: var(--shc); border-top: 0;}
+.agenda.v2 .ag + .ag { border-top: 0;}
+.agenda.v2 .ag .tx b { font-size: 15.5px;}
+.agenda.v2 .ag.nx { box-shadow: var(--shc), inset 0 0 0 2px var(--lime);}
+.dtl { flex: none; width: 52px; height: 52px; border-radius: 15px; background: var(--lime); color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; text-align: center;}
+.dtl b { font-size: 17px; font-weight: 800;}
+.dtl small { font-size: 11px; font-weight: 800; letter-spacing: .02em;}
+.dtl.soft { background: color-mix(in srgb, var(--peri) 14%, var(--card)); color: var(--peri);}
+:root[data-theme="dark"] .dtl.soft { color: #c3c3ff;}
+.dtl.bn { color: #fff;}
+.dtl.bn svg.i { width: 22px; height: 22px;}
+.agenda.v2 .ag.none { justify-content: space-between; padding: 16px 16px;}
+.agenda.v2 .ag.none .tx b { font-size: 15px;}
+.ag .nxc { flex: none; padding: 3px 9px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 11.5px; font-weight: 800;}
+
+/* lime = things with a time; pale blue = all-day, trips and holidays; blue for later days in List */
+.dayhead span.blu { color: var(--peri); font-weight: 800;}
+:root[data-theme="dark"] .dayhead span.blu { color: #c3c3ff;}
+.dtl.soft small { font-size: 10.5px;}
+.dtl.soft { background: color-mix(in srgb, var(--peri) 20%, var(--card));}
+:root[data-theme="dark"] .dtl.soft { background: color-mix(in srgb, var(--peri) 30%, var(--card));}
+/* all-day tiles like the blue Home icons; Next chip black in light mode */
+.dtl.soft, :root[data-theme="dark"] .dtl.soft { background: var(--peri); color: #fff; box-shadow: 0 8px 18px rgba(108,108,255,.28);}
+.dtl.soft small { color: #fff;}
+.agenda.v2 .ag.past .dtl.soft { box-shadow: none;}
+.ag .nxc { background: var(--ink); color: var(--lime);}
+:root[data-theme="dark"] .ag .nxc { background: var(--lime); color: var(--ink);}
+/* finished events: a grey tile (a pale shade of the black), muted text, faded faces */
+.agenda.v2 .ag.past { opacity: 1;}
+.agenda.v2 .ag.past .dtl { background: color-mix(in srgb, var(--ink) 12%, var(--card)); color: color-mix(in srgb, var(--ink) 55%, var(--card)); box-shadow: none;}
+.agenda.v2 .ag.past .dtl small { color: inherit;}
+:root[data-theme="dark"] .agenda.v2 .ag.past .dtl { background: color-mix(in srgb, #fff 9%, var(--card)); color: color-mix(in srgb, #fff 45%, var(--card));}
+.agenda.v2 .ag.past .tx b, .agenda.v2 .ag.past .tx small { color: var(--mu);}
+.agenda.v2 .ag.past .stack { opacity: .45;}
+
+/* Chores: cards with due tiles, faces and a round tick */
+.dtl.late { background: var(--ink); color: var(--lime);}
+.dtl.late small { color: #fff;}
+:root[data-theme="dark"] .dtl.late { background: #000; box-shadow: inset 0 0 0 1.5px var(--lime);}
+.dtl.any { background: color-mix(in srgb, var(--ink) 10%, var(--card)); color: color-mix(in srgb, var(--ink) 60%, var(--card));}
+:root[data-theme="dark"] .dtl.any { background: color-mix(in srgb, #fff 9%, var(--card)); color: color-mix(in srgb, #fff 55%, var(--card));}
+.dtl.any small { font-size: 10px;}
+.ag.chc { padding: 10px 10px 10px 12px;}
+.ag.chc .tx { text-align: left; padding: 0; background: none;}
+.ag.chc .tx small { display: flex; align-items: center; gap: 4px;}
+.ag.chc .tx small svg.i { width: 13px; height: 13px;}
+.ctk { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--line); background: var(--card); color: transparent; display: grid; place-items: center;}
+.ctk svg.i { width: 20px; height: 20px;}
+.ctk:active { background: var(--lime); border-color: var(--lime); color: var(--ink);}
+#p-chores .dayhead span { font-weight: 800; color: var(--mu);}
+#p-chores .dayhead.late b { color: var(--tx);}
+/* Quick select: aisle chips and tap-to-add pills */
+.qsc { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 10px; margin: 0 -2px 6px; scrollbar-width: none;}
+.qsc::-webkit-scrollbar { display: none;}
+.qsc button { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: 99px; background: var(--card); box-shadow: var(--shc); font-weight: 700; font-size: 14px; color: var(--tx);}
+.qsc button svg.i { width: 17px; height: 17px; color: var(--peri);}
+.qsc button.on { background: var(--ink); color: #fff;}
+.qsc button.on svg.i { color: var(--lime);}
+:root[data-theme="dark"] .qsc button.on { background: var(--lime); color: var(--ink);}
+:root[data-theme="dark"] .qsc button.on svg.i { color: var(--ink);}
+.qsc button i { font-style: normal; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 11.5px; font-weight: 800; display: grid; place-items: center;}
+.qsc button.on i { background: var(--lime); color: var(--ink);}
+:root[data-theme="dark"] .qsc button.on i { background: var(--ink); color: var(--lime);}
+.qpl { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0 14px;}
+.qp { display: inline-flex; align-items: center; gap: 6px; height: 42px; padding: 0 15px 0 12px; border-radius: 99px; background: var(--card); box-shadow: var(--shc); font-weight: 700; font-size: 14.5px; color: var(--tx);}
+.qp svg.i { width: 16px; height: 16px; color: var(--peri);}
+.qp.on { padding: 0; background: var(--lime); color: var(--ink); box-shadow: 0 6px 14px rgba(212,243,107,.35); overflow: hidden;}
+.qp.on .qn { display: inline-flex; align-items: center; gap: 6px; height: 42px; padding: 0 15px 0 4px; font-weight: 800; color: var(--ink); background: none;}
+.qp.on .qn i { font-style: normal; font-size: 12.5px; padding: 2px 7px; border-radius: 99px; background: var(--ink); color: var(--lime);}
+.qp.on .qm { font-size: 20px; font-weight: 800; color: var(--ink); background: none;}
+.qp.rm { color: #d33;}
+.qp.rm svg.i { color: #d33;}
+.qp.on .qm { flex: none; display: grid; place-items: center; width: 36px; height: 42px; padding: 0 0 0 6px; margin: 0; line-height: 1; border-radius: 0;}
+.qp.on .qn { padding-left: 0;}
+
+/* Meals: date tiles like Calendar, photo on the right */
+.agenda.v2.mdays { gap: 10px;}
+.dtl.gone { background: color-mix(in srgb, var(--ink) 12%, var(--card)); color: color-mix(in srgb, var(--ink) 55%, var(--card));}
+:root[data-theme="dark"] .dtl.gone { background: color-mix(in srgb, #fff 9%, var(--card)); color: color-mix(in srgb, #fff 45%, var(--card));}
+.dtl small { line-height: 1.1;}
+/* Bins: slim bank holiday note */
+.bhw2 { display: flex; align-items: center; gap: 10px; padding: 10px 14px; margin: 0 0 16px; border-radius: 16px; background: color-mix(in srgb, var(--peri) 12%, var(--card)); color: var(--tx); font-size: 13.5px; font-weight: 600;}
+.bhw2 svg.i { width: 18px; height: 18px; color: var(--peri); flex: none;}
+.bhw2 b { font-weight: 800;}
+:root[data-theme="dark"] .bhw2 { background: color-mix(in srgb, var(--peri) 22%, var(--card));}
+:root[data-theme="dark"] .bhw2 svg.i { color: #c3c3ff;}
+/* blue icon tiles everywhere, like Home (Family sync stays black and lime) */
+:root .aisle .ah .ai, :root[data-theme="dark"] .aisle .ah .ai { background: var(--peri) !important; color: #fff !important;}
+:root #p-settings .rows .row:not(.red) .ic, :root[data-theme="dark"] #p-settings .rows .row:not(.red) .ic { background: var(--peri) !important; color: #fff !important; box-shadow: 0 6px 14px rgba(108,108,255,.25);}
+:root #p-settings .rows.sync-top .row .ic, :root[data-theme="dark"] #p-settings .rows.sync-top .row .ic { background: var(--lime) !important; color: var(--ink) !important; box-shadow: none;}
+.iav { background: var(--peri) !important; color: #fff !important;}
+
+/* Chores v3: tick on the left, faces small in the details line, a due chip only when there's a date */
+/* Countdown: solid tiles - lime birthdays, blue holidays and events; nearest is the black card */
+:root .cd .n, :root[data-theme="dark"] .cd .n { background: var(--peri); color: #fff; box-shadow: 0 8px 18px rgba(108,108,255,.25);}
+:root .cd.k-bd .n, :root[data-theme="dark"] .cd.k-bd .n { background: var(--lime); color: var(--ink); box-shadow: 0 8px 18px rgba(212,243,107,.3);}
+:root .cd.first .n, :root[data-theme="dark"] .cd.first .n { background: var(--lime); color: var(--ink); box-shadow: none;}
+
+/* Chores: how-often tiles for undated chores; a clearer tick button */
+.dtl.oft b { font-size: 12.5px; letter-spacing: .01em;}
+.dtl.oft small { font-size: 9.5px; opacity: .85;}
+.dtl.ico svg.i { width: 24px; height: 24px;}
+.ag.chc .ctk { width: 38px; height: 38px; border: 2.5px solid color-mix(in srgb, var(--ink) 26%, var(--card)); color: color-mix(in srgb, var(--ink) 24%, var(--card));}
+:root[data-theme="dark"] .ag.chc .ctk { border-color: color-mix(in srgb, #fff 30%, var(--card)); color: color-mix(in srgb, #fff 25%, var(--card));}
+.ag.chc .ctk svg.i { width: 18px; height: 18px; stroke-width: 3;}
+
+/* chores: where the faces go */
+.ag.chc .tx small > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+.ag.chc .avr { display: flex; margin-top: 5px;}
+/* Meals: bigger food photos, as before */
+
+/* Calendar Up next: photo card with the name over a dark shade; plain black if no photo */
+.upn2 { position: relative; display: flex; flex-direction: column; justify-content: space-between; width: 100%; min-height: 190px; padding: 14px 16px 16px; margin-bottom: 14px; border-radius: 24px; overflow: hidden; background: var(--ink); color: #fff; text-align: left; box-shadow: 0 14px 30px rgba(20,21,43,.2); }
+.upn2 > * { position: relative; z-index: 1; }
+.upn2 .lb-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.upn2.ph::after { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(20,21,43,.4) 0%, rgba(20,21,43,.05) 30%, rgba(20,21,43,.25) 50%, rgba(20,21,43,.92) 100%); }
+.upn2 .fz { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; font-size: 13px; font-weight: 800; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.3); color: #fff; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.upn2:not(.ph) .fz { background: rgba(212,243,107,.14); border-color: rgba(212,243,107,.35); color: var(--lime); }
+.upn2 .fz svg.i { width: 15px; height: 15px; }
+.upn2 .u-b { margin-top: 26px; }
+.upn2 .u-b > b { display: block; font-size: 24px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; text-shadow: 0 1px 8px rgba(0,0,0,.35); }
+.upn2 .u-b > small { display: block; margin-top: 3px; font-size: 13.5px; font-weight: 700; color: rgba(255,255,255,.85); }
+.upn2 .u-r { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+.upn2 em { font-style: normal; display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 12.5px; font-weight: 800; }
+.upn2 em svg.i { width: 13px; height: 13px; }
+.upn2 .stack { margin-left: auto; }
+
+/* Meals: photo-first cards under day headings (restored) */
+.mdays { margin-bottom: 14px;}
+.mday { margin: 14px 4px 6px; font-size: 13px; font-weight: 800; color: var(--tx);}
+.mday:first-child { margin-top: 2px;}
+.mday.now { color: var(--c-meal);}
+.li.mcard { border-radius: 20px; background: var(--card); box-shadow: var(--shc); padding: 10px 14px 10px 10px;}
+.mcard .thumb { width: 64px; height: 56px;}
+.mcard.empty b { color: var(--mu); font-weight: 600;}
+.mcard .thumb.ph { width: 76px !important; height: 64px !important; border-radius: 16px; box-shadow: 0 6px 14px rgba(20,21,43,.14);}
+:root .mday.now { color: var(--peri);}
+:root .mday.now + .mcard { box-shadow: 0 0 0 2.5px var(--lime), var(--shc);}
+:root .mcard.empty .thumb { background: color-mix(in srgb, var(--peri) 10%, var(--card)) !important; color: var(--peri);}
+:root #p-meals .mcard .tx b svg, :root #p-meals .fav, :root #p-meals .star { color: var(--peri) !important;}
+:root #p-meals .mcard .thumb { background: color-mix(in srgb, var(--peri) 9%, var(--card)) !important;}
+.mcard.empty .thumb { display: grid !important; place-items: center !important; padding: 0 !important; line-height: 1;}
+.mcard.empty .thumb svg.i { width: 34px; height: 34px; margin: 0;}
+:root #p-meals .mcard .thumb {background:var(--soft)!important;color:var(--ink)!important}
+:root #p-meals .mday.now {color:var(--ink)!important}
+:root #p-meals .mcard .tx b svg {color:var(--ink)!important}
+:root[data-theme="dark"] #p-meals .mday.now {color:var(--lime)!important}
+:root[data-theme="dark"] #p-meals .mcard.empty .thumb { color: var(--lime) !important;}
+/* Meals date headings the same size as Calendar's */
+.mdays .mday { font-size: 15.5px; font-weight: 800; margin: 16px 4px 10px; }
+.mdays .mday:first-child { margin-top: 4px; }
+/* faces sit a little further in from the card edge */
+.agenda.v2 .ag > .stack { margin-right: 12px; }
+/* Calendar export button: a plain card, no dashed lime line */
+#p-cal .ghost-btn.exp { display: flex; align-items: center; justify-content: center; gap: 8px; border: 0 !important; background: var(--card) !important; box-shadow: var(--shc); color: var(--tx); }
+#p-cal .ghost-btn.exp svg.i { width: 18px; height: 18px; color: var(--peri); }
+:root[data-theme="dark"] #p-cal .ghost-btn.exp svg.i { color: #c3c3ff; }
+#p-cal .cd > .stack { margin-right: 10px; }
+/* Meals: Edit week is a pencil button in the header; lime tick while editing */
+#p-meals .round.on { background: var(--lime); color: var(--ink); }
+
+/* chore tick: fills lime, then the card fades out */
+.ag.chc .ctk.go, :root[data-theme="dark"] .ag.chc .ctk.go { background: var(--lime); border-color: var(--lime); color: var(--ink); animation: tkpop .3s ease; }
+.ag.chc.going { transition: opacity .25s ease .3s, transform .25s ease .3s; opacity: 0; transform: translateX(12px); }
+@keyframes tkpop { 0% { transform: scale(.85); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
 
 </style>
 </head>
@@ -1741,7 +1744,6 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme
 
 /* ---------- 10. Shell: pages, bottom bar, toast, sheets ---------- */
 let page = "home";
-const LOGO = `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 5l12 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 13v13h18V13" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M16 23s-5-3-5-6.2a2.6 2.6 0 0 1 5-1 2.6 2.6 0 0 1 5 1C21 20 16 23 16 23z" fill="#5fcf6a"/></svg>`;
 const LOGO2 = `<span class="lg2" aria-hidden="true"><svg viewBox="0 0 512 512"><path d="M256 104 92 236c-9 7-3 20 8 20h28v128c0 18 14 32 32 32h192c18 0 32-14 32-32V256h28c11 0 17-13 8-20z" fill="currentColor"/><path d="M256 372s-70-42-70-88a36 36 0 0 1 70-14 36 36 0 0 1 70 14c0 46-70 88-70 88z" fill="var(--lg-bg, #14152b)"/></svg></span>`;
 const PAGES = { home: ["home", "Home"], cal: ["cal", "Calendar"], notes: ["chat", "Messages"], shop: ["cart", "Shopping"], meals: ["pot", "Meals"], chores: ["check", "Chores"], bins: ["bin", "Bins"], info: ["info", "Info"], settings: ["gear", "Settings"], memo: ["note", "Notes"] };
 window.go = (k, pop) => {
@@ -1849,32 +1851,6 @@ const binSvg = (c, no, cls) => `<svg class="wbin ${cls || ""}" viewBox="0 0 100 
 const tileGo = `<span class="t-go">${ic("arrow")}</span>`;
 const num = (n, s) => `<div class="t-n"><b>${n}</b><span>${esc(s)}</span></div>`;
 const hrow = r => `<div class="hrow"><span class="tm">${esc(r.time === "All day" ? "All day" : fmt12(r.time))}</span><span class="tt">${esc(r.t)}</span>${r.people.length ? stack(r.people, 24) : ""}</div>`;
-function heroCard() {
-  const t = T(), t1 = addD(t, 1), hr = new Date().getHours(), done = ls.get("fam-bin-done", "");
-  let wk = 0; for (let i = 0; i < 7; i++) wk += dayItems(addD(t, i)).filter(x => !x.hol).length;
-  /* 1 bins tonight, or this morning */
-  const binNight = hr >= 15 && binsOn(t1).length && done !== t1, binMorn = hr < 10 && binsOn(t).length && done !== t;
-  if (binNight || binMorn) {
-    const d = binNight ? t1 : t, bl = binsOn(d);
-    return `<div class="t t-hero bin"><button type="button" style="position:absolute;inset:0" aria-label="Bin days" onclick="go('bins')"></button><span class="t-k">${ic("bin")}${binNight ? "Tonight" : "This morning"}</span><div class="big">${binNight ? "Bins out" : "Bins out now"}</div><div class="sub">${esc(bl.map(b => b.n).join(" and "))} · collected ${binNight ? "tomorrow" : "today"}</div><button type="button" class="done-btn" onclick="binDone('${d}')">${ic("tick")}Done</button>${binSvg(bl[0].c || "#2f7de1", "", "home")}</div>`;
-  }
-  const big = (k, icon, r, foot) => `<button type="button" class="t t-hero" onclick="go('cal')"><span class="t-k">${ic(icon)}${esc(k)}</span>${tileGo}<div class="big${r.t.length > 16 ? " long" : ""}">${esc(r.t)}</div><div class="sub">${esc(r.when)}</div>${r.people.length ? `<span class="ppl">${stack(r.people, 30)}</span>` : ""}<span class="foot">${foot}</span></button>`;
-  const list = (k, icon, rows) => rows.length === 1 ? big(k, icon, { t: rows[0].t, when: rows[0].time === "All day" ? "All day" : fmt12(rows[0].time), people: rows[0].people }, wk + " this week")
-    : `<button type="button" class="t t-hero" onclick="go('cal')"><span class="t-k">${ic(icon)}${esc(k)}</span>${tileGo}<div class="hrows">${rows.slice(0, rows.length > 3 ? 2 : 3).map(hrow).join("")}${rows.length > 3 ? `<div class="more">+${rows.length - 2} more</div>` : ""}</div></button>`;
-  const now = nowHM(), today = dayItems(t).filter(r => !(/^\d\d:\d\d$/.test(r.time) && r.time < now)), tom = dayItems(t1);
-  const n = a => a.length + (a.length === 1 ? " thing" : " things") + " on";
-  /* 2 what's left today, 3 tomorrow in the evening */
-  if (hr < 17 && today.length) return list("Today · " + n(today), "sun", today);
-  if (hr >= 17 && tom.length) return list("Tomorrow · " + n(tom), "moon", tom);
-  /* 4 the next thing coming up */
-  for (let i = 1; i <= 14; i++) {
-    const d = addD(t, i), r = dayItems(d).find(x => !x.hol);
-    if (r) return big("Up next · " + (i === 1 ? "Tomorrow" : dayName(d)), "cal", { t: r.t, when: (r.time === "All day" ? "All day" : fmt12(r.time)) + " · " + (i === 1 ? "tomorrow" : "in " + i + " days"), people: r.people }, wk + " this week");
-  }
-  /* 5 nothing on: the week ahead */
-  const days = Array.from({ length: 7 }, (_, i) => { const d = addD(t, i + 1), has = dayItems(d).length + binsOn(d).length; return `<span class="wd${has ? " has" : ""}"><small>${dayName(d)}</small><i></i></span>`; }).join("");
-  return `<button type="button" class="t t-hero quiet" onclick="go('cal')"><span class="t-k">${ic("moon")}Nothing on soon</span>${tileGo}<div class="big">Your week ahead</div><div class="week">${days}</div></button>`;
-}
 const qtile = (k, icon, label, c, badge) => `<button type="button" class="qt q-${c}" onclick="go('${k}')"><span class="qi">${ic(icon)}</span><b>${label}</b>${badge !== "" ? `<i>${badge}</i>` : ""}</button>`;
 /* Home: "Next" box for what's coming up today, beside a "Coming up" box with date tiles; one box on days with nothing on */
 /* stock photos for the Next box when an event has no photo of its own, and on days with nothing on.
@@ -2095,7 +2071,7 @@ let pixT2 = 0;
 window.shPicOff = () => { const x = (S.shop || []).find(y => y.id === shop.add.id); if (!x) return; const k = pixKey("ing3", x.t); PIX[k + "!"] = PIX[k]; PIX[k] = "-"; pixSave(); shDraw(); render(); toast("Picture removed for " + x.t); };
 window.shPicOn = () => { const x = (S.shop || []).find(y => y.id === shop.add.id); if (!x) return; const k = pixKey("ing3", x.t); PIX[k] = PIX[k + "!"]; delete PIX[k + "!"]; pixSave(); shDraw(); render(); };
 const itemThumb = (t, k) => { const u = itemPic(t); return `<span class="ith" style="${tintVars(k)}">${u ? `<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()"/>` : `<b>${catEmoji(k)}</b>`}</span>`; };
-function evPic(e, d) { const u = pix("ev", e.t); return u ? imgTag(u, "upx") : evArt(e, d); }
+function evPic(e, d) { const u = placePic(e.t, d) || pix("ev", e.t); return u ? imgTag(u, "upx") : evArt(e, d); }
 function evArt(e, d) {
   const txt = (e.t || "") + " " + (e.n || ""), hit = (ART_RULES.find(([, re]) => re.test(txt)) || [ART_TYPE[e.y] || "cal"])[0];
   const extra = hit === "cal" ? `<text x="60" y="64" text-anchor="middle" font-family="Poppins,sans-serif" font-size="24" font-weight="800" fill="#14152b">${pd(d).getDate()}</text>` : "";
@@ -2111,22 +2087,28 @@ const cal = { view: ls.get("fh2-cal-view2", "month"), sel: T(), month: T().slice
 const visible = e => !cal.fp || whos(e).some(p => p.id === cal.fp);
 const fmtDay = (d, o) => pd(d).toLocaleDateString(undefined, o || { weekday: "long", day: "numeric", month: "long" });
 const timeText = e => allDay(e) ? "All day" : fmt12(e.m) + (e.m2 ? " – " + fmt12(e.m2) : "");
-/* One card per thing on a day: holidays, events (filtered by person), bins */
-function dayCards(d) {
-  const rows = [], sd = x => fmtDay(x, { weekday: "short", day: "numeric", month: "short" });
-  hols(d).forEach(n => rows.push(`<div class="ag" style="--c:#e0a100"><span class="tm">All day</span><i class="dt"></i><span class="tx"><b>${esc(n)}</b><small>Bank holiday</small></span></div>`));
-  (S.events || []).filter(e => occurs(e, d) && visible(e) && !hols(d).some(n => holKey(n) === holKey(e.t)))
-    .sort((a, b) => (allDay(b) - allDay(a)) || (a.m || "").localeCompare(b.m || ""))
-    .forEach(e => {
-      const o = occurs(e, d), ppl = whos(e), multi = o.end !== o.start, typ = (TYPES.find(x => x[0] === e.y) || TYPES[0])[2];
-      const who = ppl.length > 1 && ppl.length === P().length ? "Everyone" : ppl.map(p => p.n).join(", ");
-      const sub = [multi ? `Day ${dd(o.start, d) + 1} of ${dd(o.start, o.end) + 1} · ${sd(o.start)} → ${sd(o.end)}` : !allDay(e) && e.m2 ? "Until " + fmt12(e.m2) : "", e.r && e.r !== "n" ? REP[e.r] : "", typ !== "Event" ? typ : "", who, e.n || ""].filter(Boolean).join(" · ");
-      rows.push(`<button type="button" class="ag" style="--c:${evCol(e)}" data-swipe="ev|${e.id}|${d}" onclick="evOpen('${e.id}','${d}')"><span class="tm">${allDay(e) ? "All day" : fmt12(e.m)}</span><i class="dt"></i><span class="tx"><b>${esc(e.t)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</span>${ppl.length ? stack(ppl, 26) : ""}</button>`);
-    });
-  binsOn(d).forEach(b => rows.push(`<button type="button" class="ag" style="--c:${b.c || "#2f7de1"}" onclick="go('bins')"><span class="tm">Bin day</span><i class="dt"></i><span class="tx"><b>${esc(b.n)}</b><small>Out the night before</small></span></button>`));
-  return rows.length ? `<div class="agenda">${rows.join("")}</div>` : `<div class="agenda"><div class="ag none">Nothing planned</div></div>`;
+/* One card per thing on a day: holidays and events (filtered by person). Bins live on the Bins page and Home.
+   Time in a lime tile; the next thing today gets a chip; finished things fade. */
+function dayCards(d, seen) {   /* seen: List view only, so a trip shows once, on its first day in the list */
+  const rows = [], t = T(), now = nowHM(), short = x => fmtDay(x, { weekday: "short", day: "numeric" });
+  const tile = (a, b, k) => `<span class="dtl${k ? " " + k : ""}">${b ? `<b>${a}</b><small>${b}</small>` : `<small>${a}</small>`}</span>`;
+  const ttile = e => { if (allDay(e)) return tile("ALL", "DAY", "soft"); const f = fmt12(e.m), m = /^(\d+:\d\d)\s*(AM|PM)$/i.exec(f); return m ? tile(m[1].replace(":00", ""), m[2]) : tile(esc(f)); };
+  hols(d).forEach(n => rows.push(`<div class="ag">${tile("ALL", "DAY", "soft")}<span class="tx"><b>${esc(n)}</b><small>Bank holiday</small></span></div>`));
+  const evs = (S.events || []).filter(e => occurs(e, d) && visible(e) && !hols(d).some(n => holKey(n) === holKey(e.t)))
+    .sort((a, b) => (allDay(b) - allDay(a)) || (a.m || "").localeCompare(b.m || ""));
+  if (seen) evs.splice(0, evs.length, ...evs.filter(e => { const o = occurs(e, d); if (o.end === o.start) return true; const k = e.id + "|" + o.start; if (seen.has(k)) return false; seen.add(k); return true; }));
+  const done = e => d === t && !allDay(e) && (e.m2 || e.m) < now, nxt = d === t ? evs.find(e => !allDay(e) && !done(e)) : null;
+  evs.forEach(e => {
+    const o = occurs(e, d), ppl = whos(e), multi = o.end !== o.start, typ = (TYPES.find(x => x[0] === e.y) || TYPES[0])[2];
+    const sub = [multi ? (seen && d === o.start ? `${dd(o.start, o.end) + 1} days · until ${short(o.end)}` : `Day ${dd(o.start, d) + 1} of ${dd(o.start, o.end) + 1} · until ${short(o.end)}`) : !allDay(e) && e.m2 ? "Until " + fmt12(e.m2).replace(":00", "").replace(" PM", "pm").replace(" AM", "am") : "",
+      e.r && e.r !== "n" ? REP[e.r] : "", typ !== "Event" ? typ : "", ppl.length ? "" : "", e.n || ""].filter(Boolean).join(" · ");
+    const chip = e === nxt ? `<span class="nxc">${e.m <= now ? "On now" : "Next"}</span>` : "";
+    rows.push(`<button type="button" class="ag${done(e) ? " past" : ""}${e === nxt ? " nx" : ""}" data-swipe="ev|${e.id}|${d}" onclick="evOpen('${e.id}','${d}')">${ttile(e)}<span class="tx"><b>${esc(e.t)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</span>${chip}${ppl.length ? stack(ppl, 26) : ""}</button>`);
+  });
+  if (seen && !rows.length) return "";
+  return rows.length ? `<div class="agenda v2">${rows.join("")}</div>`
+    : `<div class="agenda v2"><div class="ag none"><span class="tx"><b>Nothing planned</b><small>${d === t ? "A free day" : "Nothing on " + esc(short(d))}</small></span><button type="button" class="pill ink sm" onclick="evOpen('','${d}')">${ic("plus")}Add</button></div></div>`;
 }
-
 const dots = d => { const c = (S.events || []).filter(e => occurs(e, d) && visible(e)).slice(0, 3).map(evCol); if (hols(d).length) c.unshift("#e0a100"); return c.slice(0, 3); };
 function renderCal() {
   const t = T(), m = cal.month, ws = wkStart(cal.sel);
@@ -2145,21 +2127,26 @@ function renderCal() {
       `<div class="mgrid">${(["M", "T", "W", "T", "F", "S", "S"]).map(x => `<div class="h">${x}</div>`).join("")}${cells.map((d, ci) => { const sp = (S.events || []).filter(visible).map(e => ({ e, o: occurs(e, d) })).find(x => x.o && x.o.end !== x.o.start), rc = sp ? ` rng${d === sp.o.start || ci % 7 === 0 ? " rs" : ""}${d === sp.o.end || ci % 7 === 6 ? " re" : ""}" style="--rc:${evCol(sp.e)}` : ""; return `<button type="button" class="${d.slice(0, 7) !== m.slice(0, 7) ? "out" : ""}${d === t ? " today" : ""}${d === cal.sel ? " on" : ""}${rc}" onclick="calPick('${d}')"><span>${pd(d).getDate()}</span><i>${dots(d).map(c => `<u style="background:${c}"></u>`).join("")}</i></button>`; }).join("")}</div></div>` +
       (`<div class="dayhead"><b>${cal.sel === t ? "Today · " : cal.sel === addD(t, 1) ? "Tomorrow · " : ""}${esc(fmtDay(cal.sel, { weekday: "short", day: "numeric", month: "short" }))}</b></div>${dayCards(cal.sel)}`);
   } else if (cal.view === "list") {
+    const seen = new Set();
     for (let i = 0; i < 60; i++) {
-      const d = addD(t, i), has = hols(d).length || binsOn(d).length || (S.events || []).some(e => occurs(e, d) && visible(e));
+      const d = addD(t, i), has = hols(d).length || (S.events || []).some(e => occurs(e, d) && visible(e));
       if (!has) continue;
-      body += `<div class="dayhead"><b>${esc(fmtDay(d, { weekday: "short", day: "numeric", month: "short" }))}</b><span>${i === 0 ? "Today" : i === 1 ? "Tomorrow" : "In " + i + " days"}</span></div>${dayCards(d)}`;
+      body += `<div class="dayhead"><b>${esc(fmtDay(d, { weekday: "short", day: "numeric", month: "short" }))}</b><span class="${i ? "blu" : ""}">${i === 0 ? "Today" : i === 1 ? "Tomorrow" : "In " + i + " days"}</span></div>`; const dc = dayCards(d, seen); body = dc ? body + dc : body.slice(0, body.lastIndexOf('<div class="dayhead">'));
     }
     body = body || `<div class="nothing">Nothing in the next two months</div>`;
-    body += `<button type="button" class="ghost-btn" onclick="exportIcs()">Export calendar (.ics)</button>`;
+    body += `<button type="button" class="ghost-btn exp" onclick="exportIcs()">${ic("download")}Export calendar (.ics)</button>`;
   } else {
     const it = countdowns();
-    body = (`<div class="hb-h cdh"><b>Counting down to</b><button type="button" class="link" onclick="setCd()">Customise</button></div>`) + (it.length ? it.map((x, i) => `<div class="cd${i === 0 ? " first" : ""}" style="--c:${x.c}"><span class="n"><b>${x.days}</b><small>${x.days === 1 ? "day" : "days"}</small></span><div><h4>${esc(x.t)}</h4><p>${esc(fmtDay(x.d, { weekday: "short", day: "numeric", month: "short" }))}</p></div>${x.people.length ? stack(x.people, 28) : ""}</div>`).join("") : `<div class="nothing">No birthdays or big days coming up</div>`);
+    body = (`<div class="hb-h cdh"><b>Counting down to</b><button type="button" class="link" onclick="setCd()">Customise</button></div>`) + (it.length ? it.map((x, i) => `<div class="cd k-${x.k || "ev"}${i === 0 ? " first" : ""}" style="--c:${x.c}"><span class="n"><b>${x.days}</b><small>${x.days === 1 ? "day" : "days"}</small></span><div><h4>${esc(x.t)}</h4><p>${esc(fmtDay(x.d, { weekday: "short", day: "numeric", month: "short" }))}</p></div>${x.people.length ? stack(x.people, 26) : ""}</div>`).join("") : `<div class="nothing">No birthdays or big days coming up</div>`);
   }
   const today = hols(t).length + (S.events || []).filter(e => occurs(e, t) && visible(e)).length, cd = countdowns()[0];
   const nxt = (() => { const now = nowHM(); for (let i = 0; i < 30; i++) { const d = addD(t, i), e = (S.events || []).filter(x => occurs(x, d) && visible(x) && !(i === 0 && !allDay(x) && (x.m2 || x.m) < now)).sort((a, b) => (allDay(b) - allDay(a)) || (a.m || "").localeCompare(b.m || ""))[0]; if (e) return { e, d }; } return null; })();
   $("p-cal").innerHTML = pageHero("cal", { title: "Calendar", sub: `${wk} ${wk === 1 ? "thing" : "things"} this week`, right: (fp => `<button type="button" class="round${fp ? " rav" : ""}" aria-label="${fp ? "Showing " + esc(fp.n) + "'s events" : "Show events for"}" onclick="calWho()">${fp ? av(fp, 30) : ic("people")}</button>`)(person(cal.fp)) + roundBtn("download", "Export calendar", "exportIcs()") }) +
-    (nxt ? `<button type="button" class="upn" onclick="evOpen('${nxt.e.id}','${nxt.d}')"><span class="tx"><small>${ic("clock")}Up next${cd ? "" : ""}</small><b>${esc(nxt.e.t)}</b><span>${esc((nxt.d === t ? "Today" : nxt.d === addD(t, 1) ? "Tomorrow" : shortDay(nxt.d)) + " · " + timeText(nxt.e))}</span>${cd ? `<em>${ic("star")}${cd.days} ${cd.days === 1 ? "day" : "days"} to ${esc(cd.t)}</em>` : ""}</span>${evPic(nxt.e, nxt.d)}</button>` : "") +
+    (nxt ? (() => { /* Up next: a photo card like Home's Next box - the place photo, the event's own, or the photo of the day */
+      const own = placePic(nxt.e.t, nxt.d) || pix("ev", nxt.e.t), stock = stockPic(t), pu = own || stock, ppl = whos(nxt.e);
+      const err = own ? `if(!this.dataset.s){this.dataset.s=1;this.src='${stock}'}else{this.parentNode.classList.remove('ph');this.remove()}` : `this.parentNode.classList.remove('ph');this.remove()`;
+      const when = (nxt.d === t ? "Today" : nxt.d === addD(t, 1) ? "Tomorrow" : shortDay(nxt.d)) + " · " + timeText(nxt.e);
+      return `<button type="button" class="upn2 ph" onclick="evOpen('${nxt.e.id}','${nxt.d}')"><img class="lb-img" src="${esc(pu)}" alt="" onerror="${err}"/><span class="fz">${ic("clock")}Up next</span><span class="u-b"><b>${esc(nxt.e.t)}</b><small>${esc(when)}</small><span class="u-r">${cd ? `<em>${ic("star")}${cd.days} ${cd.days === 1 ? "day" : "days"} to ${esc(cd.t)}</em>` : ""}${ppl.length ? stack(ppl, 26) : ""}</span></span></button>`; })() : "") +
     `<div class="seg">${views}</div>${body}`;
 }
 window.calToday = () => { cal.view = cal.view === "count" || cal.view === "list" ? "week" : cal.view; ls.set("fh2-cal-view2", cal.view); calPick(T()); };
@@ -2177,10 +2164,10 @@ function countdowns() {
     const ti = (e.t || "").toLowerCase(), an = /anniversary/i.test(e.t), bd = !an && (e.y === "birthday" || /birthday/i.test(e.t)), pt = /\bpart(y|ies)\b/i.test(e.t), ho = !an && !bd && !pt && e.y === "holiday";
     if (c.xm && ti === "christmas day") return;
     if (!((bd && c.bd) || (pt && c.pt) || (an && c.an) || (ho && c.hol) || kws.some(a => a.some(w => ti.includes(w))))) return;
-    for (let i = 1; i <= 366; i++) { const d = addD(t, i); if (isStart(e, d)) { out.push({ days: i, d, t: e.t, c: evCol(e), people: whos(e) }); break; } }
+    for (let i = 1; i <= 366; i++) { const d = addD(t, i); if (isStart(e, d)) { out.push({ days: i, d, t: e.t, c: evCol(e), people: whos(e), k: bd || an ? "bd" : "ev" }); break; } }
   });
-  if (c.xm) { const y = +t.slice(0, 4); let x = ymd(y, 12, 25); if (x <= t) x = ymd(y + 1, 12, 25); out.push({ days: dd(t, x), d: x, t: "Christmas Day", c: "#e0a100", people: [] }); }
-  if (c.bh) for (let i = 1; i <= 400; i++) { const d = addD(t, i), b = hols(d).find(z => /bank holiday|good friday|easter monday/i.test(z)); if (b) { out.push({ days: i, d, t: b, c: "#e0a100", people: [] }); break; } }
+  if (c.xm) { const y = +t.slice(0, 4); let x = ymd(y, 12, 25); if (x <= t) x = ymd(y + 1, 12, 25); out.push({ days: dd(t, x), d: x, t: "Christmas Day", c: "#e0a100", people: [], k: "hol" }); }
+  if (c.bh) for (let i = 1; i <= 400; i++) { const d = addD(t, i), b = hols(d).find(z => /bank holiday|good friday|easter monday/i.test(z)); if (b) { out.push({ days: i, d, t: b, c: "#e0a100", people: [], k: "hol" }); break; } }
   return out.sort((a, b) => a.days - b.days).slice(0, Math.max(c.max, 6));
 }
 window.exportIcs = () => {
@@ -2374,7 +2361,6 @@ function pageHero(k, o) {
 /* a Home-style tile: size is "" (small), "tall", "long" or "big" */
 const tile = (size, cls, fn, key, icon, inner, go = true) => `<button type="button" class="t ${size} ${cls}" onclick="${fn}"><span class="t-k">${icon ? ic(icon) : ""}${key}</span>${go ? tileGo : ""}${inner}</button>`;
 const tiles = h => `<div class="grid pg">${h}</div>`;
-const tText = (b, s) => `<div class="t-bot"><b>${b}</b>${s ? `<small>${s}</small>` : ""}</div>`;
 const srow = (icon, c, label, val, fn, sub) => `<button type="button" class="row${c === "red" ? " red" : ""}" onclick="${fn}"><span class="ic" style="background:var(--c-${c === "red" ? "info" : c}-bg);color:var(--c-${c === "red" ? "info" : c})${c === "red" ? ";background:#fde8e6;color:var(--danger)" : ""}">${ic(icon)}</span><span>${esc(label)}${sub ? `<small>${esc(sub)}</small>` : ""}</span><span class="v">${val ? esc(val) : ""}<span class="chev">${ic("chev")}</span></span></button>`;
 const tog = (on, fn) => `<span class="tog"><input type="checkbox" ${on ? "checked" : ""} onchange="${fn}"/><i></i></span>`;
 const noEmoji = v => String(v || "").replace(/[\p{Extended_Pictographic}\p{Regional_Indicator}\u{1F3FB}-\u{1F3FF}\u{FE0E}\u{FE0F}\u{200D}\u{20E3}]/gu, "").replace(/\s+/g, " ").trim();
@@ -2569,12 +2555,13 @@ window.shQS = () => { shop.qsEdit = false; sheet({ c: "shop", icon: "grid", tag:
 function shQSDraw() {
   const n = (S.shop || []).filter(x => !x.d).length, k = shop.qs, ci = CK.indexOf(k);
   sheetSub(n ? n + (n === 1 ? " thing" : " things") + " on your list · tap again to add more" : "Tap once to add, again for more");
-  const grid = `<div class="qsg">${CK.map((c, i) => { const on = aisleOn(c); return `<button type="button" class="qsa${c === k ? " on" : ""}" style="${tintVars(c)}" onclick="shQSCat(${i})"><span class="ti">${ic(AISLE_IC(c))}</span><b>${esc(aisleShort(c))}</b>${on ? `<i>${on}</i>` : ""}</button>`; }).join("")}</div>`;
+  const grid = `<div class="qsc scrollx">${CK.map((c, i) => { const on = aisleOn(c); return `<button type="button" class="${c === k ? "on" : ""}" onclick="shQSCat(${i})">${ic(AISLE_IC(c))}${esc(aisleShort(c))}${on ? `<i>${on}</i>` : ""}</button>`; }).join("")}</div>`;
   /* tap: on the list, then one more each tap; − takes one off (and off the list at one) */
   const tile = (p, pi) => { const q = listQty(p);
-    if (shop.qsEdit) return `<div class="qsw"><button type="button" class="qsi rm" onclick="shQSTap(${ci},${pi})"><span class="ck2">${ic("x")}</span>${esc(p)}</button></div>`;
-    return `<div class="qsw"><button type="button" class="qsi${q ? " on" : ""}" aria-label="${esc(p)}${q ? ", " + q + " on the list. Tap to add another" : ""}" onclick="shQSInc(${ci},${pi})"><span class="ck2">${q > 1 ? `<b>${q}</b>` : ic("tick")}</span><span class="nm">${esc(p)}</span></button>${q ? `<button type="button" class="qsm2" aria-label="One fewer ${esc(p)}" onclick="shQSDec(${ci},${pi})">−</button>` : ""}</div>`; };
-  const body = grid + `<div class="qsl" style="${tintVars(k)}">${QV(k).map(tile).join("") || `<span class="muted">Nothing in this aisle yet</span>`}</div>` +
+    if (shop.qsEdit) return `<button type="button" class="qp rm" onclick="shQSTap(${ci},${pi})">${ic("x")}${esc(p)}</button>`;
+    return q ? `<span class="qp on"><button type="button" class="qm" aria-label="One fewer ${esc(p)}" onclick="shQSDec(${ci},${pi})">−</button><button type="button" class="qn" aria-label="${esc(p)}, ${q} on the list. Tap to add another" onclick="shQSInc(${ci},${pi})">${esc(p)}<i>×${q}</i></button></span>`
+      : `<button type="button" class="qp" onclick="shQSInc(${ci},${pi})">${ic("plus")}${esc(p)}</button>`; };
+  const body = grid + `<div class="qpl">${QV(k).map(tile).join("") || `<span class="muted">Nothing in this aisle yet</span>`}</div>` +
     `<div class="addbar">${ic("plus")}<input id="qsIn" placeholder="Add a new ${esc(catLabel(k).toLowerCase())} item" enterkeyhint="done" onkeydown="if(event.key==='Enter'){shQSNew();event.preventDefault()}"/><button type="button" class="send" aria-label="Add" onclick="shQSNew()">${ic("up")}</button></div>` +
     `<button type="button" class="del" style="color:var(--mu)" onclick="shQSEdit()">${shop.qsEdit ? "Stop removing" : "Remove items from Quick select"}</button>` + cta(n ? "Done · " + n + " on your list" : "Done", "closeSheet()");
   const sc = document.getElementById("sheet"), y = sc ? sc.scrollTop : 0;
@@ -2613,7 +2600,7 @@ const meals = { w: wkStart(T()), edit: false };
 const mealList = m => { const it = mealItems(m); return it.length ? { list: it, sug: false } : (m && m.ns) ? { list: [], sug: false } : { list: MEAL_SUG[((m && m.t) || "").toLowerCase()] || [], sug: true }; };
 const isFav = t => (S.recipes || []).some(r => (r.name || "").toLowerCase() === String(t).toLowerCase());
 const weekNeed = () => { const out = []; for (let i = 0; i < 7; i++) mealItems((S.meals || {})[addD(meals.w, i)]).forEach(x => { if (!onList(x) && !out.some(y => y.toLowerCase() === x.toLowerCase())) out.push(x); }); return out; };
-function mealSub(m) { const L = mealList(m), on = L.list.filter(onList).length; if (!L.list.length) return "No ingredients yet"; if (L.sug) return "Tap to choose ingredients"; return L.list.length + (L.list.length === 1 ? " ingredient" : " ingredients") + " · " + (on === L.list.length ? "all on the list" : on ? on + " on the list" : "none on the list yet"); }
+function mealSub(m) { const L = mealList(m), on = L.list.filter(onList).length; if (!L.list.length) return ""; if (L.sug) return "Tap to choose ingredients"; return L.list.length + (L.list.length === 1 ? " ingredient" : " ingredients") + " · " + (on === L.list.length ? "all on the list" : on ? on + " on the list" : "none on the list yet"); }
 const mealEmoji = t => { t = (t || "").toLowerCase(); return /spag|bolog|pasta|lasag|carbonara|macaroni/.test(t) ? "🍝" : /curry|tikka|korma|dhal/.test(t) ? "🍛" : /pie|shepherd|cottage/.test(t) ? "🥧" : /salad/.test(t) ? "🥗" : /taco|fajita|burrito|enchilada|chilli|chili/.test(t) ? "🌮" : /pizza/.test(t) ? "🍕" : /fish|chips|salmon|cod/.test(t) ? "🐟" : /stir|noodle|ramen|chow/.test(t) ? "🍜" : /burger/.test(t) ? "🍔" : /soup|stew|casserole/.test(t) ? "🍲" : /sausage|hot dog|toad/.test(t) ? "🌭" : /roast|chicken|turkey/.test(t) ? "🍗" : /steak|beef/.test(t) ? "🥩" : /egg|omelette|breakfast/.test(t) ? "🍳" : /rice|risotto|paella/.test(t) ? "🍚" : /sandwich|toastie|wrap/.test(t) ? "🥪" : "🍽️"; };
 const MEAL_TINT = ["var(--c-meal-bg)", "var(--c-info-bg)", "var(--c-shop-bg)", "var(--c-msg-bg)", "var(--c-chore-bg)"];
 function renderMeals() {
@@ -2622,7 +2609,7 @@ function renderMeals() {
   const fav = `<button type="button" class="chip glassy" onclick="favList()">${ic("star")}Favourites</button>`;
   const nx7 = addD(wkStart(t), 7), isNext = w === nx7;
   const planned = [0, 1, 2, 3, 4, 5, 6].filter(i => (M[addD(w, i)] || {}).t).length;
-  const hero = pageHero("meals", { sub: planned === 7 ? "Every dinner planned this week" : planned + " of 7 dinners planned", right: roundBtn("star", "Favourites", "favList()") }) +
+  const hero = pageHero("meals", { sub: planned === 7 ? "Every dinner planned this week" : planned + " of 7 dinners planned", right: (meals.edit ? `<button type="button" class="round on" aria-label="Done editing" onclick="mlEdit()">${ic("tick")}</button>` : roundBtn("edit", "Edit week", "mlEdit()")) + roundBtn("star", "Favourites", "favList()") }) +
     `<div class="seg"><button type="button" class="${cur ? "on" : ""}" onclick="mlWk(0)">This week</button><button type="button" class="${isNext ? "on" : ""}" onclick="mlGo('${nx7}')">Next week</button></div>` + (!cur && !isNext ? `<p class="v3s">${esc(range)}</p>` : "");
   const tl = "";
   let rows = "";
@@ -2633,10 +2620,10 @@ function renderMeals() {
       : `<button type="button" class="li mcard empty" onclick="mlNew('${d}')">${box}<span class="tx"><b>Nothing planned</b></span><span class="plan">Plan</span></button>`);
   }
   $("p-meals").innerHTML = hero +
-    `<div class="strip-nav"><b>${meals.edit ? "Move or remove dinners" : cur ? "This week" : isNext ? "Next week" : range}</b><div>${meals.edit ? `<button type="button" class="link" style="width:auto;background:none" onclick="mlEdit()">Done</button>` : `<button type="button" class="link" style="width:auto;background:none;margin-right:6px" onclick="mlEdit()">Edit week</button><button type="button" aria-label="Previous week" onclick="mlWk(-1)">${ic("chevL")}</button><button type="button" aria-label="Next week" onclick="mlWk(1)">${ic("chev")}</button>`}</div></div>` +
+    (meals.edit ? `<div class="strip-nav"><b>Move or remove dinners</b><div><button type="button" class="link" style="width:auto;background:none" onclick="mlEdit()">Done</button></div></div>` : "") +
     (meals.edit ? `<div class="list">${rows}</div>` : `<div class="mdays">${rows}</div>`) +
     (need && !meals.edit ? `<button type="button" class="banner b-shop" onclick="mlWeekAdd()"><span class="bi">${ic("cart")}</span><span class="tx"><b>Add ${need} ${need === 1 ? "ingredient" : "ingredients"} to shopping</b><small>Everything this week's dinners need</small></span><span class="go">${ic("chev")}</span></button>` : "") +
-    (!meals.edit ? `<button type="button" class="banner b-meal" onclick="favList()"><span class="bi">${ic("pot")}</span><span class="tx"><b>Plan meals</b><small>${"Pick from your favourites"}</small></span><span class="go">${ic("chev")}</span></button>` : "");
+    (!meals.edit && !need ? `<button type="button" class="banner b-meal" onclick="favList()"><span class="bi">${ic("pot")}</span><span class="tx"><b>Plan meals</b><small>${"Pick from your favourites"}</small></span><span class="go">${ic("chev")}</span></button>` : "");
 }
 
 window.mlMissing = d => { const add = mealItems(S.meals[d]).filter(x => !onList(x)), before = S.shop.slice(); add.forEach(a => shopAdd(a, 1)); save(); toast((add.length === 1 ? add[0] : add.length + " ingredients") + " added to shopping", () => { S.shop = before; save(); }); };
@@ -2720,10 +2707,6 @@ window.favSave = () => { const n = noEmoji($("shTitle").value); if (!n) { $("shT
 const FREQ = { d: "Every day", w: "Every week", f: "Every 2 weeks", m: "Every month", n: "Once" };
 const choreWho = c => (c.ps && c.ps.length ? c.ps : c.p ? [c.p] : []).map(person).filter(Boolean);
 const chores = { f: "" };
-function choreSub(c) {
-  if (choreDone(c)) { const l = [...(S.choreLog || [])].reverse().find(x => x.id === c.id), by = l && person(l.by); return "Done" + (by ? " by " + by.n : "") + (l && l.d ? " · " + (l.d === T() ? "today" : dayName(l.d)) : ""); }
-  const w = choreWho(c); return (c.r === "n" ? "Once" : FREQ[c.r] || "") + (w.length && w.length !== P().length ? " · " + w.map(p => p.n).join(", ") : w.length > 1 ? " · Everyone" : "");
-}
 /* Chores: what's late, due today, this week and later, with a ring for this week */
 function renderChores() {
   const t = T(), ws = wkStart(t), we = addD(ws, 6), all = S.chores || [], m = me();
@@ -2732,22 +2715,30 @@ function renderChores() {
   const late = open.filter(c => c.due && c.due < t), today = open.filter(c => !late.includes(c) && (c.r === "d" || c.due === t));
   const week = open.filter(c => !late.includes(c) && !today.includes(c) && (c.r === "w" || (c.due && c.due <= we)));
   const later = open.filter(c => !late.includes(c) && !today.includes(c) && !week.includes(c));
-  const log = (S.choreLog || []).filter(l => l.d >= addD(t, -6)), arch = (S.choreArchive || []).slice(0, 5);
-  const dueTxt = c => { if (!c.due) return ""; const n = dd(t, c.due); return n < 0 ? `<em class="cdue late">${-n === 1 ? "1 day late" : -n + " days late"}</em>` : n === 0 ? `<em class="cdue now">Today</em>` : n === 1 ? `<em class="cdue">Tomorrow</em>` : `<em class="cdue">${esc(n < 7 ? dayName(c.due) : pd(c.due).toLocaleDateString(undefined, { day: "numeric", month: "short" }))}</em>`; };
-  const sub = c => { const w = choreWho(c), bits = []; if (c.r !== "n") bits.push((FREQ[c.r] || "").replace("Every ", "Every ")); if (c.turn && w.length > 1) { const nx = w[(c.ti || 0) % w.length]; bits.push("Turns · " + nx.n + " next"); } else if (w.length && !(chores.f && w.length === 1)) bits.push(w.length === P().length && w.length > 1 ? "Everyone" : w.map(p => p.n).join(", ")); if (c.note) bits.push(c.note); return bits.join(" · ") || "Anyone"; };
-  const row = c => `<div class="li cb" data-swipe="chore|${c.id}">${ckBtn(false, `chTick('${c.id}')`, "Done " + c.t)}<button type="button" class="tx" onclick="chOpen('${c.id}')"><b>${esc(c.t)}</b><small>${c.r !== "n" ? ic("repeat") : ""}${esc(sub(c))}</small></button>${dueTxt(c)}</div>`;
-  const sec = (lab, it, cls) => it.length ? `<div class="dayhead ${cls || ""}"><b>${lab}</b></div><div class="list">${it.map(row).join("")}</div>` : "";
+  /* tile: black late, lime today, blue for later dates; no date = blue tile with how often (or a tick icon for one-offs) */
+  const OFT = { d: ["EVERY", "DAY"], w: ["EVERY", "WEEK"], f: ["EVERY", "2 WKS"], m: ["EVERY", "MONTH"] };
+  const dtile = c => { if (!c.due) { const o = OFT[c.r]; return o ? `<span class="dtl soft oft"><small>${o[0]}</small><b>${o[1]}</b></span>` : `<span class="dtl soft ico">${ic("check")}</span>`; }
+    const n = dd(t, c.due);
+    if (n < 0) return `<span class="dtl late"><b>${-n}d</b><small>LATE</small></span>`;
+    if (n === 0) return `<span class="dtl"><small>TODAY</small></span>`;
+    if (n === 1) return `<span class="dtl soft"><small>TMRW</small></span>`;
+    return `<span class="dtl soft"><small>${esc(dayName(c.due, { weekday: "short" }).toUpperCase())}</small><b>${pd(c.due).getDate()}</b></span>`; };
+  const sub2 = c => { const w = choreWho(c), bits = []; if (c.r !== "n" && c.due) bits.push(FREQ[c.r] || ""); if (c.turn && w.length > 1) bits.push(w[(c.ti || 0) % w.length].n + "'s turn"); if (c.note) bits.push(c.note); return bits.join(" · "); };
+  const row = c => { const w = choreWho(c), sb = sub2(c);
+    const st = w.length ? stack(w, 18) : "", line = `${sb ? `<small>${c.r !== "n" && c.due ? ic("repeat") : ""}${esc(sb)}</small>` : ""}${st ? `<span class="avr">${st}</span>` : ""}`;
+    return `<div class="ag chc" data-swipe="chore|${c.id}">${dtile(c)}<button type="button" class="tx" onclick="chOpen('${c.id}')"><b>${esc(c.t)}</b>${line}</button><button type="button" class="ctk" aria-label="Done ${esc(c.t)}" onclick="chTickGo(this,'${c.id}')">${ic("tick")}</button></div>`; };
+  const sec = (lab, it, cls) => it.length ? `<div class="dayhead ${cls || ""}"><b>${lab}</b></div><div class="agenda v2">${it.map(row).join("")}</div>` : "";
   const counts = P().map(p => ({ p, n: (S.choreLog || []).filter(l => l.d >= ws && l.by === p.id).length }));
   const ppl = P().filter(p => all.some(c => !choreWho(c).length || choreWho(c).some(x => x.id === p.id)));
   const chips = `<div class="cfil"><button type="button" class="${chores.f ? "" : "on"}" onclick="chF('')">${ic("people")}Everyone<i>${all.filter(c => !choreDone(c)).length}</i></button>${ppl.map(p => { const n = all.filter(c => !choreDone(c) && (!choreWho(c).length || choreWho(c).some(x => x.id === p.id))).length; return `<button type="button" class="${chores.f === p.id ? "on" : ""}" onclick="chF('${chores.f === p.id ? "" : p.id}')">${av(p, 26)}${esc(p.n)}<i>${n}</i></button>`; }).join("")}</div>`;
   const wkN = (S.choreLog || []).filter(l => l.d >= ws).length;
-  const dueWk = L.filter(c => c.r === "d" || c.r === "w" || (c.due && c.due <= we)), dnWk = dueWk.filter(choreDone).length, fr = dueWk.length ? dnWk / dueWk.length : 0, CR = 2 * Math.PI * 34;
-  const ring = `<div class="chr"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="10"/><circle cx="42" cy="42" r="34" fill="none" stroke="var(--lime)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${CR}" stroke-dashoffset="${CR * (1 - fr)}" transform="rotate(-90 42 42)"/></svg><span><b>${dnWk}/${dueWk.length}</b><small>this week</small></span></div>`;
-  const hero = `<div class="chh">${ring}<div class="chh-t"><small>${chores.f ? esc((person(chores.f) || {}).n || "") + "'s jobs" : "To do"}</small><b>${open.length ? open.length + (open.length === 1 ? " job" : " jobs") : "All done"}</b><span>${late.length ? `<u class="bad">${late.length} late</u> · ` : ""}${today.length ? today.length + " today · " : ""}${wkN} done this week</span></div></div>`;
-  const done = (log.length || arch.length) ? `<button type="button" class="dayhead dtog" onclick="chDoneT()"><b>Done recently</b><span>${log.length}<i class="dch${chores.dOpen ? " o" : ""}">${ic("chev")}</i></span></button>${chores.dOpen ? `<div class="list dn">${[...log].reverse().slice(0, 8).map(l => { const by = person(l.by); return `<div class="li done">${ckBtn(true, "", "Done")}<span class="tx"><b>${esc(l.t)}</b><small>${by ? esc(by.n) + " · " : ""}${l.d === t ? "today" : esc(dayName(l.d, { weekday: "long" }))}</small></span></div>`; }).join("")}</div>` : ""}` : "";
-  $("p-chores").innerHTML = pageHero("chores", { right: roundBtn("plus", "Add a job", "chOpen()") }) + hero + chips + sec("Late", late, "late") + sec("Today", today) + sec("This week", week) + sec("Later", later) + (open.length ? "" : `<div class="nothing">Nothing left to do. Tap + to add a job.</div>`) + done;
+  const leftWk = late.length + today.length + week.length, dnWk = wkN, fr = dnWk + leftWk ? dnWk / (dnWk + leftWk) : 1, CR = 2 * Math.PI * 34;
+  const ring = `<div class="chr"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="10"/><circle cx="42" cy="42" r="34" fill="none" stroke="var(--lime)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${CR}" stroke-dashoffset="${CR * (1 - fr)}" transform="rotate(-90 42 42)"/></svg><span><b>${dnWk}</b><small>done</small></span></div>`;
+  const hero = `<div class="chh">${ring}<div class="chh-t"><small>${chores.f ? esc((person(chores.f) || {}).n || "") + "'s jobs" : "To do"}</small><b>${open.length ? open.length + " to do" : "All done"}</b><span>${late.length ? `<u class="bad">${late.length} late</u> · ` : ""}${today.length ? today.length + " today · " : ""}${wkN} done this week</span></div></div>`;
+  $("p-chores").innerHTML = pageHero("chores", { right: roundBtn("plus", "Add a job", "chOpen()") }) + hero + chips + sec("Late", late, "late") + sec("Today", today) + sec("This week", week) + sec("Later", later) + (open.length ? "" : `<div class="nothing">Nothing left to do. Tap + to add a job.</div>`);
 }
-window.chDoneT = () => { chores.dOpen = !chores.dOpen; render(); };
+/* tick: the circle fills lime with a tick, then the chore goes */
+window.chTickGo = (b, id) => { if (b.classList.contains("go")) return; b.classList.add("go"); const card = b.closest(".ag"); if (card) card.classList.add("going"); setTimeout(() => chTick(id), 550); };
 window.chF = id => { chores.f = id; render(); };
 window.chTick = id => {
   const c = (S.chores || []).find(x => x.id === id); if (!c) return;
@@ -2809,10 +2800,10 @@ function renderBins() {
   const A = S.binArea;
   let hw = "";
   if (B.length && !binFeedOn(B[0].b)) { const d = B[0].d, wk = addD(d, -((pd(d).getDay() + 6) % 7)); for (let i = 0; i < 7 && !hw; i++) { const x = addD(wk, i), n = hols(x).find(k => !/eve$/i.test(k)); if (n) hw = n; } }
-  const warn = hw ? `<div class="bhw"><span class="pi">${ic("cal")}</span><span><b>Bank holiday week</b><small>${esc(hw)} is that week, so your collection may move. Check the council site to be sure.</small></span></div>` : "";
+  const warn = hw ? `<div class="bhw2">${ic("cal")}<span><b>${esc(hw)} week</b> · collection may move</span></div>` : "";
   const link = A && A.name ? `<div class="bcl"><a class="bcl-a" href="${esc(binSearch(A))}" target="_blank" rel="noopener">${ic("search")}<span><b>Check on council site</b><small>${S.binFeed && !S.binFeedErr ? "Dates synced · " + esc(A.name) : esc(A.name) + " · " + esc(A.pc)}</small></span></a><button type="button" class="bcl-c" onclick="binArea()">Change</button></div>`
     : `<button type="button" class="bcl" onclick="binArea()">${ic("search")}<span><b>Find your council's bin days</b><small>Add your postcode to link to your council</small></span><i>${ic("chev")}</i></button>`;
-  $("p-bins").innerHTML = hero + warn + tl + link + (!B.length ? "" : `<div class="ptip"><span class="pi">${ic("bell")}</span><span><b>Never miss a bin day</b><small>Turn on reminders in Settings and you'll get a nudge the night before.</small></span></div>`);
+  $("p-bins").innerHTML = hero + warn + tl + link + (!B.length || remOn() ? "" : `<div class="ptip"><span class="pi">${ic("bell")}</span><span><b>Never miss a bin day</b><small>Turn on reminders in Settings and you'll get a nudge the night before.</small></span></div>`);
 }
 
 let bn = null;

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261224155721">
+<meta name="app-build" content="20261224161948">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -498,7 +498,9 @@ button.row { text-align: left;}
 .bub .quote { display: block; margin: 0 0 6px; padding: 2px 0 2px 9px; border-left: 3px solid currentColor; font-size: 12.5px; opacity: .72; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
 .bub .quote b { display: block; font-size: 12px;}
 .t[role="button"] { cursor: pointer;}
-.scrollx .chip.addq { background: none; box-shadow: inset 0 0 0 1.5px var(--mu2); color: var(--mu);}
+.scrollx .chip.addq { background: color-mix(in srgb, var(--peri) 14%, var(--card)); box-shadow: none; color: var(--peri); font-weight: 800;}
+:root[data-theme="dark"] .scrollx .chip.addq { color: #c3c3ff;}
+.scrollx .chip.addq .i { stroke-width: 2.6;}
 .scrollx .chip.rm { background: none; box-shadow: inset 0 0 0 2px var(--danger); color: var(--danger);}
 .scrollx .chip svg.i { width: 14px; height: 14px; stroke-width: 3;}
 
@@ -1383,6 +1385,7 @@ button.bcl { width: 100%; text-align: left; font: inherit;}
 .bnx small { color: rgba(255,255,255,.75); }
 .bnx b { color: #fff; }
 .bnx .hacts .pill, .bnx .hacts button { background: var(--lime) !important; color: var(--ink) !important; }
+.scrollx .chip.cem { font-size: 20px; min-width: 52px; justify-content: center; }
 
 </style>
 </head>
@@ -2169,7 +2172,7 @@ function dayCards(d, seen) {   /* seen: List view only, so a trip shows once, on
   if (seen) evs.splice(0, evs.length, ...evs.filter(e => { const o = occurs(e, d); if (o.end === o.start) return true; const k = e.id + "|" + o.start; if (seen.has(k)) return false; seen.add(k); return true; }));
   const done = e => d === t && !allDay(e) && (e.m2 || e.m) < now, nxt = d === t ? evs.find(e => !allDay(e) && !done(e)) : null;
   evs.forEach(e => {
-    const o = occurs(e, d), ppl = whos(e), multi = o.end !== o.start, typ = (TYPES.find(x => x[0] === e.y) || TYPES[0])[2];
+    const o = occurs(e, d), ppl = whos(e), multi = o.end !== o.start, typ = (allTypes().find(x => x[0] === e.y) || TYPES[0])[2];
     const sub = [multi ? (seen && d === o.start ? `${dd(o.start, o.end) + 1} days · until ${short(o.end)}` : `Day ${dd(o.start, d) + 1} of ${dd(o.start, o.end) + 1} · until ${short(o.end)}`) : !allDay(e) && e.m2 ? "Until " + fmt12(e.m2).replace(":00", "").replace(" PM", "pm").replace(" AM", "am") : "",
       e.r && e.r !== "n" ? REP[e.r] : "", typ !== "Event" ? typ : "", ppl.length ? "" : "", e.n || ""].filter(Boolean).join(" · ");
     const chip = e === nxt ? `<span class="nxc">${e.m <= now ? "On now" : "Next"}</span>` : "";
@@ -2271,14 +2274,22 @@ window.evOpen = (id, onDay) => {
   const e = id && (S.events || []).find(x => x.id === id);
   ev = e ? { id, on: onDay, typeSet: true, repSet: true, d: { t: e.t, d: e.d, e: e.e || "", a: allDay(e), m: e.m || "", m2: e.m2 || "", y: e.y || "event", r: e.r || "n", u: e.u || "", n: e.n || "", ps: e.ps && e.ps.length ? [...e.ps] : e.p ? [e.p] : [], rm: e.rm || "" } }
     : { id: "", typeSet: false, repSet: false, d: { t: "", d: onDay || cal.sel || T(), e: "", a: true, m: "", m2: "", y: "event", r: "n", u: "", n: "", ps: [], rm: "" } };
-  sheet({ c: "cal", icon: "cal", tag: e ? "Edit event" : "New event", input: true, ph: "What's happening?", title: ev.d.t, sub: " ", body: `<div id="evBody"></div>`, focus: !e });
+  evShow(!e);
+};
+/* draws the event pop-up for the current draft; also used to come back from the New category pop-up */
+window.evShow = focus => {
+  sheet({ c: "cal", icon: "cal", tag: ev.id ? "Edit event" : "New event", input: true, ph: "What's happening?", title: ev.d.t, sub: " ", body: `<div id="evBody"></div>`, focus });
   $("shTitle").addEventListener("input", ev_title);
   evDraw();
 };
+/* the family's own categories live in family data (S.cats): { k, n, e, u: "a" all day | "t" has a time | "y" repeats yearly } */
+const allTypes = () => [...TYPES, ...(S.cats || []).map(c => [c.k, c.e, c.n, c])];
+const catHit = v => (S.cats || []).find(c => new RegExp("\\b" + c.n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i").test(v));
 function ev_title() {
   const v = $("shTitle").value; ev.d.t = v;
-  if (!ev.typeSet) { const hit = EV_WORDS.find(([, re]) => re.test(v)); ev.d.y = hit ? hit[0] : "event"; }
-  if (!ev.repSet) ev.d.r = (ev.d.y === "birthday" || /\banniversary\b/i.test(v)) ? "y" : "n";
+  const own = catHit(v);
+  if (!ev.typeSet) { const hit = EV_WORDS.find(([, re]) => re.test(v)); ev.d.y = own ? own.k : hit ? hit[0] : "event"; }
+  if (!ev.repSet) ev.d.r = (ev.d.y === "birthday" || /\banniversary\b/i.test(v) || (own && ev.d.y === own.k && own.u === "y")) ? "y" : "n";
   if (!ev.d.ps.length) { const w = whos({ t: v })[0]; if (w) ev.d.ps = [w.id], ev.autoWho = true; } else if (ev.autoWho && !whos({ t: v }).length) { ev.d.ps = []; ev.autoWho = false; }
   evDraw(true);
 }
@@ -2293,7 +2304,7 @@ function evDraw(keepFocus) {
   document.querySelector("#sheet .sh-sub").textContent = evSub();
   const own = quickPicks(), tt = (x.t || "").trim(), canSave = tt && !quickPicks().some(p => p.toLowerCase() === tt.toLowerCase());
   const qp = isNew ? `<div class="scrollx">${quickPicks().map((p, i) => ev.qpEdit && own.includes(p) ? `<button type="button" class="chip rm" onclick="evQpDel(${i})">${ic("x")}${esc(p)}</button>` : `<button type="button" class="chip${p === x.t ? " on" : ""}" onclick="evQuick(${i})">${esc(p)}</button>`).join("")}${canSave ? `<button type="button" class="chip addq" onclick="evQpSave()">${ic("plus")}Save “${esc(tt.length > 18 ? tt.slice(0, 18) + "…" : tt)}”</button>` : ""}${own.length ? `<button type="button" class="chip addq" onclick="evQpEdit()">${ev.qpEdit ? "Done" : "Edit"}</button>` : ""}</div>` : "";
-  const types = `<div class="scrollx">${TYPES.map(([k, e, l]) => `<button type="button" class="chip${x.y === k ? " on" : ""}" onclick="evType('${k}')">${e} ${l}</button>`).join("")}</div>`;
+  const types = `<div class="scrollx">${allTypes().map(([k, e, l, c]) => c && ev.qpEdit ? `<button type="button" class="chip rm" onclick="evCatDel('${k}')">${ic("x")}${e} ${esc(l)}</button>` : `<button type="button" class="chip${x.y === k ? " on" : ""}" onclick="evType('${k}')">${e} ${esc(l)}</button>`).join("")}<button type="button" class="chip addq" onclick="evCatNew()">${ic("plus")}New</button></div>`;
   const who = `<div class="who"><button type="button" class="${allOn ? "on" : ""}" onclick="evWho('*')"><span class="all">${ic("people")}</span>Everyone</button>${ppl.map(p => `<button type="button" class="${x.ps.includes(p.id) && !allOn ? "on" : ""}" onclick="evWho('${p.id}')">${av(p, 50)}${esc(p.n)}</button>`).join("")}</div>`;
   const row = (icon, label, ctl) => `<label class="row"><span class="ic" style="background:var(--c-msg-bg);color:var(--c-msg)">${ic(icon)}</span>${label}${ctl}</label>`;
   const rows = `<div class="rows">` +
@@ -2317,7 +2328,30 @@ window.evQpSave = () => { const v = (ev.d.t || "").trim(); if (!v) return; S.pic
 window.evQpDel = i => { const v = quickPicks()[i]; S.picks = quickPicks().filter(x => x !== v); persist(); evDraw(); };
 window.evQpEdit = () => { ev.qpEdit = !ev.qpEdit; evDraw(); };
 window.evSet = (k, v) => { ev.d[k] = v; if (k === "d" && ev.d.e && ev.d.e < v) ev.d.e = ""; evDraw(); };
-window.evType = k => { ev.typeSet = true; ev.d.y = k; if (!ev.repSet) ev.d.r = k === "birthday" ? "y" : "n"; evDraw(); };
+window.evType = k => { const c = (S.cats || []).find(x => x.k === k); ev.typeSet = true; ev.d.y = k; if (!ev.repSet) ev.d.r = k === "birthday" || (c && c.u === "y") ? "y" : "n"; if (c) ev.d.a = c.u !== "t"; evDraw(); };
+/* New category pop-up: keeps the event draft and comes back to it */
+const CAT_EMOJI = ["🏕️", "⚽", "🐶", "🎉", "🏊", "🎭", "🚗", "🎄", "🎸", "🏥", "🍽️", "⛪", "🎮", "🏋️", "📚", "🛠️", "💇", "🎬"];
+let catD = null;
+window.evCatNew = () => { catD = { n: "", e: CAT_EMOJI[0], u: "a" }; setSheet("plus", "Calendar", "New category", "Add your own kind of event", `<div id="catBody"></div>`); $("sheet").querySelector(".sh-x").setAttribute("onclick", "evShow()"); catDraw(); setTimeout(() => { const i = $("catN"); if (i) i.focus(); }, 300); };
+function catDraw() {
+  const d = catD, U = [["a", "All day"], ["t", "Has a time"], ["y", "Repeats yearly"]];
+  $("catBody").innerHTML = `<div class="k">Name</div><input class="fld" id="catN" maxlength="20" placeholder="e.g. Caravan" value="${esc(d.n)}" oninput="catSet('n',this.value)"/>` +
+    `<div class="k">Emoji</div><div class="scrollx">${CAT_EMOJI.map(e => `<button type="button" class="chip cem${d.e === e ? " on" : ""}" onclick="catSet('e','${e}')">${e}</button>`).join("")}</div>` +
+    `<div class="k">Usually</div><div class="scrollx">${U.map(([k, l]) => `<button type="button" class="chip${d.u === k ? " on" : ""}" onclick="catSet('u','${k}')">${l}</button>`).join("")}</div>` +
+    `<div class="k">Preview</div><div class="scrollx"><span class="chip on" id="catPv"></span></div>` + cta("Add category", "catSave()") +
+    `<button type="button" class="del" style="color:var(--mu)" onclick="evShow()">Cancel</button>`;
+  catPrev();
+}
+window.catSet = (k, v) => { catD[k] = v; if (k === "n") catPrev(); else catDraw(); };
+const catPrev = () => { $("catPv").textContent = catD.e + " " + (catD.n.trim() || "Name"); };
+window.catSave = () => {
+  const n = catD.n.trim().replace(/\s+/g, " ");
+  if (!n) { toast("Give it a name"); return $("catN").focus(); }
+  if (allTypes().some(x => x[2].toLowerCase() === n.toLowerCase())) { toast("You already have " + n); return; }
+  const c = { k: "c" + Date.now().toString(36), n, e: catD.e, u: catD.u };
+  S.cats = [...(S.cats || []), c]; persist(); evShow(); evType(c.k); toast(n + " added");
+};
+window.evCatDel = k => { const c = (S.cats || []).find(x => x.k === k); S.cats = (S.cats || []).filter(x => x.k !== k); if (ev.d.y === k) ev.d.y = "event"; persist(); evDraw(); if (c) toast(c.n + " removed. Events keep their dates"); };
 window.evWho = id => { const all = P().map(p => p.id); ev.autoWho = false; ev.d.ps = id === "*" ? (ev.d.ps.length === all.length ? [] : all) : ev.d.ps.includes(id) ? ev.d.ps.filter(x => x !== id) : [...ev.d.ps, id]; evDraw(); };
 window.evQuick = i => { const v = quickPicks()[i]; $("shTitle").value = v; ev.d.t = v; const gy = PTYPE[v] || ((EV_WORDS.find(([, r]) => r.test(v)) || [])[0]); ev.typeSet = !!gy; ev.d.y = gy || ev.d.y; if (/birthday|anniversary/i.test(v)) { ev.d.r = "y"; ev.repSet = true; } const w = whos({ t: v })[0]; if (w) ev.d.ps = [w.id]; evDraw(); };
 window.evSave = () => {

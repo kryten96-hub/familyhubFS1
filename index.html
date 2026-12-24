@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261224151417">
+<meta name="app-build" content="20261224155721">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -1924,7 +1924,6 @@ const ctaIc = l => /^(save|add|done|finish|create|update|set|keep|confirm|send)/
 const cta = (label, fn) => `<button type="button" class="cta" onclick="${fn}">${esc(label)}<i>${ic(ctaIc(label))}</i></button>`;
 
 /* ---------- 11. Home: one smart card at the top, shortcut tiles that never move ---------- */
-/* A wheelie bin drawn in its own colour, with the house number on the front */
 const tileGo = `<span class="t-go">${ic("arrow")}</span>`;
 const num = (n, s) => `<div class="t-n"><b>${n}</b><span>${esc(s)}</span></div>`;
 const hrow = r => `<div class="hrow"><span class="tm">${esc(r.time === "All day" ? "All day" : fmt12(r.time))}</span><span class="tt">${esc(r.t)}</span>${r.people.length ? stack(r.people, 24) : ""}</div>`;
@@ -2064,22 +2063,22 @@ async function wikiPic(q, need) {
   for (const x of pg) { if (!x.thumbnail) continue; const have = pwords(x.title), hit = want.filter(w => have.includes(w)).length; if (want.length && hit / want.length >= .6) return x.thumbnail.source; }
   return "";
 }
-/* events: try the whole title, then the main thing in it ("Stephen in London" -> London, "Dobbies to see Santa" -> Dobbies) */
+/* events: try the whole title, then the main thing in it ("Sam in London" -> London, "Garden centre to see Santa" -> Santa) */
 function evTerms(t) {
   const fam = new Set((S.people || []).flatMap(p => String(p.n || "").toLowerCase().split(/\s+/)));
   const skip = new Set("trip day night party lunch dinner tea breakfast meeting at to in on the and with for of".split(" "));
   const rel = /^(uncle|aunt|auntie|aunty|nan|nana|nanna|gran|grandma|grandad|grandpa|cousin|mum|dad)$/i;
   const words = String(t || "").replace(/[^\p{L}\p{N}'’ &-]+/gu, " ").split(/\s+/).filter(Boolean);
   const out = [];
-  /* "Dobbies to see Santa": what you're going to see comes first */
+  /* "Garden centre to see Santa": what you're going to see comes first */
   const v = words.findIndex(w => /^(see|visit|watch|meet)$/i.test(w));
   const head = v < 0 ? words : words.slice(0, v);
   if (v >= 0) { const rest = words.slice(v + 1).filter(w => !fam.has(w.toLowerCase())); while (rest.length && /^(the|a|an)$/i.test(rest[0])) rest.shift(); if (rest.length) out.push(rest.join(" ").replace(/['’]s\b/g, "")); }
-  /* then the main named thing: "Stephen in London" -> London */
+  /* then the main named thing: "Sam in London" -> London */
   let cur = [];
   const flush = () => { if (cur.length) out.push(cur.join(" ")); cur = []; };
   head.forEach((w, n) => { const b = w.toLowerCase().replace(/['’]s$/, "");
-    if (n && rel.test(head[n - 1])) return flush();               /* uncle Alan: a person, not a place */
+    if (n && rel.test(head[n - 1])) return flush();               /* "uncle Jo": a person, not a place */
     if (/^\p{Lu}/u.test(w) && !fam.has(b) && !skip.has(b) && !rel.test(w)) cur.push(w.replace(/['’]s$/, "")); else flush(); });
   flush();
   return [...new Set(out)].slice(0, 2);
@@ -2259,11 +2258,11 @@ window.exportIcs = () => {
 };
 
 /* ---------- 14. Event sheet ---------- */
-const PRE_ORIG = ["Training", "Stephen away", "In Birmingham", "Phone line", "Otis’ birthday", "Amy’s birthday", "Stephen’s birthday", "Anniversary", "Swimming"];
 const PRE_GEN = ["Away", "Holiday", "Appointment", "Birthday", "Anniversary", "School", "Training", "Swimming"];
-const PTYPE = { Training: "school", Swimming: "school", School: "school", Away: "holiday", Holiday: "holiday", Appointment: "appointment", Birthday: "birthday", "Stephen away": "holiday", "In Birmingham": "holiday", "Phone line": "appointment", Anniversary: "birthday" };
-const origFamily = () => ["stephen", "amy", "otis"].every(x => P().some(p => (p.n || "").toLowerCase() === x));
-const quickPicks = () => [...(origFamily() ? PRE_ORIG : PRE_GEN), ...(S.presets || [])];
+const PTYPE = { Training: "school", Swimming: "school", School: "school", Away: "holiday", Holiday: "holiday", Appointment: "appointment", Birthday: "birthday", Anniversary: "birthday" };
+/* quick picks are kept in the family's own data (S.picks), not in the code; the first time, they start from the
+   general list plus a birthday for each person, and any picks saved before */
+const quickPicks = () => { if (!Array.isArray(S.picks)) S.picks = [...new Set([...PRE_GEN.filter(x => x !== "Birthday"), ...P().map(p => p.n + (/s$/i.test(p.n) ? "’" : "’s") + " birthday"), ...(S.presets || [])])]; return S.picks; };
 const EV_WORDS = [["work", /\b(work|working|shift|shifts|office|meeting|conference|interview|on call|deadline)\b/i], ["birthday", /\b(birthday|bday|b'day|b-day)\b/i],
   ["holiday", /\b(holiday|holidays|vacation|caravan|camping|trip|getaway|cruise|half term|away)\b/i], ["school", /\b(school|inset|term|parents'? evening|nativity|sports day|class|exam|exams|assembly|nursery|college|swimming|training)\b/i],
   ["appointment", /\b(appointment|appt|dentist|doctor|doctors|gp|hospital|clinic|vet|vets|optician|haircut|hairdresser|barber|physio|jab|check-?up|mot|service)\b/i]];
@@ -2292,7 +2291,7 @@ function evSub() {
 function evDraw(keepFocus) {
   const x = ev.d, isNew = !ev.id, ppl = P(), allOn = ppl.length && ppl.every(p => x.ps.includes(p.id));
   document.querySelector("#sheet .sh-sub").textContent = evSub();
-  const own = S.presets || [], tt = (x.t || "").trim(), canSave = tt && !quickPicks().some(p => p.toLowerCase() === tt.toLowerCase());
+  const own = quickPicks(), tt = (x.t || "").trim(), canSave = tt && !quickPicks().some(p => p.toLowerCase() === tt.toLowerCase());
   const qp = isNew ? `<div class="scrollx">${quickPicks().map((p, i) => ev.qpEdit && own.includes(p) ? `<button type="button" class="chip rm" onclick="evQpDel(${i})">${ic("x")}${esc(p)}</button>` : `<button type="button" class="chip${p === x.t ? " on" : ""}" onclick="evQuick(${i})">${esc(p)}</button>`).join("")}${canSave ? `<button type="button" class="chip addq" onclick="evQpSave()">${ic("plus")}Save “${esc(tt.length > 18 ? tt.slice(0, 18) + "…" : tt)}”</button>` : ""}${own.length ? `<button type="button" class="chip addq" onclick="evQpEdit()">${ev.qpEdit ? "Done" : "Edit"}</button>` : ""}</div>` : "";
   const types = `<div class="scrollx">${TYPES.map(([k, e, l]) => `<button type="button" class="chip${x.y === k ? " on" : ""}" onclick="evType('${k}')">${e} ${l}</button>`).join("")}</div>`;
   const who = `<div class="who"><button type="button" class="${allOn ? "on" : ""}" onclick="evWho('*')"><span class="all">${ic("people")}</span>Everyone</button>${ppl.map(p => `<button type="button" class="${x.ps.includes(p.id) && !allOn ? "on" : ""}" onclick="evWho('${p.id}')">${av(p, 50)}${esc(p.n)}</button>`).join("")}</div>`;
@@ -2314,13 +2313,13 @@ function evDraw(keepFocus) {
 }
 window.evRep = v => { ev.repSet = true; evSet("r", v); };
 window.evNote = v => { ev.d.n = v; };
-window.evQpSave = () => { const v = (ev.d.t || "").trim(); if (!v) return; S.presets = [...(S.presets || []), v]; persist(); evDraw(); toast("Saved as a quick pick"); };
-window.evQpDel = i => { const v = quickPicks()[i]; S.presets = (S.presets || []).filter(x => x !== v); persist(); evDraw(); };
+window.evQpSave = () => { const v = (ev.d.t || "").trim(); if (!v) return; S.picks = [...quickPicks(), v]; persist(); evDraw(); toast("Saved as a quick pick"); };
+window.evQpDel = i => { const v = quickPicks()[i]; S.picks = quickPicks().filter(x => x !== v); persist(); evDraw(); };
 window.evQpEdit = () => { ev.qpEdit = !ev.qpEdit; evDraw(); };
 window.evSet = (k, v) => { ev.d[k] = v; if (k === "d" && ev.d.e && ev.d.e < v) ev.d.e = ""; evDraw(); };
 window.evType = k => { ev.typeSet = true; ev.d.y = k; if (!ev.repSet) ev.d.r = k === "birthday" ? "y" : "n"; evDraw(); };
 window.evWho = id => { const all = P().map(p => p.id); ev.autoWho = false; ev.d.ps = id === "*" ? (ev.d.ps.length === all.length ? [] : all) : ev.d.ps.includes(id) ? ev.d.ps.filter(x => x !== id) : [...ev.d.ps, id]; evDraw(); };
-window.evQuick = i => { const v = quickPicks()[i]; $("shTitle").value = v; ev.d.t = v; ev.typeSet = !!PTYPE[v] || /birthday/i.test(v); ev.d.y = PTYPE[v] || (/birthday/i.test(v) ? "birthday" : ev.d.y); if (/birthday|anniversary/i.test(v)) { ev.d.r = "y"; ev.repSet = true; } const w = whos({ t: v })[0]; if (w) ev.d.ps = [w.id]; evDraw(); };
+window.evQuick = i => { const v = quickPicks()[i]; $("shTitle").value = v; ev.d.t = v; const gy = PTYPE[v] || ((EV_WORDS.find(([, r]) => r.test(v)) || [])[0]); ev.typeSet = !!gy; ev.d.y = gy || ev.d.y; if (/birthday|anniversary/i.test(v)) { ev.d.r = "y"; ev.repSet = true; } const w = whos({ t: v })[0]; if (w) ev.d.ps = [w.id]; evDraw(); };
 window.evSave = () => {
   const x = ev.d; x.t = $("shTitle").value.trim();
   if (!x.t) { $("shTitle").focus(); return toast("Give it a name first"); }
@@ -2850,7 +2849,6 @@ window.chSave = () => {
 window.chDel = () => { const i = S.chores.findIndex(x => x.id === ch.id); if (i < 0) return; const [c] = S.chores.splice(i, 1); closeSheet(); save(); toast("Deleted “" + c.t + "”", () => { S.chores.splice(i, 0, c); save(); }); };
 
 /* ---------- 20. Bins ---------- */
-const binNo = () => { const v = S.binNo; return typeof v === "string" ? v : (origFamily() ? "36A" : ""); };
 const binCol = b => b.c || "#2f7de1";
 /* photo for the next-collection card: the blue bins photo for a blue bin, the green bins photo for any other */
 /* fetch the bin photos and today's photo of the day once at start-up, so they show instantly later */
@@ -2885,7 +2883,7 @@ function renderBins() {
 let bn = null;
 window.binOpen = id => {
   const b = id && (S.bins || []).find(x => x.id === id);
-  bn = { id: b ? b.id : "", c: b ? binCol(b) : "#2f7de1", r: b ? b.r : 1, a: b ? nextBin(b) : addD(T(), 1), no: binNo() };
+  bn = { id: b ? b.id : "", c: b ? binCol(b) : "#2f7de1", r: b ? b.r : 1, a: b ? nextBin(b) : addD(T(), 1) };
   sheet({ c: "bin", dark: true, icon: "bin", tag: b ? "Edit bin" : "New bin", input: true, ph: "e.g. Recycling", title: b ? b.n : "", sub: " ", focus: !b, body: "" });
   bnDraw();
 };
@@ -2894,15 +2892,14 @@ function bnDraw() {
   const cols = BIN_COLS.some(([h]) => h === bn.c) ? BIN_COLS : [[bn.c, "Current"], ...BIN_COLS];
   sheetBody(`<div class="k">Colour</div><div class="cdots" style="grid-template-columns:repeat(${cols.length},1fr)">${cols.map(([h, n]) => `<button type="button" class="cdot${h === bn.c ? " on" : ""}" style="background:${h}" aria-label="${esc(n)}" onclick="bnSet('c','${h}')">${h === bn.c ? "✓" : ""}</button>`).join("")}</div>` +
     `<div class="seg">${[[1, "Weekly"], [2, "Fortnightly"], [4, "4-weekly"]].map(([k, l]) => `<button type="button" class="${bn.r === k ? "on" : ""}" onclick="bnSet('r',${k})">${l}</button>`).join("")}</div>` +
-    `<div class="rows"><label class="row"><span class="ic" style="background:#f3fbd6;color:#6b8a10">${ic("cal")}</span>Next collection<input type="date" value="${bn.a}" onchange="bnSet('a',this.value)"/></label><label class="row"><span class="ic" style="background:#f3fbd6;color:#6b8a10">${ic("note")}</span>Number on bins<input type="text" maxlength="5" value="${esc(bn.no)}" placeholder="e.g. 36A" oninput="bnNo(this.value)"/></label></div>` +
+    `<div class="rows"><label class="row"><span class="ic" style="background:#f3fbd6;color:#6b8a10">${ic("cal")}</span>Next collection<input type="date" value="${bn.a}" onchange="bnSet('a',this.value)"/></label></div>` +
     cta(bn.id ? "Save changes" : "Add bin", "bnSave()") + (bn.id ? `<button type="button" class="del" onclick="bnDel()">Delete bin</button>` : ""));
 }
 window.bnSet = (k, v) => { bn[k] = v; bnDraw(); };
-window.bnNo = v => { bn.no = v; };
 window.bnSave = () => {
   const n = noEmoji($("shTitle").value); if (!n) { $("shTitle").focus(); return toast("Give the bin a name"); }
   if (!bn.a) return toast("Choose the next collection date");
-  const o = { n, c: bn.c, r: +bn.r, a: bn.a }; S.binNo = (bn.no || "").trim().slice(0, 5);
+  const o = { n, c: bn.c, r: +bn.r, a: bn.a };
   const b = bn.id && S.bins.find(x => x.id === bn.id); if (b) Object.assign(b, o); else (S.bins = S.bins || []).push(Object.assign({ id: uid() }, o));
   closeSheet(); save(); toast(b ? "Saved" : "Bin added");
 };
@@ -3085,8 +3082,7 @@ const setSheet = (icon, tag, title, sub, body) => sheet({ c: "ink", icon, tag, t
 const pcNorm = v => String(v || "").toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/^(.+)(\d[A-Z]{2})$/, "$1 $2");
 const pcOk = v => /^[A-Z]{1,2}\d[A-Z\d]? \d[A-Z]{2}$/.test(pcNorm(v));
 /* GOV.UK's links to council pages can be out of date, so the app searches the web for the council's bin-day page instead */
-const BIN_LINKS = [[/^Newcastle (upon Tyne|City Council)$/i, "https://new.newcastle.gov.uk/recycling-waste/check-your-bin-collection-day"]];   /* councils with a known, checked bin-day page */
-const binSearch = A => (BIN_LINKS.find(([r]) => r.test(A.name)) || [])[1] || "https://www.google.com/search?q=" + encodeURIComponent(A.name + (/council/i.test(A.name) ? "" : " council") + " bin collection day");
+const binSearch = A => S.binLink || "https://www.google.com/search?q=" + encodeURIComponent(A.name + (/council/i.test(A.name) ? "" : " council") + " bin collection day");
 const slugify = t => String(t).toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 async function findCouncil(pc) {
   const p = pcNorm(pc);
@@ -3098,9 +3094,12 @@ async function findCouncil(pc) {
   if (gov && gov.local_authority) { name = gov.local_authority.name || name; slug = gov.local_authority.slug || slug; }
   return { pc: p, name: name || district, country };
 }
+window.binLinkSet = off => { const v = off ? "" : (($("blIn") || {}).value || "").trim(); if (v && !/^https:\/\/\S+$/i.test(v)) { toast("That doesn't look like a web link"); return; } S.binLink = v; persist(); closeSheet(); render(); toast(v ? "Council page saved" : "Council page removed"); };
 window.binArea = () => {
   const A = S.binArea || {};
-  setSheet("bin", "Bins", "Your council", "Finds your council's bin collection page", `<div class="rows"><label class="row"><span class="ic">${ic("search")}</span><input type="text" class="rin" id="pcIn" placeholder="Your postcode, e.g. NE1 8QH" value="${esc(A.pc || "")}" autocomplete="postal-code" autocapitalize="characters" oninput="document.getElementById('pcErr').textContent=''" onkeydown="if(event.key==='Enter')binAreaGo()"/></label></div><p class="lg-err" id="pcErr"></p>${A.name ? `<p class="hint">Currently: ${esc(A.name)}</p>` : ""}` + cta("Find my council", "binAreaGo()") + (A.pc ? `<button type="button" class="del" onclick="binAreaOff()">Remove postcode</button>` : "") +
+  setSheet("bin", "Bins", "Your council", "Finds your council's bin collection page", `<div class="rows"><label class="row"><span class="ic">${ic("search")}</span><input type="text" class="rin" id="pcIn" placeholder="Your postcode" value="${esc(A.pc || "")}" autocomplete="postal-code" autocapitalize="characters" oninput="document.getElementById('pcErr').textContent=''" onkeydown="if(event.key==='Enter')binAreaGo()"/></label></div><p class="lg-err" id="pcErr"></p>${A.name ? `<p class="hint">Currently: ${esc(A.name)}</p>` : ""}` + cta("Find my council", "binAreaGo()") + (A.pc ? `<button type="button" class="del" onclick="binAreaOff()">Remove postcode</button>` : "") +
+    `<div class="k" style="margin-top:22px">Council bin page</div><p class="hint">Optional. Paste your council's "check your bin day" web page and the Bins page will open it. Without one, it searches the web.</p><div class="rows"><label class="row"><span class="ic">${ic("out")}</span><input type="url" class="rin" id="blIn" placeholder="https://…" value="${esc(S.binLink || "")}" autocomplete="off"/></label></div>` +
+    `<button type="button" class="pill lime" style="margin-top:12px" onclick="binLinkSet()">${S.binLink ? "Update page" : "Use this page"}</button>${S.binLink ? ` <button type="button" class="link" style="margin-left:12px" onclick="binLinkSet(1)">Remove</button>` : ""}` +
     `<div class="k" style="margin-top:22px">Council bin calendar</div><p class="hint">Optional. If your council gives you a calendar link (.ics), paste it here and the app will use its exact dates, including holiday changes.</p><div class="rows"><label class="row"><span class="ic">${ic("cal")}</span><input type="url" class="rin" id="icsIn" placeholder="https://…ics" value="${esc(S.binFeed || "")}" autocomplete="off" oninput="document.getElementById('icsErr').textContent=''"/></label></div><p class="lg-err" id="icsErr"></p>` +
     `<button type="button" class="pill lime" style="margin-top:12px" onclick="binFeedSet()">${S.binFeed ? "Update calendar" : "Use this calendar"}</button>${S.binFeed ? ` <button type="button" class="link" style="margin-left:12px" onclick="binFeedOff()">Stop using it</button>` : ""}`);
   setTimeout(() => { const i = $("pcIn"); if (i) i.focus(); }, 300);

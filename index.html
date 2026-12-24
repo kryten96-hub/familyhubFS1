@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261224161948">
+<meta name="app-build" content="20261224162420">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -1385,7 +1385,6 @@ button.bcl { width: 100%; text-align: left; font: inherit;}
 .bnx small { color: rgba(255,255,255,.75); }
 .bnx b { color: #fff; }
 .bnx .hacts .pill, .bnx .hacts button { background: var(--lime) !important; color: var(--ink) !important; }
-.scrollx .chip.cem { font-size: 20px; min-width: 52px; justify-content: center; }
 
 </style>
 </head>
@@ -2282,8 +2281,8 @@ window.evShow = focus => {
   $("shTitle").addEventListener("input", ev_title);
   evDraw();
 };
-/* the family's own categories live in family data (S.cats): { k, n, e, u: "a" all day | "t" has a time | "y" repeats yearly } */
-const allTypes = () => [...TYPES, ...(S.cats || []).map(c => [c.k, c.e, c.n, c])];
+/* the family's own categories live in family data (S.cats): { k, n, u: "a" all day | "t" has a time | "y" repeats yearly } */
+const allTypes = () => [...TYPES, ...(S.cats || []).map(c => [c.k, "", c.n, c])];
 const catHit = v => (S.cats || []).find(c => new RegExp("\\b" + c.n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i").test(v));
 function ev_title() {
   const v = $("shTitle").value; ev.d.t = v;
@@ -2304,7 +2303,7 @@ function evDraw(keepFocus) {
   document.querySelector("#sheet .sh-sub").textContent = evSub();
   const own = quickPicks(), tt = (x.t || "").trim(), canSave = tt && !quickPicks().some(p => p.toLowerCase() === tt.toLowerCase());
   const qp = isNew ? `<div class="scrollx">${quickPicks().map((p, i) => ev.qpEdit && own.includes(p) ? `<button type="button" class="chip rm" onclick="evQpDel(${i})">${ic("x")}${esc(p)}</button>` : `<button type="button" class="chip${p === x.t ? " on" : ""}" onclick="evQuick(${i})">${esc(p)}</button>`).join("")}${canSave ? `<button type="button" class="chip addq" onclick="evQpSave()">${ic("plus")}Save “${esc(tt.length > 18 ? tt.slice(0, 18) + "…" : tt)}”</button>` : ""}${own.length ? `<button type="button" class="chip addq" onclick="evQpEdit()">${ev.qpEdit ? "Done" : "Edit"}</button>` : ""}</div>` : "";
-  const types = `<div class="scrollx">${allTypes().map(([k, e, l, c]) => c && ev.qpEdit ? `<button type="button" class="chip rm" onclick="evCatDel('${k}')">${ic("x")}${e} ${esc(l)}</button>` : `<button type="button" class="chip${x.y === k ? " on" : ""}" onclick="evType('${k}')">${e} ${esc(l)}</button>`).join("")}<button type="button" class="chip addq" onclick="evCatNew()">${ic("plus")}New</button></div>`;
+  const types = `<div class="scrollx">${allTypes().map(([k, e, l, c]) => c && ev.qpEdit ? `<button type="button" class="chip rm" onclick="evCatDel('${k}')">${ic("x")}${esc(l)}</button>` : `<button type="button" class="chip${x.y === k ? " on" : ""}" onclick="evType('${k}')">${e ? e + " " : ""}${esc(l)}</button>`).join("")}<button type="button" class="chip addq" onclick="evCatNew()">${ic("plus")}New</button></div>`;
   const who = `<div class="who"><button type="button" class="${allOn ? "on" : ""}" onclick="evWho('*')"><span class="all">${ic("people")}</span>Everyone</button>${ppl.map(p => `<button type="button" class="${x.ps.includes(p.id) && !allOn ? "on" : ""}" onclick="evWho('${p.id}')">${av(p, 50)}${esc(p.n)}</button>`).join("")}</div>`;
   const row = (icon, label, ctl) => `<label class="row"><span class="ic" style="background:var(--c-msg-bg);color:var(--c-msg)">${ic(icon)}</span>${label}${ctl}</label>`;
   const rows = `<div class="rows">` +
@@ -2330,25 +2329,21 @@ window.evQpEdit = () => { ev.qpEdit = !ev.qpEdit; evDraw(); };
 window.evSet = (k, v) => { ev.d[k] = v; if (k === "d" && ev.d.e && ev.d.e < v) ev.d.e = ""; evDraw(); };
 window.evType = k => { const c = (S.cats || []).find(x => x.k === k); ev.typeSet = true; ev.d.y = k; if (!ev.repSet) ev.d.r = k === "birthday" || (c && c.u === "y") ? "y" : "n"; if (c) ev.d.a = c.u !== "t"; evDraw(); };
 /* New category pop-up: keeps the event draft and comes back to it */
-const CAT_EMOJI = ["🏕️", "⚽", "🐶", "🎉", "🏊", "🎭", "🚗", "🎄", "🎸", "🏥", "🍽️", "⛪", "🎮", "🏋️", "📚", "🛠️", "💇", "🎬"];
 let catD = null;
-window.evCatNew = () => { catD = { n: "", e: CAT_EMOJI[0], u: "a" }; setSheet("plus", "Calendar", "New category", "Add your own kind of event", `<div id="catBody"></div>`); $("sheet").querySelector(".sh-x").setAttribute("onclick", "evShow()"); catDraw(); setTimeout(() => { const i = $("catN"); if (i) i.focus(); }, 300); };
+window.evCatNew = () => { catD = { n: "", u: "a" }; setSheet("plus", "Calendar", "New category", "Add your own kind of event", `<div id="catBody"></div>`); $("sheet").querySelector(".sh-x").setAttribute("onclick", "evShow()"); catDraw(); setTimeout(() => { const i = $("catN"); if (i) i.focus(); }, 300); };
 function catDraw() {
   const d = catD, U = [["a", "All day"], ["t", "Has a time"], ["y", "Repeats yearly"]];
   $("catBody").innerHTML = `<div class="k">Name</div><input class="fld" id="catN" maxlength="20" placeholder="e.g. Caravan" value="${esc(d.n)}" oninput="catSet('n',this.value)"/>` +
-    `<div class="k">Emoji</div><div class="scrollx">${CAT_EMOJI.map(e => `<button type="button" class="chip cem${d.e === e ? " on" : ""}" onclick="catSet('e','${e}')">${e}</button>`).join("")}</div>` +
     `<div class="k">Usually</div><div class="scrollx">${U.map(([k, l]) => `<button type="button" class="chip${d.u === k ? " on" : ""}" onclick="catSet('u','${k}')">${l}</button>`).join("")}</div>` +
-    `<div class="k">Preview</div><div class="scrollx"><span class="chip on" id="catPv"></span></div>` + cta("Add category", "catSave()") +
+    cta("Add category", "catSave()") +
     `<button type="button" class="del" style="color:var(--mu)" onclick="evShow()">Cancel</button>`;
-  catPrev();
 }
-window.catSet = (k, v) => { catD[k] = v; if (k === "n") catPrev(); else catDraw(); };
-const catPrev = () => { $("catPv").textContent = catD.e + " " + (catD.n.trim() || "Name"); };
+window.catSet = (k, v) => { catD[k] = v; if (k !== "n") catDraw(); };
 window.catSave = () => {
   const n = catD.n.trim().replace(/\s+/g, " ");
   if (!n) { toast("Give it a name"); return $("catN").focus(); }
   if (allTypes().some(x => x[2].toLowerCase() === n.toLowerCase())) { toast("You already have " + n); return; }
-  const c = { k: "c" + Date.now().toString(36), n, e: catD.e, u: catD.u };
+  const c = { k: "c" + Date.now().toString(36), n, u: catD.u };
   S.cats = [...(S.cats || []), c]; persist(); evShow(); evType(c.k); toast(n + " added");
 };
 window.evCatDel = k => { const c = (S.cats || []).find(x => x.k === k); S.cats = (S.cats || []).filter(x => x.k !== k); if (ev.d.y === k) ev.d.y = "event"; persist(); evDraw(); if (c) toast(c.n + " removed. Events keep their dates"); };

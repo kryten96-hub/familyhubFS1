@@ -1,4 +1,4 @@
-const V='fh-v47',SHELL=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
+const V='fh-v48',SHELL=['./','./index.html','./manifest.webmanifest','./icons/icon-192-v2.png','./icons/icon-512-v2.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);
@@ -7,7 +7,7 @@ self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);
  e.respondWith(live.then(res=>{if(res.ok&&!u.search){const cp=res.clone();caches.open(V).then(c=>c.put(r,cp))}return res}).catch(()=>caches.match(r).then(m=>m||caches.match('./index.html'))))});
 self.addEventListener('push',e=>{let p={};try{p=e.data.json()}catch(_){}const n=p.notification||p.data||{};const tag=(p.data&&p.data.tag)||n.tag||'family-hub';
  const open=(p.data&&p.data.tab)||'';
- e.waitUntil(self.registration.showNotification(n.title||'Family Hub',{body:n.body||'',tag,icon:'icons/icon-192.png',badge:'icons/icon-192.png',data:{open}}))});
+ e.waitUntil(self.registration.showNotification(n.title||'Family Hub',{body:n.body||'',tag,icon:'icons/icon-192-v2.png',badge:'icons/icon-192-v2.png',data:{open}}))});
 self.addEventListener('notificationclick',e=>{e.notification.close();
  const open=(e.notification.data&&e.notification.data.open)||'';
  e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>{if(l.length){const c=l[0];if(open)c.postMessage({open});return c.focus()}return clients.openWindow(open?'./#open='+open:'./')}))});

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261226150627">
+<meta name="app-build" content="20261226155009">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -1029,29 +1029,53 @@ div.sh-title.vlong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-or
 
 /* ---------- 44. Sign-in page (v2) ---------- */
 #login { position: fixed; inset: 0; z-index: 300; overflow-y: auto; background: var(--page); display: flex; flex-direction: column; padding-bottom: calc(24px + env(safe-area-inset-bottom)); font-family: inherit;}
+#setup { position: fixed; inset: 0; z-index: 300; overflow-y: auto; background: var(--page); display: flex; flex-direction: column; padding-bottom: calc(24px + env(safe-area-inset-bottom)); font-family: inherit;}
 #login .lg-top { background: var(--ink); color: #fff; padding: calc(48px + env(safe-area-inset-top)) 28px 72px; border-radius: 0 0 36px 36px; text-align: center;}
+#setup .lg-top { background: var(--ink); color: #fff; padding: calc(48px + env(safe-area-inset-top)) 28px 72px; border-radius: 0 0 36px 36px; text-align: center;}
 #login .lg-logo { display: inline-grid; place-items: center; width: 84px; height: 84px; border-radius: 26px; background: var(--lime);}
+#setup .lg-logo { display: inline-grid; place-items: center; width: 84px; height: 84px; border-radius: 26px; background: var(--lime);}
 #login .lg-logo .lg2, #login .lg-logo svg { width: 56px; height: 56px;}
+#setup .lg-logo .lg2, #setup .lg-logo svg { width: 56px; height: 56px;}
 #login .lg-logo { color: var(--ink); --lg-bg: var(--lime);}
+#setup .lg-logo { color: var(--ink); --lg-bg: var(--lime);}
 #login h1 { margin: 16px 0 6px; font-size: 32px; font-weight: 800; letter-spacing: -.02em;}
+#setup h1 { margin: 16px 0 6px; font-size: 32px; font-weight: 800; letter-spacing: -.02em;}
 #login .lg-top p { margin: 0 auto; max-width: 300px; font-size: 15px; font-weight: 500; line-height: 1.45; color: rgba(255,255,255,.75);}
+#setup .lg-top p { margin: 0 auto; max-width: 300px; font-size: 15px; font-weight: 500; line-height: 1.45; color: rgba(255,255,255,.75);}
 #login .lg-card { margin: -44px 18px 0; padding: 22px 20px 20px; border-radius: 28px; background: var(--card); box-shadow: 0 18px 40px rgba(20,21,43,.14);}
+#setup .lg-card { margin: -44px 18px 0; padding: 22px 20px 20px; border-radius: 28px; background: var(--card); box-shadow: 0 18px 40px rgba(20,21,43,.14);}
 #login h2 { margin: 0 0 16px; font-size: 21px; font-weight: 800; text-align: center;}
+#setup h2 { margin: 0 0 16px; font-size: 21px; font-weight: 800; text-align: center;}
 #login .lg-g { width: 100%; height: 54px; border-radius: 27px; display: flex; align-items: center; justify-content: center; gap: 10px; background: var(--card); color: var(--tx); font-weight: 700; font-size: 15.5px; box-shadow: inset 0 0 0 1.5px var(--line);}
+#setup .lg-g { width: 100%; height: 54px; border-radius: 27px; display: flex; align-items: center; justify-content: center; gap: 10px; background: var(--card); color: var(--tx); font-weight: 700; font-size: 15.5px; box-shadow: inset 0 0 0 1.5px var(--line);}
 #login .lg-or { display: flex; align-items: center; gap: 12px; margin: 16px 0; color: var(--mu); font-size: 13px; font-weight: 600;}
+#setup .lg-or { display: flex; align-items: center; gap: 12px; margin: 16px 0; color: var(--mu); font-size: 13px; font-weight: 600;}
 #login .lg-or::before, #login .lg-or::after { content: ""; flex: 1; height: 1px; background: var(--line);}
+#setup .lg-or::before, #setup .lg-or::after { content: ""; flex: 1; height: 1px; background: var(--line);}
 #login .lg-f { display: block; margin-bottom: 12px;}
+#setup .lg-f { display: block; margin-bottom: 12px;}
 #login .lg-f span { display: block; margin: 0 0 6px 4px; font-size: 13.5px; font-weight: 700;}
+#setup .lg-f span { display: block; margin: 0 0 6px 4px; font-size: 13.5px; font-weight: 700;}
 #login .lg-f input { width: 100%; box-sizing: border-box; height: 52px; padding: 0 16px; border-radius: 16px; border: 0; background: var(--soft); color: var(--tx); font: inherit; font-size: 16px; font-weight: 500; outline: none; box-shadow: inset 0 0 0 1.5px transparent;}
+#setup .lg-f input { width: 100%; box-sizing: border-box; height: 52px; padding: 0 16px; border-radius: 16px; border: 0; background: var(--soft); color: var(--tx); font: inherit; font-size: 16px; font-weight: 500; outline: none; box-shadow: inset 0 0 0 1.5px transparent;}
 #login .lg-f input:focus { box-shadow: inset 0 0 0 2px var(--lime);}
+#setup .lg-f input:focus { box-shadow: inset 0 0 0 2px var(--lime);}
 #login .lg-fp { display: block; margin: -4px 0 4px auto; font-size: 13.5px;}
+#setup .lg-fp { display: block; margin: -4px 0 4px auto; font-size: 13.5px;}
 #login .lg-err { min-height: 18px; margin: 6px 2px 10px; font-size: 13.5px; font-weight: 600; color: #e5484d;}
+#setup .lg-err { min-height: 18px; margin: 6px 2px 10px; font-size: 13.5px; font-weight: 600; color: #e5484d;}
 #login .lg-err:empty { min-height: 0; margin: 4px 0;}
+#setup .lg-err:empty { min-height: 0; margin: 4px 0;}
 #login .lg-sw { margin: 14px 0 0; text-align: center; font-size: 14px; font-weight: 500; color: var(--mu);}
+#setup .lg-sw { margin: 14px 0 0; text-align: center; font-size: 14px; font-weight: 500; color: var(--mu);}
 #login .lg-sw .link { font-weight: 800;}
+#setup .lg-sw .link { font-weight: 800;}
 #login .lg-skip { margin: 20px auto 0; padding: 10px 16px; font-size: 14px; font-weight: 700; color: var(--mu); background: none;}
+#setup .lg-skip { margin: 20px auto 0; padding: 10px 16px; font-size: 14px; font-weight: 700; color: var(--mu); background: none;}
 :root[data-theme="dark"] #login .lg-top { background: #1c1e3c;}
+:root[data-theme="dark"] #setup .lg-top { background: #1c1e3c;}
 #login .lg-logo .lg2 { background: none !important; box-shadow: none !important; color: var(--ink) !important; --lg-bg: var(--lime) !important;}
+#setup .lg-logo .lg2 { background: none !important; box-shadow: none !important; color: var(--ink) !important; --lg-bg: var(--lime) !important;}
 
 /* ---------- 45. Home tiles: blue icons (option B) ---------- */
 :root:root .qt .qi { background: var(--peri) !important; color: #fff !important; box-shadow: 0 8px 18px rgba(108,108,255,.28) !important;}
@@ -1421,6 +1445,22 @@ button.bcl { width: 100%; text-align: left; font: inherit;}
 #p-shop > .ghost-btn { margin-top: 14px; margin-bottom: 0;}
 #p-shop > .ghost-btn + .cta.still { margin-top: 12px !important;}
 
+/* first-time setup */
+#setup .lg-card .cta { margin-top: 4px;}
+#setup .su-b { width: 100%; height: 54px; border-radius: 27px; margin-top: 12px; justify-content: center; box-shadow: inset 0 0 0 1.5px var(--line);}
+#setup .su-note { margin: 14px 4px 0; font-size: 13.5px; line-height: 1.5; color: var(--mu); text-align: center;}
+#setup .su-o { width: 100%; box-sizing: border-box; height: 52px; padding: 0 16px; border-radius: 16px; border: 0; outline: 0; background: var(--soft); font: inherit; font-size: 16px; font-weight: 600; color: var(--tx); margin-bottom: 8px;}
+#setup .su-o:focus { box-shadow: inset 0 0 0 2px var(--lime);}
+#setup .su-add { display: inline-flex; align-items: center; gap: 6px; margin: 2px 4px 0; font-weight: 800;}
+#setup .su-add svg.i { width: 16px; height: 16px;}
+#setup .su-back { display: block; margin: 14px auto 0; font-weight: 700; color: var(--mu);}
+#setup .su-who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px;}
+#setup .su-who button { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 6px; border-radius: 20px; background: var(--soft); font: inherit;}
+#setup .su-who b { font-size: 14px;}
+#setup .code { margin-bottom: 14px;}
+#setup .ghost-btn { margin-bottom: 12px;}
+.cta.red { background: var(--danger, #e5484d) !important; color: #fff !important; justify-content: center;}
+
 </style>
 </head>
 <body>
@@ -1659,7 +1699,7 @@ async function syncStart() {
       try { const us = await f.getDoc(f.doc(sync.db, "users", u.uid)); if (us.exists() && us.data().fid) await syncEnter(us.data().fid); } catch (x) {}
       sync.checked = true; if (typeof syncPillUpdate === "function") syncPillUpdate();
       if (window.__syncUi) __syncUi(); setPresence(!document.hidden);
-      { const was = !!$("login"); loginCheck(); if (was && !u.isAnonymous && !sync.fid) setTimeout(() => setSync(), 300); }
+      { const was = !!$("login"); loginCheck(); if (was && !u.isAnonymous && !sync.fid && P().length) setTimeout(() => setSync(), 300); }
     });
   } catch (e) { /* offline or blocked: the app keeps working on this phone */ }
 }
@@ -1834,7 +1874,7 @@ function renderNav() {
 const G_LOGO = `<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 2.9-2.2 5.4-4.7 7.1l7.6 5.9c4.4-4.1 6.9-10.1 6.9-17.5z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>`;
 let lgMode = "in", lgErr = "";
 function loginNeeded() { const u = sync.user; return /^https?:$/.test(location.protocol) && sync.a && !(u && !u.isAnonymous) && !ls.get("fh2-login-skip", ""); }
-function loginCheck() { if (loginNeeded()) loginShow(); else loginHide(); }
+function loginCheck() { if (loginNeeded()) loginShow(); else { loginHide(); setTimeout(() => typeof setupCheck === "function" && setupCheck(), 50); } }
 function loginHide() { const e = $("login"); if (e) e.remove(); }
 function loginShow() {
   let e = $("login"); if (!e) { e = document.createElement("div"); e.id = "login"; e.setAttribute("role", "dialog"); e.setAttribute("aria-label", "Sign in to Family Hub"); document.body.appendChild(e); }
@@ -1854,7 +1894,56 @@ function loginShow() {
 const lgNice = x => { const c = (x && x.code) || ""; return /invalid-credential|wrong-password|user-not-found/.test(c) ? "That email and password don't match." : /email-already/.test(c) ? "There's already an account with that email. Try signing in." : /weak-password/.test(c) ? "Use at least 6 characters for the password." : /invalid-email/.test(c) ? "That email doesn't look right." : /network/.test(c) ? "No connection. Check your internet and try again." : /too-many/.test(c) ? "Too many tries. Wait a minute and try again." : (x && x.message) || "Something went wrong. Try again."; };
 const lgFail = x => { lgErr = lgNice(x); const el = $("lgErr"); if (el) el.textContent = lgErr; };
 window.lgSwap = () => { lgMode = lgMode === "up" ? "in" : "up"; lgErr = ""; loginShow(); };
-window.lgSkip = () => { ls.set("fh2-login-skip", "1"); loginHide(); toast("Saved on this phone only. Sign in any time from Settings."); };
+window.lgSkip = () => { ls.set("fh2-login-skip", "1"); loginHide(); setupCheck(); };
+/* ---------- First-time setup: a new family names itself and adds its people, or joins with a code ---------- */
+let su = null;
+const signedIn = () => !!(sync.user && !sync.user.isAnonymous);
+function setupNeeded() { return /^https?:$/.test(location.protocol) && !$("login") && !P().length && !S.setupDone && !ls.get("fh2-setup-skip", "") && !(signedIn() && (sync.fid || !sync.checked)); }
+function setupCheck() { if (!setupNeeded() && $("setup") && signedIn() && sync.fid && !su?.code && su?.step !== "who" && su?.step !== "busy") { $("setup").remove(); su = null; return; } if (setupNeeded()) { su = su || { step: "start", fam: "", you: "", others: ["", ""], err: "" }; setupDraw(); } }
+window.setupCheck = setupCheck;
+setTimeout(setupCheck, 1500);
+function setupDraw() {
+  let e = $("setup"); if (!e) { e = document.createElement("div"); e.id = "setup"; e.setAttribute("role", "dialog"); e.setAttribute("aria-label", "Set up Family Hub"); document.body.appendChild(e); }
+  const top = (h, p) => `<div class="lg-top"><span class="lg-logo">${LOGO2}</span><h1>${h}</h1><p>${p}</p></div>`, err = `<p class="lg-err">${esc(su.err)}</p>`;
+  const f = (id, l, v, ph, on, ex) => `<label class="lg-f"><span>${l}</span><input id="${id}" value="${esc(v)}" placeholder="${ph}" maxlength="40" oninput="${on}" ${ex || ""}/></label>`;
+  if (su.step === "start") e.innerHTML = top("Welcome to Family Hub", "Lists, plans, meals, chores and messages for the whole family.") +
+    `<div class="lg-card"><h2>Let's get you set up</h2>${cta("Start a new family", "suGo('new')")}${signedIn() ? `<button type="button" class="btn2 su-b" onclick="suGo('join')">Join my family with a code</button>` : ""}<p class="su-note">${signedIn() ? "Someone already using Family Hub? Ask them for the invite code in Settings, then choose Join." : "You're using Family Hub on this phone only. Sign in from Settings later to share it with your family."}</p></div><button type="button" class="lg-skip" onclick="suSkip()">I'll do this later</button>`;
+  else if (su.step === "new") e.innerHTML = top("Your family", "Add everyone who'll use the calendar, chores and lists.") +
+    `<div class="lg-card">${f("suFam", "Family name", su.fam, "e.g. The Smiths", "suSet('fam',this.value)")}${f("suYou", "Your name", su.you, "e.g. Sam", "suSet('you',this.value)", 'autocomplete="given-name"')}
+    <div class="lg-f"><span>Who else is in the family?</span>${su.others.map((o, i) => `<input class="su-o" value="${esc(o)}" placeholder="${i ? "Another name" : "e.g. Alex"}" maxlength="30" oninput="suOther(${i},this.value)"/>`).join("")}<button type="button" class="link su-add" onclick="suMore()">${ic("plus")}Add another person</button></div>
+    <p class="su-note">You can add birthdays, colours and pictures later in Settings. Children don't need their own phone to be on chores and the calendar.</p>${err}${cta(signedIn() ? "Create family" : "Done", "suCreate()")}<button type="button" class="link su-back" onclick="suGo('start')">Back</button></div>`;
+  else if (su.step === "join") e.innerHTML = top("Join your family", "Use the 6-letter invite code from someone already in the family.") +
+    `<div class="lg-card">${f("suCode", "Invite code", su.code || "", "e.g. FG98RT", "suSet('code',this.value)", 'autocapitalize="characters" autocomplete="off" style="letter-spacing:.12em;font-weight:800;text-transform:uppercase"')}<p class="su-note">They'll find it in Settings → Family sync.</p>${err}${cta("Join family", "suJoin()")}<button type="button" class="link su-back" onclick="suGo('start')">Back</button></div>`;
+  else if (su.step === "who") e.innerHTML = top("Which one are you?", "So your chores and events show as yours.") +
+    `<div class="lg-card"><div class="su-who">${P().map(p => `<button type="button" onclick="suMe('${p.id}')">${av(p, 48)}<b>${esc(p.n)}</b></button>`).join("") || `<p class="su-note">Loading your family…</p>`}</div>${f("suYou", "Not listed? Type your name", su.you, "Your name", "suSet('you',this.value)")}${err}${cta("Add me", "suMeNew()")}</div>`;
+  else if (su.step === "invite") e.innerHTML = top("Invite your family", "Each person installs Family Hub, creates an account, then chooses Join with a code.") +
+    `<div class="lg-card"><h2>Your invite code</h2><div class="code">${esc(su.code)}</div><button type="button" class="ghost-btn" onclick="suShare()">${ic("send")}Share the invite</button>${cta("Start using Family Hub", "suDone()")}<p class="su-note">You'll always find the code in Settings → Family sync.</p></div>`;
+  else if (su.step === "busy") e.innerHTML = top(su.busy || "Just a moment", "") + `<div class="lg-card"><div class="rcp-wait"><div class="bar"><i style="width:60%"></i></div></div></div>`;
+}
+window.suGo = st => { su.step = st; su.err = ""; setupDraw(); };
+window.suSet = (k, v) => { su[k] = v; };
+window.suOther = (i, v) => { su.others[i] = v; };
+window.suMore = () => { su.others.push(""); setupDraw(); const L = document.querySelectorAll("#setup .su-o"); if (L.length) L[L.length - 1].focus(); };
+window.suSkip = () => { ls.set("fh2-setup-skip", "1"); const e = $("setup"); if (e) e.remove(); };
+window.suCreate = async () => {
+  const you = noEmoji(su.you || ""), fam = (su.fam || "").trim() || (you ? you + "’s family" : "Our family");
+  if (!you) { su.err = "Type your name first"; return setupDraw(); }
+  const me0 = newPerson(you); su.others.map(x => noEmoji(x || "")).filter(Boolean).forEach(n => newPerson(n));
+  ls.set("fam-me", me0.id); S.setupDone = 1; persist();
+  if (!signedIn()) return suDone();
+  su.step = "busy"; su.busy = "Creating your family"; setupDraw();
+  try { su.code = await famCreate(fam); su.step = "invite"; setupDraw(); }
+  catch (x) { su.step = "new"; su.err = (x && x.message) || "Couldn't create the family. Check you're online."; setupDraw(); }
+};
+window.suJoin = async () => {
+  su.step = "busy"; su.busy = "Joining your family"; setupDraw();
+  try { await famJoin(su.code); for (let i = 0; i < 20 && !P().length; i++) await new Promise(r => setTimeout(r, 250)); su.step = "who"; setupDraw(); }
+  catch (x) { su.step = "join"; su.err = (x && x.message) || "Couldn't join. Check you're online."; setupDraw(); }
+};
+window.suMe = id => { ls.set("fam-me", id); suDone(); };
+window.suMeNew = () => { const n = noEmoji(su.you || ""); if (!n) { su.err = "Tap your name, or type it"; return setupDraw(); } const p = newPerson(n); ls.set("fam-me", p.id); save(); suDone(); };
+window.suShare = async () => { const t = `Join our family on Family Hub: ${location.origin}/ . Create an account, choose "Join my family with a code" and enter ${su.code}`; try { if (navigator.share) await navigator.share({ title: "Family Hub", text: t }); else copyText(t, "Invite copied"); } catch (e) {} };
+window.suDone = () => { S.setupDone = 1; const e = $("setup"); if (e) e.remove(); su = null; save(); go("home"); const m = me(); toast(m ? "Welcome, " + m.n + "!" : "All set"); };
 window.lgGo = async () => {
   const em = ($("lgE").value || "").trim(), pw = $("lgP").value || ""; if (!em || !pw) return lgFail({ message: "Type your email and password." });
   ls.set("fam-signed-out", ""); lgErr = ""; const b = document.querySelector("#login .cta"); if (b) b.disabled = true;
@@ -3482,7 +3571,7 @@ function renderSettings() {
     `<div class="sgh">Family</div><div class="rows fam-rows">${[...(m ? [m] : []), ...others].map(p => `<button type="button" class="row prow" onclick="pfOpen('${p.id}')">${av(p, 40)}<span class="tx"><b>${esc(p.n)}${m && p.id === m.id && mine ? ` <i class="you">You</i>` : ""}</b><small>${esc(bday(p))}</small></span><span class="go">${ic("chev")}</span></button>`).join("")}<button type="button" class="row prow add" onclick="pfAdd()"><span class="pa">${ic("plus")}</span><span class="tx"><b>Add someone</b></span></button></div>` +
     (m && mine ? "" : `<button type="button" class="notme" onclick="setMe()">Choose who uses this phone</button>`) +
     `<div class="sgh">App settings</div><div class="rows">${srow("moon", "msg", "Appearance", themeName(), "setTheme()")}${srow("bell", "info", "Reminders", remOn() ? "On" : "Off", "setRem()")}${srow("finger", "shop", "App lock", L.on ? "On" : "Off", "setLock()", L.on ? "Fingerprint or face" : "")}${srow("star", "meal", "Pictures", pixOn() ? "On" : "Off", "setPix()", "Photos for meals and events")}</div>` +
-    `<div class="sgh">Your data</div><div class="rows">${srow("download", "msg", "Backup and restore", "", "setBk()", "Save a copy to Drive or Files")}${srow("refresh", "msg", "App version", "", "setVer()")}${srow("trash", "red", "Wipe all data", "", "setWipe()")}</div>`;
+    `<div class="sgh">Your data</div><div class="rows">${srow("download", "msg", "Backup and restore", "", "setBk()", "Save a copy to Drive or Files")}${srow("refresh", "msg", "App version", "", "setVer()")}${srow("trash", "red", "Wipe all data", "", "setWipe()")}${srow("user", "red", "Delete my account", "", "setDelAcc()")}</div>`;
 }
 window.setPix = () => { setSheet("star", "Settings", "Pictures", "Free photos for meals and Up next", ""); pxDraw(); };
 function pxDraw() { const on = pixOn(); sheetBody(`<div class="rows"><div class="row"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("star")}</span>Show pictures${tog(on, "pixSet(this.checked)")}</div></div><p class="hint">Meal names are looked up on TheMealDB and Wikipedia, and event names on Wikipedia, to find a photo. Nothing else is sent. Pictures are saved on this phone. You can remove any picture from its pop-up.</p>` + (Object.keys(PIX).length ? `<button type="button" class="ghost-btn" onclick="pixClear()">${ic("repeat")}Look up all pictures again</button>` : "")); }
@@ -3743,14 +3832,19 @@ window.sySignUp = async () => { syErr = ""; ls.set("fam-signed-out", ""); try { 
 window.syGoogle = async () => { ls.set("fam-signed-out", ""); try { await sync.a.signInWithRedirect(sync.auth, new sync.a.GoogleAuthProvider()); } catch (x) { syFail(x); } };
 window.syReset = async () => { const e = ($("syE").value || "").trim(); if (!e) return toast("Type your email first"); try { await sync.a.sendPasswordResetEmail(sync.auth, e); toast("Reset email sent"); } catch (x) { syFail(x); } };
 window.sySignOut = async () => { if (!confirm("Sign out of family sync on this phone?")) return; if (sync.unsub) sync.unsub(); sync.unsub = null; cloud = null; window.__fbReady = false; sync.fid = null; sync.fam = null; ls.set("fam-signed-out", "1"); ls.set("fh2-login-skip", ""); try { await sync.a.signOut(sync.auth); } catch (e) {} syDraw(); render(); };
-window.syCreate = async () => {
-  const name = ($("syN").value || "").trim() || "Our family", c = code6(), f = sync.f, db = sync.db, u = sync.user;
-  try { const fr = f.doc(f.collection(db, "families")); await f.setDoc(fr, { name, owner: u.uid, code: c }); await f.setDoc(f.doc(db, "families", fr.id, "members", u.uid), { email: u.email, role: "owner" }); await f.setDoc(f.doc(db, "invites", c), { fid: fr.id }); await f.setDoc(f.doc(db, "users", u.uid), { fid: fr.id }); await syncEnter(fr.id); toast("Family created"); syDraw(); } catch (x) { syFail(x); }
-};
-window.syJoin = async () => {
-  const c = ($("syC").value || "").trim().toUpperCase(), f = sync.f, db = sync.db, u = sync.user; if (!c) return;
-  try { const iv = await f.getDoc(f.doc(db, "invites", c)); if (!iv.exists()) return syFail({ message: "That code wasn't found." }); const fid = iv.data().fid; await f.setDoc(f.doc(db, "families", fid, "members", u.uid), { email: u.email, role: "member", code: c }); await f.setDoc(f.doc(db, "users", u.uid), { fid }); await syncEnter(fid); toast("Joined the family"); syDraw(); } catch (x) { syFail(x); }
-};
+/* shared by Settings and the first-time setup */
+async function famCreate(name) {
+  const c = code6(), f = sync.f, db = sync.db, u = sync.user;
+  const fr = f.doc(f.collection(db, "families")); await f.setDoc(fr, { name, owner: u.uid, code: c }); await f.setDoc(f.doc(db, "families", fr.id, "members", u.uid), { email: u.email, role: "owner" }); await f.setDoc(f.doc(db, "invites", c), { fid: fr.id }); await f.setDoc(f.doc(db, "users", u.uid), { fid: fr.id }); await syncEnter(fr.id);
+  return c;
+}
+async function famJoin(code) {
+  const c = String(code || "").trim().toUpperCase().replace(/\s+/g, ""), f = sync.f, db = sync.db, u = sync.user; if (!c) throw { message: "Type the invite code" };
+  const iv = await f.getDoc(f.doc(db, "invites", c)); if (!iv.exists()) throw { message: "That code wasn't found. Check it with whoever sent it." }; const fid = iv.data().fid;
+  await f.setDoc(f.doc(db, "families", fid, "members", u.uid), { email: u.email, role: "member", code: c }); await f.setDoc(f.doc(db, "users", u.uid), { fid }); await syncEnter(fid);
+}
+window.syCreate = async () => { try { await famCreate(($("syN").value || "").trim() || "Our family"); toast("Family created"); syDraw(); } catch (x) { syFail(x); } };
+window.syJoin = async () => { const c = ($("syC").value || "").trim(); if (!c) return; try { await famJoin(c); toast("Joined the family"); syDraw(); } catch (x) { syFail(x); } };
 window.syCopy = () => copyText(sync.fam.code, "Code copied");
 window.syNewCode = async () => { const c = code6(), f = sync.f, db = sync.db; try { await f.setDoc(f.doc(db, "invites", c), { fid: sync.fid }); await f.deleteDoc(f.doc(db, "invites", sync.fam.code)); await f.updateDoc(f.doc(db, "families", sync.fid), { code: c }); sync.fam.code = c; syDraw(); toast("New code made"); } catch (x) { syFail(x); } };
 /* Backup and restore */
@@ -3778,6 +3872,38 @@ window.verCheck = async () => {
   const mine = (document.querySelector('meta[name="app-build"]') || {}).content || "";
   try { const r = await fetch(location.pathname + "?check=" + Date.now(), { cache: "no-store" }), m = r.ok && (await r.text()).match(/<meta name="app-build" content="([^"]+)"/); if (m && m[1] === mine) return toast("You have the newest version"); toast("Updating…"); if (window.caches) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); } setTimeout(() => location.replace(location.pathname + "?v=" + Date.now()), 400); }
   catch (e) { toast("Couldn't check. Are you online?"); }
+};
+/* Delete my account: removes the sign-in, this phone's data and (if chosen) the family's shared data */
+window.setDelAcc = () => {
+  const owner = sync.fid && sync.fam && sync.user && sync.fam.owner === sync.user.uid;
+  setSheet("trash", "Settings", "Delete my account", signedIn() ? "Signed in as " + (sync.user.email || "") : "Family Hub on this phone",
+    `<div class="hint" style="line-height:1.6;margin:0 4px 12px">${signedIn() ? "This removes your sign-in, takes you out of the family and clears Family Hub from this phone." : "You're not signed in, so this clears everything Family Hub has saved on this phone."} It can't be undone.</div>` +
+    (owner ? `<div class="rows"><div class="row"><span>Also delete the family's shared data<small>Lists, calendar, chores, messages and photos, for everyone in the family</small></span>${tog(false, "")}</div></div>` : "") +
+    `<button type="button" class="btn2" style="width:100%;margin:12px 0 16px" onclick="bkExport()">Save a backup first</button><div class="k">Type DELETE to confirm</div><input class="fld" id="daIn" placeholder="DELETE" autocomplete="off" autocapitalize="characters"/><button type="button" class="cta red" onclick="delAccGo()">Delete my account</button>`);
+};
+window.delAccGo = async () => {
+  if (($("daIn").value || "").trim().toUpperCase() !== "DELETE") return toast("Type DELETE to confirm");
+  const all = !!(document.querySelector("#sheet .tog input") || {}).checked, f = sync.f, db = sync.db, u = sync.user, fid = sync.fid;
+  const b = document.querySelector("#sheet .cta"); if (b) { b.disabled = true; b.textContent = "Deleting…"; }
+  try {
+    if (signedIn() && f) {
+      if (sync.unsub) { sync.unsub(); sync.unsub = null; } cloud = null; window.__fbReady = false;
+      if (fid && all) {
+        for (const c of ["pics", "tokens", "members", "data"]) { const q = await f.getDocs(f.collection(db, "families", fid, c)); for (const d of q.docs) await f.deleteDoc(d.ref); }
+        if (sync.fam && sync.fam.code) await f.deleteDoc(f.doc(db, "invites", sync.fam.code)).catch(() => {});
+        await f.deleteDoc(f.doc(db, "families", fid));
+      } else if (fid) await f.deleteDoc(f.doc(db, "families", fid, "members", u.uid)).catch(() => {});
+      await f.deleteDoc(f.doc(db, "users", u.uid)).catch(() => {});
+      await sync.a.deleteUser(u);
+    }
+  } catch (x) {
+    if (b) { b.disabled = false; b.textContent = "Delete my account"; }
+    if (x && x.code === "auth/requires-recent-login") { toast("For safety, sign in again, then delete"); ls.set("fam-signed-out", "1"); try { await sync.a.signOut(sync.auth); } catch (e) {} closeSheet(); loginCheck(); return; }
+    return toast("Couldn't delete: " + ((x && (x.message || x.code)) || "check you're online"));
+  }
+  try { localStorage.clear(); sessionStorage.clear(); if (window.caches) for (const k of await caches.keys()) await caches.delete(k); } catch (e) {}
+  try { indexedDB.databases && (await indexedDB.databases()).forEach(d => d.name && indexedDB.deleteDatabase(d.name)); } catch (e) {}
+  toast("Your account has been deleted"); setTimeout(() => location.replace(location.pathname), 1200);
 };
 /* Wipe */
 window.setWipe = () => setSheet("trash", "Settings", "Wipe all data", "Clears everything, for the whole family if you sync", `<div class="rows"><div class="row"><span>Keep family members<small>Names, pictures and colours</small></span>${tog(true, "")}</div></div><button type="button" class="btn2" style="width:100%;margin-bottom:16px" onclick="bkExport()">Save a backup first</button><div class="k">Type WIPE to confirm</div><input class="fld" id="wpIn" placeholder="WIPE" autocomplete="off"/>` + `<button type="button" class="cta" style="background:var(--danger);color:#fff" onclick="wipeGo()">Wipe everything<i>${ic("trash")}</i></button>`);

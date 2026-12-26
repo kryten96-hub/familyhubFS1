@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261226103627">
+<meta name="app-build" content="20261226150627">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -1377,6 +1377,49 @@ button.bcl { width: 100%; text-align: left; font: inherit;}
 .bnx .hacts .pill, .bnx .hacts button { background: var(--lime) !important; color: var(--ink) !important;}
 .scrollx .chip.ced { box-shadow: inset 0 0 0 1.5px var(--peri); color: var(--peri);}
 :root[data-theme="dark"] .scrollx .chip.ced { box-shadow: inset 0 0 0 1.5px #c3c3ff; color: #c3c3ff;}
+/* ---------- recipe reader and photos ---------- */
+.rcl .li.si2 .ctk { width: 36px; height: 36px; border: 2.5px solid color-mix(in srgb, var(--ink) 26%, var(--card)); color: transparent;}
+:root[data-theme="dark"] .rcl .li.si2 .ctk { border-color: color-mix(in srgb, #fff 30%, var(--card));}
+.rcl .li.si2 .ctk svg.i { width: 17px; height: 17px; stroke-width: 3;}
+.rcl .li.si2 .ctk.pk { background: var(--lime); border-color: var(--lime); color: var(--ink);}
+.rcl .li.si2.off .tx, .rcl .li.si2.off .ithck, .rcl .li.si2.off .qc { opacity: .5;}
+.rcl .li.si2 .tx small { display: block; font-size: 12px; font-weight: 600; color: var(--mu);}
+.rcp-wait { padding: 18px 4px 8px;}
+.rcp-wait .bar { height: 10px; border-radius: 6px; background: color-mix(in srgb, var(--ink) 10%, var(--card)); overflow: hidden;}
+.rcp-wait .bar i { display: block; height: 100%; width: 4%; background: var(--lime); border-radius: 6px; transition: width .3s;}
+.rcp-wait span { display: block; margin-top: 10px; color: var(--mu); font-weight: 600;}
+/* camera: a plain icon inside the message box, on the left */
+.addbar .cam { width: 34px; height: 44px; margin-left: -8px; display: grid; place-items: center; flex: none; color: var(--mu); background: none;}
+.addbar .cam svg.i { width: 21px; height: 21px;}
+.chat .compose .addbar:has(.cam) { padding-left: 14px;}
+/* Shop online: black and lime while it's the main thing to do (white once Finish shop shows) */
+.ghost-btn.onb { background: var(--ink); color: var(--lime) !important; box-shadow: none;}
+.ghost-btn.onb svg.i { color: var(--lime);}
+:root[data-theme="dark"] .ghost-btn.onb { background: var(--lime); color: var(--ink) !important;}
+:root[data-theme="dark"] .ghost-btn.onb svg.i { color: var(--ink);}
+.bub.hp { padding-top: 6px;}
+.bub .mpic { display: block; width: 220px; max-width: 100%; height: 160px; object-fit: cover; border-radius: 14px; margin: 0 -6px 8px; background: color-mix(in srgb, var(--ink) 8%, var(--card));}
+.bub .mpic:last-child { margin-bottom: 0;}
+.mpic.gone, .actpic.gone, .chpic img.gone { display: none;}
+.actpic { display: block; width: 100%; height: 170px; object-fit: cover; border-radius: 18px; margin-bottom: 12px; background: color-mix(in srgb, var(--ink) 8%, var(--card));}
+.sendpic { display: block; width: 100%; max-height: 320px; object-fit: contain; border-radius: 18px; margin-bottom: 12px; background: color-mix(in srgb, var(--ink) 8%, var(--card));}
+.chpic { position: relative; margin-bottom: 6px;}
+.chpic img { display: block; width: 100%; height: 150px; object-fit: cover; border-radius: 18px; background: color-mix(in srgb, var(--ink) 8%, var(--card));}
+.chpic button { position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; border-radius: 50%; background: rgba(20, 21, 43, .7); color: #fff; display: grid; place-items: center;}
+.chpic button svg.i { width: 16px; height: 16px;}
+.picv { position: fixed; inset: 0; z-index: 9999; background: rgba(10, 10, 20, .94); display: grid; place-items: center; padding: 16px;}
+.picv img { max-width: 100%; max-height: 100%; border-radius: 12px;}
+.picv button { position: absolute; top: calc(14px + env(safe-area-inset-top)); right: 14px; width: 42px; height: 42px; border-radius: 50%; background: rgba(255, 255, 255, .16); color: #fff; display: grid; place-items: center;}
+.ghost-btn.srcb { margin-top: 12px;}
+/* shop online */
+.onl .srch { flex: none; display: inline-flex; align-items: center; gap: 5px; margin-right: 8px; text-decoration: none; background: color-mix(in srgb, var(--peri) 14%, var(--card)); color: var(--peri); font-weight: 800;}
+:root[data-theme="dark"] .onl .srch { color: #c3c3ff;}
+.onl .srch svg.i { width: 15px; height: 15px;}
+.onl.seen .srch { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor;}
+.ghost-btn + .k { margin-top: 18px;}
+/* Shop online and Finish shop sit one above the other with a gap */
+#p-shop > .ghost-btn { margin-top: 14px; margin-bottom: 0;}
+#p-shop > .ghost-btn + .cta.still { margin-top: 12px !important;}
 
 </style>
 </head>
@@ -1477,6 +1520,7 @@ const IP = {
   edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
   copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
   send: '<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',
+  bag: '<path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/>',
   phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
   key: '<circle cx="7.5" cy="15.5" r="5.5"/><path d="M21 2l-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/>',
   card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
@@ -1856,6 +1900,10 @@ const SPELL_BASE = ("birthday birthdays anniversary party parties christmas east
   "blueberries lemons lemon melon pears chicken beef mince sausages bacon ham pork lamb fish salmon tuna prawns turkey gravy stock ketchup mayonnaise " +
   "biscuits crisps chocolate sweets cake cakes pizza chips burgers nuggets wraps tortillas noodles curry chilli lasagne bolognese spaghetti risotto " +
   "roast stew casserole pie salad sandwich sandwiches toast omelette tacos stir fry fajitas kebab shepherds cottage toad hole bangers mash " +
+  "oil olive vinegar salt pepper herbs basil oregano thyme rosemary parsley coriander mint cumin paprika turmeric cinnamon nutmeg ginger chillies chilli " +
+  "stock cubes passata puree purée paste sauce soy honey mustard lime limes avocado avocados courgette aubergine celery leek leeks squash sweet potato " +
+  "beans lentils chickpeas coconut cream cheddar mozzarella parmesan feta halloumi yogurt double single creme fraiche wine red white beer cider " +
+  "thighs breasts fillets steak breadcrumbs oats nuts almonds walnuts raisins jam peanut tins tin frozen fresh dried smoked tinned chopped " +
   "shampoo conditioner toothpaste soap toilet roll kitchen nappies wipes batteries bulbs foil clingfilm bags " +
   "today tomorrow monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october november december " +
   "morning afternoon evening night the and with for from at to in on of our my his her their new next last every week weeks month day days year").split(/\s+/);
@@ -2280,7 +2328,7 @@ function evDraw(keepFocus) {
   const repeating = ev.id && x.r !== "n" && ev.on;
   $("evBody").innerHTML = (ev.id && !keepFocus ? pxTop("ev", ev.d.t) : ev.id ? (document.querySelector("#evBody .pxs") || { outerHTML: "" }).outerHTML : "") + qp + types + `<div class="k">Who</div>` + who + rows + cta(ev.id ? "Save changes" : "Add event", "evSave()") +
     (repeating ? `<button type="button" class="del" style="color:var(--peri)" onclick="evSkip()">Skip ${esc(fmtDay(ev.on, { weekday: "short", day: "numeric", month: "short" }))} only</button>` : "") +
-    (ev.id ? `<button type="button" class="del" onclick="evDel()">Delete ${x.r !== "n" ? "every date" : "event"}</button>` : "");
+    (ev.id ? `<button type="button" class="del" onclick="evDel()">Delete ${x.r !== "n" ? "every date" : "event"}</button>` : srcBtn("e"));
 }
 window.evRep = v => { ev.repSet = true; evSet("r", v); };
 window.evNote = v => { ev.d.n = v; };
@@ -2505,7 +2553,7 @@ function renderShop() {
   const secs = present.filter(k => !shop.f || k === shop.f).map(k => {
     const it = L.filter(x => shopCatOf(x) === k).sort((a, b) => a.d - b.d), got = it.filter(x => x.d).length, full = got === it.length, shut = full ? !shOpenFull.includes(catLabel(k)) : fold.includes(catLabel(k));
     return `<div class="aisle${shut ? " shut" : ""}${full ? " full" : ""}" style="${tintVars(k)}"><button type="button" class="ah" aria-expanded="${!shut}" onclick="shFold(${cats.indexOf(k)})"><span class="ai">${ic(AISLE_IC(k))}</span><b>${esc(catLabel(k))}</b>${full ? `<span class="n">${ic("tick")}Got</span>` : ""}<span class="cv">${ic("chev")}</span></button>${shut ? "" : it.map(x => {
-      return `<div class="li si2${x.d ? " done" : ""}" data-swipe="shop|${x.id}"><span class="ithck">${itemThumb(x.t, k)}</span><button type="button" class="tx" onclick="shOpen('${x.id}')"><b>${esc(x.t)}</b></button>${qn(x) > 1 ? `<span class="qc">×${qn(x)}</span>` : ""}<button type="button" class="ctk${x.d ? " on" : ""}" aria-label="${(x.d ? "Untick " : "Tick ") + esc(x.t)}" onclick="shTickGo(this,'${x.id}')">${ic("tick")}</button></div>`;
+      return `<div class="li si2${x.d ? " done" : ""}" data-swipe="shop|${x.id}"><span class="ithck">${itemThumb(x.t, k)}</span><button type="button" class="tx" onclick="shOpen('${x.id}')"><b>${esc(x.t)}</b></button>${x.amt ? `<span class="qc">${qn(x) > 1 && !/×/.test(x.amt) ? qn(x) + " × " : ""}${esc(x.amt)}</span>` : qn(x) > 1 ? `<span class="qc">×${qn(x)}</span>` : ""}<button type="button" class="ctk${x.d ? " on" : ""}" aria-label="${(x.d ? "Untick " : "Tick ") + esc(x.t)}" onclick="shTickGo(this,'${x.id}')">${ic("tick")}</button></div>`;
     }).join("")}</div>`;
   }).join("");
   const empty = `<div class="nothing">Your list is empty. Tap + to add things, or use Quick select.</div>`;
@@ -2521,8 +2569,56 @@ function renderShop() {
     `<div class="addbar top">${ic("cart")}<input id="shIn" placeholder="Add an item…" enterkeyhint="send" autocomplete="off" onkeydown="if(event.key==='Enter'){shQuick();event.preventDefault()}"/><button type="button" class="qsb" aria-label="Quick select" onclick="shQS()">${ic("grid")}</button></div>` +
     (shAgainList.length ? `<div class="hb-h"><b>Buy again</b><button type="button" class="link" onclick="shPast()">Past shops</button></div><div class="hb-row sb-again">${shAgainList.map((t, i) => { const k = shopCatOf({ t }); return `<button type="button" class="hb-dish" onclick="shAgain(${i})"><span class="ph" style="${tintVars(k)};background:var(--tb)">${(u => u ? `<img class="px ing" src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()"/>` : catEmoji(k))(itemPic(t, "medium"))}<i class="add">${ic("plus")}</i></span><b>${esc(t)}</b><small>${esc(catLabel(k).split(" and ")[0])}</small></button>`; }).join("")}</div>` : "") +
     (secs || empty) +
+    (open ? `<button type="button" class="${done ? "ghost-btn" : "ghost-btn onb"}" onclick="shOnline()">${IC_BAG}Shop online${S.shopAt && SHOPS.find(x => x.k === S.shopAt) ? " at " + esc(SHOPS.find(x => x.k === S.shopAt).n) : ""}</button>` : "") +
     (done ? `<button type="button" class="cta still" onclick="shFinish()">Finish shop · ${done} ticked<i>${ic("tick")}</i></button>` : "");
 }
+/* ---------- Shop online: the list, cleaned up, searched item by item at the family's supermarket ----------
+   Supermarkets don't let other apps fill a trolley, so each item opens that shop's own search.
+   To add a supermarket, add a line here: k (id), n (name), u (search address, the item goes on the end), list (has its own paste-a-list search). */
+const qOf = x => Math.max(1, +x.q || 1);
+const SHOPS = [
+  { k: "morrisons", n: "Morrisons", u: "https://groceries.morrisons.com/search?q=", go: "https://groceries.morrisons.com/" },
+  { k: "asda", n: "Asda", u: "https://www.asda.com/groceries/search/", go: "https://www.asda.com/groceries" },
+  { k: "sainsburys", n: "Sainsbury’s", u: "https://www.sainsburys.co.uk/gol-ui/SearchResults/", go: "https://www.sainsburys.co.uk/gol-ui/groceries", list: "Sainsbury’s can search a whole list: tap “Search a list of items” on their site and paste." },
+  { k: "tesco", n: "Tesco", u: "https://www.tesco.com/groceries/en-GB/search?query=", go: "https://www.tesco.com/groceries/en-GB/" },
+  { k: "waitrose", n: "Waitrose", u: "https://www.waitrose.com/ecom/shop/search?searchTerm=", go: "https://www.waitrose.com/ecom/shop/browse/groceries", list: "Waitrose can search a whole list: use Multi Search on their site and paste." },
+  /* Morrisons on Amazon (same-day delivery for Prime): searching "morrisons" plus the item brings up the Morrisons products */
+  { k: "amazon-morrisons", n: "Morrisons on Amazon", u: "https://www.amazon.co.uk/s?k=morrisons+", go: "https://www.amazon.co.uk/fmc/m/30011425?almBrandId=TW9ycmlzb25z" },
+  { k: "amazon", n: "Amazon", u: "https://www.amazon.co.uk/s?i=grocery&k=", go: "https://www.amazon.co.uk/" },
+];
+const shopTerm = x => { const a = x.amt && !/\b(?:tsp|tbsp|pinch|clove)/i.test(x.amt) ? " " + x.amt.replace(/^\d+\s*×\s*/, "") : ""; return (x.t + a).toLowerCase().replace(/\s+/g, " ").trim(); };
+let onl = { seen: {} };
+window.shOnline = () => { const at = SHOPS.find(x => x.k === S.shopAt); if (!at) return shAtPick(); onlDraw(true); };
+window.shAtPick = () => setSheet("bag", "Shop online", "Where do you shop?", "Saved for the whole family. You can change it any time", `<div class="rows">${SHOPS.map(x => `<button type="button" class="row" onclick="shAtSet('${x.k}')"><span class="ic" style="background:var(--c-shop-bg);color:var(--c-shop)">${ic("cart")}</span>${esc(x.n)}${S.shopAt === x.k ? `<span class="v">${ic("tick")}</span>` : `<span class="v"><span class="chev">${ic("chev")}</span></span>`}</button>`).join("")}</div>`);
+window.shAtSet = k => { S.shopAt = k; save(); onlDraw(true); };
+function onlDraw(fresh) {
+  const at = SHOPS.find(x => x.k === S.shopAt), L = (S.shop || []).filter(x => !x.d), got = (S.shop || []).filter(x => x.d).length;
+  const rows = L.map(x => `<div class="li si2 onl${onl.seen[x.id] ? " seen" : ""}"><span class="ithck">${itemThumb(x.t, shopCatOf(x))}</span><span class="tx"><b>${esc(x.t)}</b>${x.amt || qOf(x) > 1 ? `<small>${esc([qOf(x) > 1 && !/×/.test(x.amt || "") ? "×" + qOf(x) : "", x.amt || ""].filter(Boolean).join(" · "))}</small>` : ""}</span><a class="pill sm2 srch" href="${esc(at.u + encodeURIComponent(shopTerm(x)))}" target="fhshop" onclick="onlSeen('${x.id}')">${ic("search")}Find</a><button type="button" class="ctk" aria-label="In the basket: ${esc(x.t)}" onclick="onlGot(this,'${x.id}')">${ic("tick")}</button></div>`).join("");
+  const body = (at.list ? `<div class="hint" style="margin:0 4px 10px;line-height:1.5">${esc(at.list)}</div>` : "") +
+    `<button type="button" class="ghost-btn" onclick="onlCopy()">${ic("copy")}Copy the list and open ${esc(at.n)}</button>` +
+    (L.length ? `<div class="rows" style="margin-top:12px"><div class="row"><span class="ic" style="background:var(--c-shop-bg);color:var(--c-shop)">${ic("arrow")}</span><span>Open the next item when I tick<small>Add, come back, tick, and the next search opens</small></span>${tog(onlNextOn(), "onlNextSet(this.checked)")}</div></div><div class="k">Tap Find on the first item, add it to your ${esc(at.n)} basket, then tick it</div><div class="list rcl">${rows}</div>` : `<div class="hint" style="margin:14px 4px">Everything's ticked. ${got ? "Tap Finish shop on the Shopping page when you've checked out." : ""}</div>`) +
+    cta("Done", "closeSheet()") + `<button type="button" class="del" style="color:var(--mu)" onclick="shAtPick()">Change supermarket</button>`;
+  if (fresh || !$("onlBody")) setSheet("bag", "Shop online", at.n, L.length ? L.length + (L.length === 1 ? " item to find" : " items to find") : "All done", `<div id="onlBody">${body}</div>`);
+  else { $("onlBody").innerHTML = body; sheetSub(L.length ? L.length + (L.length === 1 ? " item to find" : " items to find") : "All done"); }
+}
+window.onlSeen = id => { onl.seen[id] = 1; setTimeout(() => { const r = document.querySelector(`.onl .ctk[onclick*="'${id}'"]`); if (r) r.closest(".onl").classList.add("seen"); }, 50); };
+const onlNextOn = () => ls.get("fh2-onl-next", "1") === "1";
+window.onlNextSet = on => { ls.set("fh2-onl-next", on ? "1" : "0"); };
+const onlUrl = x => { const at = SHOPS.find(z => z.k === S.shopAt); return at ? at.u + encodeURIComponent(shopTerm(x)) : ""; };
+window.onlGot = (b, id) => {
+  b.classList.add("pk");
+  /* straight on to the next item: its search opens in the same supermarket tab, while this tap still counts */
+  const L = (S.shop || []).filter(x => !x.d), i = L.findIndex(x => x.id === id), nx = L.slice(i + 1).concat(L.slice(0, i)).find(x => x.id !== id);
+  if (nx && onlNextOn()) { onl.seen[nx.id] = 1; window.open(onlUrl(nx), "fhshop"); }
+  setTimeout(() => { const x = (S.shop || []).find(y => y.id === id); if (x) { x.d = 1; save(); } onlDraw(); if (nx && onlNextOn()) toast("Next: " + nx.t); else if (!nx) toast("That's everything. Check out at " + ((SHOPS.find(z => z.k === S.shopAt) || {}).n || "the shop")); }, 350);
+};
+window.onlCopy = async () => { const open = (S.shop || []).filter(x => !x.d), at = SHOPS.find(x => x.k === S.shopAt); if (!open.length) return; const L = open.map(x => (qOf(x) > 1 && !/×/.test(x.amt || "") ? qOf(x) + " x " : /×/.test(x.amt || "") ? x.amt.split("×")[0].trim() + " x " : "") + shopTerm(x)); await copyText(L.join("\n"), "");
+  /* copying sends the whole list over, so every item counts as dealt with: tick them all now (Undo puts them back) */
+  open.forEach(x => { x.d = 1; }); save(); onlDraw();
+  toast(L.length + " items copied. Paste them at " + (at ? at.n : "the shop"), () => { open.forEach(x => { x.d = 0; }); save(); onlDraw(); });
+  /* then open the supermarket, still within the tap, so the phone doesn't block it */
+  if (at && at.go) { const w = window.open(at.go, "_blank", "noopener"); if (!w) setTimeout(() => { location.href = at.go; }, 600); }
+};
 let shOpenFull = [], shAgainList = [];
 window.shAgain = i => { const t = shAgainList[i]; if (!t) return; const before = (S.shop || []).length, got = shopAdd(t, 1); save(); toast(S.shop.length > before ? t + " added" : "Already on: " + got.t, () => { const j = S.shop.findIndex(x => x.id === got.id); if (j >= 0 && S.shop.length > before) { S.shop.splice(j, 1); save(); } }); };
 window.shFold = i => { const k = shCats()[i], l = catLabel(k), it = (S.shop || []).filter(x => shopCatOf(x) === k); if (it.length && it.every(x => x.d)) { shOpenFull = shOpenFull.includes(l) ? shOpenFull.filter(x => x !== l) : [...shOpenFull, l]; render(); return; } let f = []; try { f = JSON.parse(ls.get("fh2-shop-fold", "[]")); } catch (e) {} f = f.includes(l) ? f.filter(x => x !== l) : [...f, l]; ls.set("fh2-shop-fold", JSON.stringify(f)); render(); };
@@ -2544,6 +2640,7 @@ window.shFinish = () => {
 window.shMenu = () => {
   const n = (S.shop || []).length, open = (S.shop || []).filter(x => !x.d).length;
   menuSheet("shop", "cart", "Shopping", "List options", [
+    open ? ["bag", "Shop online", "shOnline()", S.shopAt && SHOPS.find(x => x.k === S.shopAt) ? "At " + SHOPS.find(x => x.k === S.shopAt).n : "Morrisons, Tesco, Asda and more"] : null,
     ["grid", "Quick select", "shQS()", "Tap common items by aisle"],
     (S.lastShop || []).length ? ["clock", "Past shops", "shPast()", "Add a whole shop back"] : null,
     (S.usual || []).length ? [usualIsOn() ? "x" : "list", usualIsOn() ? "Take the saved list off" : "Add the saved list", "shUsual()", (S.usual || []).length + " items"] : null,
@@ -2574,10 +2671,11 @@ function shDraw() {
   const picRow = !xt || !pixOn() ? "" : pu ? `<div class="ipx"><img src="${esc(pu)}" alt=""/><span>Picture</span><button type="button" class="pill sm2" onclick="shPicOff()">Wrong picture? Remove</button></div>` : PIX[pk] === "-" && PIX[pk + "!"] ? `<div class="ipx off"><span>Picture removed</span><button type="button" class="pill sm2" onclick="shPicOn()">Bring it back</button></div>` : "";
   sheetSub(a.k ? catEmoji(k) + " " + catLabel(k) : "Aisle is picked as you type");
   const added = a.added && a.added.length ? `<div class="k">Just added</div><div class="list">${a.added.map((z, i) => `<div class="li"><span class="tx"><b>${esc(z.t)}</b><small>${esc(catLabel(z.k))}</small></span><span class="step">${z.q > 1 ? `<button type="button" aria-label="One fewer" onclick="shStep(${i},-1)">−</button>` : `<button type="button" aria-label="Take it off" onclick="shUndo(${i})">${ic("trash")}</button>`}<b>${z.q}</b><button type="button" aria-label="One more" onclick="shStep(${i},1)">+</button></span></div>`).join("")}</div>` : "";
-  sheetBody(added + picRow + `<div class="rows"><label class="row"><span class="ic" style="background:var(--c-shop-bg);color:var(--c-shop)">${ic("sort")}</span>Aisle<select onchange="shAisle(this.value)">${a.manual ? "" : `<option value=""${a.k ? "" : " selected"}>Auto</option>`}${shCats().map((c, i) => `<option value="${i}"${a.manual && c === k ? " selected" : ""}>${esc(catLabel(c))}</option>`).join("")}</select></label>` +
+  const own = a.id && ((S.shop || []).find(y => y.id === a.id) || {}), ownPic = own && own.pic ? `<div class="chpic"><img data-pic="${own.pic}" alt="Photo" onclick="picView('${own.pic}')"/></div>` : "";
+  sheetBody(added + ownPic + (ownPic ? "" : picRow) + (own && own.amt ? `<div class="hint" style="margin:0 4px 10px">Amount: <b>${esc(own.amt)}</b></div>` : "") + `<div class="rows"><label class="row"><span class="ic" style="background:var(--c-shop-bg);color:var(--c-shop)">${ic("sort")}</span>Aisle<select onchange="shAisle(this.value)">${a.manual ? "" : `<option value=""${a.k ? "" : " selected"}>Auto</option>`}${shCats().map((c, i) => `<option value="${i}"${a.manual && c === k ? " selected" : ""}>${esc(catLabel(c))}</option>`).join("")}</select></label>` +
     `<div class="row"><span class="ic" style="background:var(--c-shop-bg);color:var(--c-shop)">${ic("plus")}</span>How many<span class="step2" style="margin-left:auto">${a.q <= 1 ? (a.id ? `<button type="button" aria-label="Remove from list" class="bin" onclick="shDel()">${ic("trash")}</button>` : `<button type="button" aria-label="Fewer" disabled>−</button>`) : `<button type="button" aria-label="Fewer" onclick="shQ(-1)">${ic("minus")}</button>`}<b>${a.q}</b><button type="button" aria-label="More" onclick="shQ(1)">${ic("plus")}</button></span></div></div>` +
     (a.id ? cta("Save changes", "shSave()") + `<button type="button" class="del" onclick="shDel()">Delete item</button>`
-      : cta("Add item", "shSave()")));
+      : cta("Add item", "shSave()") + (a.added && a.added.length ? "" : srcBtn("s"))));
   /* once something's been added, a lime Done sits top right where the close button was */
   const bar = document.querySelector("#sheet .sh-bar"), x = bar && bar.querySelector(".sh-x");
   if (bar && !a.id && a.added.length && !bar.querySelector(".sh-done")) { const d = document.createElement("button"); d.type = "button"; d.className = "sh-done"; d.textContent = "Done"; d.onclick = () => closeSheet(); bar.appendChild(d); if (x) x.hidden = true; }
@@ -2701,7 +2799,7 @@ let mlDay = null;
 window.mlNew = d => {
   mlDay = d; const favs = S.recipes || [];
   sheet({ c: "meal", icon: "pot", tag: "Dinner · " + shortDay(d), input: true, ph: "Type a dinner", title: "", sub: "Or pick a favourite below", body: `<datalist id="mlIdeas">${IDEAS.map(x => `<option value="${esc(x)}">`).join("")}</datalist>` +
-    (favs.length ? `<div class="k">Favourites</div><div class="tiles">${favs.map(f => `<button type="button" class="chip" onclick="mlFromFav('${f.id}')"><span class="star">★</span>${esc(f.name)}</button>`).join("")}</div>` : "") + cta("Plan for " + dayName(d, { weekday: "short", day: "numeric" }), "mlNewSave()") });
+    (favs.length ? `<div class="k">Favourites</div><div class="tiles">${favs.map(f => `<button type="button" class="chip" onclick="mlFromFav('${f.id}')"><span class="star">★</span>${esc(f.name)}</button>`).join("")}</div>` : "") + `<div class="rows" style="margin-bottom:14px"><button type="button" class="row" onclick="rcpOpen()"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${IC_CAM}</span><span>From a recipe<small>Scan, paste or use a link</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button></div>` + cta("Plan for " + dayName(d, { weekday: "short", day: "numeric" }), "mlNewSave()") });
   $("shTitle").setAttribute("list", "mlIdeas");
   $("shTitle").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); mlNewSave(); } });
 };
@@ -2722,12 +2820,235 @@ function mlDraw() {
   sheetBody(pxTop("meal", m.t) + `<div class="k">${L.sug && L.list.length ? "Suggested ingredients" : "Ingredients"} <span style="text-transform:none;letter-spacing:0;font-weight:600"> · tap to put on the list</span></div>` +
     `<div class="tiles">${L.list.map((x, k) => `<button type="button" class="chip${onList(x) ? " on" : ""}" onclick="mlTile(${k})">${onList(x) ? ic("tick") : ""}${esc(x)}</button>`).join("") || `<span class="muted">No ingredients yet</span>`}</div>` +
     `<div class="addbar">${ic("plus")}<input id="mlIn" placeholder="Add an ingredient" enterkeyhint="done" onkeydown="if(event.key==='Enter'){mlIng();event.preventDefault()}"/><button type="button" class="send" aria-label="Add" onclick="mlIng()">${ic("up")}</button></div>` +
-    `<div class="rows"><div class="row"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("star")}</span>Favourite${tog(isFav(m.t), "mlFav()")}</div>` +
+    `<div class="rows"><button type="button" class="row" onclick="rcpOpen()"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${IC_CAM}</span>Add from a recipe<span class="v"><span class="chev">${ic("chev")}</span></span></button><div class="row"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("star")}</span>Favourite${tog(isFav(m.t), "mlFav()")}</div>` +
     (L.list.length ? `<button type="button" class="row" onclick="mlEditIng()"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("edit")}</span>Edit ingredients<span class="v"><span class="chev">${ic("chev")}</span></span></button><button type="button" class="row" onclick="copyIng()"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("copy")}</span>Copy the list<span class="v"><span class="chev">${ic("chev")}</span></span></button>` : "") + `</div>` +
     (off ? cta(on ? "Add the other " + off + " to shopping" : "Add all " + off + " to shopping", "mlAll()") : cta("Done", "closeSheet()")) +
     `<button type="button" class="del" onclick="mlDel('${mlDay}')">Remove dinner</button>`);
 }
 const mlCommit = m => { const L = mealList(m); if (L.sug) m.i = L.list.join(", "); };
+/* ---------- Recipe reader: paste text, a recipe link or a photo → tick list → shopping ---------- */
+const HAVE_BASE = ["salt", "pepper", "black pepper", "salt and pepper", "water", "oil", "olive oil", "vegetable oil", "sunflower oil", "sugar", "plain flour"];
+const haveList = () => Array.isArray(S.have) ? S.have : HAVE_BASE;
+const FRAC = { "½": "0.5", "⅓": "0.33", "⅔": "0.67", "¼": "0.25", "¾": "0.75", "⅛": "0.125" };
+const UNIT = "kg|g|grams?|ml|millilitres?|l|litres?|liters?|tsp|teaspoons?|tbsp|tablespoons?|dessert ?spoons?|cups?|oz|ounces?|lbs?|pounds?|pints?|pinch(?:es)?|handfuls?|cloves?|tins?|cans?|packs?|packets?|bags?|jars?|bunch(?:es)?|slices?|rashers?|sprigs?|sticks?|heads?|knobs?|dash(?:es)?|fillets?|sheets?|pots?|cartons?|bottles?";
+const SIZE = /^(?:large|medium|small|big|heaped|level|good|generous)\s+/i;
+const NUMW = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twelve: 12, half: .5 };
+/* one ingredient line → { n: name, q: amount text, c: count for the shopping list } */
+function ingLine(raw) {
+  let s = String(raw).replace(/(\d)\s*([½⅓⅔¼¾⅛])/g, (x, a, b) => String(+a + +FRAC[b])).replace(/[½⅓⅔¼¾⅛]/g, m => FRAC[m]).replace(/\s+/g, " ").trim();
+  s = s.replace(/^(?:[^a-z0-9½¼¾⅓⅔]+|\d+[.)](?=\s+\D))\s*/i, "").trim();
+  /* amounts written after the name, as on recipe cards: "Passata 2x500g", "Onion 1" */
+  const tail = s.match(new RegExp("^(.*?[a-z’'])\\s+(\\d+(?:[.,/]\\d+)?(?:\\s*(?:x|×)\\s*\\d+(?:[.,]\\d+)?)?\\s*(?:" + UNIT + ")?)\\.?$", "i"));
+  if (tail && !/^\d/.test(s)) s = tail[2].replace(/^(\d+)\s*(?:x|×)\s*/i, "$1 x ") + " " + tail[1];
+  if (!s || s.length > 90 || /:$/.test(s) || /^for the\b/i.test(s)) return null;
+  s = s.replace(SIZE, "").replace(new RegExp("^(?:" + UNIT + ")\\s+(?:of\\s+)?(?=[a-z])", "i"), "");
+  let q = "", c = 1, m;
+  const num = "(\\d+(?:[.,/]\\d+)?(?:\\s*(?:-|–|to)\\s*\\d+(?:[.,/]\\d+)?)?|" + Object.keys(NUMW).join("|") + ")";
+  if ((m = s.match(new RegExp("^" + num + "\\s*(?:x|×)\\s*(\\d+(?:[.,]\\d+)?\\s*(?:" + UNIT + ")\\b\\.?)\\s*(?:" + UNIT + ")?\\b\\s*(?:of\\s+)?", "i")))) {
+    c = parseFloat(m[1]) || NUMW[m[1].toLowerCase()] || 1; q = (c > 1 ? c + " × " : "") + m[2].replace(/\s+/g, ""); s = s.slice(m[0].length);
+  } else if ((m = s.match(new RegExp("^" + num + "\\s*(" + UNIT + ")\\b\\.?\\s*(?:of\\s+)?", "i")))) {
+    const n = m[1], u = m[2].toLowerCase(); q = (/^\d/.test(n) ? n : NUMW[n.toLowerCase()] || n) + (/^(?:kg|g|ml|l|oz|lbs?)$/.test(u) ? "" : " ") + m[2]; s = s.slice(m[0].length);
+    if (/^(?:tins?|cans?|packs?|packets?|bags?|jars?|bunch(?:es)?|heads?|fillets?|pots?|cartons?|bottles?)$/.test(u)) c = Math.max(1, Math.round(parseFloat(n) || NUMW[n.toLowerCase()] || 1));
+  } else if ((m = s.match(new RegExp("^" + num + "\\s+(?!(?:" + UNIT + ")\\b)", "i")))) {
+    const v = parseFloat(m[1]) || NUMW[m[1].toLowerCase()] || 1; c = v >= 1 && v <= 24 ? Math.round(v) : 1; q = c > 1 ? "×" + c : ""; s = s.slice(m[0].length);
+  }
+  s = s.trim().replace(SIZE, "").replace(new RegExp("^\\s*(?:" + UNIT + ")\\s+(?:of\\s+)?(?=[a-z])", "i"), "").replace(/\([^)]*\)/g, " ").replace(/\b(?:about|approx\.?|roughly)\b/gi, " ").replace(SIZE, "").replace(SIZE, "").replace(/^of\s+/i, "");
+  s = s.split(/,|;|\s+-\s+|\bto serve\b|\bplus extra\b|\bor to taste\b|\bfor (?:frying|drizzling|greasing|dusting)\b/i)[0];
+  if (!/^(?:chopped tomatoes|ground (?:beef|pork|lamb|turkey|almonds|ginger|cumin|coriander|cinnamon|nutmeg)|dried (?:pasta|apricots|oregano|thyme|mixed herbs)|minced (?:beef|pork|lamb))/i.test(s.trim())) s = s.trim().replace(/^(?:(?:finely|roughly|thinly|freshly|coarsely)\s+)?(?:chopped|diced|sliced|grated|minced|crushed|peeled|beaten|softened|melted|fresh)\s+/i, "");
+  s = s.replace(/\s+(?:(?:finely|roughly|thinly|freshly|coarsely)\s+)?(?:chopped|diced|sliced|grated|crushed|minced|picked|peeled|trimmed|halved|quartered|deseeded|drained|rinsed|torn|beaten|softened|melted)\b.*$/i, "");
+  s = s.replace(/\s+/g, " ").trim().replace(/[.\s]+$/, "");
+  if (!s || s.length < 2 || /^(?:method|instructions|serves|makes|prep|cook|nutrition)\b/i.test(s)) return null;
+  q = q.trim().replace(/\b0\.5\b/g, "½").replace(/\b0\.25\b/g, "¼").replace(/\b0\.75\b/g, "¾").replace(/\b(\d+)\.5\b/g, "$1½");
+  return { n: s.charAt(0).toUpperCase() + s.slice(1), q, c };
+}
+/* a whole pasted or scanned recipe → ingredient lines, starting after "Ingredients" and stopping at "Method" */
+/* lines that end the ingredients: method, nutrition, shop buttons, allergens and so on */
+const ING_SKIP = /^(?:shop now|buy now|order now|add to basket|see more|view recipe|www\.|https?:)|\.co(?:m|\.uk)\b/i;
+const ING_END = /^(?:method|instructions|directions|steps?\b|preparation|how to (?:make|cook)|to make|you(?:'ll| will) need|utensils|equipment|nutrition|each serving|per serving|per portion|typical values|energy\b|allergens?|contains\b|ready to (?:shop|cook)|shop (?:the )?ingredients|add to (?:basket|trolley|cart)|buy (?:the )?ingredients|serving suggestion|tips?\b|storage|freezing)/i;
+/* reads like real words, not scanner noise like "E19 Okeal", "2145kJ 26%" or "Twa] Shop" */
+const ingClean = r => {
+  const n = r.n, letters = (n.match(/[a-z]/gi) || []).length, odd = (n.replace(/[a-z\s'’&,.-]/gi, "").length);
+  if (letters < 3 || odd > 0) return false;
+  if (/\?|%|\bk(?:j|cal)\b|\d/i.test(n)) return false;
+  if (!n.split(/\s+/).some(w => /^[a-z’']{3,}$/i.test(w))) return false;
+  if (n.split(/\s+/).length > 6) return false;
+  return true;
+};
+function ingParse(text, strict) {
+  let L = String(text || "").replace(/\r/g, "").split("\n").map(x => x.trim());
+  if (L.filter(Boolean).length === 1 && /,/.test(L.join(""))) L = L.join("").split(",");
+  const st = L.findIndex(x => /^(?:ingredients|you will need|what you need|shopping list)\b/i.test(x)); if (st >= 0) L = L.slice(st + 1);
+  const en = L.findIndex((x, i) => i > 0 && ING_END.test(x)); if (en >= 0) L = L.slice(0, en);
+  const seen = new Set(); let out = [];
+  if (strict) SPELL = null;
+  L.forEach(x => { if (ING_END.test(x) || ING_SKIP.test(x)) return; const r = ingLine(strict ? scanFix(x) : x); if (r && ingClean(r) && !seen.has(r.n.toLowerCase())) { seen.add(r.n.toLowerCase()); out.push(r); } });
+  /* from a photo or screenshot: when most lines have amounts, a line with no amount that isn't a known food is probably not an ingredient */
+  if (strict) { const withQ = out.filter(r => r.q).length; out = out.filter(r => r.q ? true : catOf(r.n) !== OT || (withQ < out.length / 2 && r.n.split(/\s+/).length <= 3)); }
+  return out.slice(0, 40);
+}
+const isHave = n => { const l = n.toLowerCase().replace(/^(?:extra[- ]virgin|light|good[- ]quality|sea|table|cold|warm|boiling)\s+/, ""); return haveList().some(h => h.toLowerCase() === l || (h.toLowerCase() === "oil" && / oil$/.test(l) && l.split(" ").length <= 2 && !/sesame|chilli|truffle/.test(l))); };
+let rcp = null;
+let rcpNm = "";
+const rcpTitle = t => { const L = String(t || "").split("\n").map(x => x.trim()).filter(Boolean), i = L.findIndex(x => /^ingredients\b/i.test(x)); const c = L.slice(0, i > 0 ? i : 3).find(x => x.length >= 4 && x.length <= 50 && !/\d|^(?:serves|makes|prep|cook|ingredients|recipe|method)\b|https?:/i.test(x) && /[a-z]{3}/i.test(x)); return c ? c.replace(/[.:]+$/, "") : ""; };
+const freeDay = () => { for (let i = 0; i < 14; i++) { const d = addD(T(), i); if (!((S.meals || {})[d] || {}).t) return d; } return T(); };
+window.rcpNew = () => { mlDay = ""; rcpOpen(); };
+window.rcpOpen = () => {
+  const m = (S.meals || {})[mlDay] || { t: mlDay ? "Dinner · " + shortDay(mlDay) : "Recipes" };
+  const row = (icon, t, sub, fn) => `<button type="button" class="row" onclick="${fn}"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${icon}</span><span>${t}<small>${sub}</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button>`;
+  setSheet("pot", m.t, "Add from a recipe", "Pick the ingredients you need", `<div class="rows">` +
+    row(IC_CAM, "Scan a photo", "A cookbook page or recipe card", "rcpScan()") + row(ic("note"), "Paste text", "From Google Lens, a message or email", "rcpPaste()") + row(IC_LINK, "Recipe link", "BBC Good Food and most recipe sites", "rcpLink()") +
+    `</div><div class="hint" style="line-height:1.6;margin-top:14px">Photos are read on this phone. Nothing is sent anywhere.</div><input type="file" id="rcpFile" accept="image/*" hidden onchange="rcpFile(this)"/>`);
+};
+window.rcpPaste = () => {
+  setSheet("note", "Add from a recipe", "Paste the recipe", "The whole recipe is fine. The ingredients are picked out", `<textarea class="fld" id="rcpTx" rows="9" placeholder="Ingredients&#10;500g beef mince&#10;2 onions, chopped&#10;2 x 400g tins chopped tomatoes"></textarea>` + cta("Find ingredients", "rcpFromText(document.getElementById('rcpTx').value)"));
+  setTimeout(() => { const t = $("rcpTx"); if (t) t.focus(); }, 300);
+};
+window.rcpLink = () => {
+  setSheet("out", "Add from a recipe", "Recipe link", "Paste the address of the recipe page", `<input class="fld" id="rcpUrl" type="url" inputmode="url" placeholder="https://www.bbcgoodfood.com/recipes/…" onkeydown="if(event.key==='Enter'){rcpFetch();event.preventDefault()}"/>` + cta("Get ingredients", "rcpFetch()") + `<div class="hint" style="line-height:1.6;margin-top:12px">The app reads the ingredients list the site publishes for search engines. A few sites block this. If yours does, copy the ingredients and use Paste text.</div>`);
+  setTimeout(() => { const t = $("rcpUrl"); if (t) t.focus(); }, 300);
+};
+window.rcpFetch = async (u0) => {
+  const v = (typeof u0 === "string" ? u0 : $("rcpUrl").value || "").trim(); if (!/^https?:\/\/\S+\.\S+/.test(v)) { toast("Paste the full link, starting https://"); return $("rcpUrl") && $("rcpUrl").focus(); }
+  if (!/^https?:$/.test(location.protocol)) return toast("Recipe links work in the app online, not in a preview copy");
+  const b = document.querySelector("#sheet .cta"); if (b) { b.disabled = true; b.firstChild.textContent = "Reading the recipe…"; }
+  try {
+    const r = await fetch("/api/recipe?u=" + encodeURIComponent(v)), j = r.ok ? await r.json() : {};
+    if (!j.ing || !j.ing.length) throw 0;
+    rcpNm = j.name || ""; rcpShow(ingParse(j.ing.join("\n")), "Recipe link");
+  } catch (e) { if (b) { b.disabled = false; b.firstChild.textContent = "Get ingredients"; } toast("Couldn't read that page. Try Paste text instead"); if (typeof u0 === "string") rcpPaste(); }
+};
+window.rcpScan = () => { const f = $("rcpFile"); if (f) f.click(); };
+/* the text reader (Tesseract.js, free and open source) downloads once from jsDelivr, then runs on the phone */
+let tessP = null;
+const tessLoad = () => tessP || (tessP = new Promise((ok, no) => { if (window.Tesseract) return ok(window.Tesseract); const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"; s.onload = () => ok(window.Tesseract); s.onerror = () => { tessP = null; no(); }; document.head.appendChild(s); }));
+window.rcpFile = inp => { const file = inp.files && inp.files[0]; inp.value = ""; if (file) rcpImg(file); };
+/* reads the words in a photo or screenshot, on the phone, with a progress bar */
+async function ocrText(file, icon, tag) {
+  setSheet(icon, tag, "Reading the photo…", "This takes a few seconds. The first time also downloads the reader", `<div class="rcp-wait"><div class="bar"><i id="rcpBar"></i></div><span id="rcpSt">Getting ready</span></div>`);
+  const T5 = await tessLoad(), img = await picShrink(file, 1800, .85);
+  const w = await T5.createWorker("eng", 1, { logger: m => { const b = $("rcpBar"), s = $("rcpSt"); if (m.status === "recognizing text" && b) { b.style.width = Math.round(m.progress * 100) + "%"; if (s) s.textContent = "Reading the text"; } else if (s && m.status) s.textContent = "Getting ready"; } });
+  try { const { data } = await w.recognize(img); return data.text || ""; } finally { w.terminate(); }
+}
+async function rcpImg(file) {
+  try {
+    const tx = await ocrText(file, "pot", "Add from a recipe"), L = ingParse(tx, true); rcpNm = rcpTitle(tx);
+    if (!L.length) { setSheet("pot", "Add from a recipe", "No ingredients found", "Try a closer, flatter photo in good light", cta("Try another photo", "rcpOpen();setTimeout(rcpScan,350)") + `<button type="button" class="del" style="color:var(--mu)" onclick="rcpPaste()">Paste text instead</button>`); return; }
+    rcpShow(L, "Scan");
+  } catch (e) { setSheet("pot", "Add from a recipe", "Couldn't read the photo", navigator.onLine ? "Something went wrong reading it" : "The reader needs the internet the first time", cta("Back", mlDay ? "rcpOpen()" : "closeSheet()")); }
+}
+window.rcpFromText = t => { const L = ingParse(t, true); if (!L.length) return toast("No ingredients found. One per line works best"); rcpNm = rcpTitle(t); rcpShow(L, "Paste"); };
+/* scanner slips in ingredient names: one wrong letter in a short word, e.g. "Olive ail" → "Olive oil" */
+const FOODW = () => SPELL_BASE.filter(w => w.length >= 3);
+function scanFix(n) {
+  const known = spellWords(), F = FOODW();
+  return n.replace(/[A-Za-z]{3,}/g, w => { const lw = w.toLowerCase(); if (known.has(lw) || known.has(lw.replace(/e?s$/, ""))) return w;
+    const lim = lw.length >= 6 ? 2 : 1, near = F.filter(k => Math.abs(k.length - lw.length) <= lim && editDist(lw, k) <= lim);
+    if (!near.length) return w; const best = near.sort((a, b) => editDist(lw, a) - editDist(lw, b))[0];
+    if (near.filter(k => editDist(lw, k) === editDist(lw, best)).length > 1) return w;
+    return w[0] === w[0].toUpperCase() ? best[0].toUpperCase() + best.slice(1) : best; });
+}
+function rcpShow(L, how) {
+
+  rcp = { how, L: L.map(x => { const on = onList(x.n), hv = how !== "Message" && how !== "List" && isHave(x.n); return Object.assign(x, { have: hv, on, pick: !hv && !on }); }) };
+  const m = (mlDay && (S.meals || {})[mlDay]) || {};
+  /* no planned dinner yet (empty day, or from the + button): ask which day and what it's called */
+  rcp.ask = how !== "Message" && how !== "List" && !m.t; rcp.day = rcp.ask ? mlDay || freeDay() : ""; rcp.nm = rcpNm; rcpNm = "";
+  setSheet("pot", m.t || "Recipe", L.length + (L.length === 1 ? " ingredient found" : " ingredients found"), "Untick anything you already have", `<div id="rcpBody"></div>`);
+  rcpDraw();
+}
+function rcpDraw() {
+  const row = (x, i) => `<div class="li si2 rci${x.pick ? "" : " off"}"><span class="ithck">${itemThumb(x.n, catOf(x.n))}</span><span class="tx"><b>${esc(x.n)}</b>${x.on ? `<small>Already on the list</small>` : ""}</span>${x.q ? `<span class="qc">${esc(x.q)}</span>` : ""}<button type="button" class="ctk${x.pick ? " pk" : ""}" aria-label="${x.pick ? "Untick " : "Tick "}${esc(x.n)}" onclick="rcpTick(${i})">${ic("tick")}</button></div>`;
+  const A = rcp.L.map((x, i) => [x, i]), buy = A.filter(([x]) => !x.have), have = A.filter(([x]) => x.have), n = rcp.L.filter(x => x.pick).length;
+  const days = [...Array(14)].map((_, i) => addD(T(), i)), dl = d => (d === T() ? "Tonight" : shortDay(d)) + (((S.meals || {})[d] || {}).t ? " · " + S.meals[d].t : "");
+  const ask = rcp.ask ? `<div class="k">Meal</div><input class="fld" id="rcpNmIn" maxlength="60" placeholder="Name the meal, e.g. Chicken curry" value="${esc(rcp.nm)}" oninput="rcpSet('nm',this.value)"/><div class="rows" style="margin-top:10px"><label class="row"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("cal")}</span>For<select onchange="rcpSet('day',this.value)">${days.map(d => `<option value="${d}"${d === rcp.day ? " selected" : ""}>${esc(dl(d))}</option>`).join("")}<option value=""${rcp.day ? "" : " selected"}>Not for a meal</option></select></label></div>` : "";
+  $("rcpBody").innerHTML = ask + (buy.length ? `<div class="k">To buy</div><div class="list rcl">${buy.map(([x, i]) => row(x, i)).join("")}</div>` : "") +
+    (have.length ? `<div class="k">Always have · unticked</div><div class="list rcl">${have.map(([x, i]) => row(x, i)).join("")}</div>` : "") +
+    (n ? cta("Add " + n + " to shopping", "rcpAdd()") : mlDay || rcp.day ? cta("Save ingredients to the meal", "rcpAdd()") : cta("Done", "closeSheet()")) +
+    `<button type="button" class="del" style="color:var(--mu)" onclick="haveEdit()">Edit the always-have list</button>`;
+}
+window.rcpTick = i => { rcp.L[i].pick = !rcp.L[i].pick; rcpDraw(); };
+window.rcpSet = (k, v) => { rcp[k] = v; if (k === "day") rcpDraw(); };
+window.rcpAdd = () => {
+  if (rcp.ask && rcp.day) { const nm = noEmoji(String(rcp.nm || "")).trim(); S.meals = S.meals || {}; if (!(S.meals[rcp.day] || {}).t) { if (!nm) { toast("Name the meal first"); const i = $("rcpNmIn"); return i && i.focus(); } S.meals[rcp.day] = { t: nm, i: "" }; } mlDay = rcp.day; }
+  else if (rcp.ask) mlDay = "";
+  const m = mlDay && (S.meals || {})[mlDay], add = rcp.L.filter(x => x.pick);
+  add.forEach(x => { const it = shopAdd(x.n, x.c || 1); if (it && x.q && !/^×\d+$/.test(x.q) && !/\b(?:tsp|teaspoons?|tbsp|tablespoons?|dessert ?spoons?|pinch(?:es)?|dash(?:es)?|handfuls?|sprigs?|cloves?|knobs?)\b/i.test(x.q)) it.amt = x.q; if (it && rcp.pic && add.length === 1) it.pic = rcp.pic; });
+  if (m) { const ML = mealList(m), cur = ML.sug ? [] : ML.list, low = cur.map(x => x.toLowerCase()); m.i = [...cur, ...rcp.L.filter(x => !low.includes(x.n.toLowerCase())).map(x => x.n)].join(", "); }
+  save(); toast(add.length ? add.length + (add.length === 1 ? " item" : " items") + " added to shopping" : "Ingredients saved");
+  if (m) mlOpen(mlDay); else closeSheet();
+};
+window.haveEdit = () => {
+  setSheet("pot", "Recipes", "Always have", "Ingredients that start unticked. One per line", `<textarea class="fld" id="haveTx" rows="9">${esc(haveList().join("\n"))}</textarea>` + cta("Save", "haveSave()") + `<button type="button" class="del" style="color:var(--mu)" onclick="haveBack()">Cancel</button>`);
+};
+window.haveSave = () => { S.have = [...new Set($("haveTx").value.split("\n").map(x => x.trim().toLowerCase()).filter(Boolean))].slice(0, 60); save(); haveBack(); };
+window.haveBack = () => { if (rcp) { rcp.L.forEach(x => { const h = isHave(x.n); if (h !== x.have) { x.have = h; x.pick = !h && !x.on; } }); const m = (S.meals || {})[mlDay] || {}; setSheet("pot", m.t || "Recipe", rcp.L.length + " ingredients found", "Untick anything you already have", `<div id="rcpBody"></div>`); rcpDraw(); } else closeSheet(); };
+
+/* ---------- Photos: shrunk on the phone, kept in the family's own database (families/{id}/pics) ---------- */
+const IC_BAG = `<svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"></path><path d="M9 10V7a3 3 0 0 1 6 0v3"></path></svg>`;
+const IC_CAM = `<svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>`;
+const IC_LINK = `<svg class="i" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg>`;
+const picShrink = (file, max = 1100, q0 = .72) => new Promise((ok, no) => {
+  const u = URL.createObjectURL(file), im = new Image();
+  im.onload = () => { const s = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = Math.round(im.width * s); c.height = Math.round(im.height * s); const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); let q = q0, d = c.toDataURL("image/jpeg", q); while (d.length > 650000 && q > .35) { q -= .1; d = c.toDataURL("image/jpeg", q); } ok(d); };
+  im.onerror = () => { URL.revokeObjectURL(u); no(); }; im.src = u;
+});
+const picMem = {}, picKey = id => "fh2-pic-" + id;
+const picRef = id => sync.fid && sync.f ? sync.f.doc(sync.db, "families", sync.fid, "pics", id) : null;
+async function picPut(id, d) {
+  picMem[id] = d; const r = picRef(id);
+  if (r) await sync.f.setDoc(r, { d, at: Date.now() });
+  else { try { localStorage.setItem(picKey(id), d); } catch (e) {} }
+}
+async function picGet(id) {
+  if (picMem[id]) return picMem[id];
+  try { const l = localStorage.getItem(picKey(id)); if (l) return (picMem[id] = l); } catch (e) {}
+  const r = picRef(id); if (r) { try { const s = await sync.f.getDoc(r); if (s.exists()) return (picMem[id] = s.data().d); } catch (e) {} }
+  return "";
+}
+const picUsed = id => (S.notes || []).some(n => n.pic === id) || (S.chores || []).some(c => c.pic === id) || (S.shop || []).some(x => x.pic === id);
+const picDrop = id => { if (!id || picUsed(id)) return; delete picMem[id]; try { localStorage.removeItem(picKey(id)); } catch (e) {} const r = picRef(id); if (r) sync.f.deleteDoc(r).catch(() => {}); };
+/* any <img data-pic> on screen gets its photo filled in */
+const picFill = () => document.querySelectorAll("img[data-pic]:not([data-ld])").forEach(im => { im.dataset.ld = 1; picGet(im.dataset.pic).then(d => { if (d) im.src = d; else im.classList.add("gone"); }); });
+new MutationObserver(() => picFill()).observe(document.documentElement, { childList: true, subtree: true });
+/* Shared into Family Hub from another app (Android Share menu). sw.js keeps the shared item for a moment */
+let shr = null;
+async function shareIn() {
+  if (!/[?&]share=1\b/.test(location.search) || !("caches" in window)) return;
+  history.replaceState(null, "", location.pathname + location.hash);
+  try {
+    const c = await caches.open("fh-share"), d = await c.match("/_share/data"), im = await c.match("/_share/img");
+    const j = d ? await d.json() : {}, b = im ? await im.blob() : null; await caches.delete("fh-share");
+    const txt = [j.title, j.text, j.url].filter(Boolean).join("\n").trim(), url = (txt.match(/https?:\/\/\S+/) || [])[0] || "";
+    shr = { txt, url, img: b && b.size ? b : null }; if (!shr.img && !txt) return;
+    shareMenu();
+  } catch (e) {}
+}
+window.shareMenu = () => {
+  const row = (icon, t, sub, fn) => `<button type="button" class="row" onclick="${fn}"><span class="ic" style="background:var(--c-msg-bg);color:var(--c-msg)">${icon}</span><span>${t}<small>${sub}</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button>`;
+  const prev = shr.img ? `<img class="sendpic" src="${URL.createObjectURL(shr.img)}" alt=""/>` : `<div class="hint" style="margin:0 4px 12px;word-break:break-word">${esc(shr.txt.slice(0, 240))}</div>`;
+  setSheet("send", "Shared with Family Hub", "What's this for?", shr.img ? "A photo or screenshot" : shr.url ? "A link" : "Some text", prev + `<div class="rows">` +
+    row(ic("pot"), "Recipe for a meal", "Pick the ingredients you need", "shareRecipe()") +
+    row(ic("chat"), "Send to Messages", "Share it with the family", "shareMsg()") +
+    row(ic("check"), shr.img ? "Chores from it" : "Make chores", "Each line becomes a chore", "shareTo('c')") + row(ic("cal"), "Add to calendar", "Picks up days and times", "shareTo('e')") + `</div>`);
+};
+window.shareRecipe = () => {
+  const t = T(), days = [...Array(10)].map((_, i) => addD(t, i)).filter(d => ((S.meals || {})[d] || {}).t);
+  const pick = (d, l, sub) => `<button type="button" class="row" onclick="shareRecipeGo('${d}')"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("pot")}</span><span>${esc(l)}<small>${esc(sub)}</small></span></button>`;
+  setSheet("pot", "Shared recipe", "Which meal is it for?", "The ingredients are saved with the meal", `<div class="rows">${days.map(d => pick(d, S.meals[d].t, d === t ? "Tonight" : shortDay(d))).join("")}${pick("", "Not for a planned meal", "Just add to shopping")}</div>`);
+};
+window.shareRecipeGo = d => { mlDay = d; if (shr.img) rcpImg(shr.img); else if (shr.url && shr.txt.replace(shr.url, "").trim().length < 80) rcpFetch(shr.url); else rcpFromText(shr.txt); };
+window.shareMsg = async () => {
+  if (shr.img) { go("notes"); try { msgP = await picShrink(shr.img); } catch (e) { return toast("Couldn't open that photo"); } setSheet("chat", "Messages", "Send a photo", "To the family", `<img class="sendpic" src="${msgP}" alt=""/><input class="fld" id="msgCap" placeholder="Add a caption (optional)" maxlength="300"/>` + cta("Send", "msgPicSend()")); return; }
+  closeSheet(); go("notes"); setTimeout(() => { const i = $("msgIn"); if (i) { i.value = shr.txt; i.focus(); } }, 120);
+};
+window.shareTo = async k => {
+  if (shr.img && !shr.read) { try { shr.txt = (await ocrText(shr.img, k === "c" ? "check" : "cal", "Shared screenshot")).trim(); shr.read = 1; } catch (e) { return setSheet("send", "Shared screenshot", "Couldn't read it", navigator.onLine ? "Something went wrong reading the text" : "The reader needs the internet the first time", cta("Back", "shareMenu()")); } if (!shr.txt) return setSheet("send", "Shared screenshot", "No words found", "Try a clearer screenshot", cta("Back", "shareMenu()")); }
+  if (k === "c") return choreList(shr.txt, shr.img ? "Screenshot" : "Shared text");
+  const id = uid(); S.notes = S.notes || []; S.notes.push({ id, p: (me() || {}).id || "", t: shr.txt, ts: new Date().toISOString(), replies: [] });
+  msgTo(k, id, ""); S.notes = S.notes.filter(x => x.id !== id);
+};
+setTimeout(shareIn, 900);
+window.picView = id => picGet(id).then(d => { if (!d) return toast("Photo not available"); const v = document.createElement("div"); v.className = "picv"; v.innerHTML = `<img src="${d}" alt=""/><button type="button" aria-label="Close">${ic("x")}</button>`; v.onclick = () => v.remove(); document.body.appendChild(v); });
 window.mlTile = k => { const m = S.meals[mlDay], x = mealList(m).list[k]; if (!x) return; mlCommit(m); if (onList(x)) offList(x); else shopAdd(x, 1); save(); mlDraw(); };
 window.mlAll = () => { const m = S.meals[mlDay]; mlCommit(m); const add = mealItems(m).filter(x => !onList(x)), before = S.shop.slice(); add.forEach(a => shopAdd(a, 1)); save(); mlDraw(); toast((add.length === 1 ? add[0] : add.length + " items") + " added to shopping", () => { S.shop = before; save(); mlDraw(); }); };
 window.mlIng = () => { const raw = ($("mlIn") || {}).value || "", add = raw.split(",").map(noEmoji).filter(Boolean); if (!add.length) return; const m = S.meals[mlDay]; mlCommit(m); const arr = mealItems(m); add.forEach(a => { if (!arr.some(x => x.toLowerCase() === a.toLowerCase())) arr.push(a); if (!onList(a)) shopAdd(a, 1); }); m.i = arr.join(", "); delete m.ns; save(); mlDraw(); setTimeout(() => $("mlIn") && $("mlIn").focus(), 30); };
@@ -2819,17 +3140,17 @@ window.chTick = id => {
 let ch = null;
 window.chOpen = id => {
   const c = id && (S.chores || []).find(x => x.id === id);
-  ch = { id: c ? c.id : "", ps: c ? choreWho(c).map(p => p.id) : [], r: c ? (FREQ[c.r] ? c.r : "w") : "n", due: c ? c.due || "" : "", turn: c ? !!c.turn : false, note: c ? c.note || "" : "", ti: c ? c.ti || 0 : 0 };
+  ch = { pic: c ? c.pic || "" : "", from: "", id: c ? c.id : "", ps: c ? choreWho(c).map(p => p.id) : [], r: c ? (FREQ[c.r] ? c.r : "w") : "n", due: c ? c.due || "" : "", turn: c ? !!c.turn : false, note: c ? c.note || "" : "", ti: c ? c.ti || 0 : 0 };
   sheet({ c: "chore", icon: "check", tag: c ? "Chores · " + (FREQ[ch.r] || "").toLowerCase() : "New chore", input: true, ph: "e.g. Hoover upstairs", title: c ? c.t : "", sub: " ", focus: !c, body: "" });
   chDraw();
 };
 function chDraw() {
   const all = P().length && P().every(p => ch.ps.includes(p.id)), w = ch.ps.map(person).filter(Boolean);
   sheetSub((all && w.length > 1 ? "Everyone" : w.map(p => p.n).join(", ") || "Anyone") + " · " + FREQ[ch.r].toLowerCase());
-  sheetBody(`<div class="k">Who</div><div class="who"><button type="button" class="${all ? "on" : ""}" onclick="chWho('*')"><span class="all">${ic("people")}</span>Everyone</button>${P().map(p => `<button type="button" class="${ch.ps.includes(p.id) && !all ? "on" : ""}" onclick="chWho('${p.id}')">${av(p, 50)}${esc(p.n)}</button>`).join("")}</div>` +
+  sheetBody((ch.pic ? `<div class="k">Photo${ch.from ? " · from " + esc(ch.from) + "’s message" : ""}</div><div class="chpic"><img data-pic="${ch.pic}" alt="Photo" onclick="picView('${ch.pic}')"/><button type="button" aria-label="Remove photo" onclick="chSet('pic','')">${ic("x")}</button></div>` : "") + `<div class="k">Who</div><div class="who"><button type="button" class="${all ? "on" : ""}" onclick="chWho('*')"><span class="all">${ic("people")}</span>Everyone</button>${P().map(p => `<button type="button" class="${ch.ps.includes(p.id) && !all ? "on" : ""}" onclick="chWho('${p.id}')">${av(p, 50)}${esc(p.n)}</button>`).join("")}</div>` +
     `<div class="k">How often</div><div class="seg">${[["n", "Once"], ["d", "Daily"], ["w", "Weekly"], ["f", "2 weeks"], ["m", "Monthly"]].map(([k, l]) => `<button type="button" class="${ch.r === k ? "on" : ""}" onclick="chR('${k}')">${l}</button>`).join("")}</div>` +
     (`<div class="rows"><label class="row"><span class="ic">${ic("cal")}</span>Due${ch.due ? `<button type="button" class="act" onclick="event.preventDefault();chSet('due','')">Clear</button>` : ""}<input type="date" value="${ch.due}" onchange="chSet('due',this.value)"/></label>${ch.ps.length > 1 ? `<div class="row"><span class="ic">${ic("repeat")}</span><span>Take turns<small>${ch.turn ? "Next up: " + esc((person(ch.ps[ch.ti % ch.ps.length]) || {}).n || "") : "One person at a time, in order"}</small></span>${tog(ch.turn, "chSet('turn',this.checked)")}</div>` : ""}<label class="row"><span class="ic">${ic("note")}</span><input type="text" class="rin" placeholder="Add a note (optional)" value="${esc(ch.note)}" oninput="chNote(this.value)"/></label></div>`) +
-    cta(ch.id ? "Save changes" : "Add chore", "chSave()") + (ch.id ? `<button type="button" class="del" onclick="chDel()">Delete chore</button>` : ""));
+    cta(ch.id ? "Save changes" : "Add chore", "chSave()") + (ch.id ? `<button type="button" class="del" onclick="chDel()">Delete chore</button>` : ch.pic ? "" : srcBtn("c")));
 }
 window.chWho = id => { const all = P().map(p => p.id); ch.ps = id === "*" ? (ch.ps.length === all.length ? [] : all) : ch.ps.includes(id) ? ch.ps.filter(x => x !== id) : [...ch.ps, id]; chDraw(); };
 window.chR = r => { ch.r = r; chDraw(); };
@@ -2837,8 +3158,8 @@ window.chSet = (k, v) => { ch[k] = v; chDraw(); };
 window.chNote = v => { ch.note = v; };
 window.chSave = () => {
   const t = noEmoji($("shTitle").value); if (!t) { $("shTitle").focus(); return toast("Type the chore first"); }
-  if (ch.id) { const c = S.chores.find(x => x.id === ch.id); if (c) Object.assign(c, { t, ps: [...ch.ps], p: ch.ps[0] || "", r: ch.r }, { due: ch.due || "", turn: ch.ps.length > 1 && !!ch.turn, note: (ch.note || "").trim().slice(0, 80) }); }
-  else (S.chores = S.chores || []).push(Object.assign({ id: uid(), t, ps: [...ch.ps], p: ch.ps[0] || "", r: ch.r, last: "" }, { due: ch.due || "", turn: ch.ps.length > 1 && !!ch.turn, note: (ch.note || "").trim().slice(0, 80), ti: 0 }));
+  if (ch.id) { const c = S.chores.find(x => x.id === ch.id); if (c) { if (c.pic && c.pic !== ch.pic) setTimeout(((p0) => () => picDrop(p0))(c.pic), 50); Object.assign(c, { t, ps: [...ch.ps], p: ch.ps[0] || "", r: ch.r, pic: ch.pic || "" }, { due: ch.due || "", turn: ch.ps.length > 1 && !!ch.turn, note: (ch.note || "").trim().slice(0, 80) }); } }
+  else (S.chores = S.chores || []).push(Object.assign({ id: uid(), t, ps: [...ch.ps], p: ch.ps[0] || "", r: ch.r, last: "", pic: ch.pic || "" }, { due: ch.due || "", turn: ch.ps.length > 1 && !!ch.turn, note: (ch.note || "").trim().slice(0, 80), ti: 0 }));
   const was = ch.id; closeSheet(); save(); toast(was ? "Saved" : "Chore added");
 };
 window.chDel = () => { const i = S.chores.findIndex(x => x.id === ch.id); if (i < 0) return; const [c] = S.chores.splice(i, 1); closeSheet(); save(); toast("Deleted “" + c.t + "”", () => { S.chores.splice(i, 0, c); save(); }); };
@@ -2998,7 +3319,7 @@ function renderNotes() {
     const k = (() => { const d = new Date(n.ts); return isNaN(d) ? "" : iso(d); })(), p = person(n.p), my = n.p === mine;
     if (k && k !== lastDay) { h += `<div class="mday2">${esc(dayLbl(k))}</div>`; lastDay = k; lastWho = ""; }
     const first = n.p !== lastWho; lastWho = n.p;
-    h += `<div class="mg${my ? " mine" : ""}">${my ? "" : first ? av(p, 28) : `<span class="sp"></span>`}<div class="mc">${!my && first ? `<div class="mn">${esc(p ? p.n : "Family")}</div>` : ""}<button type="button" class="bub" onclick="msgAct('${n.id}','')">${esc(n.t)}</button>${rxs(n)}<div class="mt">${timeOf(n.ts)}${n.edited ? " · edited" : ""}</div></div></div>`;
+    h += `<div class="mg${my ? " mine" : ""}">${my ? "" : first ? av(p, 28) : `<span class="sp"></span>`}<div class="mc">${!my && first ? `<div class="mn">${esc(p ? p.n : "Family")}</div>` : ""}<button type="button" class="bub${n.pic ? " hp" : ""}" onclick="msgAct('${n.id}','')">${n.pic ? `<img class="mpic" data-pic="${n.pic}" alt="Photo"/>` : ""}${n.pic && n.t === PHOTO_T ? "" : esc(n.t)}</button>${rxs(n)}<div class="mt">${timeOf(n.ts)}${n.edited ? " · edited" : ""}</div></div></div>`;
     (n.replies || []).forEach(r => { const rp = person(r.p), rm = r.p === mine;
       h += `<div class="mg${rm ? " mine" : ""}">${rm ? "" : av(rp, 28)}<div class="mc"><button type="button" class="bub rep" onclick="msgAct('${n.id}','${r.id}')"><span class="quote"><b>${esc((person(n.p) || {}).n || "Family")}</b>${esc(String(n.t).slice(0, 60))}${n.t.length > 60 ? "…" : ""}</span>${esc(r.t)}</button><div class="mt">${timeOf(r.ts)}</div></div></div>`; lastWho = ""; });
   });
@@ -3007,7 +3328,7 @@ function renderNotes() {
   const online = P().filter(p => p.id !== mine && isOnline(p.id)).map(p => p.n);
   $("p-notes").innerHTML = pageHero("notes", { title: "Messages", sub: online.length ? esc(online.join(" and ")) + " online now" : esc((sync.fam && sync.fam.name) || "Just the family"), right: "" }) +
     `<div class="chat"><div class="msgs" id="msgs">${h || `<div class="nothing">No messages yet. Say hello to the family.</div>`}</div>` +
-    `<div class="compose">${rn ? `<div class="replying"><span>Replying to “${esc(rn.t.slice(0, 40))}”</span><button type="button" aria-label="Cancel reply" onclick="msgReply('')">${ic("x")}</button></div>` : ""}<div class="addbar"><input id="msgIn" placeholder="${rn ? "Write a reply…" : "Message the family…"}" enterkeyhint="send" autocomplete="off" onkeydown="if(event.key==='Enter'){msgSend();event.preventDefault()}"/><button type="button" class="send" aria-label="Send" onclick="msgSend()">${ic("send")}</button></div></div></div>`;
+    `<div class="compose">${rn ? `<div class="replying"><span>Replying to “${esc(rn.t.slice(0, 40))}”</span><button type="button" aria-label="Cancel reply" onclick="msgReply('')">${ic("x")}</button></div>` : ""}<div class="addbar"><button type="button" class="cam" aria-label="Send a photo" onclick="document.getElementById('msgFile').click()">${IC_CAM}</button><input type="file" id="msgFile" accept="image/*" hidden onchange="msgPic(this)"/><input id="msgIn" placeholder="${rn ? "Write a reply…" : "Message the family…"}" enterkeyhint="send" autocomplete="off" onkeydown="if(event.key==='Enter'){msgSend();event.preventDefault()}"/><button type="button" class="send" aria-label="Send" onclick="msgSend()">${ic("send")}</button></div></div></div>`;
 }
 const scrollEnd = () => setTimeout(() => { const s = $("msgs") || $("scroll"); s.scrollTop = s.scrollHeight; }, 30);
 window.msgSend = () => {
@@ -3017,6 +3338,20 @@ window.msgSend = () => {
   else (S.notes = S.notes || []).push({ id: uid(), p: m, t, ts: now, pin: 0, replies: [] });
   ls.set("fam-notes-seen", String(Date.now()));
   save(); scrollEnd(); setTimeout(() => $("msgIn") && $("msgIn").focus(), 40);
+};
+const PHOTO_T = "📷 Photo";
+let msgP = null;
+window.msgPic = async inp => {
+  const f = inp.files && inp.files[0]; inp.value = ""; if (!f) return;
+  try { msgP = await picShrink(f); } catch (e) { return toast("Couldn't open that photo"); }
+  setSheet("chat", "Messages", "Send a photo", "To the family", `<img class="sendpic" src="${msgP}" alt=""/><input class="fld" id="msgCap" placeholder="Add a caption (optional)" maxlength="300" enterkeyhint="send" onkeydown="if(event.key==='Enter'){msgPicSend();event.preventDefault()}"/>` + cta("Send", "msgPicSend()"));
+};
+window.msgPicSend = async () => {
+  if (!msgP) return; const id = uid(), t = ($("msgCap").value || "").trim() || PHOTO_T, b = document.querySelector("#sheet .cta");
+  if (b) { b.disabled = true; b.firstChild.textContent = "Sending…"; }
+  try { await picPut(id, msgP); } catch (e) { if (b) { b.disabled = false; b.firstChild.textContent = "Send"; } return toast("Couldn't upload the photo. Check you're online"); }
+  (S.notes = S.notes || []).push({ id: uid(), p: (me() || {}).id || "", t, ts: new Date().toISOString(), pin: 0, replies: [], pic: id });
+  msgP = null; ls.set("fam-notes-seen", String(Date.now())); closeSheet(); save(); scrollEnd();
 };
 window.msgReply = id => { msg.reply = id; render(); if (id) setTimeout(() => $("msgIn").focus(), 40); };
 window.msgReact = (id, e) => {
@@ -3031,9 +3366,12 @@ window.msgReact = (id, e) => {
 window.msgAct = (id, rid) => {
   const n = (S.notes || []).find(x => x.id === id); if (!n) return;
   const r = rid && (n.replies || []).find(x => x.id === rid), it = r || n, mine = (me() || {}).id, my = it.p === mine, p = person(it.p);
+  const rowT = (icon, l, sub, fn) => `<button type="button" class="row" onclick="${fn}"><span class="ic" style="background:var(--c-msg-bg);color:var(--c-msg)">${ic(icon)}</span><span>${l}<small>${sub}</small></span></button>`;
   const rowB = (icon, l, fn, red) => `<button type="button" class="row${red ? " red" : ""}" onclick="${fn}"><span class="ic" style="${red ? "background:#fde8e6;color:var(--danger)" : "background:var(--c-msg-bg);color:var(--c-msg)"}">${ic(icon)}</span>${l}</button>`;
-  sheet({ c: "cal", icon: "chat", tag: (p ? p.n : "Family") + " · " + timeOf(it.ts), title: it.t.length > 60 ? it.t.slice(0, 60) + "…" : it.t, body:
+  sheet({ c: "cal", icon: "chat", tag: (p ? p.n : "Family") + " · " + timeOf(it.ts), title: it.pic && it.t === PHOTO_T ? "Photo" : it.t.length > 60 ? it.t.slice(0, 60) + "…" : it.t, body:
     (r ? "" : `<div class="rxbar">${RX.map(e => `<button type="button" class="${((n.rx || {})[e] || []).includes(mine) ? "on" : ""}" aria-label="React with ${e}" onclick="msgReact('${n.id}','${e}')">${e}</button>`).join("")}</div>`) +
+    (it.pic ? `<img class="actpic" data-pic="${it.pic}" alt="Photo" onclick="picView('${it.pic}')"/>` : "") +
+    `<div class="k">Turn into</div><div class="rows">${rowT("check", "Make a chore", it.pic ? "The photo goes with it" : "Opens a new chore", `msgTo('c','${n.id}','${rid}')`)}${rowT("cart", "Add to shopping", "Each line or comma becomes an item", `msgTo('s','${n.id}','${rid}')`)}${rowT("cal", "Add to calendar", "Picks up days and times like “Tues 3pm”", `msgTo('e','${n.id}','${rid}')`)}</div><div class="k">Message</div>` +
     `<div class="rows">${r ? "" : rowB("chat", "Reply", `closeSheet();msgReply('${n.id}')`)}${rowB("copy", "Copy text", `copyText(${esc(JSON.stringify(it.t))},'Copied');closeSheet()`)}${my && !r ? rowB("edit", "Edit message", `msgEdit('${n.id}')`) : ""}${my || !it.p ? rowB("trash", r ? "Delete reply" : "Delete message", `msgDel('${n.id}','${rid}')`, 1) : ""}</div>` });
 };
 window.msgEdit = id => { const n = S.notes.find(x => x.id === id); sheet({ c: "cal", icon: "edit", tag: "Edit message", title: "Edit message", body: `<textarea class="fld" id="msgEd">${esc(n.t)}</textarea>` + cta("Save changes", `msgEditSave('${id}')`) }); setTimeout(() => $("msgEd").focus(), 300); };
@@ -3042,6 +3380,84 @@ window.msgDel = (id, rid) => {
   const i = S.notes.findIndex(x => x.id === id); if (i < 0) return; const n = S.notes[i]; closeSheet();
   if (rid) { const j = (n.replies || []).findIndex(r => r.id === rid), [r] = n.replies.splice(j, 1); save(); return toast("Reply deleted", () => { n.replies.splice(j, 0, r); save(); }); }
   S.notes.splice(i, 1); save(); toast("Message deleted", () => { S.notes.splice(i, 0, n); save(); });
+  if (n.pic) setTimeout(() => picDrop(n.pic), 9000);
+};
+/* Turn a message into a chore, shopping items or an event. Everything opens in its normal pop-up first */
+const WKD = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+function whenOf(t) {
+  let d = "", tm = "", s = " " + t + " ", m; const t0 = T();
+  if ((m = s.match(/\b(today|tonight)\b/i))) d = t0, s = s.replace(m[0], " ");
+  else if ((m = s.match(/\b(tomorrow|tmrw)\b/i))) d = addD(t0, 1), s = s.replace(m[0], " ");
+  else if ((m = s.match(/\b(?:on\s+|next\s+|this\s+)?(sun|mon|tue|wed|thu|fri|sat)[a-z]*\b\.?/i))) { const w = WKD.indexOf(m[1].toLowerCase()), now = pd(t0).getDay(); let k = (w - now + 7) % 7; if (!k || /next/i.test(m[0])) k += k ? 0 : 7; d = addD(t0, k); s = s.replace(m[0], " "); }
+  if ((m = s.match(/\b(?:on\s+)?(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b/i))) { const mo = "janfebmaraprmayjunjulaugsepoctnovdec".indexOf(m[2].toLowerCase()) / 3; let y = +t0.slice(0, 4); const c = iso(new Date(y, mo, +m[1])); d = c < t0 ? iso(new Date(y + 1, mo, +m[1])) : c; s = s.replace(m[0], " "); }
+  else if ((m = s.match(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/))) { let y = m[3] ? +(m[3].length === 2 ? "20" + m[3] : m[3]) : +t0.slice(0, 4); const c = iso(new Date(y, +m[2] - 1, +m[1])); if (+m[2] <= 12 && +m[1] <= 31) { d = !m[3] && c < t0 ? iso(new Date(y + 1, +m[2] - 1, +m[1])) : c; s = s.replace(m[0], " "); } }
+  if ((m = s.match(/\b(?:at\s+)?(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)\b/i))) { let h = +m[1] % 12 + (/pm/i.test(m[3]) ? 12 : 0); tm = String(h).padStart(2, "0") + ":" + (m[2] || "00"); s = s.replace(m[0], " "); }
+  else if ((m = s.match(/\b(?:at\s+)?([01]?\d|2[0-3])[:.]([0-5]\d)\b/))) { tm = m[1].padStart(2, "0") + ":" + m[2]; s = s.replace(m[0], " "); }
+  return { d, tm, rest: s.replace(/\s+(?:on|at)\s*$/i, "").replace(/\s+/g, " ").trim() };
+}
+/* several lines of text (a list, a screenshot) → tick list → chores. One line opens the normal chore pop-up */
+let chl = null;
+window.choreList = (txt, tag) => {
+  const L = [...new Set(String(txt).split(/\n|;|•/).map(x => msgClean(x.replace(/^\s*(?:[-*·▢☐□✓✔▪◦●]+|\d+[.)])\s*/, "").replace(/\s+/g, " ")).replace(/^\w/, c => c.toUpperCase())).filter(x => x.length >= 5 && x.length <= 70 && /\S\s+\S/.test(x) && /[a-z]{3}/i.test(x) && !/:$/.test(x) && !P().some(p => p.n.toLowerCase() === x.toLowerCase()) && !/^(?:\d{1,2}[:.]\d{2}|today|yesterday|delivered|read|sent|typing|online|last seen|\+?\d[\d\s]{6,})/i.test(x) && !/\d{1,2}[:.]\d{2}\s*(?:am|pm)?\s*$/i.test(x)))].slice(0, 25);
+  if (!L.length) return toast("No chores found in that");
+  if (L.length === 1) { chOpen(); setTimeout(() => { const ti = $("shTitle"); if (ti) ti.value = L[0]; }, 30); return; }
+  chl = L.map(t => ({ t, pick: !(S.chores || []).some(c => c.t.toLowerCase() === t.toLowerCase()) && !/\b(?:jobs|to-?dos?|chores|list|tasks)\b/i.test(t) }));
+  setSheet("check", tag, L.length + " possible chores", "Untick anything that isn't a chore", `<div id="chlBody"></div>`); chlDraw();
+};
+function chlDraw() {
+  const n = chl.filter(x => x.pick).length;
+  $("chlBody").innerHTML = `<div class="list rcl">${chl.map((x, i) => `<div class="li si2 rci${x.pick ? "" : " off"}"><span class="tx"><b>${esc(x.t)}</b>${x.pick || !(S.chores || []).some(c => c.t.toLowerCase() === x.t.toLowerCase()) ? "" : "<small>Already a chore</small>"}</span><button type="button" class="ctk${x.pick ? " pk" : ""}" aria-label="${x.pick ? "Untick " : "Tick "}${esc(x.t)}" onclick="chlTick(${i})">${ic("tick")}</button></div>`).join("")}</div>` +
+    (n ? cta("Add " + n + (n === 1 ? " chore" : " chores"), "chlAdd()") : cta("Done", "closeSheet()")) + `<div class="hint" style="margin-top:10px">They're added as one-off chores for anyone. Tap a chore later to set who and how often.</div>`;
+}
+/* "Add from a photo or list": one button in each add pop-up (shopping, event, chore). Photos are read on the phone */
+const SRC = {
+  s: { icon: "cart", tag: "Shopping", btn: "Add from a photo or list", title: "Add from a photo or list", sub: "A shopping list, a recipe or a screenshot", ph: "Milk&#10;Bread&#10;2 tins of beans", go: "Find items" },
+  e: { icon: "cal", tag: "Calendar", btn: "Add from a screenshot", title: "Add from a screenshot", sub: "A letter, an email or a message with a date", ph: "Dentist for Otis on Tues 14 Jan at 3:30pm", go: "Find the date" },
+  c: { icon: "check", tag: "Chores", btn: "Add from a screenshot or list", title: "Add from a screenshot or list", sub: "Each line becomes a chore", ph: "Hoover upstairs&#10;Clean the bathroom&#10;Take the recycling out", go: "Find chores" },
+};
+const srcBtn = k => `<button type="button" class="ghost-btn srcb" onclick="srcPick('${k}')">${IC_CAM}${SRC[k].btn}</button>`;
+window.srcPick = k => { const o = SRC[k], col = { s: "shop", e: "cal", c: "chore" }[k], st = `background:var(--c-${col}-bg);color:var(--c-${col})`;
+  setSheet(o.icon, o.tag, o.title, o.sub, `<div class="rows"><button type="button" class="row" onclick="document.getElementById('srcFile').click()"><span class="ic" style="${st}">${IC_CAM}</span><span>Screenshot or photo<small>Read on this phone. Nothing is sent</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button><button type="button" class="row" onclick="srcPaste('${k}')"><span class="ic" style="${st}">${ic("note")}</span><span>Paste text<small>${k === "e" ? "From an email or message" : "One per line"}</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button></div><input type="file" id="srcFile" accept="image/*" hidden onchange="srcImg('${k}',this)"/>`); };
+window.srcPaste = k => { const o = SRC[k]; setSheet("note", o.tag, "Paste text", o.sub, `<textarea class="fld" id="srcTx" rows="8" placeholder="${o.ph}"></textarea>` + cta(o.go, `srcText('${k}',document.getElementById('srcTx').value)`)); setTimeout(() => { const t = $("srcTx"); if (t) t.focus(); }, 300); };
+window.srcImg = async (k, inp) => { const f = inp.files && inp.files[0]; inp.value = ""; if (!f) return; const o = SRC[k];
+  try { const t = await ocrText(f, o.icon, o.tag); if (!t.trim()) return setSheet(o.icon, o.tag, "No words found", "Try a clearer, closer photo", cta("Back", `srcPick('${k}')`)); srcText(k, t); }
+  catch (e) { setSheet(o.icon, o.tag, "Couldn't read it", navigator.onLine ? "Something went wrong reading the text" : "The reader needs the internet the first time", cta("Back", `srcPick('${k}')`)); } };
+window.srcText = (k, t) => {
+  if (k === "c") return choreList(t, "Chores");
+  if (k === "e") {
+    const parts = String(t).split(/\n|(?<=[.!?])\s+/).map(x => x.trim().replace(/^(?:dear|hi|hello|hiya)\b[^,]{0,30},\s*/i, "").replace(/^(?:subject|re):\s*/i, "")).filter(x => x && !/^(?:dear|hi|hello|thanks|thank you|many thanks|kind regards|regards|best wishes|cheers|from|to)\b[^a-z]*\w*[,.!]?$/i.test(x) && !/^(?:dear|hi|hello)\b/i.test(x));
+    const hit = parts.find(x => { const z = whenOf(x); return z.d || z.tm; }), w = hit ? whenOf(hit) : whenOf(t), all = whenOf(t); if (!w.d) w.d = all.d; if (!w.tm) w.tm = all.tm;
+    const tidy = x => msgClean(String(x).replace(/^(?:reminder|re|fwd|subject|note)\s*[:-]\s*/i, "").replace(/[\s.,!:;-]+$/, "").replace(/\s+(?:is|are|will be|has been|have been)?\s*(?:booked|arranged|scheduled|confirmed|planned|due)?\s*(?:for|on|at|from|takes place|starts)?\s*$/i, "").replace(/\s+(?:is|are|will be)\s*$/i, ""));
+    let line = tidy(hit ? w.rest : parts[0] || ""); if (line.length < 3 && hit) { const i = parts.indexOf(hit); line = tidy(parts[i - 1] || parts[i + 1] || ""); } evOpen("", w.d || T()); setTimeout(() => { const ti = $("shTitle"); if (ti) { ti.value = line ? (line.charAt(0).toUpperCase() + line.slice(1)).slice(0, 60) : ""; ev_title(); } if (w.tm) { ev.d.a = false; ev.d.m = w.tm; } evDraw(); if (!w.d) toast("No date found. Check the date"); }, 30); return; }
+  const raw = /\bingredients\b/i.test(t) ? t : String(t).split("\n").length > 1 ? t : String(t).split(/,|;|\s+and\s+/).join("\n");
+  const L = ingParse(raw.split("\n").map(x => x.replace(/^(.*?\S)\s*[x×]\s*(\d{1,2})\s*$/i, "$2 $1")).join("\n"), true);
+  const L2 = L.filter(x => !/^(?:shopping(?: list)?|grocer(?:y|ies)(?: list)?|to buy|list|things to (?:get|buy)|tesco|asda|sainsbury'?s|aldi|lidl|morrisons)$/i.test(x.n));
+  if (!L2.length) return toast("No items found. One per line works best");
+  mlDay = ""; rcpShow(L2, "List"); const tg = document.querySelector("#sheet .sh-tag"); if (tg && tg.lastChild) tg.lastChild.textContent = "Shopping";
+};
+window.chMany = () => srcPick("c");
+window.chlTick = i => { chl[i].pick = !chl[i].pick; chlDraw(); };
+window.chlAdd = () => { const A = chl.filter(x => x.pick); S.chores = S.chores || []; A.forEach(x => S.chores.push({ id: uid(), t: x.t.slice(0, 80), ps: [], p: "", r: "n", last: "", pic: "", due: "", turn: false, note: "", ti: 0 })); closeSheet(); save(); toast(A.length + (A.length === 1 ? " chore added" : " chores added")); };
+const msgClean = t => String(t).replace(/^your\s+/i, "").replace(/^(?:can|could|would)\s+(?:some|any)one\s+(?:please\s+)?/i, "").replace(/^(?:please|pls|don'?t forget to|remember to|we need to|need to)\s+/i, "").replace(/[?!.]+$/, "").replace(/[,\s]+(?:please|pls|thanks|ta)$/i, "").replace(/[?!.]+$/, "").trim();
+window.msgTo = (k, id, rid) => {
+  const n = (S.notes || []).find(x => x.id === id); if (!n) return;
+  const it = rid ? (n.replies || []).find(x => x.id === rid) : n; if (!it) return;
+  const txt = it.pic && it.t === PHOTO_T ? "" : it.t, who = it.p;
+  if (k === "c") {
+    chOpen(); const v = msgClean(txt).replace(/\.\s.*$/, "").slice(0, 80);
+    setTimeout(() => { const ti = $("shTitle"); if (ti) ti.value = v ? v.charAt(0).toUpperCase() + v.slice(1) : ""; ch.pic = it.pic || ""; ch.from = (person(who) || {}).n || ""; chDraw(); }, 30);
+  } else if (k === "s") {
+    const L = txt.replace(/^(?:can you |could you |please )?(?:get|buy|pick up|grab)\s+(?:some\s+)?/i, "").replace(/\b(?:we need|need|we're out of|out of|run out of)\s+(?:more\s+|some\s+)?/gi, "").split(/\n|,|;|\s+and\s+|\s+&\s+/i).map(x => ingLine(x.replace(/\b(?:too|as well|please|pls)\b/gi, "").replace(/[?!.]+$/, "")) ).filter(Boolean);
+    if (!L.length) return toast("No items found in that message");
+    rcp = null; mlDay = "";
+    rcpShow(L, "Message"); rcp.pic = it.pic || "";
+    sheetSub(L.length === 1 ? "From " + ((person(who) || {}).n || "a message") : "Untick anything you don't need");
+    const t = document.querySelector("#sheet .sh-tag"); if (t && t.lastChild) t.lastChild.textContent = "From a message";
+  } else {
+    const w = whenOf(txt);
+    evOpen("", w.d || T());
+    setTimeout(() => { const ti = $("shTitle"); const v = msgClean(w.rest); if (ti) { ti.value = v ? v.charAt(0).toUpperCase() + v.slice(1) : ""; ev_title(); } if (w.tm) { ev.d.a = false; ev.d.m = w.tm; } if (!ev.d.ps.length && who) ev.d.ps = [who]; evDraw(); }, 30);
+  }
 };
 /* Who's online: a green dot on the family's avatars */
 function setPresence(on) {
@@ -3392,7 +3808,7 @@ function qaDraw() {
   const usual = [...new Set([...(S.usual || []), "Milk", "Bread", "Eggs", "Bananas"])].filter(x => !onList(x)).slice(0, 8);
   sheetBody(`<div class="seg">${[["shop", "Shopping"], ["event", "Event"], ["chore", "Chore"]].map(([k, l]) => `<button type="button" class="${qa === k ? "on" : ""}" onclick="qaKind('${k}')">${l}</button>`).join("")}</div>` +
     (qa === "shop" && usual.length ? `<div class="k">Usual items</div><div class="tiles">${usual.map(u => `<button type="button" class="chip" onclick="qaUsual(${esc(JSON.stringify(u))})">${esc(u)}</button>`).join("")}</div>` : "") +
-    cta(qa === "shop" ? "Add to shopping" : qa === "event" ? "Next: date and time" : "Next: who and how often", "qaGo()"));
+    cta(qa === "shop" ? "Add to shopping" : qa === "event" ? "Next: date and time" : "Next: who and how often", "qaGo()") + srcBtn(qa === "shop" ? "s" : qa === "event" ? "e" : "c"));
 }
 window.qaKind = k => { qa = k; qaDraw(); $("shTitle").focus(); };
 window.qaUsual = u => { shopAdd(u, 1); persist(); render(); qaDraw(); toast(u + " added"); };

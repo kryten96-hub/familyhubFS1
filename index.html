@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261226163906">
+<meta name="app-build" content="20261226194336">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -784,7 +784,7 @@ div.sh-title.vlong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-or
 .sb-again .add svg.i { width: 14px; height: 14px; stroke-width: 2.8;}
 :root[data-theme="dark"] .sb-again .ph { background: color-mix(in srgb, var(--tf) 22%, var(--card)) !important;}
 #p-shop .hb-h { margin-top: 4px;}
-#p-shop > .cta.still { position: static !important; box-shadow: none !important;}
+#p-shop > .cta.still { position: relative !important; bottom: auto !important; box-shadow: none !important;}
 /* shopping item pictures */
 .ith { position: relative; width: 38px; height: 38px; border-radius: 12px; flex: none; display: grid; place-items: center; background: var(--tb); overflow: hidden; margin-right: 2px;}
 .ith img { position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); object-fit: contain;}
@@ -1493,6 +1493,9 @@ button.bcl { width: 100%; text-align: left; font: inherit;}
 :root[data-theme="dark"] #setup .su-kid { background: #22244a; color: rgba(255, 255, 255, .7); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .18);}
 :root[data-theme="dark"] #setup .su-kid.on { background: rgba(195, 195, 255, .18); color: #c3c3ff; box-shadow: none;}
 :root[data-theme="dark"] #setup .su-x { color: rgba(255, 255, 255, .6);}
+/* main buttons: label centred, lime circle stays on the right */
+.cta { position: relative; justify-content: center; padding: 0 60px; text-align: center;}
+.cta i { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); margin: 0;}
 
 </style>
 </head>

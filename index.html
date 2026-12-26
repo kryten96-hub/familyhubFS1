@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261226195016">
+<meta name="app-build" content="20261226200611">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -1497,6 +1497,9 @@ button.bcl { width: 100%; text-align: left; font: inherit;}
 .cta { position: relative; justify-content: center; padding: 0 60px; text-align: center;}
 .cta i { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); margin: 0;}
 .duo .cta { padding: 0 60px 0 14px;}
+.duo.fit { display: flex; gap: 10px;}
+.duo.fit > .btn2 { flex: 1;}
+.duo.fit > .cta { flex: 0 0 auto; width: auto; justify-content: flex-start; padding: 0 66px 0 26px;}
 
 </style>
 </head>
@@ -2090,7 +2093,8 @@ window.closeSheet = quick => {
   if (quick === true) el.remove(); else { el.classList.remove("on"); setTimeout(() => el.remove(), 300); if (history.state && history.state.sheet) history.back(); }
 };
 window.addEventListener("popstate", e => { const el = $("sheet"); if (el) { el.id = ""; $("sheetDim").classList.remove("on"); el.classList.remove("on"); setTimeout(() => el.remove(), 300); return; } const k = (e.state && e.state.page) || "home"; if (k !== page) go(k, true); });
-const ctaIc = l => /^(save|add|done|finish|create|update|set|keep|confirm|send)/i.test(String(l)) ? "tick" : "arrow";
+const ctaIc = l => { l = String(l); return /^copy/i.test(l) ? "copy" : /^export/i.test(l) ? "download" : /^(restore|check for updates)/i.test(l) ? "refresh" : /^(save|add|done|finish|create|update|set|keep|confirm|send|ok$)/i.test(l) ? "tick" : "arrow"; };
+const backBtn = fn => `<button type="button" class="del" onclick="${fn}">Back</button>`;
 const cta = (label, fn) => `<button type="button" class="cta" onclick="${fn}">${esc(label)}<i>${ic(ctaIc(label))}</i></button>`;
 
 /* ---------- 11. Home: one smart card at the top, shortcut tiles that never move ---------- */
@@ -3062,7 +3066,7 @@ async function rcpImg(file) {
     const tx = await ocrText(file, "pot", "Add from a recipe"), L = ingParse(tx, true); rcpNm = rcpTitle(tx);
     if (!L.length) { setSheet("pot", "Add from a recipe", "No ingredients found", "Try a closer, flatter photo in good light", cta("Try another photo", "rcpOpen();setTimeout(rcpScan,350)") + `<button type="button" class="del" style="color:var(--mu)" onclick="rcpPaste()">Paste text instead</button>`); return; }
     rcpShow(L, "Scan");
-  } catch (e) { setSheet("pot", "Add from a recipe", "Couldn't read the photo", navigator.onLine ? "Something went wrong reading it" : "The reader needs the internet the first time", cta("Back", mlDay ? "rcpOpen()" : "closeSheet()")); }
+  } catch (e) { setSheet("pot", "Add from a recipe", "Couldn't read the photo", navigator.onLine ? "Something went wrong reading it" : "The reader needs the internet the first time", backBtn(mlDay ? "rcpOpen()" : "closeSheet()")); }
 }
 window.rcpFromText = t => { const L = ingParse(t, true); if (!L.length) return toast("No ingredients found. One per line works best"); rcpNm = rcpTitle(t); rcpShow(L, "Paste"); };
 /* scanner slips in ingredient names: one wrong letter in a short word, e.g. "Olive ail" → "Olive oil" */
@@ -3170,7 +3174,7 @@ window.shareMsg = async () => {
   closeSheet(); go("notes"); setTimeout(() => { const i = $("msgIn"); if (i) { i.value = shr.txt; i.focus(); } }, 120);
 };
 window.shareTo = async k => {
-  if (shr.img && !shr.read) { try { shr.txt = (await ocrText(shr.img, k === "c" ? "check" : "cal", "Shared screenshot")).trim(); shr.read = 1; } catch (e) { return setSheet("send", "Shared screenshot", "Couldn't read it", navigator.onLine ? "Something went wrong reading the text" : "The reader needs the internet the first time", cta("Back", "shareMenu()")); } if (!shr.txt) return setSheet("send", "Shared screenshot", "No words found", "Try a clearer screenshot", cta("Back", "shareMenu()")); }
+  if (shr.img && !shr.read) { try { shr.txt = (await ocrText(shr.img, k === "c" ? "check" : "cal", "Shared screenshot")).trim(); shr.read = 1; } catch (e) { return setSheet("send", "Shared screenshot", "Couldn't read it", navigator.onLine ? "Something went wrong reading the text" : "The reader needs the internet the first time", backBtn("shareMenu()")); } if (!shr.txt) return setSheet("send", "Shared screenshot", "No words found", "Try a clearer screenshot", backBtn("shareMenu()")); }
   if (k === "c") return choreList(shr.txt, shr.img ? "Screenshot" : "Shared text");
   const id = uid(); S.notes = S.notes || []; S.notes.push({ id, p: (me() || {}).id || "", t: shr.txt, ts: new Date().toISOString(), replies: [] });
   msgTo(k, id, ""); S.notes = S.notes.filter(x => x.id !== id);
@@ -3548,8 +3552,8 @@ window.srcPick = k => { const o = SRC[k], col = { s: "shop", e: "cal", c: "chore
   setSheet(o.icon, o.tag, o.title, o.sub, `<div class="rows"><button type="button" class="row" onclick="document.getElementById('srcFile').click()"><span class="ic" style="${st}">${IC_CAM}</span><span>Screenshot or photo<small>Read on this phone. Nothing is sent</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button><button type="button" class="row" onclick="srcPaste('${k}')"><span class="ic" style="${st}">${ic("note")}</span><span>Paste text<small>${k === "e" ? "From an email or message" : "One per line"}</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button></div><input type="file" id="srcFile" accept="image/*" hidden onchange="srcImg('${k}',this)"/>`); };
 window.srcPaste = k => { const o = SRC[k]; setSheet("note", o.tag, "Paste text", o.sub, `<textarea class="fld" id="srcTx" rows="8" placeholder="${o.ph}"></textarea>` + cta(o.go, `srcText('${k}',document.getElementById('srcTx').value)`)); setTimeout(() => { const t = $("srcTx"); if (t) t.focus(); }, 300); };
 window.srcImg = async (k, inp) => { const f = inp.files && inp.files[0]; inp.value = ""; if (!f) return; const o = SRC[k];
-  try { const t = await ocrText(f, o.icon, o.tag); if (!t.trim()) return setSheet(o.icon, o.tag, "No words found", "Try a clearer, closer photo", cta("Back", `srcPick('${k}')`)); srcText(k, t); }
-  catch (e) { setSheet(o.icon, o.tag, "Couldn't read it", navigator.onLine ? "Something went wrong reading the text" : "The reader needs the internet the first time", cta("Back", `srcPick('${k}')`)); } };
+  try { const t = await ocrText(f, o.icon, o.tag); if (!t.trim()) return setSheet(o.icon, o.tag, "No words found", "Try a clearer, closer photo", backBtn(`srcPick('${k}')`)); srcText(k, t); }
+  catch (e) { setSheet(o.icon, o.tag, "Couldn't read it", navigator.onLine ? "Something went wrong reading the text" : "The reader needs the internet the first time", backBtn(`srcPick('${k}')`)); } };
 window.srcText = (k, t) => {
   if (k === "c") return choreList(t, "Chores");
   if (k === "e") {
@@ -3859,7 +3863,7 @@ let syErr = "";
 function syDraw() {
   const u = sync.user, signed = u && !u.isAnonymous, st = !navigator.onLine ? ["warn", "Offline · saved on this phone"] : sync.fid ? ["", "Synced with your family"] : signed ? ["warn", "Signed in, not in a family yet"] : ["warn", "Not signed in"];
   let h = `<div id="syBody"></div><div class="rows"><div class="row"><span>${esc(st[1])}</span><span class="badge2 ${st[0]}" style="margin-left:auto">${sync.fid ? "On" : "Off"}</span></div>${sync.fid && sync.fam ? `<div class="row"><span>${esc(sync.fam.name || "Your family")}<small>${signed ? "Signed in as " + esc(u.email || "") : "This phone is linked"}</small></span></div>` : ""}</div>`;
-  if (sync.fid && sync.fam) h += `<div class="k">Invite code</div><div class="code">${esc(sync.fam.code || "")}</div><div class="duo"><button type="button" class="btn2" onclick="syNewCode()">New code</button>${cta("Copy invite code", "syCopy()")}</div>${signed ? `<button type="button" class="del" onclick="sySignOut()">Sign out</button>` : ""}`;
+  if (sync.fid && sync.fam) h += `<div class="k">Invite code</div><div class="code">${esc(sync.fam.code || "")}</div><div class="duo fit"><button type="button" class="btn2" onclick="syNewCode()">New code</button>${cta("Copy code", "syCopy()")}</div>${signed ? `<button type="button" class="del" onclick="sySignOut()">Sign out</button>` : ""}`;
   else if (!signed) h += `<input class="fld" id="syE" type="email" autocomplete="email" placeholder="Email"/><input class="fld" id="syP" type="password" autocomplete="current-password" placeholder="Password"/><p class="err">${esc(syErr)}</p>${cta("Sign in", "sySignIn()")}<div class="duo" style="margin-top:10px"><button type="button" class="btn2" style="flex:1" onclick="sySignUp()">Create account</button><button type="button" class="btn2" style="flex:1" onclick="syGoogle()">Google</button></div><button type="button" class="del" style="color:var(--peri)" onclick="syReset()">Forgot password?</button>`;
   else h += `<p class="err">${esc(syErr)}</p><div class="k">Start a new family</div><input class="fld" id="syN" placeholder="Family name"/>${cta("Create family", "syCreate()")}<div class="k" style="margin-top:18px">Or join with an invite code</div><input class="fld" id="syC" placeholder="Invite code" autocapitalize="characters"/><button type="button" class="btn2" style="width:100%" onclick="syJoin()">Join family</button><button type="button" class="del" onclick="sySignOut()">Sign out</button>`;
   sheetBody(h);

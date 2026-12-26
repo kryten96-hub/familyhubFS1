@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261226155009">
+<meta name="app-build" content="20261226163906">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -1446,7 +1446,7 @@ button.bcl { width: 100%; text-align: left; font: inherit;}
 #p-shop > .ghost-btn + .cta.still { margin-top: 12px !important;}
 
 /* first-time setup */
-#setup .lg-card .cta { margin-top: 4px;}
+
 #setup .su-b { width: 100%; height: 54px; border-radius: 27px; margin-top: 12px; justify-content: center; box-shadow: inset 0 0 0 1.5px var(--line);}
 #setup .su-note { margin: 14px 4px 0; font-size: 13.5px; line-height: 1.5; color: var(--mu); text-align: center;}
 #setup .su-o { width: 100%; box-sizing: border-box; height: 52px; padding: 0 16px; border-radius: 16px; border: 0; outline: 0; background: var(--soft); font: inherit; font-size: 16px; font-weight: 600; color: var(--tx); margin-bottom: 8px;}
@@ -1460,6 +1460,39 @@ button.bcl { width: 100%; text-align: left; font: inherit;}
 #setup .code { margin-bottom: 14px;}
 #setup .ghost-btn { margin-bottom: 12px;}
 .cta.red { background: var(--danger, #e5484d) !important; color: #fff !important; justify-content: center;}
+
+/* sign-in and setup: breathing room above the main button */
+:is(#login, #setup) .lg-card .cta { margin-top: 18px;}
+:is(#login, #setup) .lg-err:empty { margin: 0;}
+#setup .su-note { margin-bottom: 4px;}
+#login .lg-fp { margin-bottom: 0;}
+/* sign-in and setup: the whole page in ink, the card on top */
+:is(#login, #setup) { background: var(--ink) !important;}
+:is(#login, #setup) .lg-top { background: transparent !important; border-radius: 0 !important;}
+:is(#login, #setup) .lg-card { position: relative; z-index: 2;}
+:is(#login, #setup) .lg-skip { color: rgba(255, 255, 255, .72) !important;}
+:root[data-theme="dark"] :is(#login, #setup) { background: #101124 !important;}
+/* dark mode: a lifted card, with input boxes clearly lighter than the card */
+:root[data-theme="dark"] :is(#login, #setup) .lg-card { background: #22244a; box-shadow: 0 10px 40px rgba(0, 0, 0, .35);}
+:root[data-theme="dark"] :is(#login, #setup) .lg-f input, :root[data-theme="dark"] #setup .su-o { background: #2f3263; color: #fff;}
+:root[data-theme="dark"] :is(#login, #setup) .lg-f input::placeholder, :root[data-theme="dark"] #setup .su-o::placeholder { color: rgba(255, 255, 255, .5);}
+:root[data-theme="dark"] :is(#login, #setup) .lg-g { background: #2f3263; color: #fff;}
+/* sign-in and setup: a bigger app icon */
+:is(#login, #setup) .lg-logo { width: 108px !important; height: 108px !important; border-radius: 34px !important;}
+:is(#login, #setup) .lg-logo .lg2 { width: 108px !important; height: 108px !important;}
+:is(#login, #setup) .lg-logo .lg2 svg { width: 60px !important; height: 60px !important;}
+/* setup: each person has an Adult/Child switch and a remove button */
+#setup .su-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; padding-right: 8px; border-radius: 16px; background: var(--soft);}
+#setup .su-row:focus-within { box-shadow: inset 0 0 0 2px var(--lime);}
+#setup .su-row .su-o { margin: 0; flex: 1; min-width: 0; background: none !important; box-shadow: none !important;}
+#setup .su-kid { flex: none; height: 30px; padding: 0 12px; border-radius: 15px; font-size: 12.5px; font-weight: 800; background: var(--card); color: var(--mu); box-shadow: inset 0 0 0 1.5px var(--line);}
+#setup .su-kid.on { background: color-mix(in srgb, var(--peri) 16%, var(--card)); color: var(--peri); box-shadow: none;}
+#setup .su-x { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: var(--mu);}
+#setup .su-x svg.i { width: 16px; height: 16px;}
+:root[data-theme="dark"] #setup .su-row { background: #2f3263;}
+:root[data-theme="dark"] #setup .su-kid { background: #22244a; color: rgba(255, 255, 255, .7); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .18);}
+:root[data-theme="dark"] #setup .su-kid.on { background: rgba(195, 195, 255, .18); color: #c3c3ff; box-shadow: none;}
+:root[data-theme="dark"] #setup .su-x { color: rgba(255, 255, 255, .6);}
 
 </style>
 </head>
@@ -1899,7 +1932,7 @@ window.lgSkip = () => { ls.set("fh2-login-skip", "1"); loginHide(); setupCheck()
 let su = null;
 const signedIn = () => !!(sync.user && !sync.user.isAnonymous);
 function setupNeeded() { return /^https?:$/.test(location.protocol) && !$("login") && !P().length && !S.setupDone && !ls.get("fh2-setup-skip", "") && !(signedIn() && (sync.fid || !sync.checked)); }
-function setupCheck() { if (!setupNeeded() && $("setup") && signedIn() && sync.fid && !su?.code && su?.step !== "who" && su?.step !== "busy") { $("setup").remove(); su = null; return; } if (setupNeeded()) { su = su || { step: "start", fam: "", you: "", others: ["", ""], err: "" }; setupDraw(); } }
+function setupCheck() { if (!setupNeeded() && $("setup") && signedIn() && sync.fid && !su?.code && su?.step !== "who" && su?.step !== "busy") { $("setup").remove(); su = null; return; } if (setupNeeded()) { su = su || { step: "start", fam: "", you: "", others: [{ n: "", kid: false }, { n: "", kid: false }], err: "" }; setupDraw(); } }
 window.setupCheck = setupCheck;
 setTimeout(setupCheck, 1500);
 function setupDraw() {
@@ -1910,7 +1943,7 @@ function setupDraw() {
     `<div class="lg-card"><h2>Let's get you set up</h2>${cta("Start a new family", "suGo('new')")}${signedIn() ? `<button type="button" class="btn2 su-b" onclick="suGo('join')">Join my family with a code</button>` : ""}<p class="su-note">${signedIn() ? "Someone already using Family Hub? Ask them for the invite code in Settings, then choose Join." : "You're using Family Hub on this phone only. Sign in from Settings later to share it with your family."}</p></div><button type="button" class="lg-skip" onclick="suSkip()">I'll do this later</button>`;
   else if (su.step === "new") e.innerHTML = top("Your family", "Add everyone who'll use the calendar, chores and lists.") +
     `<div class="lg-card">${f("suFam", "Family name", su.fam, "e.g. The Smiths", "suSet('fam',this.value)")}${f("suYou", "Your name", su.you, "e.g. Sam", "suSet('you',this.value)", 'autocomplete="given-name"')}
-    <div class="lg-f"><span>Who else is in the family?</span>${su.others.map((o, i) => `<input class="su-o" value="${esc(o)}" placeholder="${i ? "Another name" : "e.g. Alex"}" maxlength="30" oninput="suOther(${i},this.value)"/>`).join("")}<button type="button" class="link su-add" onclick="suMore()">${ic("plus")}Add another person</button></div>
+    <div class="lg-f"><span>Who else is in the family?</span>${su.others.map((o, i) => `<div class="su-row"><input class="su-o" value="${esc(o.n)}" placeholder="${i ? "Another name" : "e.g. Alex"}" maxlength="30" oninput="suOther(${i},this.value)"/><button type="button" class="su-kid${o.kid ? " on" : ""}" aria-label="${o.kid ? "Child, tap for adult" : "Adult, tap for child"}" onclick="suKid(${i})">${o.kid ? "Child" : "Adult"}</button>${su.others.length > 1 || o.n ? `<button type="button" class="su-x" aria-label="Remove" onclick="suDel(${i})">${ic("x")}</button>` : ""}</div>`).join("")}<button type="button" class="link su-add" onclick="suMore()">${ic("plus")}Add another person</button></div>
     <p class="su-note">You can add birthdays, colours and pictures later in Settings. Children don't need their own phone to be on chores and the calendar.</p>${err}${cta(signedIn() ? "Create family" : "Done", "suCreate()")}<button type="button" class="link su-back" onclick="suGo('start')">Back</button></div>`;
   else if (su.step === "join") e.innerHTML = top("Join your family", "Use the 6-letter invite code from someone already in the family.") +
     `<div class="lg-card">${f("suCode", "Invite code", su.code || "", "e.g. FG98RT", "suSet('code',this.value)", 'autocapitalize="characters" autocomplete="off" style="letter-spacing:.12em;font-weight:800;text-transform:uppercase"')}<p class="su-note">They'll find it in Settings → Family sync.</p>${err}${cta("Join family", "suJoin()")}<button type="button" class="link su-back" onclick="suGo('start')">Back</button></div>`;
@@ -1922,13 +1955,15 @@ function setupDraw() {
 }
 window.suGo = st => { su.step = st; su.err = ""; setupDraw(); };
 window.suSet = (k, v) => { su[k] = v; };
-window.suOther = (i, v) => { su.others[i] = v; };
-window.suMore = () => { su.others.push(""); setupDraw(); const L = document.querySelectorAll("#setup .su-o"); if (L.length) L[L.length - 1].focus(); };
+window.suOther = (i, v) => { su.others[i].n = v; };
+window.suKid = i => { su.others[i].kid = !su.others[i].kid; setupDraw(); };
+window.suDel = i => { su.others.splice(i, 1); if (!su.others.length) su.others.push({ n: "", kid: false }); setupDraw(); };
+window.suMore = () => { su.others.push({ n: "", kid: false }); setupDraw(); const L = document.querySelectorAll("#setup .su-o"); if (L.length) L[L.length - 1].focus(); };
 window.suSkip = () => { ls.set("fh2-setup-skip", "1"); const e = $("setup"); if (e) e.remove(); };
 window.suCreate = async () => {
   const you = noEmoji(su.you || ""), fam = (su.fam || "").trim() || (you ? you + "’s family" : "Our family");
   if (!you) { su.err = "Type your name first"; return setupDraw(); }
-  const me0 = newPerson(you); su.others.map(x => noEmoji(x || "")).filter(Boolean).forEach(n => newPerson(n));
+  const me0 = newPerson(you); su.others.filter(x => noEmoji(x.n || "")).forEach(x => { const q = newPerson(noEmoji(x.n)); if (x.kid) q.kid = 1; });
   ls.set("fam-me", me0.id); S.setupDone = 1; persist();
   if (!signedIn()) return suDone();
   su.step = "busy"; su.busy = "Creating your family"; setupDraw();
@@ -3776,7 +3811,7 @@ function pfDraw() {
   sheetBody(`<div class="pf">${av(p, 84)}<small>${p.pic ? "Photo" : p.av ? "Emoji" : "Initial"}</small></div>` +
     `<div class="seg"><button type="button" onclick="document.getElementById('pfPic').click()">Photo</button><button type="button" onclick="pfEmojiOpen()">Emoji</button><button type="button" onclick="pfInitial()">Initial</button></div><input id="pfPic" type="file" accept="image/*" hidden onchange="pfPicSet(this)"/>` +
     `<div class="k">Colour</div><div class="cdots">${cols.map(c => `<button type="button" class="cdot${p.c === c ? " on" : ""}" style="background:${c}" aria-label="${esc(PF_COLN[c] || "Colour")}" onclick="pfSet('c','${c}')">${p.c === c ? "✓" : ""}</button>`).join("")}</div>` +
-    `<div class="rows"><label class="row"><span class="ic" style="background:#fde7ee;color:#d63d6b">${ic("cake")}</span>Birthday<input type="date" value="${p.dob || ""}" onchange="pfSet('dob',this.value)"/></label>${p.id !== meId() ? `<button type="button" class="row" onclick="meSet('${p.id}')"><span class="ic" style="background:var(--c-chore-bg);color:var(--c-chore)">${ic("user")}</span>This phone is ${esc(p.n)}'s<span class="v"><span class="chev">${ic("chev")}</span></span></button>` : ""}</div>` +
+    `<div class="rows"><label class="row"><span class="ic" style="background:#fde7ee;color:#d63d6b">${ic("cake")}</span>Birthday<input type="date" value="${p.dob || ""}" onchange="pfSet('dob',this.value)"/></label><div class="row"><span class="ic" style="background:var(--c-chore-bg);color:var(--c-chore)">${ic("people")}</span><span>Child<small>Children don't need their own phone</small></span>${tog(!!p.kid, "pfSet('kid',this.checked?1:0)")}</div>${p.id !== meId() ? `<button type="button" class="row" onclick="meSet('${p.id}')"><span class="ic" style="background:var(--c-chore-bg);color:var(--c-chore)">${ic("user")}</span>This phone is ${esc(p.n)}'s<span class="v"><span class="chev">${ic("chev")}</span></span></button>` : ""}</div>` +
     (dob ? `<p class="hint">Their birthday goes on the calendar every year.</p>` : "") +
     (p.id === meId() ? `<div class="rows"><button type="button" class="row" onclick="closeSheet(true);setMe()"><span class="ic" style="background:var(--soft);color:var(--tx)">${ic("user")}</span><span style="flex:1;text-align:left">This phone is ${esc(p.n)}'s<small style="display:block;color:var(--mu);font-weight:500;font-size:12.5px">Not ${esc(p.n)}? Change who uses this phone</small></span><span class="go">${ic("chev")}</span></button></div>` : "") +
     cta("Done", "closeSheet()") + `<button type="button" class="del" onclick="pfRemove()">Remove ${esc(p.n)}</button>`);

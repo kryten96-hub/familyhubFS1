@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261227174301">
+<meta name="app-build" content="20261227180131">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -111,13 +111,14 @@ button:active { transform: scale(.985);}
 :root[data-theme="dark"] .chip.on { background: #eef0fa; color: var(--ink);}
 .empty { text-align: center; padding: 40px 20px; color: var(--mu);}
 .empty b { display: block; color: var(--tx); font-size: 17px; margin-bottom: 4px;}
-#toast { position: fixed; left: 16px; right: 16px; margin: 0 auto; max-width: 480px; bottom: calc(96px + var(--safe-b)); transform: translateY(16px); opacity: 0; pointer-events: none; z-index: 90; background: var(--ink); color: #fff; padding: 10px; border-radius: 22px; box-shadow: 0 10px 30px rgba(20,21,43,.28); font-weight: 700; font-size: 14px; line-height: 1.3; display: flex; align-items: center; gap: 12px; transition: opacity .2s, transform .2s;}
+#toast { position: fixed; left: 20px; right: 20px; margin: 0 auto; max-width: 520px; min-height: 62px; bottom: calc(96px + var(--safe-b)); transform: translateY(16px); opacity: 0; pointer-events: none; z-index: 90; background: var(--ink); color: #fff; padding: 12px 12px 12px 13px; border-radius: 31px; box-shadow: 0 10px 30px rgba(20,21,43,.28); font-weight: 700; font-size: 14px; line-height: 1.3; display: flex; align-items: center; gap: 12px; transition: opacity .2s, transform .2s;}
 #toast.on { opacity: 1; transform: translateY(0); pointer-events: auto;}
 #toast .ti { flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; background: var(--lime); color: var(--ink); display: grid; place-items: center;}
 #toast .ti svg { width: 18px; height: 18px; stroke-width: 2.6;}
 #toast.bad .ti { background: #ff6b5e; color: #fff;}
 #toast .tx { flex: 1; min-width: 0; padding-right: 6px;}
-#toast button { flex: 0 0 auto; background: var(--lime); color: var(--ink); border-radius: 16px; padding: 8px 14px; font-weight: 800;}
+#toast button { flex: 0 0 auto; background: var(--lime); color: var(--ink); border-radius: 19px; height: 38px; padding: 0 16px; font-weight: 800;}
+#toast.hi { bottom: calc(170px + var(--safe-b));}
 [data-theme="dark"] #toast { background: #2f3263; box-shadow: 0 10px 30px rgba(0,0,0,.5);}
 .soon { margin-top: 10px; padding: 22px; border-radius: var(--r-big); background: var(--card);}
 .soon b { display: block; font-size: 18px; margin-bottom: 6px;}
@@ -1505,6 +1506,7 @@ button.bcl { width: 100%; text-align: left; font: inherit;}
 .duo.fit { display: flex; gap: 10px;}
 .duo.fit > .btn2 { flex: 1;}
 .duo.fit > .cta { flex: 0 0 auto; width: auto; justify-content: flex-start; padding: 0 66px 0 26px;}
+.pin-dots { -webkit-text-security: disc; text-security: disc; letter-spacing: 2px;}
 
 </style>
 </head>
@@ -1530,7 +1532,7 @@ button.bcl { width: 100%; text-align: left; font: inherit;}
     <h2 id="lkT">Family Hub is locked</h2>
     <p>Use your fingerprint or face to open it</p>
     <button type="button" class="cta" id="lkBio" onclick="lockBio()">Unlock<i><svg class="i" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></i></button>
-    <div id="lkPinBox" hidden><input id="lkPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="Backup PIN" onkeydown="if(event.key==='Enter')lockPin()"/><button type="button" class="cta" onclick="lockPin()">Unlock with PIN<i><svg class="i" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></i></button></div>
+    <div id="lkPinBox" hidden><input id="lkPin" type="text" class="pin-dots" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="Backup PIN" onkeydown="if(event.key==='Enter')lockPin()"/><button type="button" class="cta" onclick="lockPin()">Unlock with PIN<i><svg class="i" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></i></button></div>
     <p class="lk-err" id="lkErr" aria-live="polite"></p>
     <button type="button" class="lk-sw" id="lkSwap" onclick="lockSwap()">Use PIN instead</button>
   </div>
@@ -1636,7 +1638,21 @@ let S = DEF(), cloud = null;
 try { const l = JSON.parse(ls.get("fam", "null")); if (l) S = Object.assign(DEF(), l); } catch (e) {}
 const archFill = () => { let c = {}; try { c = JSON.parse(ls.get("fh_archive_cache", "{}")) || {}; } catch (e) {} ARCH.forEach(k => { if (!Array.isArray(S[k])) S[k] = Array.isArray(c[k]) ? c[k] : []; }); };
 archFill();
+/* Deletes made on this phone are remembered for a few days, so a slow or out-of-date copy of the family
+   data can never bring them back. Only things removed here count, not things another phone removed. */
+const idsOf = o => { const out = new Set(); Object.keys(o || {}).forEach(k => { const v = o[k]; if (Array.isArray(v)) v.forEach(x => { if (x && typeof x === "object" && x.id != null) { out.add(k + ":" + x.id); if (Array.isArray(x.replies)) x.replies.forEach(r => r && r.id != null && out.add(k + ":" + x.id + ">" + r.id)); } }); }); return out; };
+let GONE = {}; try { GONE = JSON.parse(ls.get("fh2-gone", "{}")) || {}; } catch (e) {}
+{ const old = Date.now() - 3 * 864e5; Object.keys(GONE).forEach(k => { if (GONE[k] < old) delete GONE[k]; }); }
+let lastIds = idsOf(S);
+function goneApply() {
+  let ch = false;
+  Object.keys(S).forEach(k => { const v = S[k]; if (!Array.isArray(v)) return;
+    const keep = v.filter(x => !(x && typeof x === "object" && x.id != null && GONE[k + ":" + x.id])); if (keep.length !== v.length) { S[k] = keep; ch = true; }
+    keep.forEach(x => { if (x && Array.isArray(x.replies)) { const r = x.replies.filter(y => !(y && y.id != null && GONE[k + ":" + x.id + ">" + y.id])); if (r.length !== x.replies.length) { x.replies = r; ch = true; } } }); });
+  lastIds = idsOf(S); return ch;
+}
 function persist() {
+  { const cur = idsOf(S), now = Date.now(); let ch = false; lastIds.forEach(x => { if (!cur.has(x)) { GONE[x] = now; ch = true; } }); cur.forEach(x => { if (GONE[x]) { delete GONE[x]; ch = true; } }); lastIds = cur; if (ch) ls.set("fh2-gone", JSON.stringify(GONE)); }
   archFill();
   const c = {}; ARCH.forEach(k => c[k] = S[k]); ls.set("fh_archive_cache", JSON.stringify(c));
   ls.set("fam", JSON.stringify(S));
@@ -1787,15 +1803,15 @@ function remoteRender() {
   if (!keep) return; const b = document.getElementById(keep.id); if (!b) return;
   b.value = keep.v; try { b.focus({ preventScroll: true }); b.setSelectionRange(keep.s, keep.e); } catch (x) {}
 }
-const changedKeys = () => Object.keys(Object.assign({}, S, sync.base || {})).filter(k => mJ(S[k]) !== mJ((sync.base || {})[k]));
+const changedKeys = () => Object.keys(Object.assign({}, S, sync.base || {})).filter(k => k !== "rev" && mJ(S[k]) !== mJ((sync.base || {})[k]));
 async function syncEnter(fid) {
   const f = sync.f;
-  sync.fid = fid; setTimeout(() => typeof syncPillUpdate === "function" && syncPillUpdate(), 0);
+  sync.fid = fid; sync.rev = 0; setTimeout(() => typeof syncPillUpdate === "function" && syncPillUpdate(), 0);
   sync.fam = (await f.getDoc(f.doc(sync.db, "families", fid))).data();
   const ref = f.doc(sync.db, "families", fid, "data", "state");
   sync.base = null;
   cloud = {
-    set: o => f.setDoc(ref, o).then(() => { sync.base = jc(o); }).catch(() => {}),
+    set: o => { o.rev = Math.max(Date.now(), (sync.rev || 0) + 1); sync.rev = o.rev; return f.setDoc(ref, o).then(() => { sync.base = jc(o); }).catch(() => {}); },
     push: async () => {
       if (!sync.base) return cloud.set(jc(S));
       const keys = changedKeys(); if (!keys.length) return;
@@ -1803,19 +1819,21 @@ async function syncEnter(fid) {
         const merged = await f.runTransaction(sync.db, async tx => {
           const snap = await tx.get(ref); if (!snap.exists()) { tx.set(ref, jc(S)); return null; }
           const theirs = jc(snap.data()), vals = {}, upd = {};
-          keys.forEach(k => { vals[k] = merge3(sync.base[k], jc(S[k]), theirs[k]); upd[k] = vals[k] === undefined ? f.deleteField() : vals[k]; });
+          keys.filter(k => k !== "rev").forEach(k => { vals[k] = merge3(sync.base[k], jc(S[k]), theirs[k]); upd[k] = vals[k] === undefined ? f.deleteField() : vals[k]; });
+          /* a number that only goes up, so an older copy arriving late can be recognised and ignored */
+          upd.rev = vals.rev = Math.max(Date.now(), (theirs.rev || 0) + 1, (sync.rev || 0) + 1);
           tx.update(ref, upd); return { theirs, vals };
         });
         if (merged) {
-          const { theirs, vals } = merged, old = sync.base; let moved = false;
+          const { theirs, vals } = merged, old = sync.base; let moved = false; sync.rev = Math.max(sync.rev || 0, vals.rev);
           /* parts another phone changed meanwhile (and this phone didn't) are taken from the family copy too */
           Object.keys(Object.assign({}, theirs, old)).forEach(k => { if (!(k in vals) && mJ(S[k]) === mJ(old[k]) && mJ(theirs[k]) !== mJ(S[k])) { if (theirs[k] === undefined) delete S[k]; else S[k] = jc(theirs[k]); moved = true; } });
           Object.keys(vals).forEach(k => { if (vals[k] === undefined) delete theirs[k]; else theirs[k] = vals[k]; if (mJ(vals[k]) !== mJ(S[k])) { if (vals[k] === undefined) delete S[k]; else S[k] = jc(vals[k]); moved = true; } });
-          sync.base = jc(theirs); if (moved) { ls.set("fam", JSON.stringify(S)); remoteRender(); }
+          sync.base = jc(theirs); const gone = goneApply(); if (moved || gone) { ls.set("fam", JSON.stringify(S)); remoteRender(); } if (gone) setTimeout(persist, 0);
         } else sync.base = jc(S);
       } catch (e) {
         /* offline or the transaction failed: queue a plain update of just the changed parts */
-        const upd = {}; keys.forEach(k => { upd[k] = S[k] === undefined ? f.deleteField() : jc(S[k]); });
+        const upd = {}; keys.filter(k => k !== "rev").forEach(k => { upd[k] = S[k] === undefined ? f.deleteField() : jc(S[k]); }); upd.rev = sync.rev = Math.max(Date.now(), (sync.rev || 0) + 1);
         f.updateDoc(ref, upd).catch(() => f.setDoc(ref, jc(S)).catch(() => {}));
       }
     }
@@ -1824,14 +1842,18 @@ async function syncEnter(fid) {
   sync.unsub = f.onSnapshot(ref, s => {
     if (s.metadata && s.metadata.fromCache && !s.exists()) return;   /* wait for the server before deciding the family is empty */
     if (s.exists()) {
-      const theirs = jc(s.data()), mine = sync.base ? changedKeys() : [];
+      const theirs = jc(s.data());
+      if ((theirs.rev || 0) < (sync.rev || 0)) return;   /* an older copy than one this phone has already written: skip it */
+      sync.rev = Math.max(sync.rev || 0, theirs.rev || 0);
+      const mine = sync.base ? changedKeys() : [];
       const next = Object.assign(DEF(), theirs);
       mine.forEach(k => { const v = merge3(sync.base[k], jc(S[k]), theirs[k]); if (v === undefined) delete next[k]; else next[k] = v; });
       S = jc(next); archFill();   /* a separate copy, so later edits on this phone never change the remembered family copy */
+      const gone = goneApply();
       if (!(s.metadata && s.metadata.hasPendingWrites)) sync.base = theirs;
       ls.set("fam", JSON.stringify(S));
       window.__fbReady = true; remoteRender();
-      if (mine.length && !(s.metadata && s.metadata.hasPendingWrites)) persist();
+      if ((mine.length || gone) && !(s.metadata && s.metadata.hasPendingWrites)) persist();
     } else {
       window.__fbReady = true;
       if (S.shop.length || S.bins.length || S.info.length || S.events.length || S.notes.length) cloud.set(jc(S));
@@ -2013,7 +2035,7 @@ const TOAST_BAD = /^(couldn['’]t|can['’]t|could not|no |not |that doesn['’
 function toast(msg, undo) {
   const t = $("toast");
   const bad = TOAST_BAD.test(msg), busy = !bad && /^(looking|updating|next:)|…$/i.test(msg);
-  t.className = bad ? "bad" : busy ? "busy" : "";
+  t.className = (bad ? "bad" : busy ? "busy" : "") + (page === "notes" && !document.querySelector("#sheetDim.on") ? " hi" : "");
   t.innerHTML = `<span class="ti">${bad ? `<svg class="i" viewBox="0 0 24 24"><path d="M12 6.5v7M12 17.5h.01"/></svg>` : ic(busy ? "clock" : "tick")}</span><span class="tx">${esc(msg)}</span>` + (undo ? `<button type="button" id="toastUndo">Undo</button>` : "");
   if (undo) $("toastUndo").onclick = () => { undo(); t.classList.remove("on"); };
   t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), undo ? 5000 : Math.min(3500, 2000 + msg.length * 25));
@@ -3778,7 +3800,7 @@ let lkSetup = "";
 window.setLock = () => { lkSetup = ""; setSheet("finger", "Settings", "App lock", "Only for this phone", ""); lkDraw(); };
 async function lkDraw() {
   const L = lock.get(), ok = await lockCanBio();
-  if (lkSetup) return sheetBody(`<div class="k">${lkSetup === "pin" ? "Choose a new backup PIN" : "Choose a backup PIN"}</div><input class="fld" id="lkP1" type="password" inputmode="numeric" placeholder="4 to 8 numbers" maxlength="8"/><input class="fld" id="lkP2" type="password" inputmode="numeric" placeholder="Type it again" maxlength="8"/>` +
+  if (lkSetup) return sheetBody(`<div class="k">${lkSetup === "pin" ? "Choose a new backup PIN" : "Choose a backup PIN"}</div><input class="fld pin-dots" id="lkP1" type="text" autocomplete="off" inputmode="numeric" placeholder="4 to 8 numbers" maxlength="8"/><input class="fld pin-dots" id="lkP2" type="text" autocomplete="off" inputmode="numeric" placeholder="Type it again" maxlength="8"/>` +
     `<p class="hint">Use it if your fingerprint or face doesn't work.</p><div class="duo"><button type="button" class="btn2" onclick="lkCancel()">Cancel</button>${cta(lkSetup === "pin" ? "Save PIN" : "Set up fingerprint", "lkGo()")}</div>`);
   sheetBody(`<p class="hint" style="margin-top:0">${ok ? "When it's on, you'll need your fingerprint or face to open Family Hub on this phone. It doesn't change anyone else's." : !window.isSecureContext ? "App lock only works in the installed app or on the website." : "This phone doesn't have fingerprint or face unlock set up. Turn one on in your phone's settings first."}</p>` +
     `<div class="rows"><div class="row"><span class="ic" style="background:var(--c-shop-bg);color:var(--c-shop)">${ic("finger")}</span>Lock with fingerprint or face${ok || L.on ? tog(L.on, "lkToggle(this.checked)") : ""}</div>` +

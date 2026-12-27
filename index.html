@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261226201529">
+<meta name="app-build" content="20261227174301">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -111,9 +111,14 @@ button:active { transform: scale(.985);}
 :root[data-theme="dark"] .chip.on { background: #eef0fa; color: var(--ink);}
 .empty { text-align: center; padding: 40px 20px; color: var(--mu);}
 .empty b { display: block; color: var(--tx); font-size: 17px; margin-bottom: 4px;}
-#toast { position: fixed; left: 50%; bottom: calc(96px + var(--safe-b)); transform: translate(-50%, 16px); opacity: 0; pointer-events: none; z-index: 90; background: var(--ink); color: #fff; padding: 12px 16px; border-radius: 18px; font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 14px; transition: opacity .2s, transform .2s; max-width: calc(100% - 40px);}
-#toast.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto;}
-#toast button { color: var(--lime); font-weight: 800;}
+#toast { position: fixed; left: 16px; right: 16px; margin: 0 auto; max-width: 480px; bottom: calc(96px + var(--safe-b)); transform: translateY(16px); opacity: 0; pointer-events: none; z-index: 90; background: var(--ink); color: #fff; padding: 10px; border-radius: 22px; box-shadow: 0 10px 30px rgba(20,21,43,.28); font-weight: 700; font-size: 14px; line-height: 1.3; display: flex; align-items: center; gap: 12px; transition: opacity .2s, transform .2s;}
+#toast.on { opacity: 1; transform: translateY(0); pointer-events: auto;}
+#toast .ti { flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; background: var(--lime); color: var(--ink); display: grid; place-items: center;}
+#toast .ti svg { width: 18px; height: 18px; stroke-width: 2.6;}
+#toast.bad .ti { background: #ff6b5e; color: #fff;}
+#toast .tx { flex: 1; min-width: 0; padding-right: 6px;}
+#toast button { flex: 0 0 auto; background: var(--lime); color: var(--ink); border-radius: 16px; padding: 8px 14px; font-weight: 800;}
+[data-theme="dark"] #toast { background: #2f3263; box-shadow: 0 10px 30px rgba(0,0,0,.5);}
 .soon { margin-top: 10px; padding: 22px; border-radius: var(--r-big); background: var(--card);}
 .soon b { display: block; font-size: 18px; margin-bottom: 6px;}
 .soon a { display: inline-flex; margin-top: 14px; height: 44px; padding: 0 18px; border-radius: 22px; background: var(--ink); color: #fff; font-weight: 700; align-items: center; text-decoration: none;}
@@ -2004,9 +2009,12 @@ window.quickAdd = () => { qa = "shop"; sheet({ c: "ink", icon: "plus", tag: "Qui
 let lastY = 0;
 document.addEventListener("DOMContentLoaded", () => $("scroll").addEventListener("scroll", e => { const y = e.target.scrollTop; $("nav").classList.toggle("hide", page !== "notes" && y > lastY && y > 80); lastY = y; }, { passive: true }));
 let toastT = 0;
+const TOAST_BAD = /^(couldn['’]t|can['’]t|could not|no |not |that doesn['’]t|that code|the two|this browser|reminders are|emojis can['’]t|for safety|type |give |name the|write |paste the|choose |use \d|photo not|already on|you already|recipe links work|add a )|blocked|cancelled|failed|wasn['’]t found|don['’]t match|first$/i;
 function toast(msg, undo) {
   const t = $("toast");
-  t.innerHTML = esc(msg) + (undo ? `<button type="button" id="toastUndo">Undo</button>` : "");
+  const bad = TOAST_BAD.test(msg), busy = !bad && /^(looking|updating|next:)|…$/i.test(msg);
+  t.className = bad ? "bad" : busy ? "busy" : "";
+  t.innerHTML = `<span class="ti">${bad ? `<svg class="i" viewBox="0 0 24 24"><path d="M12 6.5v7M12 17.5h.01"/></svg>` : ic(busy ? "clock" : "tick")}</span><span class="tx">${esc(msg)}</span>` + (undo ? `<button type="button" id="toastUndo">Undo</button>` : "");
   if (undo) $("toastUndo").onclick = () => { undo(); t.classList.remove("on"); };
   t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), undo ? 5000 : Math.min(3500, 2000 + msg.length * 25));
 }
@@ -3481,7 +3489,7 @@ window.msgPic = async inp => {
 window.msgPicSend = async () => {
   if (!msgP) return; const id = uid(), t = ($("msgCap").value || "").trim() || PHOTO_T, b = document.querySelector("#sheet .cta");
   if (b) { b.disabled = true; b.firstChild.textContent = "Sending…"; }
-  try { await picPut(id, msgP); } catch (e) { if (b) { b.disabled = false; b.firstChild.textContent = "Send"; } return toast("Couldn't upload the photo. Check you're online"); }
+  try { await picPut(id, msgP); } catch (e) { if (b) { b.disabled = false; b.firstChild.textContent = "Send"; } console.warn("photo upload", e); return toast(e && e.code === "permission-denied" ? "Photos are blocked by the Firebase rules. Ask whoever set up the app" : navigator.onLine === false ? "Couldn't upload the photo. Check you're online" : "Couldn't upload the photo" + (e && e.code ? " (" + e.code + ")" : "")); }
   (S.notes = S.notes || []).push({ id: uid(), p: (me() || {}).id || "", t, ts: new Date().toISOString(), pin: 0, replies: [], pic: id });
   msgP = null; ls.set("fam-notes-seen", String(Date.now())); closeSheet(); save(); scrollEnd();
 };
@@ -3503,7 +3511,7 @@ window.msgAct = (id, rid) => {
   sheet({ c: "cal", icon: "chat", tag: (p ? p.n : "Family") + " · " + timeOf(it.ts), title: it.pic && it.t === PHOTO_T ? "Photo" : it.t.length > 60 ? it.t.slice(0, 60) + "…" : it.t, body:
     (r ? "" : `<div class="rxbar">${RX.map(e => `<button type="button" class="${((n.rx || {})[e] || []).includes(mine) ? "on" : ""}" aria-label="React with ${e}" onclick="msgReact('${n.id}','${e}')">${e}</button>`).join("")}</div>`) +
     (it.pic ? `<img class="actpic" data-pic="${it.pic}" alt="Photo" onclick="picView('${it.pic}')"/>` : "") +
-    `<div class="k">Turn into</div><div class="rows">${rowT("check", "Make a chore", it.pic ? "The photo goes with it" : "Opens a new chore", `msgTo('c','${n.id}','${rid}')`)}${rowT("cart", "Add to shopping", "Each line or comma becomes an item", `msgTo('s','${n.id}','${rid}')`)}${rowT("cal", "Add to calendar", "Picks up days and times like “Tues 3pm”", `msgTo('e','${n.id}','${rid}')`)}</div><div class="k">Message</div>` +
+    `<div class="k">Turn into</div><div class="rows">${rowT("check", "Make a chore", it.pic ? "The photo goes with it" : "Opens a new chore", `msgTo('c','${n.id}','${rid}')`)}${rowT("cart", "Add to shopping", "Each line or comma becomes an item", `msgTo('s','${n.id}','${rid}')`)}${rowT("cal", "Add to calendar", "Picks up days and times like “Tues 3pm”", `msgTo('e','${n.id}','${rid}')`)}${rowT("note", "Save to Info", "For codes, numbers and details to keep", `msgTo('i','${n.id}','${rid}')`)}</div><div class="k">Message</div>` +
     `<div class="rows">${r ? "" : rowB("chat", "Reply", `closeSheet();msgReply('${n.id}')`)}${rowB("copy", "Copy text", `copyText(${esc(JSON.stringify(it.t))},'Copied');closeSheet()`)}${my && !r ? rowB("edit", "Edit message", `msgEdit('${n.id}')`) : ""}${my || !it.p ? rowB("trash", r ? "Delete reply" : "Delete message", `msgDel('${n.id}','${rid}')`, 1) : ""}</div>` });
 };
 window.msgEdit = id => { const n = S.notes.find(x => x.id === id); sheet({ c: "cal", icon: "edit", tag: "Edit message", title: "Edit message", body: `<textarea class="fld" id="msgEd">${esc(n.t)}</textarea>` + cta("Save changes", `msgEditSave('${id}')`) }); setTimeout(() => $("msgEd").focus(), 300); };
@@ -3585,6 +3593,15 @@ window.msgTo = (k, id, rid) => {
     rcpShow(L, "Message"); rcp.pic = it.pic || "";
     sheetSub(L.length === 1 ? "From " + ((person(who) || {}).n || "a message") : "Untick anything you don't need");
     const t = document.querySelector("#sheet .sh-tag"); if (t && t.lastChild) t.lastChild.textContent = "From a message";
+  } else if (k === "i") {
+    const t0 = msgClean(txt), ln = t0.split(/\n+/).map(x => x.trim()).filter(Boolean), m = !ln[1] && (ln[0] || "").match(/^(.{2,40}?)\s*(?::|\s(?:is|are)\s)\s*(.+)$/i);
+    let ti = ln[1] ? ln[0] : m ? m[1] : (ln[0] || "").split(/\s+/).slice(0, 6).join(" "), body = ln[1] ? ln.slice(1).join("\n") : m ? m[2] : t0;
+    ti = ti.replace(/^(?:the|our|my)\s+/i, ""); ti = ti ? ti.charAt(0).toUpperCase() + ti.slice(1) : "";
+    infoOpen("");
+    const g = (INFO_GUESS.find(([, r]) => r.test(t0)) || ["other"])[0], pv = g !== "other" && infoParse(g, body);
+    if (pv && Object.values(pv).some(Boolean)) { inf.k = g; inf.v = pv; } else { inf.k = "other"; inf.b = body; }
+    inf.picked = true;
+    setTimeout(() => { const e = $("shTitle"); if (e) e.value = ti; infDraw(); }, 30);
   } else {
     const w = whenOf(txt);
     evOpen("", w.d || T());
@@ -3932,8 +3949,11 @@ window.delAccGo = async () => {
     if (signedIn() && f) {
       if (sync.unsub) { sync.unsub(); sync.unsub = null; } cloud = null; window.__fbReady = false;
       if (fid && all) {
-        for (const c of ["pics", "tokens", "members", "data"]) { const q = await f.getDocs(f.collection(db, "families", fid, c)); for (const d of q.docs) await f.deleteDoc(d.ref); }
+        /* members go last, and the owner's own membership very last, because the rules only let members delete the rest */
+        for (const c of ["pics", "tokens", "data"]) { const q = await f.getDocs(f.collection(db, "families", fid, c)); for (const d of q.docs) await f.deleteDoc(d.ref); }
         if (sync.fam && sync.fam.code) await f.deleteDoc(f.doc(db, "invites", sync.fam.code)).catch(() => {});
+        const mq = await f.getDocs(f.collection(db, "families", fid, "members")); for (const d of mq.docs) if (d.id !== u.uid) await f.deleteDoc(d.ref);
+        await f.deleteDoc(f.doc(db, "families", fid, "members", u.uid));
         await f.deleteDoc(f.doc(db, "families", fid));
       } else if (fid) await f.deleteDoc(f.doc(db, "families", fid, "members", u.uid)).catch(() => {});
       await f.deleteDoc(f.doc(db, "users", u.uid)).catch(() => {});

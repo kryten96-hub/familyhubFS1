@@ -40,6 +40,7 @@ const LETTER_TOOL = {
     bring: { type: "string", description: "Anything to bring or do beforehand, briefly. Empty if none" } }, required: ["t", "d", "m", "where", "bring"] }
 };
 
+const aiFail = async (r) => { let t = ""; try { t = await r.text(); } catch {} return /credit balance is too low/i.test(t) ? Response.json({ error: "The AI credit has run out. Top up in the Claude Console", code: "credit" }, { status: 402 }) : Response.json({ error: "The AI service didn't answer" }, { status: 502 }); };
 async function userOf(req) {
   const h = req.headers.get("authorization") || ""; const tok = h.startsWith("Bearer ") ? h.slice(7) : "";
   if (!tok) return "";
@@ -67,7 +68,7 @@ Rules: only include what the message asks for or plans; if the writer says they'
   try {
     const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", headers: { "content-type": "application/json", "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" },
       body: JSON.stringify({ model: MODEL, max_tokens: 800, system: sys, tools: [tool], tool_choice: { type: "tool", name: tool.name }, messages: [{ role: "user", content: text }] }) });
-    if (!r.ok) return Response.json({ error: "The AI service didn't answer" }, { status: 502 });
+    if (!r.ok) return aiFail(r);
     const j = await r.json(), out = (j.content || []).find((c) => c.type === "tool_use");
     if (!out) return Response.json({ error: "No answer" }, { status: 502 });
     return Response.json(out.input, { headers: { "cache-control": "no-store" } });

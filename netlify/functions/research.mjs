@@ -1,0 +1,116 @@
+// Corkboard · Research this. Asks a few questions about what the family wants, researches it on the web,
+// and checks eBay for real listings. The family always decides and buys; nothing is bought here.
+// Needs in Netlify (Site configuration → Environment variables), never in the app:
+//   ANTHROPIC_API_KEY                         the AI (and its web search)
+//   EBAY_CLIENT_ID, EBAY_CLIENT_SECRET        optional: eBay listings and photos (free eBay developer account)
+// Each call is kept short (under Netlify's time limit); the app calls again to carry on when needed.
+
+const FB_WEB_KEY = process.env.FIREBASE_WEB_KEY || "AIzaSyDS8DRH3ffKUEQZDtJmCuixv_fG7A8FBuQ";
+const ASK_MODEL = process.env.SMART_MODEL || "claude-haiku-5-5";
+const RUN_MODEL = process.env.RESEARCH_MODEL || "claude-sonnet-5-5";
+const day = new Map(); // best-effort limit per user: 40 calls a day
+
+const ASK_TOOL = { name: "questions", description: "Extra questions that matter for this kind of item, plus likely must-haves.", input_schema: { type: "object", properties: {
+  about: { type: "string", description: "What kind of thing this is, plural and lower case, e.g. bikes, sofas, cars" },
+  qs: { type: "array", maxItems: 3, items: { type: "object", properties: {
+    id: { type: "string" }, q: { type: "string", description: "Short question, e.g. Where will he ride it?" },
+    opts: { type: "array", minItems: 2, maxItems: 4, items: { type: "string" }, description: "Short answers, 1-3 words each" },
+    def: { type: "string", description: "The most likely answer, one of opts" } }, required: ["id", "q", "opts", "def"] } },
+  must: { type: "array", maxItems: 6, items: { type: "string" }, description: "Common must-have features, 1-3 words each" } }, required: ["about", "qs", "must"] } };
+const PICKS_TOOL = { name: "picks", description: "The researched shortlist for the family.", input_schema: { type: "object", properties: {
+  summary: { type: "string", description: "One short sentence, e.g. 3 picks under £250" },
+  picks: { type: "array", minItems: 1, maxItems: 3, items: { type: "object", properties: {
+    name: { type: "string", description: "Model name, as sold" },
+    label: { type: "string", description: "Best overall, Cheapest good, Stretch pick, or similar (2-3 words)" },
+    price: { type: "string", description: "Typical UK price, short, e.g. From £229 new, £140 used" },
+    why: { type: "string", description: "One line on why it suits them" },
+    note: { type: "string", description: "One line trade-off or tip" },
+    shop: { type: "string", description: "A good UK place to buy it new" },
+    url: { type: "string", description: "Link to that product page, or empty" },
+    img: { type: "string", description: "Direct image URL (jpg, png or webp) of this product from a page you read, or empty" },
+    ebay: { type: "string", description: "A short eBay search for this model, e.g. Trail 24 kids bike" } }, required: ["name", "label", "price", "why", "note", "shop", "url", "img", "ebay"] } },
+  avoid: { type: "array", maxItems: 2, items: { type: "object", properties: { t: { type: "string" }, why: { type: "string" } }, required: ["t", "why"] } },
+  ebay: { type: "string", description: "A short general eBay search for this need, e.g. kids mountain bike 24 inch" } }, required: ["summary", "picks", "avoid", "ebay"] } };
+
+const aiFail = async (r) => { let t = ""; try { t = await r.text(); } catch {} return /credit balance is too low/i.test(t) ? Response.json({ error: "The AI credit has run out. Top up in the Claude Console", code: "credit" }, { status: 402 }) : Response.json({ error: "The AI service didn't answer" }, { status: 502 }); };
+async function userOf(req) {
+  const h = req.headers.get("authorization") || "", tok = h.startsWith("Bearer ") ? h.slice(7) : ""; if (!tok) return "";
+  const r = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=" + FB_WEB_KEY, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ idToken: tok }) });
+  if (!r.ok) return ""; const u = ((await r.json()).users || [])[0];
+  return u && u.localId && (u.email || (u.providerUserInfo || []).length) ? u.localId : "";
+}
+const ai = (body) => fetch("https://api.anthropic.com/v1/messages", { method: "POST", headers: { "content-type": "application/json", "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" }, body: JSON.stringify(body) });
+const briefText = (b) => {
+  const B = b.brief || {}, L = [`Item: ${B.item || "something"}`];
+  if (B.who) L.push(`For: ${B.who}${B.age ? ", age " + B.age : ""}`); if (B.budget) L.push(`Budget: up to £${B.budget}`); if (B.by) L.push(`Needed: ${B.by}`);
+  L.push(`New or used: ${B.used === "new" ? "new only" : B.used === "used" ? "used is fine" : "either"}`); if (B.used !== "new" && B.grade) L.push(`Lowest used condition accepted: ${B.grade}`);
+  Object.entries(B.answers || {}).forEach(([q, a]) => L.push(`${q} ${a}`)); if ((B.must || []).length) L.push(`Must-haves: ${B.must.join(", ")}`); if (B.notes) L.push(`Also: ${B.notes}`); if (B.room) L.push(`Room: ${B.room}`);
+  return L.map(String).map((s) => s.slice(0, 200)).join("\n");
+};
+
+/* eBay (official Browse API) */
+let ebTok = { t: "", exp: 0 };
+async function ebayToken() {
+  if (ebTok.t && Date.now() < ebTok.exp) return ebTok.t;
+  const r = await fetch("https://api.ebay.com/identity/v1/oauth2/token", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded", authorization: "Basic " + Buffer.from(process.env.EBAY_CLIENT_ID + ":" + process.env.EBAY_CLIENT_SECRET).toString("base64") }, body: "grant_type=client_credentials&scope=" + encodeURIComponent("https://api.ebay.com/oauth/api_scope") });
+  if (!r.ok) throw new Error("eBay sign-in failed"); const j = await r.json(); ebTok = { t: j.access_token, exp: Date.now() + (j.expires_in - 120) * 1000 }; return ebTok.t;
+}
+// eBay condition ids: 1000 new, 1500 new other, 2750 like new, 2010/2020/2030 refurbished grades, 3000 used, 4000 very good, 5000 good
+const COND = { new: "1000|1500", "Like new": "1000|1500|2750|2010", "Very good": "1000|1500|2750|2010|2020|4000", Good: "1000|1500|2750|2010|2020|2030|3000|4000|5000" };
+async function ebaySearch(q, { max, used, grade, limit = 12 } = {}) {
+  const tok = await ebayToken(), f = ["deliveryCountry:GB", "itemLocationCountry:GB", "priceCurrency:GBP"];
+  if (max) f.push(`price:[..${Math.round(max)}]`); f.push(`conditionIds:{${used === "new" ? COND.new : COND[grade] || COND["Very good"]}}`);
+  const u = "https://api.ebay.com/buy/browse/v1/item_summary/search?" + new URLSearchParams({ q: String(q).slice(0, 100), limit: String(limit), filter: f.join(",") });
+  const r = await fetch(u, { headers: { authorization: "Bearer " + tok, "X-EBAY-C-MARKETPLACE-ID": "EBAY_GB", "X-EBAY-C-ENDUSERCTX": "contextualLocation=country=GB" } });
+  if (!r.ok) throw new Error("eBay search failed"); const j = await r.json();
+  return { total: j.total || 0, items: (j.itemSummaries || []).map((x) => ({ t: x.title, p: x.price ? "£" + Number(x.price.value).toFixed(0) : "", pv: x.price ? Number(x.price.value) : 0, post: x.shippingOptions && x.shippingOptions[0] && x.shippingOptions[0].shippingCost ? Number(x.shippingOptions[0].shippingCost.value) : null, cond: x.condition || "", img: (x.image && x.image.imageUrl) || (x.thumbnailImages && x.thumbnailImages[0] && x.thumbnailImages[0].imageUrl) || "", imgs: [x.image && x.image.imageUrl, ...(x.additionalImages || []).map((a) => a.imageUrl)].filter(Boolean).slice(0, 4), url: x.itemWebUrl || "", loc: (x.itemLocation && (x.itemLocation.city || x.itemLocation.postalCode)) || "", auction: (x.buyingOptions || []).includes("AUCTION") && !(x.buyingOptions || []).includes("FIXED_PRICE"), seller: x.seller ? x.seller.feedbackPercentage : "" })) };
+}
+
+export default async (req) => {
+  if (req.method !== "POST") return Response.json({ error: "POST only" }, { status: 405 });
+  let uid = ""; try { uid = await userOf(req); } catch {}
+  if (!uid) return Response.json({ error: "Sign in to use research" }, { status: 401 });
+  const k = uid + ":" + new Date().toISOString().slice(0, 10), n = (day.get(k) || 0) + 1; if (n > 40) return Response.json({ error: "That's a lot of research today. Try again tomorrow" }, { status: 429 }); day.set(k, n);
+  let b; try { b = await req.json(); } catch { return Response.json({ error: "Bad request" }, { status: 400 }); }
+  const t0 = Date.now();
+  try {
+    if (b.mode === "ebay") {
+      if (!process.env.EBAY_CLIENT_ID || !process.env.EBAY_CLIENT_SECRET) return Response.json({ on: false });
+      const o = { max: Number(b.max) || 0, used: b.used, grade: b.grade };
+      const main = b.q ? await ebaySearch(b.q, o).catch(() => ({ total: 0, items: [] })) : { total: 0, items: [] };
+      const pics = await Promise.all((b.picks || []).slice(0, 3).map((q) => q ? ebaySearch(q, Object.assign({}, o, { limit: 3 })).then((r) => r.items).catch(() => []) : []));
+      return Response.json({ on: true, total: main.total, items: main.items, picks: pics }, { headers: { "cache-control": "no-store" } });
+    }
+    if (!process.env.ANTHROPIC_API_KEY) return Response.json({ error: "Research isn't set up yet" }, { status: 501 });
+    if (b.mode === "ask") {
+      const B = b.brief || {}, r = await ai({ model: ASK_MODEL, max_tokens: 700, tools: [ASK_TOOL], tool_choice: { type: "tool", name: "questions" },
+        system: "A UK family wants to buy something and has asked for research. Suggest up to 3 short multiple-choice questions that most change which product is right (for a bike: where it will be ridden, height, experience; for a sofa: seats, fabric; for a car: mileage, fuel, seats). Don't ask about budget, age, new or used, or when it's needed: those are already asked. British spelling.",
+        messages: [{ role: "user", content: `Item: ${String(B.item || "").slice(0, 80)}\nFor: ${String(B.who || "the home").slice(0, 40)}${B.age ? ", age " + B.age : ""}` }] });
+      if (!r.ok) return aiFail(r);
+      const out = ((await r.json()).content || []).find((c) => c.type === "tool_use"); return Response.json(out ? out.input : { about: "", qs: [], must: [] });
+    }
+    if (b.mode === "run") {
+      const st = b.state && Array.isArray(b.state.messages) ? b.state : null;
+      const msgs = st ? st.messages : [{ role: "user", content: briefText(b) + (b.follow ? `\n\nEarlier shortlist: ${String(b.prev || "").slice(0, 600)}\nFollow-up from the family: ${String(b.follow).slice(0, 300)}` : "") }];
+      let forced = !!(st && st.forced), sources = (st && st.sources) || 0;
+      const sys = `You research things a UK family wants to buy and give them a short, honest shortlist. Today is ${new Date().toISOString().slice(0, 10)}. Use web search to read recent reviews (parents' and owners' views count) and check UK prices. Respect the budget; a "stretch pick" may go up to 15% over. If used is allowed, say roughly what used ones cost. Prefer reliable, well-reviewed products; name real models. Say what to avoid. Give a direct product image URL only if you saw one. Then call the picks tool once. Keep every line short. British spelling.`;
+      for (let i = 0; i < 6; i++) {
+        if (Date.now() - t0 > 14000) return Response.json({ done: false, state: { messages: msgs, forced, sources } });
+        const r = await ai({ model: RUN_MODEL, max_tokens: 2500, system: sys, messages: msgs,
+          tools: forced ? [PICKS_TOOL] : [{ type: "web_search_20250305", name: "web_search", max_uses: 4, user_location: { type: "approximate", country: "GB", timezone: "Europe/London" } }, PICKS_TOOL],
+          tool_choice: forced ? { type: "tool", name: "picks" } : { type: "auto" } });
+        if (!r.ok) return aiFail(r);
+        const j = await r.json(), content = j.content || [];
+        sources += content.filter((c) => c.type === "web_search_tool_result").reduce((s, c) => s + (Array.isArray(c.content) ? c.content.length : 0), 0);
+        const out = content.find((c) => c.type === "tool_use" && c.name === "picks");
+        if (out) return Response.json({ done: true, result: out.input, sources }, { headers: { "cache-control": "no-store" } });
+        msgs.push({ role: "assistant", content });
+        if (j.stop_reason === "pause_turn") continue;
+        msgs.push({ role: "user", content: "Now give the shortlist with the picks tool." }); forced = true;
+      }
+      return Response.json({ done: false, state: { messages: msgs, forced: true, sources } });
+    }
+    return Response.json({ error: "Unknown request" }, { status: 400 });
+  } catch (e) { return Response.json({ error: "Research didn't work this time" }, { status: 502 }); }
+};
+export const config = { path: "/api/research" };

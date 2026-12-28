@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261228214932">
+<meta name="app-build" content="20261228231025">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -1737,6 +1737,35 @@ html.is-guest #nav { display: none !important;}
 .rs-note .rs-ex { display: table; margin-top: 8px; font-weight: 800;}
 .th-rows + .rs-note, .rows + .rs-note { margin-top: 2px;}
 .rs-seg + .hint, .seg + .hint { margin-top: 10px !important;}
+/* recipe editor: one row per ingredient and step */
+.ed-list { margin-bottom: 10px;}
+.ed-li { min-height: 50px;}
+.ed-li .tx { text-align: left; flex: 1; min-width: 0; padding: 8px 4px;}
+.ed-li .tx b { font-weight: 600; font-size: 15px; line-height: 1.35;}
+.ed-li .tx b em { font-style: normal; font-weight: 800;}
+.ed-h { flex: none; width: 28px; color: var(--mu2); display: grid; place-items: center; margin-left: 6px; touch-action: none; cursor: grab;}
+.ed-h svg.i { width: 18px; height: 18px;}
+.ed-n { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--lime); color: var(--ink); font-weight: 800; font-size: 13.5px; display: grid; place-items: center; margin: 0 4px 0 8px; touch-action: none;}
+.ed-x { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: var(--mu2); margin-right: 6px;}
+.ed-x svg.i { width: 16px; height: 16px;}
+.ed-steps .ed-li { align-items: flex-start;}
+.ed-steps .ed-n { margin-top: 12px;}
+.ed-steps .ed-x { margin-top: 8px;}
+.ed-on { padding: 6px 10px 6px 0;}
+.ed-in { flex: 1; min-width: 0; font: inherit; font-size: 15px; font-weight: 600; padding: 8px 10px; border-radius: 10px; background: var(--soft); color: var(--tx); border: 0;}
+.ed-lift { position: relative; z-index: 2; box-shadow: 0 8px 24px rgba(20,21,43,.18); background: var(--card); transition: none;}
+.ed-list .ed-li { transition: transform .15s;}
+.ed-add { margin: 0 0 16px;}
+/* scan a cookbook page */
+.sc-take { display: grid; place-items: center; gap: 10px; padding: 34px 16px; border-radius: 18px; border: 2px dashed var(--line); background: var(--card); font-weight: 700; font-size: 16px; cursor: pointer;}
+.sc-take svg.i { width: 34px; height: 34px; color: var(--peri);}
+.sc-lib, .sc-more { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; padding: 13px; border-radius: 14px; background: var(--card); font-weight: 700; font-size: 15px; cursor: pointer;}
+.sc-lib svg.i, .sc-more svg.i { width: 20px; height: 20px; color: var(--peri);}
+.sc-strip { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 2px;}
+.sc-pg { position: relative; flex: 0 0 112px;}
+.sc-pg img { width: 112px; height: 150px; object-fit: cover; border-radius: 12px; display: block;}
+.sc-pg span { display: block; text-align: center; font-size: 13px; color: var(--mu); margin-top: 6px; font-weight: 600;}
+.sc-pg .ed-x { position: absolute; top: 4px; right: -2px; background: rgba(20,21,43,.6); color: #fff; width: 28px; height: 28px;}
 /* "Did you mean ...?" under the name box in pop-ups */
 .sheet .spell { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; padding: 6px 8px 6px 12px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 13.5px; font-weight: 600; box-shadow: 0 6px 14px rgba(0,0,0,.18);}
 .sheet .spell[hidden] { display: none;}
@@ -3668,7 +3697,8 @@ function methodParse(t) {
 }
 /* TheMealDB writes the method as one block: split it into steps */
 const mdbSteps = t => String(t || "").split(/\r?\n+/).map(x => x.trim().replace(/^(?:step\s*\d+[.:]?|\d+[.)]\s+)/i, "").trim()).filter(x => x.length > 2 && !/^step\s*\d+$/i.test(x));
-const recShareTxt = r => [r.name, r.serves ? "Serves " + r.serves : "", "", "Ingredients", ...recIng(r).map(x => "• " + x), ...(r.steps && r.steps.length ? ["", "Method", ...r.steps.map((x, i) => (i + 1) + ". " + x)] : []), ...(r.link ? ["", r.link] : []), ...(r.video ? ["Video: " + r.video] : []), "", "Shared from Corkboard"].filter((x, i, a) => x !== "" || a[i - 1] !== "").join("\n");
+const recShareTxt = r => r.src ? [r.name, "From " + (r.src.book || "a cookbook") + (r.src.page ? ", page " + r.src.page : ""), "", "Shared from Corkboard"].join("\n") : recShareTxt0(r);
+const recShareTxt0 = r => [r.name, r.serves ? "Serves " + r.serves : "", "", "Ingredients", ...recIng(r).map(x => "• " + x), ...(r.steps && r.steps.length ? ["", "Method", ...r.steps.map((x, i) => (i + 1) + ". " + x)] : []), ...(r.link ? ["", r.link] : []), ...(r.video ? ["Video: " + r.video] : []), "", "Shared from Corkboard"].filter((x, i, a) => x !== "" || a[i - 1] !== "").join("\n");
 
 const book = { f: "" };
 window.recBook = () => {
@@ -3687,32 +3717,68 @@ window.recF = k => { book.f = k; recBook(); };
 window.recAdd = () => {
   const row = (icon, t, sub, fn) => `<button type="button" class="row" onclick="${fn}"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${icon}</span><span>${t}<small>${sub}</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button>`;
   sheet({ c: "meal", icon: "star", tag: "Recipe book", title: "Add a recipe", sub: "Ingredients and method, ready for next time",
-    body: `<div class="rows">` + row(ic("search"), "Find a recipe", "Search by name, with the method", "recFind('')") + row(ic("edit"), "Type it in", "Ingredients and steps", "recEdit('')") + row(IC_LINK, "Recipe link", "BBC Good Food and most recipe sites", "recFrom('link')") + row(IC_CAM, "Photo of a recipe", "A cookbook page or recipe card", "recFrom('scan')") + row(ic("note"), "Paste text", "From a message, email or website", "recFrom('paste')") + `</div><div class="hint" style="line-height:1.6;margin-top:14px">Photos are read on this phone. Nothing is sent anywhere.</div><input type="file" id="rcpFile" accept="image/*" hidden onchange="rcpFile(this)"/>` + backBtn("recBook()") });
+    body: `<div class="rows">` + row(IC_CAM, "Scan a cookbook page", "Even when it runs over two pages", "recScanAI()") + row(ic("search"), "Find a recipe", "Search by name, with the method", "recFind('')") + row(ic("edit"), "Type it in", "Ingredients and steps", "recEdit('')") + row(IC_LINK, "Recipe link", "BBC Good Food and most recipe sites", "recFrom('link')") + row(ic("note"), "Paste text", "From a message, email or website", "recFrom('paste')") + `</div><div class="hint" style="line-height:1.6;margin-top:14px">Scanned pages are read by Corkboard's AI and not kept.</div><input type="file" id="rcpFile" accept="image/*" hidden onchange="rcpFile(this)"/>` + backBtn("recBook()") });
 };
 let bookMode = false;
 window.recFrom = how => { bookMode = true; mlDay = ""; if (how === "link") rcpLink(); else if (how === "paste") rcpPaste(); else rcpScan(); };
 /* the reader found a recipe while adding to the book: open it in the editor, ready to check */
 function bookFromRead(L, x) { bookMode = false; recDraft = { id: "", name: x.name || "", ing: L.map(i => i.raw || (i.q && !/^×/.test(i.q) ? i.q + " " : "") + i.n), steps: x.steps || [], serves: x.serves || "", link: x.link || "" }; recEditDraw(true); }
 let recDraft = null;
-window.recEdit = id => { const r = id && recOf(id); recDraft = r ? JSON.parse(JSON.stringify({ id: r.id, name: r.name, ing: recIng(r), steps: r.steps || [], serves: r.serves || "", link: r.link || "", video: r.video || "" })) : { id: "", name: "", ing: [], steps: [], serves: "", link: "", video: "" }; recEditDraw(!r); };
+window.recEdit = id => { const r = id && recOf(id); recDraft = r ? JSON.parse(JSON.stringify({ id: r.id, name: r.name, ing: recIng(r), steps: r.steps || [], serves: r.serves || "", time: r.time || "", link: r.link || "", video: r.video || "", src: r.src || null })) : { id: "", name: "", ing: [], steps: [], serves: "", time: "", link: "", video: "", src: null }; recEditDraw(!r); };
 function recEditDraw(isNew) {
-  const d = recDraft;
-  sheet({ c: "meal", icon: "star", tag: d.id ? "Edit recipe" : "New recipe", input: true, ph: "Name, e.g. Chicken curry", title: d.name, sub: "One ingredient or step per line", focus: !d.name,
-    body: `<div class="k">Ingredients</div><textarea class="fld" id="reIng" rows="7" placeholder="1 onion&#10;500g chicken thighs&#10;400ml coconut milk">${esc(d.ing.join("\n"))}</textarea>` +
-      `<div class="k">Method</div><textarea class="fld" id="reSteps" rows="7" placeholder="Fry the onion until soft&#10;Add the chicken and brown it">${esc(d.steps.join("\n"))}</textarea>` +
-      `<div class="duo" style="margin-top:12px"><input class="fld" id="reServes" placeholder="Serves" inputmode="numeric" value="${esc(d.serves)}"/><input class="fld" id="reLink" placeholder="Link (optional)" type="url" value="${esc(d.link)}"/></div>` +
-      `<input class="fld" id="reVideo" style="margin-top:10px" placeholder="Video link, e.g. from YouTube (optional)" type="url" value="${esc(d.video || "")}"/>` +
-      cta(d.id ? "Save changes" : "Save to recipe book", "recSave()") + (d.id ? `<button type="button" class="del" onclick="recDel('${d.id}')">Delete recipe</button>` : backBtn("recAdd()")) });
+  const d = recDraft; d.ing = d.ing || []; d.steps = d.steps || []; const ed = d.editing || {};
+  if (!document.querySelector("#sheet .ed-root")) {
+    sheet({ c: "meal", icon: "star", tag: d.id ? "Edit recipe" : "New recipe", input: true, ph: "Name, e.g. Chicken curry", title: d.name, sub: d.src && d.src.book ? "From " + d.src.book + (d.src.page ? ", p. " + d.src.page : "") : "Ingredients and method", focus: !d.name, body: "" });
+    $("shTitle").addEventListener("input", e => { recDraft.name = e.target.value; });
+  }
+  const amt = t => { const m = String(t).match(/^((?:[\d½¼¾⅓⅔.\/]+\s*)+(?:g|kg|ml|l|tbsp|tsp|cups?|oz|lb)?\b\.?)\s+(.*)$/i); return m ? `<em>${esc(m[1].trim())}</em> ${esc(m[2])}` : esc(t); };
+  const row = (k, t, i) => ed.k === k && ed.i === i
+    ? `<div class="li ed-li ed-on">${k === "s" ? `<span class="ed-n">${i + 1}</span>` : `<span class="ed-h">${ic("lines")}</span>`}<input class="rin ed-in" id="edIn" value="${esc(t)}" onkeydown="if(event.key==='Enter'){edDone();event.preventDefault()}" onblur="edBlur('${k}',${i})"/></div>`
+    : `<div class="li ed-li" data-k="${k}" data-i="${i}">${k === "s" ? `<span class="ed-n ed-drag" onpointerdown="edDrag(event,'s',${i})">${i + 1}</span>` : `<span class="ed-h ed-drag" aria-label="Drag to move" onpointerdown="edDrag(event,'i',${i})">${ic("lines")}</span>`}<button type="button" class="tx" onclick="edEdit('${k}',${i})"><b>${k === "i" ? amt(t) : esc(t)}</b></button><button type="button" class="ed-x" aria-label="Remove" onclick="edDel('${k}',${i})">${ic("x")}</button></div>`;
+  const add = (k, ph) => `<div class="addbar ed-add">${ic("plus")}<input id="edAdd${k}" placeholder="${ph}" enterkeyhint="done" autocomplete="off" onkeydown="if(event.key==='Enter'){edAdd('${k}');event.preventDefault()}"/><button type="button" class="send" aria-label="Add" onclick="edAdd('${k}')">${ic("tick")}</button></div>`;
+  const sv = Math.max(0, parseInt(d.serves, 10) || 0);
+  sheetBody(`<div class="ed-root"></div>` + (d.src && d.unsure ? `<div class="rs-note">${IC_SPARK}<span><b>Read from ${esc(d.src.book || "a cookbook")}${d.src.page ? ", page " + esc(d.src.page) : ""}</b><br>Check anything that looks wrong. Tap a line to change it. Scanned recipes stay with your family.</span></div>` : "") +
+    kHead("Ingredients", d.ing.length ? d.ing.length + (d.ing.length === 1 ? " item" : " items") : "") + (d.ing.length ? `<div class="list ed-list" id="edLi">${d.ing.map((t, i) => row("i", t, i)).join("")}</div>` : "") + add("i", "Add an ingredient, e.g. 1 onion") +
+    kHead("Method", d.steps.length ? d.steps.length + (d.steps.length === 1 ? " step" : " steps") : "") + (d.steps.length ? `<div class="list ed-list ed-steps" id="edLs">${d.steps.map((t, i) => row("s", t, i)).join("")}</div>` : "") + add("s", d.steps.length ? "Add a step" : "Add the first step, e.g. Fry the onion") +
+    `<div class="rows th-rows"><div class="row"><span class="ic">${ic("people")}</span>Serves<span class="step2" style="margin-left:auto"><button type="button" aria-label="Fewer"${sv <= 1 ? " disabled" : ""} onclick="edServes(-1)">${ic("minus")}</button><b>${sv || "–"}</b><button type="button" aria-label="More" onclick="edServes(1)">${ic("plus")}</button></span></div>` +
+    `<label class="row"><span class="ic">${ic("clock")}</span>Time<input type="text" id="reTime" placeholder="e.g. 1 hr" value="${esc(d.time || "")}" onchange="edSet('time',this.value,20)" style="width:6em"/><span class="chev">${ic("chev")}</span></label>` +
+    `<label class="row"><span class="ic">${IC_LINK}</span><input type="url" class="rin" id="reLink" placeholder="Recipe link (optional)" value="${esc(d.link || "")}" onchange="edSet('link',this.value,300)"/></label>` +
+    `<label class="row"><span class="ic">${IC_PLAY}</span><input type="url" class="rin" id="reVideo" placeholder="Video link (optional)" value="${esc(d.video || "")}" onchange="edSet('video',this.value,300)"/></label></div>` +
+    cta(d.id ? "Save changes" : "Save to recipe book", "recSave()") + (d.id ? `<button type="button" class="del" onclick="recDel('${d.id}')">Delete recipe</button>` : backBtn("recAdd()")));
+  if (ed.k) setTimeout(() => { const el = $("edIn"); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }, 30);
 }
+const edArr = k => k === "s" ? recDraft.steps : recDraft.ing;
+window.edEdit = (k, i) => { edCommit(); recDraft.editing = { k, i }; recEditDraw(); };
+function edCommit() { const e = recDraft.editing, el = $("edIn"); if (!e || !el) { recDraft.editing = null; return; } const v = el.value.trim(), a = edArr(e.k); if (v) a[e.i] = e.k === "s" ? v.replace(/^(?:step\s*)?\d+[.):]\s*/i, "") : v.replace(/^[-•*]\s*/, ""); else a.splice(e.i, 1); recDraft.editing = null; }
+window.edBlur = (k, i) => setTimeout(() => { const e = recDraft && recDraft.editing; if (e && e.k === k && e.i === i) edDone(); }, 150);
+window.edDone = () => { if (!recDraft || !recDraft.editing) return; edCommit(); recEditDraw(); };
+window.edDel = (k, i) => { edCommit(); const a = edArr(k), [gone] = a.splice(i, 1); recEditDraw(); toast("Removed " + (k === "s" ? "step " + (i + 1) : gone), () => { a.splice(i, 0, gone); recEditDraw(); }); };
+window.edAdd = k => { const el = $("edAdd" + k), v = (el && el.value || "").trim(); if (!v) return el && el.focus(); edCommit();
+  const L = v.split(/\r?\n/).map(x => x.trim()).filter(Boolean); edArr(k).push(...L.map(x => k === "s" ? x.replace(/^(?:step\s*)?\d+[.):]\s*/i, "") : x.replace(/^[-•*]\s*/, ""))); recEditDraw(); setTimeout(() => { const n = $("edAdd" + k); if (n) n.focus(); }, 30); };
+window.edSet = (k, v, m) => { if (recDraft) recDraft[k] = String(v || "").trim().slice(0, m); };
+window.edServes = d => { const n = Math.max(1, (parseInt(recDraft.serves, 10) || (d > 0 ? 3 : 2)) + d); recDraft.serves = String(n); recEditDraw(); };
+/* drag a line by its handle to move it */
+window.edDrag = (ev, k, i) => {
+  const list = $(k === "s" ? "edLs" : "edLi"); if (!list) return; ev.preventDefault(); edCommit();
+  const rows = [...list.children], el = rows[i], y0 = ev.clientY, h = el.offsetHeight; let to = i;
+  el.classList.add("ed-lift"); try { ev.target.setPointerCapture(ev.pointerId); } catch (e) {}
+  const mv = e => { const dy = e.clientY - y0; el.style.transform = `translateY(${dy}px)`; to = Math.max(0, Math.min(rows.length - 1, i + Math.round(dy / h)));
+    rows.forEach((r, j) => { if (r === el) return; r.style.transform = j > i && j <= to ? `translateY(${-h}px)` : j < i && j >= to ? `translateY(${h}px)` : ""; }); };
+  const up = () => { document.removeEventListener("pointermove", mv); document.removeEventListener("pointerup", up); document.removeEventListener("pointercancel", up);
+    if (to !== i) { const a = edArr(k), [x] = a.splice(i, 1); a.splice(to, 0, x); } recEditDraw(); };
+  document.addEventListener("pointermove", mv); document.addEventListener("pointerup", up); document.addEventListener("pointercancel", up);
+};
 window.recSave = () => {
-  const name = noEmoji($("shTitle").value), lines = id => ($(id).value || "").split(/\r?\n/).map(x => x.replace(/^[-•*]\s*/, "").trim()).filter(Boolean);
-  if (!name) { $("shTitle").focus(); return toast("Give the recipe a name"); }
-  const ing = lines("reIng"), steps = lines("reSteps").map(x => x.replace(/^(?:step\s*)?\d+[.):]\s*/i, "")), items = ingParse(ing.join("\n")).map(x => x.n);
-  const o = { name, ing, items: items.length ? items : ing, steps, serves: ($("reServes").value || "").trim().slice(0, 20), link: ($("reLink").value || "").trim().slice(0, 300), video: (($("reVideo") || {}).value || "").trim().slice(0, 300) };
-  let r = recDraft.id && recOf(recDraft.id);
+  const d = recDraft; edCommit(); ["i", "s"].forEach(k => { const el = $("edAdd" + k), v = el && el.value.trim(); if (v) edArr(k).push(v); });
+  ["reTime", "reLink", "reVideo"].forEach(id => { const e = $(id); if (e) e.dispatchEvent(new Event("change")); });
+  const name = noEmoji($("shTitle").value); if (!name) { $("shTitle").focus(); return toast("Give the recipe a name"); }
+  const ing = d.ing.map(x => x.trim()).filter(Boolean), steps = d.steps.map(x => x.trim()).filter(Boolean), items = ingParse(ing.join("\n")).map(x => x.n);
+  const o = { name, ing, items: items.length ? items : ing, steps, serves: (d.serves || "").trim().slice(0, 20), time: (d.time || "").slice(0, 20), link: (d.link || "").slice(0, 300), video: (d.video || "").slice(0, 300) };
+  if (d.src) o.src = d.src;
+  let r = d.id && recOf(d.id);
   if (!r) { const same = recByName(name); if (same) r = same; }
   if (r) Object.assign(r, o); else (S.recipes = S.recipes || []).push(r = Object.assign({ id: uid() }, o));
-  save(); toast(recDraft.id ? "Recipe saved" : "Saved to the recipe book"); recView(r.id);
+  save(); toast(d.id ? "Recipe saved" : "Saved to the recipe book"); recView(r.id);
 };
 window.recDel = id => { const i = (S.recipes || []).findIndex(x => x.id === id); if (i < 0) return; const [r] = S.recipes.splice(i, 1); save(); recBook(); toast("Deleted " + r.name, () => { S.recipes.splice(i, 0, r); save(); recBook(); }); };
 /* one recipe: ingredients (tap to add to shopping), method, plan a day, share */
@@ -3749,7 +3815,7 @@ window.recUse = () => { const d = recFor, r = recCur, m = (S.meals || {})[d]; le
 function recDraw() {
   const r = recCur, saved = !!(r.id && recOf(r.id)), st = cookedStats(r.name), ing = recIng(r), parsed = ingParse(ing.join("\n")), steps = r.steps || [];
   const nameAt = i => (parsed[i] && parsed[i].n) || ing[i];
-  const sub = [r.serves ? "Serves " + r.serves.replace(/^serves\s*/i, "") : "", saved || st.c ? cookedTxt(st).toLowerCase() : r.why || "", st.last ? "last on " + longDate(st.last) : ""].filter(Boolean).join(", ");
+  const sub = [r.src ? "From " + (r.src.book || "a cookbook") + (r.src.page ? ", p. " + r.src.page : "") : "", r.serves ? "Serves " + r.serves.replace(/^serves\s*/i, "") : "", r.time || "", saved || st.c ? cookedTxt(st).toLowerCase() : r.why || "", st.last ? "last on " + longDate(st.last) : ""].filter(Boolean).join(", ");
   const miss = ing.map((_, i) => i).filter(i => !onList(nameAt(i)));
   sheet({ c: "meal", icon: "star", tag: saved ? "Recipe book" : "Recipe idea", title: r.name, sub: sub.charAt(0).toUpperCase() + sub.slice(1),
     body: (r.pic ? `<div class="rc-pic"><img src="${esc(r.pic)}" alt="" loading="lazy" onerror="this.parentNode.remove()"/></div>` : pxTop("meal", r.name)) +
@@ -5405,6 +5471,44 @@ window.chGift = (id, only) => { const c = (S.chores || []).find(x => x.id === id
   const name = p ? "Present for " + p.n : c.t.replace(/^(buy|get|order|sort|find|choose|pick)\s+/i, "").replace(/^./, s => s.toUpperCase());
   let x = (S.things || []).find(y => !y.d && y.t.toLowerCase() === name.toLowerCase()); if (!x) { x = thAdd(name, p ? { for: p.id } : {}); save(); }
   closeSheet(true); setTimeout(() => only ? (toast("Added to Home and other"), thOpen(x.id)) : rsOpen(x.id), 250); };
+/* Scan a cookbook page: photos of one recipe (up to 4 pages) are read by the AI, then checked in the recipe editor.
+   Photos are sent once and not kept. Without the family account, or if scanning isn't set up, the free reader on the phone is used. */
+const sc = { pics: [], book: "", page: "" };
+window.recScanAI = () => { sc.pics = []; sc.book = ls.get("fh2-lastbook", ""); sc.page = ""; scDraw(); };
+function scDraw() {
+  const n = sc.pics.length, last = n >= 4;
+  const strip = n ? `<div class="sc-strip">${sc.pics.map((p, i) => `<div class="sc-pg"><img src="${p}" alt="Page ${i + 1}"/><span>Page ${i + 1}</span><button type="button" class="ed-x" aria-label="Remove page ${i + 1}" onclick="scDel(${i})">${ic("x")}</button></div>`).join("")}</div>` : "";
+  sheet({ c: "meal", icon: "star", tag: "Recipe book", title: "Scan a cookbook page", sub: n ? (n === 1 ? "1 page" : n + " pages") + ". Add the next page if it carries on" : "Take a photo of the whole page, flat and in good light",
+    body: strip + (last ? "" : `<label class="${n ? "sc-more" : "sc-take"}">${IC_CAM}<span>${n ? "Add the next page" : "Take a photo"}</span><input type="file" accept="image/*" capture="environment" hidden onchange="scFile(this)"/></label>`) +
+      (n ? "" : `<label class="sc-lib">${ic("up")}Choose from photos<input type="file" accept="image/*" multiple hidden onchange="scFile(this)"/></label>`) +
+      `<div class="rows th-rows" style="margin-top:16px"><label class="row"><span class="ic">${ic("star")}</span><input class="rin" id="scBook" placeholder="Cookbook (optional)" value="${esc(sc.book)}" oninput="scSet('book',this.value)"/></label>` +
+      `<label class="row"><span class="ic">${ic("note")}</span><input class="rin" id="scPage" placeholder="Page number (optional)" inputmode="numeric" value="${esc(sc.page)}" oninput="scSet('page',this.value)"/></label></div>` +
+      (n ? cta("Read the recipe", "scGo()") : "") + `<div class="hint" style="line-height:1.6;margin-top:14px">The photos are read by Corkboard's AI and not kept. Scanned recipes stay with your family and aren't shared outside it.</div>` + backBtn("recAdd()") });
+}
+window.scFile = async inp => {
+  const F = [...(inp.files || [])].slice(0, 4 - sc.pics.length); inp.value = "";
+  for (const f of F) { try { sc.pics.push(await picShrink(f, 1600, .8)); } catch (e) { toast("Couldn't open that photo"); } }
+  scDraw();
+};
+window.scDel = i => { sc.pics.splice(i, 1); scDraw(); };
+window.scGo = async () => {
+  if (!sc.pics.length) return;
+  const book = noEmoji(sc.book || "").trim().slice(0, 60), page = (sc.page || "").trim().slice(0, 12); if (book) ls.set("fh2-lastbook", book);
+  const offline = () => { toast("Using the reader on this phone instead"); fetch(sc.pics[0]).then(r => r.blob()).then(b => { bookMode = true; mlDay = ""; rcpImg(b); }); };
+  if (!sync.user || sync.user.isAnonymous) return offline();
+  sheet({ c: "meal", icon: "star", tag: "Recipe book", title: "Reading the recipe…", sub: sc.pics.length > 1 ? sc.pics.length + " pages" : "1 page", body: `<div class="rs-wait"><span class="rs-spin"></span><b>Reading the ingredients and method</b><small>This takes about 10 seconds</small></div>` });
+  let j, st = 0;
+  try { const tok = await sync.user.getIdToken(), ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 29000);
+    try { const r = await fetch("/api/recipe-scan", { method: "POST", signal: ctl.signal, headers: { "content-type": "application/json", authorization: "Bearer " + tok }, body: JSON.stringify({ pics: sc.pics }) }); st = r.status; j = await r.json().catch(() => ({})); } finally { clearTimeout(tm); }
+  } catch (e) { j = { error: "That took too long. Try again" }; }
+  if (st === 402) aiCreditOut();
+  if (st === 404 || st === 503) return offline();
+  if (st !== 200 || !j || !(j.ing || []).length) { setSheet("star", "Recipe book", "Couldn't read that", (j && j.error) || "Scanning didn't work this time", cta("Try again", "scGo()") + `<button type="button" class="del" style="color:var(--mu)" onclick="scDraw()">Retake the photos</button>`); return; }
+  recDraft = { id: "", name: j.name || "", ing: j.ing, steps: j.steps || [], serves: j.serves || "", time: j.time || "", link: "", video: "", src: { book, page }, unsure: j.unsure || [] };
+  sc.pics = []; recEditDraw(true);
+  if ((j.unsure || []).length) toast("Hard to read, worth checking: " + j.unsure.slice(0, 3).join(", "));
+};
+window.scSet = (k, v) => { sc[k] = v; };
 /* ---------- Render and start: draws the current page, then starts the app ---------- */
 const RENDER = { home: renderHome, cal: renderCal, shop: renderShop, meals: renderMeals, chores: renderChores, bins: renderBins, info: renderInfo, notes: renderNotes, settings: renderSettings, memo: renderMemo };
 const purgeOld = () => {

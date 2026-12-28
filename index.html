@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261228212532">
+<meta name="app-build" content="20261228214932">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -5255,7 +5255,7 @@ function rsAskDraw() {
     `<label class="row"><span class="ic">${ic("cal")}</span>Needed by<select onchange="rsSet('by',this.value)">${bys.map(a => `<option${a === rs.by ? " selected" : ""}>${a}</option>`).join("")}</select>${chev}</label></div>` +
     (rs.loading ? `<div class="rs-note">${IC_SPARK}<span><b>Thinking of a few questions…</b><br>Corkboard asks different questions for different things.</span></div>`
       : ai && (ai.qs || []).length ? `<div class="rs-note">${IC_SPARK}<span><b>A few questions about ${esc(ai.about || "this")}</b><br>Corkboard asks different questions for different things.</span></div>` +
-        ai.qs.map(q => `<div class="k">${esc(q.q)}</div><div class="seg rs-seg">${q.opts.map(o => `<button type="button" class="${rs.ans[q.id] === o ? "on" : ""}" onclick="rsAns('${esc(q.id)}',this.textContent)">${esc(o)}</button>`).join("")}</div>`).join("")
+        ai.qs.map(q => `<div class="k">${esc(q.q)}</div><div class="tiles rs-q">${q.opts.map(o => `<button type="button" class="chip${rs.ans[q.id] === o ? " pk" : ""}" data-q="${esc(q.id)}" data-o="${esc(o)}" onclick="rsAns(this.dataset.q,this.dataset.o)">${rs.ans[q.id] === o ? ic("tick") : ""}${esc(o)}</button>`).join("")}</div>`).join("")
       : rsPreview() ? `<div class="rs-note">${ic("info")}<span><b>Research can't run in this copy</b><br>This is the file opened from your phone, not the Corkboard app. Open Corkboard from your home screen to use it.<button type="button" class="link rs-ex" onclick="rsDemo()">See an example</button></span></div>`
       : rs.err ? `<div class="rs-note">${ic("info")}<span><b>${esc(rs.err)}</b><br>Sign in under Settings, Family sync, then try again.<button type="button" class="link rs-ex" onclick="closeSheet();go('settings')">Open Settings</button></span></div>` : "") +
     kHead("Must-haves", "pick any") + `<div class="tiles">${[...new Set([...(rs.mustOpts || []), ...rs.must])].map(t => chip(rs.must.includes(t), `rsMust(this.dataset.t)" data-t="${esc(t)}`, t)).join("")}<button type="button" class="chip addq" onclick="rsMustAdd()">+ Add</button></div>` +

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261228170547">
+<meta name="app-build" content="20261228172329">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Family Hub keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Family Hub</title>
@@ -2298,7 +2298,7 @@ const cta = (label, fn) => `<button type="button" class="cta" onclick="${fn}">${
 const tileGo = `<span class="t-go">${ic("arrow")}</span>`;
 const num = (n, s) => `<div class="t-n"><b>${n}</b><span>${esc(s)}</span></div>`;
 const hrow = r => `<div class="hrow"><span class="tm">${esc(r.time === "All day" ? "All day" : fmt12(r.time))}</span><span class="tt">${esc(r.t)}</span>${r.people.length ? stack(r.people, 24) : ""}</div>`;
-const qtile = (k, icon, label, c, badge) => `<button type="button" class="qt q-${c}" onclick="go('${k}')"><span class="qi">${ic(icon)}</span><b>${label}</b>${badge !== "" ? `<i>${badge}</i>` : ""}</button>`;
+const qtile = (k, icon, label, c, badge) => `<button type="button" class="qt q-${c}" onclick="go('${k}')"><span class="qi">${ic(icon)}</span><b>${label}</b>${badge !== "" ? `<i>${badgeN(badge)}</i>` : ""}</button>`;
 /* Home: "Next" box for what's coming up today, beside a "Coming up" box with date tiles; one box on days with nothing on */
 /* stock photos for the Next box when an event has no photo of its own, and on days with nothing on.
    One a day, the same for everyone; Christmas ones only in December, snowy/cosy ones Nov-Feb. */
@@ -2791,6 +2791,8 @@ const BIN_COLS = [["#2f7de1","Blue"],["#3a9a4a","Green"],["#777777","Grey or bla
 /* Shared pieces: use these so the same thing looks the same everywhere */
 /* how many things a list holds, counting quantities (×2 counts as 2) */
 const qtyOf = xs => xs.reduce((n, x) => n + Math.max(1, +x.q || 1), 0);
+/* small number badges stop at 99+; the full number is in the text */
+const badgeN = n => typeof n === "number" && n > 99 ? "99+" : n;
 /* an ingredient row with the round tick; faded with a note when it's already on the shopping list */
 const tickRow = (label, name, on, click) => `<div class="li${on ? " inl" : ""}"><span class="tx"><b>${esc(label)}</b>${on ? `<small>On the shopping list</small>` : ""}</span><button type="button" class="ctk${on ? " on" : ""}" aria-label="${on ? "Take " + esc(name) + " off the shopping list" : "Add " + esc(name) + " to shopping"}" onclick="${click}">${ic("tick")}</button></div>`;
 /* a section heading with a grey note after it, and an optional link on the right (like Tick all) */
@@ -2917,7 +2919,7 @@ function renderShop() {
   shAgainList = Object.keys(cnt).filter(t => !onL(t)).sort((a, b) => cnt[b] - cnt[a]).slice(0, 10);
   const aisles = present.length, hasT = done > 0;
   $("p-shop").innerHTML = pageHero("shop", { right: roundBtn("dots", "More", "shMenu()"), sub: tot ? (open ? open + " to get" : "Everything's in the trolley") + (done && open ? ", " + done + " in the trolley" : "") : "Nothing on the list yet" }) +
-    `<div class="sb-hero"><span class="art" aria-hidden="true">${ic("cart")}<em>${open}</em></span><div class="tx"><small>${hasT ? "Shopping now" : "This shop"}</small><b>${tot ? (open ? open + (open === 1 ? " item" : " items") + " to get" : "All in the trolley") : "List is empty"}</b><span>${tot ? aisles + (aisles === 1 ? " aisle" : " aisles") + (done ? ", " + pc + "% done" : "") : "Add things below or use Quick select"}</span>${tot ? `<i class="pb"><u style="width:${pc}%"></u></i>` : ""}</div>${""}</div>` + shSeg() +
+    `<div class="sb-hero"><span class="art" aria-hidden="true">${ic("cart")}<em>${badgeN(open)}</em></span><div class="tx"><small>${hasT ? "Shopping now" : "This shop"}</small><b>${tot ? (open ? open + (open === 1 ? " item" : " items") + " to get" : "All in the trolley") : "List is empty"}</b><span>${tot ? aisles + (aisles === 1 ? " aisle" : " aisles") + (done ? ", " + pc + "% done" : "") : "Add things below or use Quick select"}</span>${tot ? `<i class="pb"><u style="width:${pc}%"></u></i>` : ""}</div>${""}</div>` + shSeg() +
     `<div class="addbar top">${ic("cart")}<input id="shIn" placeholder="Add an item…" enterkeyhint="send" autocomplete="off" onkeydown="if(event.key==='Enter'){shQuick();event.preventDefault()}"/><button type="button" class="qsb" aria-label="Quick select" onclick="shQS()">${ic("grid")}</button></div>` +
     (shAgainList.length ? `<div class="hb-h"><b>Buy again</b><button type="button" class="link" onclick="shPast()">Past shops</button></div><div class="hb-row sb-again">${shAgainList.map((t, i) => { const k = shopCatOf({ t }); return `<button type="button" class="hb-dish" onclick="shAgain(${i})"><span class="ph" style="${tintVars(k)};background:var(--tb)">${(u => u ? `<img class="px ing" src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()"/>` : catEmoji(k))(itemPic(t, "medium"))}<i class="add">${ic("plus")}</i></span><b>${esc(t)}</b><small>${esc(catLabel(k).split(" and ")[0])}</small></button>`; }).join("")}</div>` : "") +
     (secs || empty) +
@@ -2925,10 +2927,13 @@ function renderShop() {
     (done ? `<button type="button" class="cta still" onclick="shFinish()">Finish shop · ${done} ticked<i>${ic("tick")}</i></button>` : "");
 }
 /* ---------- 17b. Home and other: things to buy that aren't the weekly shop (curtains, school shoes, a hose reel) ---------- */
-/* S.things: { id, t, q (how many), note, room, for (person it's for), when: s|m|n, price, who (who's buying), link, d, doneAt, by, ts }   S.rooms: extra places the family has added */
+/* S.things: { id, t, q (how many), note, rooms (one or more; older items have room), for (person it's for), when: s|m|n, price, who (who's buying), link, d, doneAt, by, ts }   S.rooms: extra places the family has added */
 const ROOMS0 = ["Whole house", "Living room", "Kitchen", "Bedroom", "Bathroom", "Garden"];
 const roomsOnly = () => [...new Set([...ROOMS0, ...(S.rooms || [])])];
 /* older items kept a person's name as the room: move it to "who it's for" */
+const roomsOf = x => x.rooms && x.rooms.length ? x.rooms : x.room ? [x.room] : [];
+/* "Kitchen", "Kitchen and Hallway", "Kitchen, Hallway and Bedroom" */
+const andList = a => a.length < 3 ? a.join(" and ") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
 const thFix = x => { if (x.room && !roomsOnly().includes(x.room)) { const p = P().find(q => q.n === x.room); if (p) { if (!x.for) x.for = p.id; delete x.room; } } return x; };
 const roomsAll = () => [...new Set([...ROOMS0, ...(S.rooms || []), ...P().filter(p => p.n).map(p => p.n)])];
 const WHEN = { s: "This week", m: "This month", n: "Whenever" };
@@ -2945,9 +2950,9 @@ const THING_EMO = [
   [/\btv\b|television|telly/, "📺"], [/laptop|computer|chromebook/, "💻"], [/monitor|screen/, "🖥️"], [/keyboard/, "⌨️"], [/mouse\b/, "🖱️"], [/printer|ink\b|toner/, "🖨️"], [/phone|ipad|tablet/, "📱"], [/battery|batteries/, "🔋"], [/cable|charger|plug|adapter|extension/, "🔌"], [/headphone|earbud|airpod/, "🎧"], [/camera/, "📷"], [/speaker|radio/, "📻"],
   [/console|xbox|playstation|switch\b|controller|video game/, "🎮"], [/lego|toy|teddy|doll/, "🧸"], [/puzzle|jigsaw/, "🧩"], [/book|novel/, "📚"], [/pen\b|pens\b|pencil|crayon|felt tip/, "✏️"], [/notebook|stationery|paper/, "📒"], [/school bag|rucksack|backpack|bag for school/, "🎒"], [/scissors/, "✂️"],
   [/trainer|sneaker|plimsoll/, "👟"], [/school shoe|shoe/, "👞"], [/boot|wellies|wellington/, "👢"], [/slipper|flip.?flop|sandal/, "🩴"], [/sock/, "🧦"], [/t.?shirt|top\b|vest/, "👕"], [/jean|trouser|leggings|shorts/, "👖"], [/dress|skirt/, "👗"], [/coat|jacket|hoodie|jumper|fleece|cardigan/, "🧥"], [/glove|mitten/, "🧤"], [/scarf/, "🧣"], [/\bcap\b|\bhat\b|beanie/, "🧢"], [/shirt|tie\b|uniform|blazer/, "👔"], [/swim|costume|goggles/, "🩱"], [/pyjama|pajama|dressing gown|onesie/, "👘"],
-  [/umbrella/, "☂️"], [/handbag|purse|wallet/, "👛"], [/watch\b/, "⌚"], [/ring\b|necklace|earring|bracelet|jewel/, "💍"], [/sunglasses|glasses/, "🕶️"], [/suitcase|luggage/, "🧳"], [/tent|sleeping bag|camping/, "⛺"],
+  [/umbrella/, "☂️"], [/handbag|purse|wallet/, "👛"], [/watch\b/, "⌚"], [/\bring\b|necklace|earring|bracelet|jewel/, "💍"], [/sunglasses|glasses/, "🕶️"], [/suitcase|luggage/, "🧳"], [/tent|sleeping bag|camping/, "⛺"],
   [/frying pan|saucepan|\bpan\b|\bpans\b|wok|casserole dish/, "🍳"], [/mug|cup\b|cups\b|glasses\b|tumbler/, "☕"], [/plate|bowl|dinner set|crockery/, "🍽️"], [/knife|knives/, "🔪"], [/cutlery|spoon|fork/, "🥄"], [/toaster|microwave|blender|air fryer|slow cooker|mixer|fridge|freezer|oven|dishwasher|hob/, "🔌"], [/washing machine|tumble dryer|laundry|airer|peg/, "🧺"], [/hoover|vacuum|mop|broom|duster/, "🧹"], [/sponge|cloth|cleaner|bleach|spray/, "🧽"], [/bin\b|bin bags|bins\b/, "🗑️"], [/bucket/, "🪣"], [/box\b|boxes|storage|basket/, "📦"],
-  [/paint|brush|roller|wallpaper/, "🖌️"], [/hammer/, "🔨"], [/screwdriver|screws?\b/, "🪛"], [/spanner|wrench/, "🔧"], [/saw\b/, "🪚"], [/drill|tool|shelf|shelves|hook|bracket|nails?\b|glue|tape/, "🛠️"], [/ladder|step stool/, "🪜"], [/key\b|keys\b|lock\b|padlock/, "🔑"], [/rug|carpet|mat\b/, "🟫"], [/cushion|throw\b|blanket/, "🛋️"], [/table|desk|wardrobe|drawers|cupboard|cabinet|bookcase/, "🪵"],
+  [/paint|brush|roller|wallpaper/, "🖌️"], [/hammer/, "🔨"], [/screwdriver|screws?\b/, "🪛"], [/spanner|wrench/, "🔧"], [/saw\b/, "🪚"], [/drill|tool|shelf|shelves|hook|bracket|nails?\b|glue|tape/, "🛠️"], [/ladder|step stool/, "🪜"], [/key\b|keys\b|lock\b|padlock/, "🔑"], [/rug|carpet|mat\b|laminate|flooring|floor tiles?|vinyl floor/, "🟫"], [/cushion|throw\b|blanket/, "🛋️"], [/table|desk|wardrobe|drawers|cupboard|cabinet|bookcase/, "🪵"],
   [/hose|watering can|sprinkler/, "🚿"], [/seed|compost|soil|fertili/, "🌱"], [/plant pot|houseplant|plant\b|plants\b/, "🪴"], [/flower|bulbs for|tulip|rose/, "🌷"], [/tree|hedge/, "🌳"], [/mower|strimmer|lawn|garden|shed|bbq|barbecue|patio/, "🏡"],
   [/car\b|tyre|wiper|screenwash|oil\b/, "🚗"], [/bike|bicycle|helmet/, "🚲"], [/scooter/, "🛴"], [/football|ball\b/, "⚽"], [/racket|tennis/, "🎾"], [/skateboard/, "🛹"], [/guitar/, "🎸"], [/kite/, "🪁"],
   [/dog|puppy|lead\b|collar/, "🐶"], [/cat\b|kitten|litter/, "🐱"], [/pet|fish tank|hamster|rabbit/, "🐾"],
@@ -2961,11 +2966,11 @@ function renderThings(seg) {
   const rank = x => x.when === "s" ? 0 : x.when === "m" ? 1 : x.when === "n" ? 3 : 2;
   const row = x => { const sub = x.d ? (x.doneAt ? "Bought " + longDate(x.doneAt) : "") : x.price ? "About " + (/^[£$€]/.test(x.price) ? "" : "£") + x.price : "";
     return `<div class="li si2 th${x.d ? " done" : ""}"><span class="ithck">${thingPic(x.t)}</span><button type="button" class="tx" onclick="thOpen('${x.id}')"><b>${esc(x.t)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</button>${x.q > 1 ? `<span class="qc">×${x.q}</span>` : ""}<button type="button" class="ctk${x.d ? " on" : ""}" aria-label="${(x.d ? "Not bought " : "Bought ") + esc(x.t)}" onclick="thTick('${x.id}')">${ic("tick")}</button></div>`; };
-  const groups = {}; open.forEach(x => { thFix(x); const f = x.for && person(x.for), k = x.room || (f ? f.n : "Anywhere"); (groups[k] = groups[k] || []).push(x); });
-  const order = Object.keys(groups).sort((a, b) => Math.min(...groups[a].map(rank)) - Math.min(...groups[b].map(rank)) || (a === "Anywhere") - (b === "Anywhere") || roomsAll().indexOf(a) - roomsAll().indexOf(b));
+  const groups = {}; open.forEach(x => { thFix(x); const f = x.for && person(x.for), rs = roomsOf(x).slice().sort((a, b) => roomsAll().indexOf(a) - roomsAll().indexOf(b)), k = rs.length ? andList(rs) : f ? f.n : "Anywhere"; (groups[k] = groups[k] || []).push(x); });
+  const order = Object.keys(groups).sort((a, b) => Math.min(...groups[a].map(rank)) - Math.min(...groups[b].map(rank)) || (a === "Anywhere") - (b === "Anywhere") || roomsAll().indexOf(a.split(/, | and /)[0]) - roomsAll().indexOf(b.split(/, | and /)[0]));
   const secs = order.map(k => `<div class="th-h"><b>${esc(k)}</b></div><div class="aisle th-list">${groups[k].sort((a, b) => rank(a) - rank(b)).map(row).join("")}</div>`).join("");
   $("p-shop").innerHTML = pageHero("shop", { right: roundBtn("dots", "More", "shMenu()"), sub: n ? n + " to buy" + (soon ? ", " + soon + " needed this week" : "") : "Nothing to buy" }) +
-    `<div class="sb-hero"><span class="art" aria-hidden="true">${IC_BAG}<em>${n}</em></span><div class="tx"><small>Home and other</small><b>${n ? n + (n === 1 ? " thing" : " things") + " to buy" : "Nothing to buy"}</b><span>${open.length ? (soon ? soon + " needed this week" : "Nothing urgent") : "Curtains, school shoes, a new kettle…"}</span></div></div>` + seg +
+    `<div class="sb-hero"><span class="art" aria-hidden="true">${IC_BAG}<em>${badgeN(n)}</em></span><div class="tx"><small>Home and other</small><b>${n ? n + (n === 1 ? " thing" : " things") + " to buy" : "Nothing to buy"}</b><span>${open.length ? (soon ? soon + " needed this week" : "Nothing urgent") : "Curtains, school shoes, a new kettle…"}</span></div></div>` + seg +
     `<div class="addbar top">${IC_BAG}<input id="thIn" placeholder="Add something to buy…" enterkeyhint="send" autocomplete="off" onkeydown="if(event.key==='Enter'){thQuick();event.preventDefault()}"/><button type="button" class="send" aria-label="Add" onclick="thQuick()">${ic("tick")}</button></div>` +
     (secs || `<div class="nothing">Things that aren't the weekly shop go here, like curtains, school shoes or a new kettle. Add one above.</div>`) +
     (open.length ? `<button type="button" class="ghost-btn" onclick="hoOnline()">${IC_BAG}${S.homeAt && homeShop(S.homeAt) ? (homeShop(S.homeAt).cmp ? "Compare prices on " : "Shop online at ") + esc(homeShop(S.homeAt).n) : "Shop online"}</button>` : "") +
@@ -2985,7 +2990,7 @@ function hoDraw() {
   const chip = (on, fn, t) => `<button type="button" class="chip${on ? " pk" : ""}" onclick="${fn}">${on ? ic("tick") : ""}${esc(t)}</button>`, ppl = P().filter(p => p.n);
   const rooms = roomsOnly(), fr = x.for && person(x.for) ? x.for : "";
   sheetBody(pxTop("th", x.t) +
-    `<div class="k">Room</div><div class="tiles">${rooms.map((r, i) => chip(x.room === r, `thRoom(${i})`, r)).join("")}<button type="button" class="chip addq" onclick="thNewRoom()">+ New</button></div>` +
+    kHead("Room", "pick one or more") + `<div class="tiles">${rooms.map((r, i) => chip(roomsOf(x).includes(r), `thRoom(${i})`, r)).join("")}<button type="button" class="chip addq" onclick="thNewRoom()">+ New</button></div>` +
     `<div class="k">Who it's for</div><div class="who"><button type="button" class="${fr ? "" : "on"}" onclick="thFor('')"><span class="all">${ic("home")}</span>Home</button>${ppl.map(p => `<button type="button" class="${fr === p.id ? "on" : ""}" onclick="thFor('${p.id}')">${av(p, 50)}${esc(p.n)}</button>`).join("")}</div>` +
     `<div class="k">When</div><div class="seg">${Object.keys(WHEN).map(k => `<button type="button" class="${x.when === k ? "on" : ""}" onclick="hoSet('when','${x.when === k ? "" : k}')">${WHEN[k]}</button>`).join("")}</div>` +
     `<div class="rows th-rows"><label class="row"><span class="ic">${ic("note")}</span><input type="text" class="rin" id="thNote" placeholder="Size, colour or model" value="${esc(x.note || "")}" onchange="hoSet('note',this.value)"/></label>` +
@@ -2999,10 +3004,10 @@ function hoDraw() {
     cta(x.d ? "Done" : "Save", "thSave()") + `<button type="button" class="del" onclick="${x.d ? `thTick('${x.id}');closeSheet()` : `thDel('${x.id}')`}">${x.d ? "Not bought after all" : "Delete"}</button>`);
 }
 window.hoSet = (k, v) => { const x = (S.things || []).find(y => y.id === thCur.id); if (!x) return; v = String(v || "").trim(); if (k === "price") v = v.replace(/^£/, "").slice(0, 12); if (k === "note") v = noEmoji(v).slice(0, 120); if (k === "link") v = /^https?:\/\//.test(v) ? v.slice(0, 400) : v ? "https://" + v.slice(0, 400) : ""; if (v) x[k] = v; else delete x[k]; save(); if (k === "when" || k === "link") hoDraw(); };
-window.thRoom = i => { const x = (S.things || []).find(y => y.id === thCur.id), r = roomsOnly()[i]; if (!x) return; if (x.room === r) delete x.room; else x.room = r; save(); hoDraw(); };
+window.thRoom = i => { const x = (S.things || []).find(y => y.id === thCur.id), r = roomsOnly()[i]; if (!x) return; const W = ROOMS0[0], had = roomsOf(x); let rs = had.includes(r) ? had.filter(y => y !== r) : r === W ? [W] : [...had.filter(y => y !== W), r]; delete x.room; if (rs.length) x.rooms = rs; else delete x.rooms; save(); hoDraw(); };
 window.thQ = d => { const x = (S.things || []).find(y => y.id === thCur.id); if (!x) return; const q = Math.max(1, Math.min(99, (x.q || 1) + d)); if (q > 1) x.q = q; else delete x.q; save(); hoDraw(); };
 window.thFor = id => { const x = (S.things || []).find(y => y.id === thCur.id); if (!x) return; if (id) x.for = id; else delete x.for; save(); hoDraw(); };
-window.thNewRoom = () => { const v = noEmoji(prompt("A room or place, e.g. Spare room") || "").slice(0, 30); if (!v) return; if (!roomsOnly().includes(v)) (S.rooms = S.rooms || []).push(v); const x = (S.things || []).find(y => y.id === thCur.id); if (x) x.room = v; save(); hoDraw(); };
+window.thNewRoom = () => { const v = noEmoji(prompt("A room or place, e.g. Spare room") || "").slice(0, 30); if (!v) return; if (!roomsOnly().includes(v)) (S.rooms = S.rooms || []).push(v); const x = (S.things || []).find(y => y.id === thCur.id); if (x) { const rs = roomsOf(x).filter(y => y !== ROOMS0[0]); delete x.room; x.rooms = [...rs, v]; } save(); hoDraw(); };
 window.thSave = () => { ["thNote", "thPrice", "thLink"].forEach(id => { const e = $(id); if (e) e.dispatchEvent(new Event("change")); }); const t = $("shTitle"), v = t ? noEmoji(t.value) : ""; const x = (S.things || []).find(y => y.id === thCur.id); if (x && v) x.t = v.slice(0, 80); save(); closeSheet(); };
 window.thDel = id => { const i = (S.things || []).findIndex(y => y.id === id); if (i < 0) return; const [x] = S.things.splice(i, 1); closeSheet(); save(); toast("Deleted " + x.t, () => { S.things.splice(i, 0, x); save(); }); };
 /* Shop online for home things: pick a shop (it can change item to item), then Find each thing in its search */

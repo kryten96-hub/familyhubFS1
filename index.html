@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261228182256">
+<meta name="app-build" content="20261228212532">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -1646,6 +1646,97 @@ button.bcl { width: 100%; text-align: left; font: inherit;}
 /* Corkboard logo on sign-in and setup */
 :is(#login, #setup) .lg-logo { background: none !important; width: 108px !important; height: 108px !important; border-radius: 24px !important; box-shadow: 0 16px 36px rgba(0,0,0,.35), 0 0 0 1.5px rgba(255,255,255,.12) !important;}
 :is(#login, #setup) .lg-logo .lg2, :is(#login, #setup) .lg-logo .lg2 svg { width: 108px !important; height: 108px !important;}
+/* ---------- Grandparents and guests ---------- */
+.gp-seg { margin: 4px 0 14px;}
+.gp-tools { display: flex; justify-content: center; margin: 0 0 8px;}
+.gp-tools .pill { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 20px; background: var(--card); font-weight: 700; box-shadow: var(--sh, 0 4px 14px rgba(20,21,43,.06));}
+.gp-tools .pill svg.i { width: 17px; height: 17px; color: var(--peri);}
+.gp-msgs .mpic { display: block; max-width: 220px; border-radius: 14px;}
+.gp-ask { display: flex; gap: 12px; align-items: flex-start; margin: 10px 0; padding: 14px 16px; border-radius: 20px; background: var(--card); box-shadow: 0 4px 14px rgba(20,21,43,.06);}
+.gp-ask .ic { flex: none; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--peri) 12%, var(--card)); color: var(--peri);}
+.gp-ask .ic svg.i { width: 19px; height: 19px;}
+.gp-ask > div { flex: 1; min-width: 0;}
+.gp-ask b { display: block; font-size: 15.5px; line-height: 1.3;}
+.gp-ask small { display: block; margin-top: 3px; color: var(--mu); font-size: 13px;}
+.gp-ask p { margin: 8px 0 0; font-size: 13.5px; color: var(--mu);}
+.gp-ask p b { display: inline; font-size: inherit;}
+.gp-ask .ok { color: #2e7d32;}
+.gp-yn { display: flex; gap: 10px; margin-top: 12px;}
+.gp-yn .pill { flex: 1; height: 44px; justify-content: center; font-weight: 800; border-radius: 22px; background: var(--soft);}
+.gp-yn .pill.lime { background: var(--lime); color: var(--ink);}
+/* the guest's own app sits over everything else */
+#gapp { position: fixed; inset: 0; z-index: 60; background: var(--page); overflow: hidden; display: flex; flex-direction: column; padding-top: var(--safe-t, 0px);}
+#gapp .hb-head { padding: 14px 20px 6px; flex: none;}
+#gapp .g-body { flex: 1; overflow-y: auto; padding: 6px 20px calc(110px + var(--safe-b, 0px));}
+#gapp .g-hi { margin: 8px 0 18px; padding: 22px; border-radius: var(--r-big, 26px); background: var(--ink); color: #fff;}
+#gapp .g-hi small { display: block; font-weight: 700; font-size: 13px; opacity: .8;}
+#gapp .g-hi b { display: block; font-size: 30px; font-weight: 800; letter-spacing: -.02em; margin-top: 2px;}
+#gapp .g-hi span { display: block; margin-top: 4px; font-size: 14px; color: var(--lime); font-weight: 700;}
+#gapp .k { margin: 18px 4px 10px;}
+#gapp .g-tiles { grid-template-columns: repeat(3, 1fr); margin-top: 6px;}
+#gapp .g-h { margin: 8px 4px 16px; font-size: 30px; font-weight: 800; letter-spacing: -.02em;}
+#gapp .g-note { text-align: center; margin: 18px 10px;}
+#gapp .g-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px;}
+#gapp .g-pics img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; background: var(--card);}
+#gapp .g-pics img.gone { display: none;}
+#gapp .g-chat { height: calc(100dvh - 190px - var(--safe-b, 0px)); margin: 0 -6px;}
+#gapp .g-body:has(.g-chat) { overflow: hidden; padding-bottom: 0;}
+#gapp .g-wait { margin: auto; text-align: center; padding: 30px; max-width: 340px;}
+#gapp .g-wait .lg2 { width: 84px; height: 84px; margin: 0 auto 14px;}
+#gapp .g-wait p { color: var(--mu); line-height: 1.45;}
+.g-nav { position: fixed; left: 20px; right: 20px; bottom: calc(14px + var(--safe-b, 0px)); max-width: 520px; margin: 0 auto; height: 68px; border-radius: 34px; background: var(--ink); display: flex; justify-content: space-around; align-items: center; padding: 0 8px; z-index: 61;}
+.g-nav button { display: flex; flex-direction: column; align-items: center; gap: 3px; color: rgba(255,255,255,.7); font-size: 11.5px; font-weight: 700; padding: 6px 12px; border-radius: 22px;}
+.g-nav button svg.i { width: 22px; height: 22px;}
+.g-nav button.on { background: var(--lime); color: var(--ink);}
+:root[data-theme="dark"] .g-nav { background: #1d1f3a;}
+/* easy mode: bigger text and touch areas */
+#gapp.easy .g-body { font-size: 17px;}
+#gapp.easy .li .tx b { font-size: 18px;}
+#gapp.easy .li .tx small { font-size: 15px;}
+#gapp.easy .bub { font-size: 17px;}
+#gapp.easy .gp-ask b { font-size: 18px;}
+#gapp.easy .g-nav span { font-size: 13px;}
+html.is-guest #nav { display: none !important;}
+/* ---------- Research this ---------- */
+.rs-note { display: flex; gap: 10px; align-items: flex-start; margin: 0 2px 16px; padding: 12px 14px; border-radius: 16px; background: color-mix(in srgb, var(--peri) 10%, var(--card)); font-size: 13.5px; line-height: 1.4;}
+.rs-note > svg, .rs-note > .i { flex: none; width: 20px; height: 20px; color: var(--peri);}
+.rs-seg button { white-space: nowrap;}
+.th-rows #rsB { width: 7.5em; flex: 0 0 auto; color: var(--mu) !important; font-weight: 700; font-size: 14px; margin-right: 6px;}
+.rs-wait { display: grid; place-items: center; text-align: center; gap: 10px; padding: 46px 20px 54px;}
+.rs-wait b { font-size: 17px;}
+.rs-wait small { color: var(--mu); max-width: 260px; line-height: 1.4;}
+.rs-spin { width: 44px; height: 44px; border-radius: 50%; border: 4px solid color-mix(in srgb, var(--peri) 20%, transparent); border-top-color: var(--peri); animation: rsSpin .9s linear infinite;}
+@keyframes rsSpin { to { transform: rotate(360deg);} }
+.rs-card { margin-bottom: 10px; flex-wrap: wrap;}
+.rs-card.picked { box-shadow: inset 0 0 0 2.5px var(--lime);}
+.rs-img { position: relative; flex: 0 0 calc(100% - 20px); height: 160px; margin: 10px 10px 0; border-radius: 16px; display: grid; place-items: center; overflow: hidden; cursor: pointer;}
+.rs-img .th-e { font-size: 64px; background: none !important; width: auto; height: auto;}
+.rs-img .rs-ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff;}
+.rs-from, .rs-n { position: absolute; bottom: 10px; font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 99px; background: rgba(20,21,43,.72); color: #fff;}
+.rs-from { left: 10px;} .rs-n { right: 10px;}
+.rs-lab { flex: none; margin-right: 12px; padding: 5px 11px; border-radius: 99px; font-size: 12.5px; font-weight: 800; background: color-mix(in srgb, var(--peri) 14%, var(--card)); color: var(--peri); white-space: nowrap;}
+.rs-card .idm { flex: 1; min-width: 0;}
+.rs-warn { background: #fde8e6 !important; color: var(--danger, #e5484d) !important;}
+:root[data-theme="dark"] .rs-warn { background: color-mix(in srgb, #e5484d 22%, var(--card)) !important; color: #ff8a8d !important;}
+.rs-eb { display: flex; gap: 10px; overflow-x: auto; margin: 0 -2px 12px; padding: 0 2px 4px; scrollbar-width: none;}
+.rs-eb::-webkit-scrollbar { display: none;}
+.rs-ebi { flex: 0 0 31%; min-width: 104px; background: var(--card); border-radius: 16px; overflow: hidden; color: inherit; text-decoration: none;}
+.rs-ebp { position: relative; height: 86px; display: grid; place-items: center; overflow: hidden;}
+.rs-ebp .th-e { font-size: 36px; background: none !important;}
+.rs-ebp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;}
+.rs-ebi b { display: block; padding: 8px 10px 0; font-size: 14px;}
+.rs-ebi b i { font-style: normal; font-weight: 600; font-size: 11.5px; color: #2e7d32;}
+.rs-ebi small { display: block; padding: 2px 10px 9px; color: var(--mu); font-size: 12px; line-height: 1.3;}
+.ghost-btn.rs-go svg { color: var(--peri);}
+/* chore help */
+.ch-help .v { color: var(--peri) !important; font-weight: 800;}
+.ch-draft { margin: 2px 2px 14px; padding: 14px 16px; border-radius: 18px; background: var(--card); line-height: 1.45; font-size: 14px; color: var(--mu);}
+.ch-draft b { display: block; margin-bottom: 4px; color: var(--tx); font-size: 13.5px;}
+.ch-spark { display: inline-flex; vertical-align: -2px; margin-left: 4px; color: var(--peri);}
+.ch-spark svg { width: 15px; height: 15px;}
+.rs-note .rs-ex { display: table; margin-top: 8px; font-weight: 800;}
+.th-rows + .rs-note, .rows + .rs-note { margin-top: 2px;}
+.rs-seg + .hint, .seg + .hint { margin-top: 10px !important;}
 /* "Did you mean ...?" under the name box in pop-ups */
 .sheet .spell { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; padding: 6px 8px 6px 12px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 13.5px; font-weight: 600; box-shadow: 0 6px 14px rgba(0,0,0,.18);}
 .sheet .spell[hidden] { display: none;}
@@ -1930,7 +2021,7 @@ async function syncStart() {
     a.onAuthStateChanged(sync.auth, async u => {
       sync.user = u;
       if (!u) { if (sync.unsub) sync.unsub(); sync.unsub = null; cloud = null; window.__fbReady = false; sync.fid = null; if (!ls.get("fam-signed-out", "")) a.signInAnonymously(sync.auth).catch(() => {}); if (window.__syncUi) __syncUi(); loginCheck(); return; }
-      try { const us = await f.getDoc(f.doc(sync.db, "users", u.uid)); if (us.exists() && us.data().fid) await syncEnter(us.data().fid); } catch (x) {}
+      try { const us = await f.getDoc(f.doc(sync.db, "users", u.uid)); if (us.exists() && us.data().fid) { if (us.data().guest) await guestEnter(us.data().fid, { gid: us.data().gid }); else await syncEnter(us.data().fid); } } catch (x) {}
       sync.checked = true; if (typeof syncPillUpdate === "function") syncPillUpdate();
       if (window.__syncUi) __syncUi(); setPresence(!document.hidden);
       { const was = !!$("login"); loginCheck(); if (was && !u.isAnonymous && !sync.fid && P().length) setTimeout(() => setSync(), 300); }
@@ -2027,11 +2118,13 @@ async function syncEnter(fid) {
       ls.set("fam", JSON.stringify(S));
       window.__fbReady = true; remoteRender();
       if ((mine.length || gone) && !(s.metadata && s.metadata.hasPendingWrites)) persist();
+      setTimeout(gpPublish, 800);
     } else {
       window.__fbReady = true;
       if (S.shop.length || S.bins.length || S.info.length || S.events.length || S.notes.length) cloud.set(jc(S));
     }
   }, () => {});
+  gpListen();
 }
 
 /* ---------- 8. App lock (same lock as before: fingerprint or face, backup PIN) ---------- */
@@ -2146,7 +2239,7 @@ window.lgSkip = () => { ls.set("fh2-login-skip", "1"); loginHide(); setupCheck()
 /* ---------- First-time setup: a new family names itself and adds its people, or joins with a code ---------- */
 let su = null;
 const signedIn = () => !!(sync.user && !sync.user.isAnonymous);
-function setupNeeded() { return /^https?:$/.test(location.protocol) && !$("login") && !P().length && !S.setupDone && !ls.get("fh2-setup-skip", "") && !(signedIn() && (sync.fid || !sync.checked)); }
+function setupNeeded() { return /^https?:$/.test(location.protocol) && !sync.guest && !$("login") && !P().length && !S.setupDone && !ls.get("fh2-setup-skip", "") && !(signedIn() && (sync.fid || !sync.checked)); }
 function setupCheck() { if (!setupNeeded() && $("setup") && signedIn() && sync.fid && !su?.code && su?.step !== "who" && su?.step !== "busy") { $("setup").remove(); su = null; return; } if (setupNeeded()) { su = su || { step: "start", fam: "", you: "", others: [{ n: "", kid: false }, { n: "", kid: false }], err: "" }; setupDraw(); } }
 window.setupCheck = setupCheck;
 setTimeout(setupCheck, 1500);
@@ -2630,7 +2723,7 @@ const EV_WORDS = [["work", /\b(work|working|shift|shifts|office|meeting|conferen
 let ev = null;   /* the event being edited: { id, on (the date it was opened from), d: draft fields, typeSet, repSet } */
 window.evOpen = (id, onDay) => {
   const e = id && (S.events || []).find(x => x.id === id);
-  ev = e ? { id, on: onDay, typeSet: true, repSet: true, d: { t: e.t, d: e.d, e: e.e || "", a: allDay(e), m: e.m || "", m2: e.m2 || "", y: e.y || "event", r: e.r || "n", u: e.u || "", n: e.n || "", ps: e.ps && e.ps.length ? [...e.ps] : e.p ? [e.p] : [], rm: e.rm || "" } }
+  ev = e ? { id, on: onDay, typeSet: true, repSet: true, d: { t: e.t, d: e.d, e: e.e || "", a: allDay(e), m: e.m || "", m2: e.m2 || "", y: e.y || "event", r: e.r || "n", u: e.u || "", n: e.n || "", ps: e.ps && e.ps.length ? [...e.ps] : e.p ? [e.p] : [], rm: e.rm || "", gp: !!e.gp } }
     : { id: "", typeSet: false, repSet: false, d: { t: "", d: onDay || cal.sel || T(), e: "", a: true, m: "", m2: "", y: "event", r: "n", u: "", n: "", ps: [], rm: "" } };
   evShow(!e);
 };
@@ -2674,7 +2767,8 @@ function evDraw(keepFocus) {
     row("repeat", "Repeats", `<select onchange="evRep(this.value)">${Object.entries(REP).map(([k, l]) => `<option value="${k}"${x.r === k ? " selected" : ""}>${l}</option>`).join("")}</select>`) +
     (x.r !== "n" ? row("cal", "Repeat until", `<input type="date" value="${x.u}" min="${x.d}" onchange="evSet('u',this.value)"/>`) : "") +
     row("bell", "Reminder", `<select onchange="evSet('rm',this.value)">${Object.entries(REM).map(([k, l]) => `<option value="${k}"${String(x.rm) === k ? " selected" : ""}>${l}</option>`).join("")}</select>`) +
-    row("note", "Notes", `<input type="text" value="${esc(x.n)}" placeholder="Place or details" oninput="evNote(this.value)"/>`) + `</div>`;
+    row("note", "Notes", `<input type="text" value="${esc(x.n)}" placeholder="Place or details" oninput="evNote(this.value)"/>`) + `</div>` +
+    (gpOn() ? `<div class="rows"><label class="row"><span class="ic" style="background:var(--c-msg-bg);color:var(--c-msg)">${ic("people")}</span><span>Share with grandparents<small>${esc(guests().map(g => g.n).join(" and "))} will see it in their calendar</small></span><span class="tog"><input type="checkbox" ${x.gp ? "checked" : ""} onchange="evSet('gp',this.checked)"/><i></i></span></label></div>` : "");
   const repeating = ev.id && x.r !== "n" && ev.on;
   $("evBody").innerHTML = (ev.id && !keepFocus ? pxTop("ev", ev.d.t) : ev.id ? (document.querySelector("#evBody .pxs") || { outerHTML: "" }).outerHTML : "") + qp + types + `<div class="k">Who</div>` + who + rows + cta(ev.id ? "Save changes" : "Add event", "evSave()") +
     (repeating ? `<button type="button" class="del" style="color:var(--peri)" onclick="evSkip()">Skip ${esc(fmtDay(ev.on, { weekday: "short", day: "numeric", month: "short" }))} only</button>` : "") +
@@ -2716,7 +2810,7 @@ window.evQuick = i => { const v = quickPicks()[i]; $("shTitle").value = v; ev.d.
 window.evSave = () => {
   const x = ev.d; x.t = $("shTitle").value.trim();
   if (!x.t) { $("shTitle").focus(); return toast("Give it a name first"); }
-  const o = { t: x.t, d: x.d, e: x.e && x.e > x.d ? x.e : "", a: !!x.a, m: x.a ? "" : x.m, m2: x.a ? "" : x.m2, y: x.y, r: x.r, u: x.r !== "n" ? x.u : "", n: (x.n || "").trim(), ps: [...x.ps], p: x.ps[0] || "", rm: x.rm };
+  const o = { t: x.t, d: x.d, e: x.e && x.e > x.d ? x.e : "", a: !!x.a, m: x.a ? "" : x.m, m2: x.a ? "" : x.m2, y: x.y, r: x.r, u: x.r !== "n" ? x.u : "", n: (x.n || "").trim(), ps: [...x.ps], p: x.ps[0] || "", rm: x.rm, gp: !!x.gp };
   if (ev.id) Object.assign(S.events.find(e => e.id === ev.id), o); else S.events.push(Object.assign({ id: uid() }, o));
   cal.sel = x.d; cal.month = x.d.slice(0, 7) + "-01";
   closeSheet(); save(); toast(ev.id ? "Saved" : "Added to the calendar");
@@ -2808,6 +2902,13 @@ const BIN_COLS = [["#2f7de1","Blue"],["#3a9a4a","Green"],["#777777","Grey or bla
 const qtyOf = xs => xs.reduce((n, x) => n + Math.max(1, +x.q || 1), 0);
 /* small number badges stop at 99+; the full number is in the text */
 const badgeN = n => typeof n === "number" && n > 99 ? "99+" : n;
+/* a small Corkboard pop-up that asks for one line of text (instead of the browser's own prompt box) */
+let askCb = null, askBk = null;
+const askSheet = (o, cb) => { askCb = cb; askBk = o.back || null;
+  sheet({ c: o.c || "shop", icon: o.icon || "plus", tag: o.tag || "", title: o.title, sub: o.sub || " ", body: `<div class="rows"><label class="row"><span class="ic">${ic(o.ric || "note")}</span><input type="text" class="rin" id="askIn" placeholder="${esc(o.ph || "")}" maxlength="${o.max || 60}" enterkeyhint="done" onkeydown="if(event.key==='Enter'){askGo();event.preventDefault()}"/></label></div>` + cta(o.btn || "Add", "askGo()") + `<button type="button" class="del" onclick="askBack()">Cancel</button>` });
+  setTimeout(() => $("askIn") && $("askIn").focus(), 300); };
+window.askGo = () => { const el = $("askIn"), v = noEmoji((el && el.value) || "").trim(); if (!v) return el && el.focus(); const cb = askCb; askCb = null; askBk = null; closeSheet(true); setTimeout(() => cb && cb(v), 220); };
+window.askBack = () => { const b = askBk; askCb = null; askBk = null; closeSheet(true); if (b) setTimeout(b, 220); };
 /* an ingredient row with the round tick; faded with a note when it's already on the shopping list */
 const tickRow = (label, name, on, click) => `<div class="li${on ? " inl" : ""}"><span class="tx"><b>${esc(label)}</b>${on ? `<small>On the shopping list</small>` : ""}</span><button type="button" class="ctk${on ? " on" : ""}" aria-label="${on ? "Take " + esc(name) + " off the shopping list" : "Add " + esc(name) + " to shopping"}" onclick="${click}">${ic("tick")}</button></div>`;
 /* a section heading with a grey note after it, and an optional link on the right (like Tick all) */
@@ -3014,6 +3115,7 @@ function hoDraw() {
     `<label class="row"><span class="ic">${ic("user")}</span>Who's buying<select onchange="hoSet('who',this.value)"><option value="">Anyone</option>${ppl.map(p => `<option value="${p.id}"${x.who === p.id ? " selected" : ""}>${esc(p.n)}</option>`).join("")}</select><span class="chev">${ic("chev")}</span></label>` +
     `<label class="row"><span class="ic">${IC_LINK}</span><input type="url" class="rin" id="thLink" inputmode="url" placeholder="Product link (optional)" value="${esc(x.link || "")}" onchange="hoSet('link',this.value)"/></label></div>` +
     (x.link && /^https?:/.test(x.link) ? `<a class="ghost-btn" href="${esc(x.link)}" target="fhshop" rel="noopener">${IC_LINK}Open at ${esc(hostOf(x.link))}</a>` : "") +
+    `<button type="button" class="ghost-btn rs-go" onclick="rsOpen('${x.id}')">${IC_SPARK}${x.rs ? "See the research" : "Research this"}</button>` +
     `<button type="button" class="ghost-btn" onclick="thFind()">${ic("search")}Find ${esc(x.t.length > 22 ? "it" : x.t.toLowerCase())} online</button>` +
     `<a class="ghost-btn" href="${esc(hoUrl(HOME_CMP[0], x))}" target="fhshop" rel="noopener">${ic("sort")}Compare prices</a>` +
     cta(x.d ? "Done" : "Save", "thSave()") + `<button type="button" class="del" onclick="${x.d ? `thTick('${x.id}');closeSheet()` : `thDel('${x.id}')`}">${x.d ? "Not bought after all" : "Delete"}</button>`);
@@ -3022,7 +3124,8 @@ window.hoSet = (k, v) => { const x = (S.things || []).find(y => y.id === thCur.i
 window.thRoom = i => { const x = (S.things || []).find(y => y.id === thCur.id), r = roomsOnly()[i]; if (!x) return; const W = ROOMS0[0], had = roomsOf(x); let rs = had.includes(r) ? had.filter(y => y !== r) : r === W ? [W] : [...had.filter(y => y !== W), r]; delete x.room; if (rs.length) x.rooms = rs; else delete x.rooms; save(); hoDraw(); };
 window.thQ = d => { const x = (S.things || []).find(y => y.id === thCur.id); if (!x) return; const q = Math.max(1, Math.min(99, (x.q || 1) + d)); if (q > 1) x.q = q; else delete x.q; save(); hoDraw(); };
 window.thFor = id => { const x = (S.things || []).find(y => y.id === thCur.id); if (!x) return; if (id) x.for = id; else delete x.for; save(); hoDraw(); };
-window.thNewRoom = () => { const v = noEmoji(prompt("A room or place, e.g. Spare room") || "").slice(0, 30); if (!v) return; if (!roomsOnly().includes(v)) (S.rooms = S.rooms || []).push(v); const x = (S.things || []).find(y => y.id === thCur.id); if (x) { const rs = roomsOf(x).filter(y => y !== ROOMS0[0]); delete x.room; x.rooms = [...rs, v]; } save(); hoDraw(); };
+window.thNewRoom = () => { const id = thCur.id; askSheet({ icon: "home", tag: "Home and other", title: "New room", sub: "Saved for every item", ph: "e.g. Spare room or Hallway", max: 30, ric: "home", back: () => thOpen(id) }, v => { thCur.id = id; thNewRoomAdd(v); thOpen(id); }); };
+const thNewRoomAdd = v => { if (!roomsOnly().includes(v)) (S.rooms = S.rooms || []).push(v); const x = (S.things || []).find(y => y.id === thCur.id); if (x) { const rs = roomsOf(x).filter(y => y !== ROOMS0[0]); delete x.room; x.rooms = [...rs, v]; } save(); };
 window.thSave = () => { ["thNote", "thPrice", "thLink"].forEach(id => { const e = $(id); if (e) e.dispatchEvent(new Event("change")); }); const t = $("shTitle"), v = t ? noEmoji(t.value) : ""; const x = (S.things || []).find(y => y.id === thCur.id); if (x && v) x.t = v.slice(0, 80); save(); closeSheet(); };
 window.thDel = id => { const i = (S.things || []).findIndex(y => y.id === id); if (i < 0) return; const [x] = S.things.splice(i, 1); closeSheet(); save(); toast("Deleted " + x.t, () => { S.things.splice(i, 0, x); save(); }); };
 /* Shop online for home things: pick a shop (it can change item to item), then Find each thing in its search */
@@ -3822,10 +3925,13 @@ async function smartCall(kind, text) {
   const tok = await sync.user.getIdToken(), names = P().map(p => p.n).filter(Boolean), list = (S.shop || []).filter(x => !x.d).map(x => x.t);
   const r = await fetch("/api/smart", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + tok }, body: JSON.stringify({ kind, text, names, list, today: T() }) });
   let j = {}; try { j = await r.json(); } catch (e) {}
+  if (r.status === 402) { aiCreditOut(); throw { msg: j.error || "The AI credit has run out. Top up in the Claude Console" }; }
   if (!r.ok) throw { msg: r.status === 501 ? "Smart actions aren't set up on the server yet" : r.status === 401 ? "Sign in to use smart actions" : r.status === 429 ? "Too many at once. Try again in a minute" : "Couldn't reach the smart reader" };
   const u = S.smartUse = S.smartUse && S.smartUse.m === smartMonth() ? S.smartUse : { m: smartMonth(), n: 0 }; u.n++;
   return j;
 }
+/* the family's AI credit (in the Claude Console) has run out: say so clearly, once a day */
+function aiCreditOut() { if (ls.get("fh2-credit-warn", "") === T()) return; ls.set("fh2-credit-warn", T()); toast("The AI credit has run out. Top up in the Claude Console"); }
 const nameIds = L => (L || []).map(n => (P().find(p => (p.n || "").toLowerCase() === String(n).toLowerCase()) || {}).id).filter(Boolean);
 const aiAny = a => a && ((a.shop || []).length + (a.home || []).length + (a.events || []).length + (a.chores || []).length) > 0;
 /* the first phone to see a new message reads it, and shares the result through the family data */
@@ -4033,7 +4139,7 @@ function renderChores() {
   const sub2 = c => { const w = choreWho(c), bits = []; if (c.r !== "n" && c.due) bits.push(FREQ[c.r] || ""); if (c.turn && w.length > 1) bits.push(w[(c.ti || 0) % w.length].n + "'s turn"); if (c.note) bits.push(c.note); return bits.join(", "); };
   const row = c => { const w = choreWho(c), sb = sub2(c);
     const st = w.length ? stack(w, 18) : "", line = `${sb ? `<small>${c.r !== "n" && c.due ? ic("repeat") : ""}${esc(sb)}</small>` : ""}${st ? `<span class="avr">${st}</span>` : ""}`;
-    return `<div class="ag chc" data-swipe="chore|${c.id}">${dtile(c)}<button type="button" class="tx" onclick="chOpen('${c.id}')"><b>${esc(c.t)}</b>${line}</button><button type="button" class="ctk" aria-label="Done ${esc(c.t)}" onclick="chTickGo(this,'${c.id}')">${ic("tick")}</button></div>`; };
+    return `<div class="ag chc" data-swipe="chore|${c.id}">${dtile(c)}<button type="button" class="tx" onclick="chOpen('${c.id}')"><b>${esc(c.t)}${chHelpKind(c.t) ? `<span class="ch-spark" aria-label="Corkboard can help">${IC_SPARK}</span>` : ""}</b>${line}</button><button type="button" class="ctk" aria-label="Done ${esc(c.t)}" onclick="chTickGo(this,'${c.id}')">${ic("tick")}</button></div>`; };
   const sec = (lab, it, cls) => it.length ? `<div class="dayhead ${cls || ""}"><b>${lab}</b></div><div class="agenda v2">${it.map(row).join("")}</div>` : "";
   const counts = P().map(p => ({ p, n: (S.choreLog || []).filter(l => l.d >= ws && l.by === p.id).length }));
   const ppl = P().filter(p => all.some(c => !choreWho(c).length || choreWho(c).some(x => x.id === p.id)));
@@ -4070,7 +4176,7 @@ window.chOpen = id => {
 function chDraw() {
   const all = P().length && P().every(p => ch.ps.includes(p.id)), w = ch.ps.map(person).filter(Boolean);
   sheetSub((all && w.length > 1 ? "Everyone" : w.map(p => p.n).join(", ") || "Anyone") + ", " + FREQ[ch.r].toLowerCase());
-  sheetBody((ch.pic ? `<div class="k">Photo${ch.from ? " · from " + esc(ch.from) + "’s message" : ""}</div><div class="chpic"><img data-pic="${ch.pic}" alt="Photo" onclick="picView('${ch.pic}')"/><button type="button" aria-label="Remove photo" onclick="chSet('pic','')">${ic("x")}</button></div>` : "") + `<div class="k">Who</div><div class="who"><button type="button" class="${all ? "on" : ""}" onclick="chWho('*')"><span class="all">${ic("people")}</span>Everyone</button>${P().map(p => `<button type="button" class="${ch.ps.includes(p.id) && !all ? "on" : ""}" onclick="chWho('${p.id}')">${av(p, 50)}${esc(p.n)}</button>`).join("")}</div>` +
+  sheetBody((ch.id ? chHelpHtml({ id: ch.id, t: ((S.chores || []).find(z => z.id === ch.id) || {}).t || "", ps: ch.ps }) : "") + (ch.pic ? `<div class="k">Photo${ch.from ? " · from " + esc(ch.from) + "’s message" : ""}</div><div class="chpic"><img data-pic="${ch.pic}" alt="Photo" onclick="picView('${ch.pic}')"/><button type="button" aria-label="Remove photo" onclick="chSet('pic','')">${ic("x")}</button></div>` : "") + `<div class="k">Who</div><div class="who"><button type="button" class="${all ? "on" : ""}" onclick="chWho('*')"><span class="all">${ic("people")}</span>Everyone</button>${P().map(p => `<button type="button" class="${ch.ps.includes(p.id) && !all ? "on" : ""}" onclick="chWho('${p.id}')">${av(p, 50)}${esc(p.n)}</button>`).join("")}</div>` +
     `<div class="k">How often</div><div class="seg">${[["n", "Once"], ["d", "Daily"], ["w", "Weekly"], ["f", "2 weeks"], ["m", "Monthly"]].map(([k, l]) => `<button type="button" class="${ch.r === k ? "on" : ""}" onclick="chR('${k}')">${l}</button>`).join("")}</div>` +
     (`<div class="rows"><label class="row"><span class="ic">${ic("cal")}</span>Due${ch.due ? `<button type="button" class="act" onclick="event.preventDefault();chSet('due','')">Clear</button>` : ""}<input type="date" value="${ch.due}" onchange="chSet('due',this.value)"/></label>${ch.ps.length > 1 ? `<div class="row"><span class="ic">${ic("repeat")}</span><span>Take turns<small>${ch.turn ? "Next up: " + esc((person(ch.ps[ch.ti % ch.ps.length]) || {}).n || "") : "One person at a time, in order"}</small></span>${tog(ch.turn, "chSet('turn',this.checked)")}</div>` : ""}<label class="row"><span class="ic">${ic("note")}</span><input type="text" class="rin" placeholder="Add a note (optional)" value="${esc(ch.note)}" oninput="chNote(this.value)"/></label></div>`) +
     cta(ch.id ? "Save changes" : "Add chore", "chSave()") + (ch.id ? `<button type="button" class="del" onclick="chDel()">Delete chore</button>` : ch.pic ? "" : srcBtn("c")));
@@ -4235,6 +4341,7 @@ const isOnline = id => { const p = (S.presence || {})[id]; return !!(p && p.on &
 const timeOf = ts => { const d = new Date(ts); return isNaN(d) ? "" : d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }); };
 const dayLbl = k => { const t = T(); if (k === t) return "Today"; if (k === addD(t, -1)) return "Yesterday"; const o = { weekday: "long", day: "numeric", month: "long" }; if (k.slice(0, 4) !== t.slice(0, 4)) o.year = "numeric"; return pd(k).toLocaleDateString(undefined, o).replace(/,/g, ""); };
 function renderNotes() {
+  if (gpMode && gpOn()) return renderGpChat();
   setTimeout(smartScan, 300);
   const L = [...(S.notes || [])].sort((a, b) => (a.ts < b.ts ? -1 : a.ts > b.ts ? 1 : 0)), mine = (me() || {}).id;
   let lastDay = "", lastWho = "", h = "";
@@ -4250,7 +4357,7 @@ function renderNotes() {
   const rn = msg.reply && (S.notes || []).find(x => x.id === msg.reply);
   const fam = P().map(p => `<span class="avw${isOnline(p.id) && p.id !== mine ? " on" : ""}" title="${esc(p.n)}${isOnline(p.id) ? ", online" : ""}">${av(p, 36)}</span>`).join("");
   const online = P().filter(p => p.id !== mine && isOnline(p.id)).map(p => p.n);
-  $("p-notes").innerHTML = pageHero("notes", { title: "Messages", sub: online.length ? esc(online.join(" and ")) + " online now" : esc((sync.fam && sync.fam.name) || "Just the family"), right: "" }) +
+  $("p-notes").innerHTML = pageHero("notes", { title: "Messages", sub: online.length ? esc(online.join(" and ")) + " online now" : esc((sync.fam && sync.fam.name) || "Just the family"), right: "" }) + gpSeg() +
     `<div class="chat"><div class="msgs" id="msgs">${h || `<div class="nothing">No messages yet. Say hello to the family.</div>`}</div>` +
     `<div class="compose">${rn ? `<div class="replying"><span>Replying to “${esc(rn.t.slice(0, 40))}”</span><button type="button" aria-label="Cancel reply" onclick="msgReply('')">${ic("x")}</button></div>` : ""}<div class="addbar"><button type="button" class="cam" aria-label="Send a photo" onclick="document.getElementById('msgFile').click()">${IC_CAM}</button><input type="file" id="msgFile" accept="image/*" hidden onchange="msgPic(this)"/><input id="msgIn" placeholder="${rn ? "Write a reply…" : "Message the family…"}" enterkeyhint="send" autocomplete="off" onkeydown="if(event.key==='Enter'){msgSend();event.preventDefault()}"/><button type="button" class="send" aria-label="Send" onclick="msgSend()">${ic("send")}</button></div></div></div>`;
 }
@@ -4424,7 +4531,7 @@ function renderSettings() {
   const bday = p => p.dob ? "Birthday " + pd(p.dob).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "Picture, colour, birthday";
   $("p-settings").innerHTML = pageHero("settings", { title: "Settings", sub: (m && mine ? "Signed in as " + esc(m.n) : "Choose who uses this phone") + ", " + (sync.fid ? (navigator.onLine ? "synced" : "offline") : "not syncing") }) +
     `<div class="rows sync-top">${srow("cloud", "shop", "Family sync", !/^https?:$/.test(location.protocol) ? "Preview" : sync.fid ? (navigator.onLine ? "On" : "Offline") : "Off", /^https?:$/.test(location.protocol) ? "setSync()" : "syncWhy()", !/^https?:$/.test(location.protocol) ? "Opened from your files, so it can't sync" : sySub.replace(/&amp;/g, "&"))}</div>` +
-    `<div class="sgh">Family</div><div class="rows fam-rows">${[...(m ? [m] : []), ...others].map(p => `<button type="button" class="row prow" onclick="pfOpen('${p.id}')">${av(p, 40)}<span class="tx"><b>${esc(p.n)}${m && p.id === m.id && mine ? ` <i class="you">You</i>` : ""}</b><small>${esc(bday(p))}</small></span><span class="go">${ic("chev")}</span></button>`).join("")}<button type="button" class="row prow add" onclick="pfAdd()"><span class="pa">${ic("plus")}</span><span class="tx"><b>Add someone</b></span></button></div>` +
+    `<div class="sgh">Family</div><div class="rows fam-rows">${[...(m ? [m] : []), ...others].map(p => `<button type="button" class="row prow" onclick="pfOpen('${p.id}')">${av(p, 40)}<span class="tx"><b>${esc(p.n)}${m && p.id === m.id && mine ? ` <i class="you">You</i>` : ""}</b><small>${esc(bday(p))}</small></span><span class="go">${ic("chev")}</span></button>`).join("")}<button type="button" class="row prow add" onclick="pfAdd()"><span class="pa">${ic("plus")}</span><span class="tx"><b>Add someone</b></span></button></div>` + (sync.fid ? gpRows() : "") +
     (m && mine ? "" : `<button type="button" class="notme" onclick="setMe()">Choose who uses this phone</button>`) +
     `<div class="sgh">App settings</div><div class="rows">${srow("moon", "msg", "Appearance", themeName(), "setTheme()")}${srow("bell", "info", "Reminders", remOn() ? "On" : "Off", "setRem()")}${srow("finger", "shop", "App lock", L.on ? "On" : "Off", "setLock()", L.on ? "Fingerprint or face" : "")}${srow("star", "meal", "Pictures", pixOn() ? "On" : "Off", "setPix()")}${srow("spark", "msg", "Smart actions", smartOn() ? "AI" : rulesOn() ? "On" : "Off", "setSmart()")}</div>` +
     `<div class="sgh">Your data</div><div class="rows">${srow("download", "msg", "Backup and restore", "", "setBk()")}${srow("refresh", "msg", "App version", "", "setVer()")}${srow("trash", "red", "Wipe all data", "", "setWipe()")}${srow("user", "red", "Delete my account", "", "setDelAcc()")}</div>`;
@@ -4696,7 +4803,7 @@ async function famCreate(name) {
 }
 async function famJoin(code) {
   const c = String(code || "").trim().toUpperCase().replace(/\s+/g, ""), f = sync.f, db = sync.db, u = sync.user; if (!c) throw { message: "Type the invite code" };
-  const iv = await f.getDoc(f.doc(db, "invites", c)); if (!iv.exists()) throw { message: "That code wasn't found. Check it with whoever sent it." }; const fid = iv.data().fid;
+  const iv = await f.getDoc(f.doc(db, "invites", c)); if (!iv.exists()) { if (await guestJoin(c)) return; throw { message: "That code wasn't found. Check it with whoever sent it." }; } const fid = iv.data().fid;
   await f.setDoc(f.doc(db, "families", fid, "members", u.uid), { email: u.email, role: "member", code: c }); await f.setDoc(f.doc(db, "users", u.uid), { fid }); await syncEnter(fid);
 }
 window.syCreate = async () => { try { await famCreate(($("syN").value || "").trim() || "Our family"); toast("Family created"); syDraw(); } catch (x) { syFail(x); } };
@@ -4746,7 +4853,7 @@ window.delAccGo = async () => {
       if (sync.unsub) { sync.unsub(); sync.unsub = null; } cloud = null; window.__fbReady = false;
       if (fid && all) {
         /* members go last, and the owner's own membership very last, because the rules only let members delete the rest */
-        for (const c of ["pics", "tokens", "data"]) { const q = await f.getDocs(f.collection(db, "families", fid, c)); for (const d of q.docs) await f.deleteDoc(d.ref); }
+        for (const c of ["pics", "tokens", "data", "shared", "guestbox", "gpics", "guests"]) { const q = await f.getDocs(f.collection(db, "families", fid, c)); for (const d of q.docs) await f.deleteDoc(d.ref); }
         if (sync.fam && sync.fam.code) await f.deleteDoc(f.doc(db, "invites", sync.fam.code)).catch(() => {});
         const mq = await f.getDocs(f.collection(db, "families", fid, "members")); for (const d of mq.docs) if (d.id !== u.uid) await f.deleteDoc(d.ref);
         await f.deleteDoc(f.doc(db, "families", fid, "members", u.uid));
@@ -4905,6 +5012,399 @@ window.ntSave = () => { ntKeep(); const e = $("ntIn"); if (e && e.value.trim()) 
   closeSheet(); save(); toast(n ? "Saved" : "Note added"); };
 window.ntRemove = () => { const i = S.memos.findIndex(x => x.id === nt.id); if (i < 0) return; const [n] = S.memos.splice(i, 1); closeSheet(); save(); toast("Deleted note", () => { S.memos.splice(i, 0, n); save(); }); };
 window.noteTick = (id, i) => { const n = (S.memos || []).find(x => x.id === id); if (!n || !n.it[i]) return; n.it[i].d = !n.it[i].d; n.u = n.u || Date.now(); save(); };
+/* ---------- Grandparents and guests (family side) ----------
+   Guests (usually grandparents) get a limited view. They never see the family's own data.
+   Each phone in the family writes a separate, filtered copy for each guest (families/{id}/shared/{gid}),
+   with only what that guest is allowed to see. Guests write their messages and answers to
+   families/{id}/guestbox/{their uid}, and the family's phones fold those into the family data.
+   S.guests: [{ id, n, uid, perms: { ev, chat, pics, meals }, easy, at }]
+   S.gchat: the grandparents chat [{ id, by (person id or guest id), t, ts, pic }]
+   S.asks: favours asked of the grandparents [{ id, t, when, by, ts, to, ans: { gid: "y" | "n" } }]
+   events: e.gp = true when shared with the grandparents */
+const GP_PERMS = [["ev", "Shared events", "Only events you switch on, like birthdays and visits"], ["chat", "Family chat", "A separate chat with the grandparents"], ["pics", "Photos", "Photos shared in that chat"], ["meals", "Meals", "What's for dinner this week"]];
+const guests = () => S.guests || [];
+const guestById = id => guests().find(g => g.id === id);
+const gpName = id => { const p = person(id) || (GV && (GV.people || []).find(x => x.id === id)); if (p) return p.n; const g = guestById(id); return g ? g.n : "Someone"; };
+const gpOn = () => guests().length > 0;
+const gpEmoji = n => /grand(ad|pa|father)|^grandad|^papa|^pops/i.test(n) ? "👴" : "👵";
+const gpAv = (g, s) => `<span class="av" style="--s:${s}px;background:#e0a63b">${gpEmoji(g.n)}</span>`;
+
+/* the filtered copy for one guest */
+function gpView(g) {
+  const P2 = P().map(p => ({ id: p.id, n: p.n, c: p.c, av: p.av || "" })), t = T(), pm = g.perms || {};
+  const ev = pm.ev ? (S.events || []).filter(e => e.gp).map(e => ({ id: e.id, t: e.t, d: e.d, e: e.e || "", a: !!e.a, m: e.m || "", m2: e.m2 || "", y: e.y || "event", r: e.r || "n", u: e.u || "", x: e.x || [], ps: e.ps || [], n: e.n || "" })) : [];
+  const chat = pm.chat ? (S.gchat || []).slice(-150).filter(m => pm.pics || !m.pic) : [];
+  const meals = {}; if (pm.meals) for (let i = 0; i < 8; i++) { const d = addD(t, i), m = (S.meals || {})[d]; if (m && m.t) meals[d] = { t: m.t }; }
+  const asks = (S.asks || []).filter(a => !a.to || a.to === g.id).slice(-30);
+  return { v: 1, at: Date.now(), fam: (sync.fam && sync.fam.name) || "Your family", me: { id: g.id, n: g.n, easy: g.easy !== false }, perms: { ev: !!pm.ev, chat: !!pm.chat, pics: !!pm.pics, meals: !!pm.meals }, people: P2, ev, chat, meals, asks };
+}
+let gpSent = {};
+function gpPublish() {
+  if (!sync.fid || sync.guest || !sync.f || !gpOn() || !window.__fbReady) return;
+  guests().forEach(g => {
+    const v = gpView(g), key = JSON.stringify(Object.assign({}, v, { at: 0 }));
+    if (gpSent[g.id] === key) return; gpSent[g.id] = key;
+    sync.f.setDoc(sync.f.doc(sync.db, "families", sync.fid, "shared", g.id), v).catch(() => { delete gpSent[g.id]; });
+  });
+}
+/* fold what the grandparents wrote into the family data */
+let gpUnsub = null;
+function gpListen() {
+  if (gpUnsub) { gpUnsub(); gpUnsub = null; }
+  if (!sync.fid || sync.guest || !sync.f) return;
+  gpUnsub = sync.f.onSnapshot(sync.f.collection(sync.db, "families", sync.fid, "guestbox"), snap => {
+    let ch = false;
+    snap.forEach(d => {
+      const b = d.data() || {}, g = guests().find(x => x.uid === d.id) || guestById(b.gid); if (!g) return;
+      if (!g.uid) { g.uid = d.id; ch = true; if (g.code) sync.f.deleteDoc(sync.f.doc(sync.db, "ginvites", g.code)).catch(() => {}); }
+      (b.msgs || []).forEach(m => { if (!m || !m.id || (S.gchat || []).some(x => x.id === m.id) || GONE["gchat:" + m.id]) return; (S.gchat = S.gchat || []).push({ id: m.id, by: g.id, t: String(m.t || "").slice(0, 1000), ts: m.ts || new Date().toISOString(), pic: m.pic || "" }); ch = true; });
+      Object.entries(b.ans || {}).forEach(([aid, v]) => { const a = (S.asks || []).find(x => x.id === aid); if (a && (v === "y" || v === "n") && (a.ans || {})[g.id] !== v) { a.ans = Object.assign({}, a.ans, { [g.id]: v }); ch = true; } });
+    });
+    if (ch) { (S.gchat || []).sort((a, b) => (a.ts < b.ts ? -1 : 1)); save(); }
+  }, () => {});
+}
+/* family side calls: after every save, and when sync starts */
+const _gpPersist = persist;
+persist = function () { _gpPersist(); setTimeout(gpPublish, 600); };
+
+/* Settings: the Grandparents section */
+const gpRows = () => `<div class="sgh">Grandparents</div><div class="rows fam-rows">${guests().map(g => `<button type="button" class="row prow" onclick="gpOpen('${g.id}')">${gpAv(g, 40)}<span class="tx"><b>${esc(g.n)}</b><small>${g.uid ? "Sees " + gpSees(g) : "Invited, not joined yet"}</small></span><span class="go">${ic("chev")}</span></button>`).join("")}<button type="button" class="row prow add" onclick="gpInvite()"><span class="pa">${ic("plus")}</span><span class="tx"><b>Invite a grandparent</b><small>They only see what you share</small></span></button></div>`;
+const gpSees = g => { const L = GP_PERMS.filter(([k]) => (g.perms || {})[k]).map(([, l]) => l.toLowerCase().replace("family chat", "chat").replace("shared events", "events")); return L.length ? (L.length < 3 ? L.join(" and ") : L.slice(0, -1).join(", ") + " and " + L[L.length - 1]) : "nothing yet"; };
+window.gpInvite = () => {
+  if (!sync.fid) return toast("Turn on family sync first, in Settings");
+  setSheet("people", "Grandparents", "Invite a grandparent", "They'll see only what you choose", `<label class="lg-f" style="display:block;margin:4px 2px 14px"><span class="k" style="display:block;margin:0 0 8px">Their name</span><input class="fld" id="gpN" placeholder="e.g. Grandma Jean" maxlength="30"/></label>` + cta("Create invite", "gpMake()") + `<p class="hint" style="text-align:center;margin:10px 8px 0">You'll get a code to send them. They install Corkboard, create an account, then type the code.</p>`);
+  setTimeout(() => $("gpN") && $("gpN").focus(), 300);
+};
+window.gpMake = async () => {
+  const n = noEmoji(($("gpN") || {}).value || "").slice(0, 30); if (!n) { $("gpN").focus(); return toast("Type their name first"); }
+  const g = { id: uid(), n, perms: { ev: 1, chat: 1, pics: 1, meals: 0 }, easy: true, at: Date.now() }, c = code6();
+  try { await sync.f.setDoc(sync.f.doc(sync.db, "ginvites", c), { fid: sync.fid, gid: g.id, n }); } catch (e) { return toast("Couldn't make the invite. Check the new Firestore rules are published"); }
+  g.code = c; (S.guests = S.guests || []).push(g); save(); gpCode(g.id);
+};
+const gpText = g => `Hi ${g.n.split(" ").pop()}, join our family on Corkboard so you can see what we share. Open ${location.origin}/ , create an account, choose "Join with a code" and type ${g.code}`;
+window.gpCode = id => { const g = guestById(id); if (!g) return;
+  setSheet("people", "Grandparents", g.n, "Send them this code", `<div class="sync-code"><b style="display:block;text-align:center;font-size:34px;letter-spacing:.18em;margin:6px 0 4px">${esc(g.code || "")}</b><p class="hint" style="text-align:center;margin:0 0 16px">The code only works for ${esc(g.n)}, as a grandparent.</p></div>` +
+    `<button type="button" class="ghost-btn" onclick="gpShare('${g.id}')">${ic("send")}Send the invite</button><button type="button" class="ghost-btn" onclick="copyText(guestById('${g.id}').code,'Code copied')">${ic("copy")}Copy the code</button>` + cta("Done", "closeSheet()")); };
+window.gpShare = async id => { const g = guestById(id); if (!g) return; const t = gpText(g); try { if (navigator.share) await navigator.share({ title: "Corkboard", text: t }); else copyText(t, "Invite copied"); } catch (e) {} };
+window.gpOpen = id => { const g = guestById(id); if (!g) return; const pm = g.perms || {};
+  const row = (k, t, s) => `<div class="row"><span class="ic">${ic(pm[k] ? "tick" : "x")}</span><span>${t}<small>${s}</small></span>${tog(!!pm[k], `gpPerm('${g.id}','${k}',this.checked)`)}</div>`;
+  setSheet("people", "Grandparents", g.n, g.uid ? "Joined" + (g.easy !== false ? ", easy mode on" : "") : "Invited, waiting for them to join",
+    kHead("What " + esc(g.n.split(" ").pop()) + " can see") + `<div class="rows">${GP_PERMS.map(([k, t, s]) => row(k, t, s)).join("")}` +
+    `<div class="row"><span class="ic">${ic("cart")}</span><span>Shopping and chores<small>Kept to the household</small></span><span class="v">Not shared</span></div>` +
+    `<div class="row"><span class="ic">${ic("key")}</span><span>Info<small>WiFi, passwords and codes</small></span><span class="v">Never shared</span></div></div>` +
+    `<div class="rows"><div class="row"><span class="ic">${ic("sun")}</span><span>Easy mode<small>Bigger text and fewer buttons</small></span>${tog(g.easy !== false, `gpSet('${g.id}','easy',this.checked)`)}</div>` +
+    `<button type="button" class="row" onclick="gpWeek('${g.id}')"><span class="ic">${ic("send")}</span><span>Send this week's summary<small>Share it on WhatsApp, text or email</small></span><span class="go">${ic("chev")}</span></button>` +
+    (g.uid ? "" : `<button type="button" class="row" onclick="gpCode('${g.id}')"><span class="ic">${ic("key")}</span><span>Invite code<small>${esc(g.code || "")}</small></span><span class="go">${ic("chev")}</span></button>`) + `</div>` +
+    cta("Done", "closeSheet()") + `<button type="button" class="del" onclick="gpDel('${g.id}')">Remove ${esc(g.n.split(" ").pop())}</button>`); };
+window.gpPerm = (id, k, on) => { const g = guestById(id); if (!g) return; g.perms = Object.assign({}, g.perms, { [k]: on ? 1 : 0 }); persist(); };
+window.gpSet = (id, k, v) => { const g = guestById(id); if (!g) return; g[k] = v; persist(); };
+window.gpDel = async id => { const g = guestById(id); if (!g || !confirm("Remove " + g.n + "? They won't see anything from the family any more.")) return;
+  const f = sync.f, db = sync.db;
+  try { if (g.uid) await f.deleteDoc(f.doc(db, "families", sync.fid, "guests", g.uid)); await f.deleteDoc(f.doc(db, "families", sync.fid, "shared", g.id)); if (g.uid) await f.deleteDoc(f.doc(db, "families", sync.fid, "guestbox", g.uid)); if (g.code) await f.deleteDoc(f.doc(db, "ginvites", g.code)); } catch (e) {}
+  S.guests = guests().filter(x => x.id !== id); closeSheet(); save(); toast("Removed " + g.n); };
+/* a plain-text week for WhatsApp */
+window.gpWeek = async id => { const g = guestById(id); if (!g) return; const t = T(), L = [];
+  for (let i = 0; i < 7; i++) { const d = addD(t, i), evs = (S.events || []).filter(e => e.gp && occurs(e, d)); if (evs.length) L.push(fmtDay(d, { weekday: "long", day: "numeric", month: "short" }) + ": " + evs.map(e => e.t + (allDay(e) ? "" : " at " + fmt12(e.m).replace(":00", "").replace(" ", "").toLowerCase())).join(", ")); }
+  const txt = `This week with ${(sync.fam && sync.fam.name) || "the family"}\n\n` + (L.length ? L.join("\n") : "Nothing shared for this week yet.") + `\n\nSee more in Corkboard: ${location.origin}/`;
+  try { if (navigator.share) await navigator.share({ title: "This week", text: txt }); else copyText(txt, "Summary copied"); } catch (e) {} };
+
+/* Messages: the grandparents chat, for the family */
+let gpMode = false;
+window.gpTab = on => { gpMode = !!on; render(); };
+const gpSeg = () => gpOn() ? `<div class="seg sh-seg gp-seg"><button type="button" class="${gpMode ? "" : "on"}" onclick="gpTab(0)">Family</button><button type="button" class="${gpMode ? "on" : ""}" onclick="gpTab(1)">Grandparents</button></div>` : "";
+function gpBubbles(L, mine, nameOf, avOf, askHtml) {
+  let h = "", lastDay = "", lastWho = "";
+  L.forEach(n => {
+    const k = (() => { const d = new Date(n.ts); return isNaN(d) ? "" : iso(d); })(), my = n.by === mine;
+    if (k && k !== lastDay) { h += `<div class="mday2">${esc(dayLbl(k))}</div>`; lastDay = k; lastWho = ""; }
+    if (n.ask) { h += askHtml(n.ask); lastWho = ""; return; }
+    const first = n.by !== lastWho; lastWho = n.by;
+    h += `<div class="mg${my ? " mine" : ""}">${my ? "" : first ? avOf(n.by) : `<span class="sp"></span>`}<div class="mc">${!my && first ? `<div class="mn">${esc(nameOf(n.by))}</div>` : ""}<div class="bub${n.pic ? " hp" : ""}">${n.pic ? `<img class="mpic" data-gpic="${n.pic}" alt="Photo"/>` : ""}${n.t ? `<span>${esc(n.t)}</span>` : ""}</div><div class="mt">${timeOf(n.ts)}</div></div></div>`;
+  });
+  return h;
+}
+const gpAskCard = (a, gid) => { const ans = a.ans || {}, G = guests().filter(g => !a.to || a.to === g.id);
+  const st = gid ? (ans[gid] === "y" ? `<b class="ok">You said yes</b>` : ans[gid] === "n" ? `<b>You said you can't</b>` : "")
+    : G.map(g => `${esc(g.n)}: ${ans[g.id] === "y" ? `<b class="ok">Yes</b>` : ans[g.id] === "n" ? "<b>Can't</b>" : "waiting"}`).join(" · ");
+  return `<div class="gp-ask"><span class="ic">${ic("chat")}</span><div><b>${esc(a.t)}</b><small>${esc(gpName(a.by))} asked${a.when ? ", " + esc(a.when) : ""}</small>${gid && !ans[gid] ? `<div class="gp-yn"><button type="button" class="pill lime" onclick="gaAns('${a.id}','y')">Yes, I can</button><button type="button" class="pill" onclick="gaAns('${a.id}','n')">Sorry, can't</button></div>` : `<p>${st}</p>`}</div></div>`; };
+function renderGpChat() {
+  const mine = meId(), asks = (S.asks || []).map(a => ({ ts: a.ts, ask: a, id: a.id }));
+  const L = [...(S.gchat || []), ...asks].sort((a, b) => (a.ts < b.ts ? -1 : 1));
+  const body = gpBubbles(L, mine, gpName, id => { const p = person(id); return p ? av(p, 28) : guestById(id) ? gpAv(guestById(id), 28) : av({ n: "?" }, 28); }, a => gpAskCard(a));
+  $("p-notes").innerHTML = pageHero("notes", { title: "Messages", sub: "With " + esc(guests().map(g => g.n).join(" and ")), right: "" }) + gpSeg() +
+    `<div class="chat"><div class="msgs gp-msgs" id="msgs">${body || `<div class="nothing">Say hello to ${esc(guests().map(g => g.n.split(" ").pop()).join(" and "))}. Only this chat, shared events and photos you send here are shared with them.</div>`}</div>` +
+    `<div class="compose"><div class="gp-tools"><button type="button" class="pill" onclick="gpAsk()">${ic("people")}Ask a favour</button></div><div class="addbar"><button type="button" class="cam" aria-label="Send a photo" onclick="$('gpF').click()">${IC_CAM}</button><input type="file" id="gpF" accept="image/*" hidden onchange="gpPic(this)"/><input id="gpIn" placeholder="Message the grandparents…" enterkeyhint="send" autocomplete="off" onkeydown="if(event.key==='Enter'){gpSend();event.preventDefault()}"/><button type="button" class="send" aria-label="Send" onclick="gpSend()">${ic("send")}</button></div></div></div>`;
+  gpPicFill(); scrollEnd();
+}
+window.gpSend = () => { const i = $("gpIn"), v = (i.value || "").trim(); if (!v) return; (S.gchat = S.gchat || []).push({ id: uid(), by: meId() || "", t: v.slice(0, 1000), ts: new Date().toISOString() }); i.value = ""; save(); setTimeout(() => $("gpIn") && $("gpIn").focus(), 50); };
+/* photos for the grandparents are stored separately (families/{id}/gpics), so guests never touch the family's own photos */
+const gpicRef = id => sync.f.doc(sync.db, "families", sync.fid, "gpics", id);
+window.gpPic = async inp => { const f = inp.files && inp.files[0]; inp.value = ""; if (!f || !sync.fid) return; try { const d = await picShrink(f), id = uid(); await sync.f.setDoc(gpicRef(id), { d, at: Date.now() }); (S.gchat = S.gchat || []).push({ id: uid(), by: meId() || "", t: "", ts: new Date().toISOString(), pic: id }); save(); } catch (e) { toast("Couldn't send the photo"); } };
+const gpicMem = {};
+function gpPicFill() { document.querySelectorAll("img[data-gpic]:not([data-ld])").forEach(im => { im.dataset.ld = 1; const id = im.dataset.gpic; if (gpicMem[id]) { im.src = gpicMem[id]; return; } if (!sync.f || !sync.fid) return; sync.f.getDoc(gpicRef(id)).then(s => { if (s.exists()) { gpicMem[id] = s.data().d; im.src = gpicMem[id]; } else im.classList.add("gone"); }).catch(() => im.classList.add("gone")); }); }
+window.gpAsk = () => setSheet("people", "Grandparents", "Ask a favour", "They can answer yes or no", `<div class="rows"><label class="row"><span class="ic">${ic("chat")}</span><input type="text" class="rin" id="gaT" placeholder="e.g. Could you pick Otis up from school?"/></label><label class="row"><span class="ic">${ic("cal")}</span><input type="text" class="rin" id="gaW" placeholder="When, e.g. Thursday 3:15pm"/></label></div>` + cta("Ask", "gpAskGo()"));
+window.gpAskGo = () => { const t = (($("gaT") || {}).value || "").trim(), w = (($("gaW") || {}).value || "").trim(); if (!t) return $("gaT").focus(); (S.asks = S.asks || []).push({ id: uid(), t: t.slice(0, 200), when: w.slice(0, 60), by: meId() || "", ts: new Date().toISOString(), ans: {} }); closeSheet(); save(); toast("Asked the grandparents"); };
+/* ---------- Grandparents and guests (the guest's own app) ----------
+   A guest only ever reads families/{id}/shared/{their guest id}, a copy the family's phones keep up to date,
+   and writes to families/{id}/guestbox/{their uid}. Nothing of the family's own data reaches this phone. */
+let GV = null; try { GV = JSON.parse(ls.get("fh2-gview", "null")); } catch (e) {}
+let gBox = null; try { gBox = JSON.parse(ls.get("fh2-gbox", "null")); } catch (e) {}
+const gst = { tab: "home", unsub: null };
+async function guestEnter(fid, gdoc) {
+  const f = sync.f; sync.guest = { gid: gdoc.gid, uid: sync.user.uid }; sync.fid = fid; cloud = null;
+  if (!gBox || gBox.gid !== gdoc.gid) gBox = { gid: gdoc.gid, msgs: [], ans: {} };
+  if (gst.unsub) gst.unsub();
+  gst.unsub = f.onSnapshot(f.doc(sync.db, "families", fid, "shared", gdoc.gid), s => { if (!s.exists()) return; GV = s.data(); ls.set("fh2-gview", JSON.stringify(GV));
+    /* messages the family has now picked up don't need sending again */
+    const seen = new Set((GV.chat || []).map(m => m.id)), keep = gBox.msgs.filter(m => !seen.has(m.id)); if (keep.length !== gBox.msgs.length) { gBox.msgs = keep; gBoxSave(); }
+    guestRender(); }, () => {});
+  document.documentElement.classList.add("is-guest"); guestRender();
+}
+const gBoxSave = () => { ls.set("fh2-gbox", JSON.stringify(gBox)); if (sync.guest && sync.f) sync.f.setDoc(sync.f.doc(sync.db, "families", sync.fid, "guestbox", sync.guest.uid), { gid: gBox.gid, msgs: gBox.msgs.slice(-50), ans: gBox.ans, at: Date.now() }).catch(() => {}); };
+const gPerson = id => (GV && (GV.people || []).find(p => p.id === id)) || null;
+const gName = id => { const p = gPerson(id); if (p) return p.n; if (GV && GV.me && GV.me.id === id) return GV.me.n; return "Family"; };
+const gAvOf = id => { const p = gPerson(id); return p ? av(p, 28) : `<span class="av" style="--s:28px;background:#e0a63b">${gpEmoji(gName(id))}</span>`; };
+function gEvents(days) { const out = [], t = T(), saved = S.events; S.events = (GV && GV.ev) || [];
+  try { for (let i = 0; i < days; i++) { const d = addD(t, i); S.events.filter(e => occurs(e, d)).sort((a, b) => (allDay(b) - allDay(a)) || (a.m || "").localeCompare(b.m || "")).forEach(e => out.push({ e, d })); } } finally { S.events = saved; }
+  return out; }
+const gEvRow = ({ e, d }) => { const t = T(), dl = d === t ? "Today" : d === addD(t, 1) ? "Tomorrow" : fmtDay(d, { weekday: "short", day: "numeric", month: "short" }), who = (e.ps || []).map(gName).filter(n => n !== "Family");
+  return `<div class="li si2"><span class="dtl soft"><b>${esc(pd(d).getDate())}</b><small>${esc(dayName(d, { weekday: "short" }).toUpperCase())}</small></span><span class="tx"><b>${esc(e.t)}</b><small>${esc([dl, allDay(e) ? "All day" : fmt12(e.m), who.join(", ")].filter(Boolean).join(", "))}</small></span></div>`; };
+function guestRender() {
+  let el = $("gapp"); if (!el) { el = document.createElement("div"); el.id = "gapp"; document.body.appendChild(el); }
+  if (!GV) { el.innerHTML = `<div class="g-wait">${LOGO2}<h2>Nearly there</h2><p>We're getting things ready. If this doesn't change in a minute, ask the family to open Corkboard on their phone.</p></div>`; return; }
+  el.classList.toggle("easy", GV.me && GV.me.easy !== false);
+  const pm = GV.perms || {}, hr = new Date().getHours(), greet = hr < 12 ? "Morning" : hr < 18 ? "Afternoon" : "Evening", first = ((GV.me || {}).n || "").split(" ").pop();
+  const open = (GV.asks || []).filter(a => !(a.ans || {})[GV.me.id] && !gBox.ans[a.id]);
+  const tabs = [["home", "home", "Home"], ...(pm.ev ? [["cal", "cal", "Calendar"]] : []), ...(pm.chat ? [["chat", "chat", "Messages"]] : []), ...(pm.pics ? [["pics", "star", "Photos"]] : []), ...(pm.meals ? [["meals", "pot", "Meals"]] : [])];
+  if (!tabs.some(t => t[0] === gst.tab)) gst.tab = "home";
+  const head = `<div class="hb-head"><div class="v3logo">${LOGO2}<span class="lgt">Corkboard</span></div><div class="h-acts"><button type="button" class="round" aria-label="More" onclick="gMenu()">${ic("dots")}</button></div></div>`;
+  let body = "";
+  if (gst.tab === "home") {
+    const up = pm.ev ? gEvents(14).slice(0, 4) : [];
+    body = `<div class="g-hi"><small>${esc(dayName(T(), { weekday: "long", day: "numeric", month: "short" }))}</small><b>${greet}, ${esc(first)}</b><span>${esc(GV.fam)}</span></div>` +
+      (open.length ? `<div class="k">Asked of you</div>` + open.map(a => gpAskCardG(a)).join("") : "") +
+      `<div class="qtiles g-tiles">${tabs.filter(t => t[0] !== "home").map(([k, i, l]) => `<button type="button" class="qt q-msg" onclick="gTab('${k}')"><span class="qi">${ic(i)}</span><b>${l}</b>${k === "chat" && gUnread() ? `<i>${gUnread()}</i>` : ""}</button>`).join("")}</div>` +
+      (pm.ev ? `<div class="k">Coming up</div>` + (up.length ? `<div class="list">${up.map(gEvRow).join("")}</div>` : `<div class="nothing">Nothing shared yet. When the family shares an event, it shows here.</div>`) : "") +
+      `<p class="hint g-note">Only what the family shares with you appears here.</p>`;
+  } else if (gst.tab === "cal") { const L = gEvents(60); body = `<h1 class="g-h">Calendar</h1>` + (L.length ? `<div class="list">${L.map(gEvRow).join("")}</div>` : `<div class="nothing">Nothing shared yet.</div>`); }
+  else if (gst.tab === "chat") { ls.set("fh2-gseen", String((GV.chat || []).length + gBox.msgs.length));
+    const me2 = GV.me.id, L = [...(GV.chat || []), ...gBox.msgs.map(m => Object.assign({ by: me2, pend: 1 }, m)), ...(GV.asks || []).map(a => ({ ts: a.ts, ask: a }))].sort((a, b) => (a.ts < b.ts ? -1 : 1));
+    body = `<div class="chat g-chat"><div class="msgs gp-msgs" id="gmsgs">${gpBubbles(L, me2, gName, gAvOf, gpAskCardG) || `<div class="nothing">Say hello to the family.</div>`}</div>` +
+      `<div class="compose"><div class="addbar">${pm.pics ? `<button type="button" class="cam" aria-label="Send a photo" onclick="$('gaF').click()">${IC_CAM}</button><input type="file" id="gaF" accept="image/*" hidden onchange="gaPic(this)"/>` : ""}<input id="gaIn" placeholder="Message the family…" enterkeyhint="send" autocomplete="off" onkeydown="if(event.key==='Enter'){gaSend();event.preventDefault()}"/><button type="button" class="send" aria-label="Send" onclick="gaSend()">${ic("send")}</button></div></div></div>`; }
+  else if (gst.tab === "pics") { const L = [...(GV.chat || []), ...gBox.msgs].filter(m => m.pic).reverse(); body = `<h1 class="g-h">Photos</h1>` + (L.length ? `<div class="g-pics">${L.map(m => `<img data-gpic="${m.pic}" alt="Photo from ${esc(gName(m.by))}"/>`).join("")}</div>` : `<div class="nothing">No photos yet. Photos the family sends in Messages show here.</div>`); }
+  else if (gst.tab === "meals") { const M = GV.meals || {}, ks = Object.keys(M).sort(); body = `<h1 class="g-h">Meals</h1>` + (ks.length ? `<div class="list">${ks.map(d => `<div class="li si2"><span class="ithck">${mealEmoji(M[d].t)}</span><span class="tx"><b>${esc(M[d].t)}</b><small>${d === T() ? "Tonight" : esc(fmtDay(d, { weekday: "long", day: "numeric" }))}</small></span></div>`).join("")}</div>` : `<div class="nothing">No meals planned this week.</div>`); }
+  el.innerHTML = head + `<div class="g-body">${body}</div>` + `<nav class="g-nav">${tabs.map(([k, i, l]) => `<button type="button" class="${gst.tab === k ? "on" : ""}" onclick="gTab('${k}')">${ic(i)}<span>${l}</span></button>`).join("")}</nav>`;
+  gpPicFillG(); if (gst.tab === "chat") setTimeout(() => { const b = $("gmsgs"); if (b) b.scrollTop = b.scrollHeight; }, 30);
+}
+const gUnread = () => Math.max(0, ((GV && GV.chat) || []).length + ((gBox && gBox.msgs) || []).length - (+ls.get("fh2-gseen", "0") || 0));
+const gpAskCardG = a => { const gid = GV.me.id; const mine = gBox.ans[a.id]; return gpAskCard(Object.assign({}, a, { ans: Object.assign({}, a.ans, mine ? { [gid]: mine } : {}) }), gid); };
+window.gTab = k => { gst.tab = k; guestRender(); };
+window.gaAns = (id, v) => { if (!sync.guest) return; gBox.ans[id] = v; gBoxSave(); guestRender(); toast(v === "y" ? "Thanks, the family will see your yes" : "Thanks, the family will see your answer"); };
+window.gaSend = () => { const i = $("gaIn"), v = (i.value || "").trim(); if (!v) return; gBox.msgs.push({ id: uid(), t: v.slice(0, 1000), ts: new Date().toISOString() }); i.value = ""; gBoxSave(); guestRender(); setTimeout(() => $("gaIn") && $("gaIn").focus(), 50); };
+window.gaPic = async inp => { const f = inp.files && inp.files[0]; inp.value = ""; if (!f) return; try { const d = await picShrink(f), id = uid(); await sync.f.setDoc(sync.f.doc(sync.db, "families", sync.fid, "gpics", id), { d, at: Date.now() }); gBox.msgs.push({ id: uid(), t: "", ts: new Date().toISOString(), pic: id }); gBoxSave(); guestRender(); } catch (e) { toast("Couldn't send the photo"); } };
+function gpPicFillG() { document.querySelectorAll("#gapp img[data-gpic]:not([data-ld])").forEach(im => { im.dataset.ld = 1; const id = im.dataset.gpic; if (gpicMem[id]) { im.src = gpicMem[id]; return; } sync.f.getDoc(sync.f.doc(sync.db, "families", sync.fid, "gpics", id)).then(s => { if (s.exists()) { gpicMem[id] = s.data().d; im.src = gpicMem[id]; } else im.classList.add("gone"); }).catch(() => im.classList.add("gone")); }); }
+window.gMenu = () => setSheet("dots", "Corkboard", (GV && GV.me && GV.me.n) || "Your account", "Shared with you by " + ((GV && GV.fam) || "the family"),
+  `<div class="rows"><div class="row"><span class="ic">${ic("sun")}</span><span>Bigger text<small>Easier to read</small></span>${tog(!$("gapp") || $("gapp").classList.contains("easy"), "$('gapp').classList.toggle('easy',this.checked)")}</div>` +
+  `<button type="button" class="row red" onclick="gOut()"><span class="ic">${ic("out")}</span><span>Sign out</span><span class="go">${ic("chev")}</span></button></div>` + cta("Done", "closeSheet()"));
+window.gOut = async () => { if (!confirm("Sign out of Corkboard on this phone?")) return; if (gst.unsub) gst.unsub(); gst.unsub = null; sync.guest = null; sync.fid = null; ls.set("fh2-gview", ""); ls.set("fh2-gbox", ""); GV = null; gBox = null; ls.set("fam-signed-out", "1"); try { await sync.a.signOut(sync.auth); } catch (e) {} location.reload(); };
+/* joining with a grandparent code (called by famJoin when the code isn't a family code) */
+async function guestJoin(c) {
+  const f = sync.f, db = sync.db, u = sync.user, iv = await f.getDoc(f.doc(db, "ginvites", c)); if (!iv.exists()) return false;
+  const { fid, gid, n } = iv.data();
+  await f.setDoc(f.doc(db, "families", fid, "guests", u.uid), { gid, n, code: c, at: Date.now() }); await f.setDoc(f.doc(db, "users", u.uid), { fid, guest: true, gid });
+  ["login", "setup"].forEach(k => $(k) && $(k).remove()); await guestEnter(fid, { gid }); return true;
+}
+/* ---------- Research this (Home and other) ----------
+   A few questions, then the AI reads reviews and prices on the web and the app checks eBay.
+   Saved on the item as x.rs, so the family can all see it. x.watch keeps an eye on eBay prices.
+   S.rsUse: { m: "YYYY-MM", n } research runs this month (5 a month) */
+const RS_FREE = 5;
+const rsLeft = () => { const m = T().slice(0, 7), u = S.rsUse || {}; return RS_FREE - (u.m === m ? u.n || 0 : 0); };
+const rsCount = () => { const m = T().slice(0, 7), u = S.rsUse || {}; S.rsUse = { m, n: (u.m === m ? u.n || 0 : 0) + 1 }; };
+const GRADE = { "Like new": "Like new: no marks, works perfectly", "Very good": "Very good: light marks only, everything works, no rust", Good: "Good: used and marked, but everything works" };
+let rs = null;
+async function rsApi(body, ms = 29000) {
+  if (!sync.user || sync.user.isAnonymous) throw { msg: "Research needs your family account" };
+  const tok = await sync.user.getIdToken(), ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), ms);
+  try { const r = await fetch("/api/research", { method: "POST", signal: ctl.signal, headers: { "content-type": "application/json", authorization: "Bearer " + tok }, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({})); if (r.status === 402) aiCreditOut(); if (!r.ok) throw { msg: j.error || (r.status === 404 ? "Research isn't set up on this site yet" : "Research didn't work this time"), code: r.status }; return j;
+  } catch (e) { if (e && e.msg) throw e; throw { msg: "Research took too long. Try again" }; } finally { clearTimeout(tm); }
+}
+const rsAge = p => { if (!p || !p.dob) return ""; const b = pd(p.dob), t = pd(T()); let a = t.getFullYear() - b.getFullYear(); if (t < new Date(t.getFullYear(), b.getMonth(), b.getDate())) a--; return a > 0 && a < 110 ? String(a) : ""; };
+window.rsOpen = (id, again) => {
+  const x = (S.things || []).find(y => y.id === id); if (!x) return;
+  if (x.rs && !again) return rsDraw(id);
+  const p = x.for && person(x.for);
+  rs = { id, step: "ask", item: x.t, who: p ? p.n : "", whoId: x.for || "", age: rsAge(p), budget: (x.price || "").replace(/[^\d.]/g, ""), by: x.when === "s" ? "This week" : x.when === "m" ? "This month" : "No rush", used: "either", grade: "Very good", must: [], notes: "", ans: {}, ai: null, loading: true };
+  rsAskDraw(); rsAskMore();
+};
+async function rsAskMore() {
+  if (rsPreview()) { rs.loading = false; rsAskDraw(); return; }
+  try { const j = await rsApi({ mode: "ask", brief: { item: rs.item, who: rs.who, age: rs.age } }, 15000); if (!rs || rs.step !== "ask") return; rs.ai = j; (j.qs || []).forEach(q => { if (!(q.id in rs.ans)) rs.ans[q.id] = q.def; }); rs.mustOpts = j.must || []; }
+  catch (e) { if (rs) rs.err = e.msg; }
+  if (rs) { rs.loading = false; if (rs.step === "ask") rsAskDraw(); }
+}
+function rsAskDraw() {
+  const ppl = P().filter(p => p.n), chev = `<span class="chev">${ic("chev")}</span>`, chip = (on, fn, t) => `<button type="button" class="chip${on ? " pk" : ""}" onclick="${fn}">${on ? ic("tick") : ""}${esc(t)}</button>`;
+  const seg = (a, on, fn) => `<div class="seg">${a.map(([k, l]) => `<button type="button" class="${k === on ? "on" : ""}" onclick="${fn}('${k}')">${l}</button>`).join("")}</div>`;
+  const ai = rs.ai, ages = Array.from({ length: 18 }, (_, i) => String(i + 1)), bys = ["This week", "This month", "Before Christmas", "No rush"];
+  if (!document.querySelector("#sheet .rs-ask")) sheet({ c: "shop", icon: "spark", tag: "Research", title: rs.item, sub: "Tell Corkboard what you need", body: "" });
+  sheetBody(`<div class="rs-ask"></div><div class="k">Who it's for</div><div class="who"><button type="button" class="${rs.whoId ? "" : "on"}" onclick="rsWho('')"><span class="all">${ic("home")}</span>Home</button>${ppl.map(p => `<button type="button" class="${rs.whoId === p.id ? "on" : ""}" onclick="rsWho('${p.id}')">${av(p, 50)}${esc(p.n)}</button>`).join("")}</div>` +
+    `<div class="rows th-rows"><label class="row"><span class="ic">${ic("card")}</span>Budget<input type="text" id="rsB" inputmode="decimal" placeholder="£ up to" value="${rs.budget ? "Up to £" + esc(rs.budget) : ""}" onchange="rsSet('budget',this.value.replace(/[^\\d.]/g,''))" style="width:7.5em"/>${chev}</label>` +
+    (rs.whoId ? `<label class="row"><span class="ic">${ic("user")}</span>Age<select onchange="rsSet('age',this.value)"><option value="">Adult</option>${ages.map(a => `<option${a === rs.age ? " selected" : ""}>${a}</option>`).join("")}</select>${chev}</label>` : "") +
+    `<label class="row"><span class="ic">${ic("cal")}</span>Needed by<select onchange="rsSet('by',this.value)">${bys.map(a => `<option${a === rs.by ? " selected" : ""}>${a}</option>`).join("")}</select>${chev}</label></div>` +
+    (rs.loading ? `<div class="rs-note">${IC_SPARK}<span><b>Thinking of a few questions…</b><br>Corkboard asks different questions for different things.</span></div>`
+      : ai && (ai.qs || []).length ? `<div class="rs-note">${IC_SPARK}<span><b>A few questions about ${esc(ai.about || "this")}</b><br>Corkboard asks different questions for different things.</span></div>` +
+        ai.qs.map(q => `<div class="k">${esc(q.q)}</div><div class="seg rs-seg">${q.opts.map(o => `<button type="button" class="${rs.ans[q.id] === o ? "on" : ""}" onclick="rsAns('${esc(q.id)}',this.textContent)">${esc(o)}</button>`).join("")}</div>`).join("")
+      : rsPreview() ? `<div class="rs-note">${ic("info")}<span><b>Research can't run in this copy</b><br>This is the file opened from your phone, not the Corkboard app. Open Corkboard from your home screen to use it.<button type="button" class="link rs-ex" onclick="rsDemo()">See an example</button></span></div>`
+      : rs.err ? `<div class="rs-note">${ic("info")}<span><b>${esc(rs.err)}</b><br>Sign in under Settings, Family sync, then try again.<button type="button" class="link rs-ex" onclick="closeSheet();go('settings')">Open Settings</button></span></div>` : "") +
+    kHead("Must-haves", "pick any") + `<div class="tiles">${[...new Set([...(rs.mustOpts || []), ...rs.must])].map(t => chip(rs.must.includes(t), `rsMust(this.dataset.t)" data-t="${esc(t)}`, t)).join("")}<button type="button" class="chip addq" onclick="rsMustAdd()">+ Add</button></div>` +
+    `<div class="k">New or used</div>` + seg([["new", "New only"], ["either", "Either"], ["used", "Used is fine"]], rs.used, "rsUsed") +
+    (rs.used !== "new" ? kHead("If it's used", "lowest condition you'd accept") + seg(Object.keys(GRADE).map(k => [k, k]), rs.grade, "rsGrade") + `<p class="hint" style="margin:8px 6px 14px">${esc(GRADE[rs.grade])}. Listings without clear photos are left out.</p>` : "") +
+    `<div class="rows"><label class="row"><span class="ic">${ic("note")}</span><input type="text" class="rin" placeholder="Anything else? (optional)" value="${esc(rs.notes)}" oninput="rs.notes=this.value"/></label></div>` +
+    (rsLeft() > 0 ? cta("Start research", "rsGo()") + `<p class="hint" style="text-align:center;margin:10px 8px 4px">Takes about a minute. Uses 1 of your ${rsLeft()} research ${rsLeft() === 1 ? "run" : "runs"} left this month.</p>`
+      : `<p class="hint" style="text-align:center;margin:10px 8px 4px">You've used this month's ${RS_FREE} research runs. More on the 1st.</p>`));
+}
+window.rsWho = id => { rs.whoId = id; const p = id && person(id); rs.who = p ? p.n : ""; rs.age = rsAge(p); rsAskDraw(); };
+window.rsSet = (k, v) => { rs[k] = v; };
+window.rsAns = (id, v) => { rs.ans[id] = v; rsAskDraw(); };
+window.rsUsed = k => { rs.used = k; rsAskDraw(); };
+window.rsGrade = k => { rs.grade = k; rsAskDraw(); };
+window.rsMust = t => { rs.must = rs.must.includes(t) ? rs.must.filter(x => x !== t) : [...rs.must, t]; rsAskDraw(); };
+window.rsMustAdd = () => askSheet({ icon: "spark", tag: "Research", title: "Add a must-have", sub: "Something it must have", ph: "e.g. Disc brakes", max: 30, ric: "tick", back: rsAskDraw }, v => { rs.must.push(v); if (!(rs.mustOpts || []).includes(v)) rs.mustOpts = [...(rs.mustOpts || []), v]; rsAskDraw(); });
+const rsBrief = () => { const x = (S.things || []).find(y => y.id === rs.id) || {}, A = {}; ((rs.ai && rs.ai.qs) || []).forEach(q => { if (rs.ans[q.id]) A[q.q] = rs.ans[q.id]; });
+  return { item: rs.item + (x.note ? " (" + x.note + ")" : ""), who: rs.who, age: rs.age, budget: rs.budget, by: rs.by, used: rs.used, grade: rs.grade, answers: A, must: rs.must, notes: rs.notes, room: (x.rooms || []).join(", ") }; };
+const rsPreview = () => !/^https?:$/.test(location.protocol);
+window.rsGo = async (follow) => {
+  if (rsPreview()) return rsDemo();
+  const id = rs.id, brief = follow ? rs.brief : rsBrief(), x = (S.things || []).find(y => y.id === id); if (!x) return;
+  rs.step = "run"; rs.brief = brief; rsWait("Reading reviews and checking prices…");
+  try {
+    let j = await rsApi(Object.assign({ mode: "run", brief }, follow ? { follow, prev: (x.rs && x.rs.picks || []).map(p => p.name + " " + p.price).join("; ") } : {})), n = 0;
+    while (!j.done && n++ < 5) { rsWait(n < 2 ? "Comparing what reviewers say…" : "Nearly there…"); j = await rsApi({ mode: "run", brief, state: j.state }); }
+    if (!j.done) throw { msg: "Research took too long. Try again" };
+    const R = j.result || {}; rsWait("Checking eBay…");
+    let eb = { on: false };
+    try { eb = await rsApi({ mode: "ebay", q: R.ebay || brief.item, picks: (R.picks || []).map(p => p.ebay || p.name), max: brief.budget, used: brief.used, grade: brief.grade }, 15000); } catch (e) {}
+    const picks = (R.picks || []).slice(0, 3).map((p, i) => { const e = ((eb.picks || [])[i] || []).filter(z => z.img); return { name: p.name, label: p.label, price: p.price, why: p.why, note: p.note, shop: p.shop, url: /^https:\/\//.test(p.url || "") ? p.url : "", imgs: [...new Set([...(e[0] ? e[0].imgs || [e[0].img] : []), ...e.slice(1).map(z => z.img), ...(/^https:\/\/\S+\.(jpe?g|png|webp)(\?|$)/i.test(p.img || "") ? [p.img] : [])])].slice(0, 4), from: e.length ? "eBay" : p.img ? p.shop : "", ebay: p.ebay || p.name }; });
+    x.rs = { brief, at: Date.now(), summary: R.summary || "", picks, avoid: (R.avoid || []).slice(0, 2), sources: j.sources || 0, eb: eb.on ? { q: R.ebay || brief.item, total: eb.total || 0, items: (eb.items || []).slice(0, 12) } : null, fb: {} };
+    if (!follow) rsCount(); delete x.rsDemo; save(); rs = null; rsDraw(id);
+  } catch (e) { rs.step = "ask"; closeSheet(); toast(e.msg || "Research didn't work this time"); }
+};
+function rsWait(t) { sheet({ c: "shop", icon: "spark", tag: "Research", title: rs.item, sub: "Researching…", body: `<div class="rs-wait"><span class="rs-spin"></span><b>${esc(t)}</b><small>You can close this. The results are saved on the item.</small></div>` }); }
+const rsPic = (u, cls) => u ? `<img class="${cls}" src="${esc(u)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()"/>` : "";
+function rsDraw(id) {
+  const x = (S.things || []).find(y => y.id === id); if (!x || !x.rs) return; const R = x.rs, fb = R.fb || {};
+  const when = new Date(R.at), ago = T() === iso(when) ? "checked today" : "checked " + fmtDay(iso(when), { day: "numeric", month: "short" });
+  sheet({ c: "shop", icon: "spark", tag: "Research", title: x.t, sub: (R.summary ? R.summary.replace(/\.$/, "") + ", " : "") + ago, body: "" });
+  const card = (p, i) => `<div class="li mcard idea rs-card${fb[i] > 0 ? " picked" : ""}"><div class="rs-img" style="background:${MEAL_TINT[i % 5]}" onclick="rsPicNext(${i})">${thingPic(x.t)}${rsPic(p.imgs[0], "rs-ph")}${p.from && p.imgs.length ? `<span class="rs-from">Photo from ${esc(p.from)}</span>` : ""}${p.imgs.length > 1 ? `<span class="rs-n">1 / ${p.imgs.length}</span>` : ""}</div>` +
+    `<button type="button" class="idm" onclick="rsMore('${id}',${i})"><span class="tx"><b>${esc(p.name)}</b><small>${esc(p.price)}</small></span></button><span class="rs-lab">${esc(p.label)}</span>` +
+    `<div class="idf"><small>${esc(p.why)}</small><button type="button" class="thb${fb[i] > 0 ? " on" : ""}" aria-label="This one" onclick="rsFb('${id}',${i},1)">${THUMB}</button><button type="button" class="thb dn${fb[i] < 0 ? " on" : ""}" aria-label="Not this" onclick="rsFb('${id}',${i},-1)">${THUMB}</button></div></div>`;
+  const eb = R.eb, best = eb && eb.items.length ? Math.min(...eb.items.map(z => z.pv || 1e9)) : 0;
+  sheetBody(kHead("Best picks", "tap one to see more") + `<div class="list rs-list">${R.picks.map(card).join("")}</div>` +
+    ((R.avoid || []).length ? `<div class="k">Worth avoiding</div><div class="rows">${R.avoid.map(a => `<div class="row"><span class="ic rs-warn">${ic("info")}</span><span>${esc(a.t)}<small>${esc(a.why)}</small></span></div>`).join("")}</div>` : "") +
+    (eb && eb.items.length ? kHead("On eBay now", eb.total + (R.brief.budget ? " under £" + R.brief.budget : " found")) + `<div class="rs-eb">${eb.items.slice(0, 8).map((z, k) => `<a class="rs-ebi" href="${esc(z.url)}" target="fhshop" rel="noopener"><span class="rs-ebp" style="background:${MEAL_TINT[(k + 2) % 5]}">${thingPic(x.t)}${rsPic(z.img, "")}</span><b>${esc(z.p)}${z.post === 0 ? " <i>free post</i>" : ""}</b><small>${esc([z.cond.replace("Pre-owned", "Used"), z.auction ? "auction" : "", z.loc].filter(Boolean).join(", "))}</small></a>`).join("")}</div>` +
+      `<a class="ghost-btn" href="https://www.ebay.co.uk/sch/i.html?_nkw=${encodeURIComponent(eb.q)}${R.brief.budget ? "&_udhi=" + encodeURIComponent(R.brief.budget) : ""}" target="fhshop" rel="noopener">${ic("search")}See all ${eb.total} on eBay</a>` : "") +
+    `<button type="button" class="ghost-btn" onclick="rsWatch('${id}')">${ic("bell")}${x.watch ? "Watching eBay prices · stop" : "Watch for a price drop"}</button>` +
+    cta("Ask a follow-up", `rsFollow('${id}')`) + `<button type="button" class="del" onclick="rsAgain('${id}')">Research again</button>` +
+    `<p class="hint" style="text-align:center;margin:6px 8px 4px">Found from ${R.sources || "several"} ${R.sources === 1 ? "source" : "sources"}${eb ? " and eBay" : ""}. Prices can change, so check before you buy.</p>`);
+  rs = null; rsCur = id; if (best && x.watch && !x.watch.best) { x.watch.best = best; persist(); }
+}
+let rsCur = "";
+window.rsPicNext = i => { const im = document.querySelectorAll("#sheet .rs-card")[i]; if (!im) return; const x = (S.things || []).find(y => y.id === rsCur); const p = x && x.rs && x.rs.picks[i]; if (!p || p.imgs.length < 2) return;
+  const n = ((+im.dataset.n || 0) + 1) % p.imgs.length; im.dataset.n = n; const ph = im.querySelector(".rs-ph"); if (ph) ph.src = p.imgs[n]; else im.querySelector(".rs-img").insertAdjacentHTML("beforeend", rsPic(p.imgs[n], "rs-ph")); const c = im.querySelector(".rs-n"); if (c) c.textContent = (n + 1) + " / " + p.imgs.length; };
+window.rsFb = (id, i, v) => { const x = (S.things || []).find(y => y.id === id); if (!x || !x.rs) return; const fb = x.rs.fb = x.rs.fb || {}; if (fb[i] === v) delete fb[i]; else { if (v > 0) Object.keys(fb).forEach(k => { if (fb[k] > 0) delete fb[k]; }); fb[i] = v; } save(); rsDraw(id); };
+window.rsMore = (id, i) => { const x = (S.things || []).find(y => y.id === id), p = x && x.rs && x.rs.picks[i]; if (!p) return;
+  const back = `setTimeout(()=>rsDraw('${id}'),250)`;
+  menuSheet("shop", "spark", p.label, p.name, [["info", p.note, back, p.price], p.url ? ["bag", "Open at " + (p.shop || hostOf(p.url)), `window.open('${esc(p.url)}','fhshop');` + back, ""] : null, ["search", "Search eBay for this one", `window.open('https://www.ebay.co.uk/sch/i.html?_nkw=${encodeURIComponent(p.ebay)}','fhshop');` + back, ""], ["chevL", "Back to the picks", back, ""]]); };
+window.rsAgain = id => { closeSheet(); setTimeout(() => rsOpen(id, true), 250); };
+window.rsFollow = id => { const x = (S.things || []).find(y => y.id === id); if (!x || !x.rs) return; askSheet({ icon: "spark", tag: "Research", title: "Ask a follow-up", sub: "About " + x.t, ph: "e.g. What about one for a 7-year-old?", max: 300, ric: "chat", btn: "Ask", back: () => rsDraw(id) }, q => { if (x.rs.demo) return toast("This is only an example. Open Corkboard from your home screen to research for real"); rs = { id, item: x.t, brief: x.rs.brief }; rsGo(q); }); };
+window.rsWatch = id => { const x = (S.things || []).find(y => y.id === id); if (!x || !x.rs) return;
+  if (x.watch) { delete x.watch; save(); rsDraw(id); return toast("Stopped watching"); }
+  const fav = Object.keys(x.rs.fb || {}).find(k => x.rs.fb[k] > 0), p = fav != null ? x.rs.picks[fav] : null, b = x.rs.brief;
+  const best = x.rs.eb && x.rs.eb.items.length ? Math.min(...x.rs.eb.items.map(z => z.pv || 1e9)) : 0;
+  x.watch = { q: p ? p.ebay : (x.rs.eb ? x.rs.eb.q : b.item), max: b.budget, used: b.used, grade: b.grade, best, at: T() }; save(); rsDraw(id); toast("Corkboard will check eBay each day and tell you if it finds it cheaper"); };
+/* once a day, on any phone that opens the app, check watched items on eBay */
+async function rsWatchCheck() {
+  if (!sync.user || sync.user.isAnonymous || sync.guest) return;
+  for (const x of (S.things || []).filter(y => y.watch && !y.d && y.watch.at !== T())) {
+    x.watch.at = T(); persist();
+    try { const j = await rsApi({ mode: "ebay", q: x.watch.q, max: x.watch.max, used: x.watch.used, grade: x.watch.grade }, 15000); if (!j.on || !(j.items || []).length) continue;
+      const low = j.items.reduce((a, z) => (z.pv && z.pv < a.pv ? z : a), { pv: 1e9 });
+      if (low.pv < (x.watch.best || 1e9)) { x.watch.best = low.pv; if (x.rs && x.rs.eb) { x.rs.eb.items = j.items.slice(0, 12); x.rs.eb.total = j.total; } persist(); toast(`Cheaper on eBay: ${low.p} for ${x.t}`); if (remOn()) notify("Price drop: " + x.t, low.p + " on eBay, " + (low.cond || "").replace("Pre-owned", "used")); }
+    } catch (e) {}
+  }
+}
+setTimeout(rsWatchCheck, 9000);
+
+/* an example of the results, for a copy opened from the phone's files (where research can't run) */
+window.rsDemo = () => { const id = rs ? rs.id : "", x = (S.things || []).find(y => y.id === id); if (!x) return;
+  const b = rs && rs.budget ? rs.budget : "250";
+  x.rs = { demo: true, brief: rs ? rsBrief() : { item: x.t, budget: b }, at: Date.now(), summary: "Example: 3 picks under £" + b, sources: 9, fb: {},
+    picks: [{ name: "Trail 24 Lite", label: "Best overall", price: "From £229 new, £140 used", why: "Light, 8 gears, parents rate the brakes", note: "Sizes run small, so check his height", shop: "Example shop", url: "", imgs: [], from: "", ebay: "Trail 24 Lite" },
+      { name: "Ridge 24", label: "Cheapest good", price: "About £169 new", why: "A bit heavier, but solid and simple", note: "Basic gears", shop: "Example shop", url: "", imgs: [], from: "", ebay: "Ridge 24" },
+      { name: "Peak 24 Pro", label: "Stretch pick", price: "£" + b + " on offer", why: "Lightest of the three, lasts till age 12", note: "Only worth it if he rides a lot", shop: "Example shop", url: "", imgs: [], from: "", ebay: "Peak 24" }],
+    avoid: [{ t: "Heavy supermarket bikes", why: "Reviewers say kids this age struggle to ride them uphill" }],
+    eb: { q: x.t, total: 12, items: [{ p: "£140", pv: 140, post: 0, cond: "Used", img: "", url: "https://www.ebay.co.uk/", loc: "3 miles away" }, { p: "£165", pv: 165, cond: "Used, very good", img: "", url: "https://www.ebay.co.uk/", loc: "" }, { p: "£189", pv: 189, cond: "New", img: "", url: "https://www.ebay.co.uk/", loc: "" }] } };
+  rs = null; rsDraw(id); };
+/* ---------- Chore help: "Corkboard can help" ----------
+   Some tasks are really admin. For those, the chore pop-up gets a box that prepares the next step:
+   a drafted message, the phone number from Info, free times from the calendar, or the right official page.
+   It never sends, books or pays by itself. Works without AI. */
+const CH_APPT = /\b(dentist|doctor|gp|optician|opticians|eye test|vet|vets|hair ?cut|hairdresser|barber|physio|nurse|mot|car service|garage|plumber|electrician|boiler)\b/i;
+const CH_GOV = [
+  [/\bcar tax\b|\btax the car\b|vehicle tax/i, "Tax the car on GOV.UK", "https://www.gov.uk/vehicle-tax", "You'll need the reference from the V5C log book"],
+  [/\bmot\b.*(check|due|when)|check.*\bmot\b/i, "Check the MOT date on GOV.UK", "https://www.gov.uk/check-mot-status", "Just the number plate"],
+  [/passport/i, "Renew a passport on GOV.UK", "https://www.gov.uk/renew-adult-passport", "Children's passports are on the same site"],
+  [/driving licen[cs]e/i, "Renew a driving licence on GOV.UK", "https://www.gov.uk/renew-driving-licence", ""],
+  [/tv licen[cs]e/i, "Pay the TV Licence", "https://www.tvlicensing.co.uk/", ""],
+  [/council tax/i, "Council Tax on GOV.UK", "https://www.gov.uk/council-tax", "It links to your council's own page"]
+];
+const CH_GIFT = /\b(present|gift|birthday|christmas present)\b/i;
+function chHelpKind(t) {
+  t = String(t || "");
+  if (CH_GOV.some(([r]) => r.test(t))) return "gov";
+  if (CH_APPT.test(t) && /\b(book|make|arrange|ring|call|phone|sort|get)\b/i.test(t)) return "appt";
+  if (CH_GIFT.test(t) && /\b(buy|get|order|sort|find|choose|pick)\b/i.test(t)) return "gift";
+  return "";
+}
+const chWho = (c, t) => { const n = P().find(p => new RegExp("\\b" + p.n.replace(/[.*+?^${}()|[\]\\]/g, "") + "(?:'?s)?\\b", "i").test(t)); return n || (c && c.ps && c.ps.length === 1 ? person(c.ps[0]) : null); };
+/* free 1-hour slots on school days after 3:30pm, in the next two weeks, when the person has nothing on */
+function chFree(p, n = 2) {
+  const out = [], t = T();
+  for (let i = 2; i < 21 && out.length < n; i++) { const d = addD(t, i), wd = pd(d).getDay(); if (wd === 0 || wd === 6 || hols(d).length) continue;
+    const busy = (S.events || []).some(e => occurs(e, d) && (allDay(e) ? (e.y === "holiday" || e.y === "trip") : (e.m || "") >= "15:00") && (!p || !(e.ps || []).length || (e.ps || []).includes(p.id)));
+    if (!busy) out.push(d); }
+  return out;
+}
+const chProvider = t => { const m = String(t).match(CH_APPT); return m ? m[1].toLowerCase().replace(/^gp$/, "doctor").replace(/s$/, "").replace(/^hair ?cut$/, "hairdresser").replace(/^eye test$/, "optician").replace(/^mot$/, "garage") : ""; };
+const chInfoTel = word => { if (!word) return null; const r = new RegExp(word.replace(/er$/, ""), "i"); const i = (S.info || []).find(x => r.test(x.t || "") && telOf(x.b)); return i ? { n: i.t, tel: telOf(i.b) } : null; };
+function chHelpHtml(c) {
+  const t = (c && c.t) || "", k = chHelpKind(t); if (!k) return "";
+  const go = (icon, l, s, v, fn) => `<button type="button" class="row" onclick="${fn}"><span class="ic">${ic(icon)}</span><span>${l}<small>${s}</small></span><span class="v">${v}<span class="chev">${ic("chev")}</span></span></button>`;
+  let rows = "", extra = "";
+  if (k === "gov") { const [, l, u, s] = CH_GOV.find(([r]) => r.test(t)); rows = go("info", l, s || "The official site", "Open", `window.open('${u}','fhshop')`); }
+  if (k === "appt") {
+    const prov = chProvider(t), p = chWho(c, t), me2 = me(), tel = chInfoTel(prov), free = chFree(p);
+    const fd = free.map(d => fmtDay(d, { weekday: "short", day: "numeric", month: "short" })), forWho = p && (!me2 || p.id !== me2.id) ? " for " + p.n : "";
+    const what = /check-?up|check up/i.test(t) ? "a check-up" : /eye test/i.test(t) ? "an eye test" : /\bservice\b/i.test(t) ? "a service" : /\bmot\b/i.test(t) ? "an MOT" : /hair ?cut|hairdresser|barber/i.test(t) ? "a haircut" : "an appointment";
+    const draft = `Hi, I'd like to book ${what}${forWho}.${free.length ? ` We're free ${fd.join(" or ")} after 3:30pm.` : ""} Thanks${me2 ? ", " + me2.n : ""}`;
+    chDraft = draft;
+    rows = go("chat", "Message the " + prov, "A draft is ready to send", "Send", "chSendDraft()") +
+      (tel ? go("phone", "Call the " + prov, "Number saved in Info", "Call", `location.href='tel:${tel.tel}'`) : go("phone", "Call the " + prov, "Add their number in Info and it shows here", "Info", "closeSheet();go('info')")) +
+      (free.length ? go("cal", "Free times" + (p ? " for " + p.n : ""), fd.join(" or ") + " after school", "Add", `chAddSlot('${free[0]}','${esc((p ? p.n + "'s " : "") + prov).replace(/'/g, "\\'")}')`) : "");
+    extra = `<div class="ch-draft"><b>Draft message</b>${esc(draft)}</div>`;
+  }
+  if (k === "gift") { const p = chWho(c, t); rows = go("spark", "Research gift ideas", "Tell Corkboard their age and budget", "Start", `chGift('${c.id}')`) + go("bag", "Add to Home and other", "So it's on the shopping list too", "Add", `chGift('${c.id}',1)`); }
+  return kHead("Corkboard can help", "ready for you") + `<div class="rows th-rows ch-help">${rows}</div>` + extra;
+}
+let chDraft = "";
+window.chSendDraft = async () => { try { if (navigator.share) await navigator.share({ text: chDraft }); else copyText(chDraft, "Draft copied"); } catch (e) {} };
+window.chAddSlot = (d, t) => { closeSheet(true); setTimeout(() => { evOpen("", d); const el = $("shTitle"); if (el) { el.value = t.replace(/^./, s => s.toUpperCase()) + " appointment"; el.dispatchEvent(new Event("input")); } }, 250); };
+window.chGift = (id, only) => { const c = (S.chores || []).find(x => x.id === id); if (!c) return; const p = chWho(c, c.t);
+  const name = p ? "Present for " + p.n : c.t.replace(/^(buy|get|order|sort|find|choose|pick)\s+/i, "").replace(/^./, s => s.toUpperCase());
+  let x = (S.things || []).find(y => !y.d && y.t.toLowerCase() === name.toLowerCase()); if (!x) { x = thAdd(name, p ? { for: p.id } : {}); save(); }
+  closeSheet(true); setTimeout(() => only ? (toast("Added to Home and other"), thOpen(x.id)) : rsOpen(x.id), 250); };
 /* ---------- Render and start: draws the current page, then starts the app ---------- */
 const RENDER = { home: renderHome, cal: renderCal, shop: renderShop, meals: renderMeals, chores: renderChores, bins: renderBins, info: renderInfo, notes: renderNotes, settings: renderSettings, memo: renderMemo };
 const purgeOld = () => {

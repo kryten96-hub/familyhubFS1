@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261229143326">
+<meta name="app-build" content="20261229143749">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -1771,7 +1771,8 @@ html.is-guest #nav { display: none !important;}
 /* a pick's details, opened in place */
 .rs-chev { margin-left: auto; color: var(--mu2); transition: transform .2s; display: grid; place-items: center;}
 .rs-chev svg.i { width: 18px; height: 18px; transform: rotate(90deg);}
-.rs-chev.up svg.i { transform: rotate(-90deg);}
+.rs-card.open .rs-chev svg.i { transform: rotate(-90deg);}
+#sheet .rs-card:not(.open) .rs-more { display: none;}
 #sheet .rs-more { border-top: 1px solid var(--line); padding: 12px 16px 14px;}
 #sheet .rs-more p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.5; color: var(--tx);}
 .rs-acts { display: flex; flex-wrap: wrap; gap: 8px;}
@@ -5367,7 +5368,7 @@ window.rsGo = async (follow) => {
     const R = j.result || {}; rsWait("Checking eBay…");
     let eb = { on: false };
     try { eb = await rsApi({ mode: "ebay", q: R.ebay || brief.item, picks: (R.picks || []).slice(0, 3).map(p => p.ebay || p.name), names: (R.picks || []).slice(0, 3).map(p => p.name), not: (R.ebayNot || []).slice(0, 6), max: brief.budget, used: brief.used, grade: brief.grade }, 15000); } catch (e) {}
-    const picks = (R.picks || []).slice(0, 3).map((p, i) => { const e = ((eb.picks || [])[i] || []).filter(z => z.img); return { name: p.name, ebay: p.ebay || p.name, label: p.label, price: p.price, why: p.why, note: p.note, shop: p.shop, url: /^https:\/\//.test(p.url || "") ? p.url : "", imgs: [...new Set([...(e[0] ? e[0].imgs || [e[0].img] : []), ...e.slice(1).map(z => z.img), ...(/^https:\/\/\S+\.(jpe?g|png|webp)(\?|$)/i.test(p.img || "") ? [p.img] : [])])].slice(0, 4), from: e.length ? "eBay" : p.img ? p.shop : "", ebay: p.ebay || p.name }; });
+    const picks = (R.picks || []).slice(0, 3).map((p, i) => { const e = ((eb.picks || [])[i] || []).filter(z => z.img && rsIsModel(z.t, p.name)); return { name: p.name, ebay: p.ebay || p.name, label: p.label, price: p.price, why: p.why, note: p.note, shop: p.shop, url: /^https:\/\//.test(p.url || "") ? p.url : "", imgs: [...new Set([...(e[0] ? e[0].imgs || [e[0].img] : []), ...e.slice(1).map(z => z.img), ...(/^https:\/\/\S+\.(jpe?g|png|webp)(\?|$)/i.test(p.img || "") ? [p.img] : [])])].slice(0, 4), from: e.length ? "eBay" : p.img ? p.shop : "", ebay: p.ebay || p.name }; });
     x.rs = { brief, at: Date.now(), summary: R.summary || "", picks, avoid: (R.avoid || []).slice(0, 2), sources: j.sources || 0, eb: eb.on ? { q: R.ebay || brief.item, not: (R.ebayNot || []).slice(0, 6), total: eb.total || 0, matched: eb.matched || 0, items: (eb.items || []).slice(0, 16) } : null, fb: {} };
     if (!follow) rsCount(); delete x.rsDemo; save(); rs = null; rsDraw(id);
   } catch (e) { rs.step = "ask"; closeSheet(); toast(e.msg || "Research didn't work this time"); }
@@ -5378,10 +5379,10 @@ function rsDraw(id) {
   const x = (S.things || []).find(y => y.id === id); if (!x || !x.rs) return; const R = x.rs, fb = R.fb || {};
   const when = new Date(R.at), ago = T() === iso(when) ? "checked today" : "checked " + fmtDay(iso(when), { day: "numeric", month: "short" });
   sheet({ c: "shop", icon: "spark", tag: "Research", title: x.t, sub: (R.summary ? R.summary.replace(/\.$/, "") + ", " : "") + ago, body: "" });
-  const card = (p, i) => `<div class="li mcard idea rs-card${fb[i] > 0 ? " picked" : ""}"><div class="rs-img" style="background:${MEAL_TINT[i % 5]}" onclick="rsPicNext(${i})">${thingPic(x.t)}${rsPic(p.imgs[0], "rs-ph")}${p.from && p.imgs.length ? `<span class="rs-from">Photo from ${esc(p.from)}</span>` : ""}${p.imgs.length > 1 ? `<span class="rs-n">1 / ${p.imgs.length}</span>` : ""}</div>` +
-    `<button type="button" class="idm" aria-expanded="${rsOpenPick === id + ":" + i}" onclick="rsMore('${id}',${i})"><span class="tx"><b>${esc(p.name)}</b><small>${esc(p.price)}</small></span><span class="rs-chev${rsOpenPick === id + ":" + i ? " up" : ""}">${ic("chev")}</span></button><span class="rs-lab">${esc(p.label)}</span>` +
+  const card = (p, i) => `<div class="li mcard idea rs-card${fb[i] > 0 ? " picked" : ""}${rsOpenPick === id + ":" + i ? " open" : ""}" data-k="${id}:${i}"><div class="rs-img" style="background:${MEAL_TINT[i % 5]}" onclick="rsPicNext(${i})">${thingPic(x.t)}${rsPic(p.imgs[0], "rs-ph")}${p.from && p.imgs.length ? `<span class="rs-from">Photo from ${esc(p.from)}</span>` : ""}${p.imgs.length > 1 ? `<span class="rs-n">1 / ${p.imgs.length}</span>` : ""}</div>` +
+    `<button type="button" class="idm" aria-expanded="${rsOpenPick === id + ":" + i ? "true" : "false"}" onclick="rsMore('${id}',${i})"><span class="tx"><b>${esc(p.name)}</b><small>${esc(p.price)}</small></span><span class="rs-chev">${ic("chev")}</span></button><span class="rs-lab">${esc(p.label)}</span>` +
     `<div class="idf"><small>${esc(p.why)}</small><button type="button" class="thb${fb[i] > 0 ? " on" : ""}" aria-label="This one" onclick="rsFb('${id}',${i},1)">${THUMB}</button><button type="button" class="thb dn${fb[i] < 0 ? " on" : ""}" aria-label="Not this" onclick="rsFb('${id}',${i},-1)">${THUMB}</button></div>` +
-    (rsOpenPick === id + ":" + i ? `<div class="rs-more">${p.note ? `<p>${esc(p.note)}</p>` : ""}<div class="rs-acts">${p.url ? `<a class="rs-act" href="${esc(p.url)}" target="fhshop" rel="noopener">${ic("bag")}Open at ${esc(p.shop || hostOf(p.url))}</a>` : ""}<a class="rs-act" href="https://www.ebay.co.uk/sch/i.html?_nkw=${encodeURIComponent(p.ebay || p.name)}" target="fhshop" rel="noopener">${ic("search")}Search eBay</a></div></div>` : "") + `</div>`;
+    (`<div class="rs-more">${p.note ? `<p>${esc(p.note)}</p>` : ""}<div class="rs-acts">${p.url ? `<a class="rs-act" href="${esc(p.url)}" target="fhshop" rel="noopener">${ic("bag")}Open at ${esc(p.shop || hostOf(p.url))}</a>` : ""}<a class="rs-act" href="https://www.ebay.co.uk/sch/i.html?_nkw=${encodeURIComponent(p.ebay || p.name)}" target="fhshop" rel="noopener">${ic("search")}Search eBay</a></div></div>`) + `</div>`;
   const eb = R.eb, best = eb && eb.items.length ? Math.min(...eb.items.map(z => z.pv || 1e9)) : 0;
   sheetBody(kHead("Best picks", "tap one to see more") + `<div class="list rs-list">${R.picks.map(card).join("")}</div>` +
     ((R.avoid || []).length ? `<div class="k">Worth avoiding</div><div class="rows">${R.avoid.map(a => `<div class="row"><span class="ic rs-warn">${ic("info")}</span><span>${esc(a.t)}<small>${esc(a.why)}</small></span></div>`).join("")}</div>` : "") +
@@ -5398,7 +5399,9 @@ window.rsPicNext = i => { const im = document.querySelectorAll("#sheet .rs-card"
 window.rsFb = (id, i, v) => { const x = (S.things || []).find(y => y.id === id); if (!x || !x.rs) return; const fb = x.rs.fb = x.rs.fb || {}; if (fb[i] === v) delete fb[i]; else { if (v > 0) Object.keys(fb).forEach(k => { if (fb[k] > 0) delete fb[k]; }); fb[i] = v; } save(); rsDraw(id); };
 let rsOpenPick = "";
 /* tapping a pick opens its details in place, so the results stay on screen */
-window.rsMore = (id, i) => { const k = id + ":" + i; rsOpenPick = rsOpenPick === k ? "" : k; const q = () => [document.getElementById("sheet"), document.querySelector("#sheet .sh-body")], y = q().map(e => e ? e.scrollTop : 0); rsDraw(id); q().forEach((e, n) => { if (e) e.scrollTop = y[n]; }); };
+window.rsMore = (id, i) => { const k = id + ":" + i, c = document.querySelector(`#sheet .rs-card[data-k="${k}"]`); if (!c) return;
+  const on = !c.classList.contains("open"); document.querySelectorAll("#sheet .rs-card.open").forEach(x => { x.classList.remove("open"); const b = x.querySelector(".idm"); if (b) b.setAttribute("aria-expanded", "false"); });
+  if (on) { c.classList.add("open"); c.querySelector(".idm").setAttribute("aria-expanded", "true"); } rsOpenPick = on ? k : ""; };
 window.rsAgain = id => { closeSheet(); setTimeout(() => rsOpen(id, true), 250); };
 window.rsFollow = id => { const x = (S.things || []).find(y => y.id === id); if (!x || !x.rs) return; askSheet({ icon: "spark", tag: "Research", title: "Ask a follow-up", sub: "About " + x.t, ph: "e.g. What about one for a 7-year-old?", max: 300, ric: "chat", btn: "Ask", back: () => rsDraw(id) }, q => { if (x.rs.demo) return toast("This is only an example. Open Corkboard from your home screen to research for real"); rs = { id, item: x.t, brief: x.rs.brief }; rsGo(q); }); };
 window.rsWatch = id => { const x = (S.things || []).find(y => y.id === id); if (!x || !x.rs) return;
@@ -5432,6 +5435,11 @@ window.rsDemo = () => { const id = rs ? rs.id : "", x = (S.things || []).find(y 
 
 /* back from a pick's menu to the research results (inline handlers can only reach window functions) */
 window.rsBack = id => rsDraw(id);
+/* an eBay listing is only used for a pick if its title names the model and isn't a part or accessory for it */
+const RS_PART = /\b(mudguards?|fenders?|tyres?|tires?|tubes?|saddles?|seats?|pedals?|grips?|stickers?|decals?|cover|case|charger|cable|spares?|parts?|for parts|replacement|brackets?|kickstand|stabilisers?|bell|lights?|lock|bag|box only|manual)\b/i;
+function rsIsModel(t, name) { t = String(t || "").toLowerCase(); if (RS_PART.test(t) && !RS_PART.test(String(name || ""))) return false;
+  const w = String(name || "").toLowerCase().replace(/\(.*?\)/g, " ").split(/[^a-z0-9]+/).filter(x => x.length > 2 && !/^(19|20)\d\d$/.test(x));
+  if (!w.length) return true; const key = w.filter(x => !/^\d+$/.test(x)); return (key.length ? key : w).filter(x => t.includes(x)).length >= Math.min(2, (key.length ? key : w).length); }
 /* ---------- Chore help: "Corkboard can help" ----------
    Some tasks are really admin. For those, the chore pop-up gets a box that prepares the next step:
    a drafted message, the phone number from Info, free times from the calendar, or the right official page.

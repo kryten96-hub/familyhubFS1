@@ -30,7 +30,8 @@ const PICKS_TOOL = { name: "picks", description: "The researched shortlist for t
     img: { type: "string", description: "Direct image URL (jpg, png or webp) of this product from a page you read, or empty" },
     ebay: { type: "string", description: "A short eBay search for this model, e.g. Trail 24 kids bike" } }, required: ["name", "label", "price", "why", "note", "shop", "url", "img", "ebay"] } },
   avoid: { type: "array", maxItems: 2, items: { type: "object", properties: { t: { type: "string" }, why: { type: "string" } }, required: ["t", "why"] } },
-  ebay: { type: "string", description: "A short general eBay search for this need, e.g. kids mountain bike 24 inch" } }, required: ["summary", "picks", "avoid", "ebay"] } };
+  ebay: { type: "string", description: "A short general eBay search for this need, e.g. kids mountain bike 24 inch" },
+  ebayNot: { type: "array", maxItems: 6, items: { type: "string" }, description: "Single words that mark eBay listings to leave out, from what's worth avoiding or doesn't fit their answers, e.g. suspension, toy, spares. Empty if none" } }, required: ["summary", "picks", "avoid", "ebay", "ebayNot"] } };
 
 const aiFail = async (r) => { let t = ""; try { t = await r.text(); } catch {} return /credit balance is too low/i.test(t) ? Response.json({ error: "The AI credit has run out. Top up in the Claude Console", code: "credit" }, { status: 402 }) : Response.json({ error: "The AI service didn't answer" }, { status: 502 }); };
 async function userOf(req) {
@@ -77,9 +78,18 @@ export default async (req) => {
     if (b.mode === "ebay") {
       if (!process.env.EBAY_CLIENT_ID || !process.env.EBAY_CLIENT_SECRET) return Response.json({ on: false });
       const o = { max: Number(b.max) || 0, used: b.used, grade: b.grade };
-      const main = b.q ? await ebaySearch(b.q, o).catch(() => ({ total: 0, items: [] })) : { total: 0, items: [] };
-      const pics = await Promise.all((b.picks || []).slice(0, 3).map((q) => q ? ebaySearch(q, Object.assign({}, o, { limit: 3 })).then((r) => r.items).catch(() => []) : []));
-      return Response.json({ on: true, total: main.total, items: main.items, picks: pics }, { headers: { "cache-control": "no-store" } });
+      // the AI's picks come first, searched by name; anything matching the words to avoid is left out
+      const not = (Array.isArray(b.not) ? b.not : []).slice(0, 8).map((w) => String(w).toLowerCase().trim()).filter((w) => w.length > 2);
+      const ok = (x) => { const t = (x.t || "").toLowerCase(); return !not.some((w) => t.includes(w)); };
+      const names = (Array.isArray(b.names) ? b.names : []).slice(0, 3).map((n) => String(n || "").slice(0, 40));
+      const [main, ...per] = await Promise.all([b.q ? ebaySearch(b.q, Object.assign({}, o, { limit: 30 })).catch(() => ({ total: 0, items: [] })) : { total: 0, items: [] },
+        ...(b.picks || []).slice(0, 3).map((q) => q ? ebaySearch(q, Object.assign({}, o, { limit: 8 })).catch(() => ({ total: 0, items: [] })) : { total: 0, items: [] })]);
+      const seen = new Set(), items = [], add = (x, m) => { if (!x.url || seen.has(x.url) || !ok(x)) return; seen.add(x.url); items.push(m ? Object.assign({}, x, { m }) : x); };
+      const lists = per.map((r, i) => r.items.filter(ok).slice(0, 4).map((x) => [x, names[i] || ""]));
+      for (let k = 0; k < 4; k++) lists.forEach((L) => L[k] && add(...L[k]));
+      main.items.forEach((x) => add(x, ""));
+      const left = main.items.length - main.items.filter(ok).length, mt = per.reduce((a, r) => a + r.items.filter(ok).length, 0);
+      return Response.json({ on: true, total: Math.max(items.length, main.total - left + mt), matched: items.filter((x) => x.m).length, items: items.slice(0, 16), picks: per.map((r) => r.items.filter(ok).slice(0, 3)) }, { headers: { "cache-control": "no-store" } });
     }
     if (!process.env.ANTHROPIC_API_KEY) return Response.json({ error: "Research isn't set up yet" }, { status: 501 });
     if (b.mode === "ask") {

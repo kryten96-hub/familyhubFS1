@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261229000128">
+<meta name="app-build" content="20261229122227">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -1767,6 +1767,7 @@ html.is-guest #nav { display: none !important;}
 .sc-pg span { display: block; text-align: center; font-size: 13px; color: var(--mu); margin-top: 6px; font-weight: 600;}
 .sc-pg .ed-x { position: absolute; top: 4px; right: -2px; background: rgba(20,21,43,.6); color: #fff; width: 28px; height: 28px;}
 .ctk.pk { background: var(--lime); border-color: var(--lime); color: var(--ink);}
+.rs-ebm { display: block; font-style: normal; font-weight: 700; color: var(--peri); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
 /* "Did you mean ...?" under the name box in pop-ups */
 .sheet .spell { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; padding: 6px 8px 6px 12px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 13.5px; font-weight: 600; box-shadow: 0 6px 14px rgba(0,0,0,.18);}
 .sheet .spell[hidden] { display: none;}
@@ -5355,9 +5356,9 @@ window.rsGo = async (follow) => {
     if (!j.done) throw { msg: "Research took too long. Try again" };
     const R = j.result || {}; rsWait("Checking eBay…");
     let eb = { on: false };
-    try { eb = await rsApi({ mode: "ebay", q: R.ebay || brief.item, picks: (R.picks || []).map(p => p.ebay || p.name), max: brief.budget, used: brief.used, grade: brief.grade }, 15000); } catch (e) {}
+    try { eb = await rsApi({ mode: "ebay", q: R.ebay || brief.item, picks: (R.picks || []).slice(0, 3).map(p => p.ebay || p.name), names: (R.picks || []).slice(0, 3).map(p => p.name), not: (R.ebayNot || []).slice(0, 6), max: brief.budget, used: brief.used, grade: brief.grade }, 15000); } catch (e) {}
     const picks = (R.picks || []).slice(0, 3).map((p, i) => { const e = ((eb.picks || [])[i] || []).filter(z => z.img); return { name: p.name, label: p.label, price: p.price, why: p.why, note: p.note, shop: p.shop, url: /^https:\/\//.test(p.url || "") ? p.url : "", imgs: [...new Set([...(e[0] ? e[0].imgs || [e[0].img] : []), ...e.slice(1).map(z => z.img), ...(/^https:\/\/\S+\.(jpe?g|png|webp)(\?|$)/i.test(p.img || "") ? [p.img] : [])])].slice(0, 4), from: e.length ? "eBay" : p.img ? p.shop : "", ebay: p.ebay || p.name }; });
-    x.rs = { brief, at: Date.now(), summary: R.summary || "", picks, avoid: (R.avoid || []).slice(0, 2), sources: j.sources || 0, eb: eb.on ? { q: R.ebay || brief.item, total: eb.total || 0, items: (eb.items || []).slice(0, 12) } : null, fb: {} };
+    x.rs = { brief, at: Date.now(), summary: R.summary || "", picks, avoid: (R.avoid || []).slice(0, 2), sources: j.sources || 0, eb: eb.on ? { q: R.ebay || brief.item, not: (R.ebayNot || []).slice(0, 6), total: eb.total || 0, matched: eb.matched || 0, items: (eb.items || []).slice(0, 16) } : null, fb: {} };
     if (!follow) rsCount(); delete x.rsDemo; save(); rs = null; rsDraw(id);
   } catch (e) { rs.step = "ask"; closeSheet(); toast(e.msg || "Research didn't work this time"); }
 };
@@ -5373,7 +5374,7 @@ function rsDraw(id) {
   const eb = R.eb, best = eb && eb.items.length ? Math.min(...eb.items.map(z => z.pv || 1e9)) : 0;
   sheetBody(kHead("Best picks", "tap one to see more") + `<div class="list rs-list">${R.picks.map(card).join("")}</div>` +
     ((R.avoid || []).length ? `<div class="k">Worth avoiding</div><div class="rows">${R.avoid.map(a => `<div class="row"><span class="ic rs-warn">${ic("info")}</span><span>${esc(a.t)}<small>${esc(a.why)}</small></span></div>`).join("")}</div>` : "") +
-    (eb && eb.items.length ? kHead("On eBay now", eb.total + (R.brief.budget ? " under £" + R.brief.budget : " found")) + `<div class="rs-eb">${eb.items.slice(0, 8).map((z, k) => `<a class="rs-ebi" href="${esc(z.url)}" target="fhshop" rel="noopener"><span class="rs-ebp" style="background:${MEAL_TINT[(k + 2) % 5]}">${thingPic(x.t)}${rsPic(z.img, "")}</span><b>${esc(z.p)}${z.post === 0 ? " <i>free post</i>" : ""}</b><small>${esc([z.cond.replace("Pre-owned", "Used"), z.auction ? "auction" : "", z.loc].filter(Boolean).join(", "))}</small></a>`).join("")}</div>` +
+    (eb && eb.items.length ? kHead("On eBay now", (eb.matched ? eb.matched + " of the picks, " : "") + eb.total + (R.brief.budget ? " under £" + R.brief.budget : " found")) + `<div class="rs-eb">${eb.items.slice(0, 10).map((z, k) => `<a class="rs-ebi" href="${esc(z.url)}" target="fhshop" rel="noopener"><span class="rs-ebp" style="background:${MEAL_TINT[(k + 2) % 5]}">${thingPic(x.t)}${rsPic(z.img, "")}</span><b>${esc(z.p)}${z.post === 0 ? " <i>free post</i>" : ""}</b><small>${z.m ? `<em class="rs-ebm">${esc(z.m)}</em>` : ""}${esc([z.cond.replace("Pre-owned", "Used"), z.auction ? "auction" : "", z.loc].filter(Boolean).join(", "))}</small></a>`).join("")}</div>` +
       `<a class="ghost-btn" href="https://www.ebay.co.uk/sch/i.html?_nkw=${encodeURIComponent(eb.q)}${R.brief.budget ? "&_udhi=" + encodeURIComponent(R.brief.budget) : ""}" target="fhshop" rel="noopener">${ic("search")}See all ${eb.total} on eBay</a>` : "") +
     `<button type="button" class="ghost-btn" onclick="rsWatch('${id}')">${ic("bell")}${x.watch ? "Watching eBay prices · stop" : "Watch for a price drop"}</button>` +
     cta("Ask a follow-up", `rsFollow('${id}')`) + `<button type="button" class="del" onclick="rsAgain('${id}')">Research again</button>` +
@@ -5393,13 +5394,13 @@ window.rsWatch = id => { const x = (S.things || []).find(y => y.id === id); if (
   if (x.watch) { delete x.watch; save(); rsDraw(id); return toast("Stopped watching"); }
   const fav = Object.keys(x.rs.fb || {}).find(k => x.rs.fb[k] > 0), p = fav != null ? x.rs.picks[fav] : null, b = x.rs.brief;
   const best = x.rs.eb && x.rs.eb.items.length ? Math.min(...x.rs.eb.items.map(z => z.pv || 1e9)) : 0;
-  x.watch = { q: p ? p.ebay : (x.rs.eb ? x.rs.eb.q : b.item), max: b.budget, used: b.used, grade: b.grade, best, at: T() }; save(); rsDraw(id); toast("Corkboard will check eBay each day and tell you if it finds it cheaper"); };
+  x.watch = { not: x.rs.eb ? x.rs.eb.not || [] : [], q: p ? p.ebay : (x.rs.eb ? x.rs.eb.q : b.item), max: b.budget, used: b.used, grade: b.grade, best, at: T() }; save(); rsDraw(id); toast("Corkboard will check eBay each day and tell you if it finds it cheaper"); };
 /* once a day, on any phone that opens the app, check watched items on eBay */
 async function rsWatchCheck() {
   if (!sync.user || sync.user.isAnonymous || sync.guest) return;
   for (const x of (S.things || []).filter(y => y.watch && !y.d && y.watch.at !== T())) {
     x.watch.at = T(); persist();
-    try { const j = await rsApi({ mode: "ebay", q: x.watch.q, max: x.watch.max, used: x.watch.used, grade: x.watch.grade }, 15000); if (!j.on || !(j.items || []).length) continue;
+    try { const j = await rsApi({ mode: "ebay", q: x.watch.q, not: x.watch.not || [], max: x.watch.max, used: x.watch.used, grade: x.watch.grade }, 15000); if (!j.on || !(j.items || []).length) continue;
       const low = j.items.reduce((a, z) => (z.pv && z.pv < a.pv ? z : a), { pv: 1e9 });
       if (low.pv < (x.watch.best || 1e9)) { x.watch.best = low.pv; if (x.rs && x.rs.eb) { x.rs.eb.items = j.items.slice(0, 12); x.rs.eb.total = j.total; } persist(); toast(`Cheaper on eBay: ${low.p} for ${x.t}`); if (remOn()) notify("Price drop: " + x.t, low.p + " on eBay, " + (low.cond || "").replace("Pre-owned", "used")); }
     } catch (e) {}

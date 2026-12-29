@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261228232023">
+<meta name="app-build" content="20261229000128">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -1766,6 +1766,7 @@ html.is-guest #nav { display: none !important;}
 .sc-pg img { width: 112px; height: 150px; object-fit: cover; border-radius: 12px; display: block;}
 .sc-pg span { display: block; text-align: center; font-size: 13px; color: var(--mu); margin-top: 6px; font-weight: 600;}
 .sc-pg .ed-x { position: absolute; top: 4px; right: -2px; background: rgba(20,21,43,.6); color: #fff; width: 28px; height: 28px;}
+.ctk.pk { background: var(--lime); border-color: var(--lime); color: var(--ink);}
 /* "Did you mean ...?" under the name box in pop-ups */
 .sheet .spell { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; padding: 6px 8px 6px 12px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 13.5px; font-weight: 600; box-shadow: 0 6px 14px rgba(0,0,0,.18);}
 .sheet .spell[hidden] { display: none;}
@@ -2512,6 +2513,7 @@ function renderHome() {
       ${""}
     </div>
     ${todayCard()}
+    ${giftBanner()}
     <div class="qtiles">
       ${qtile("cal", "cal", "Calendar", "msg", todayN || "")}
       ${qtile("shop", "cart", "Shopping", "shop", left || "")}
@@ -3385,7 +3387,7 @@ function renderMeals() {
   }
   $("p-meals").innerHTML = hero +
     (meals.edit ? `<div class="strip-nav"><b>Move or remove dinners</b><div><button type="button" class="link" style="width:auto;background:none" onclick="mlEdit()">Done</button></div></div>` : "") +
-    (meals.edit ? `<div class="list">${rows}</div>` : `<div class="mdays">${rows}</div>`) +
+    (meals.edit ? "" : mpBanner()) + (meals.edit ? `<div class="list">${rows}</div>` : `<div class="mdays">${rows}</div>`) +
     (need && !meals.edit ? `<button type="button" class="banner b-shop" onclick="mlWeekAdd()"><span class="bi">${ic("cart")}</span><span class="tx"><b>Add ${need} ${need === 1 ? "ingredient" : "ingredients"} to shopping</b><small>Everything this week's dinners need</small></span><span class="go">${ic("chev")}</span></button>` : "") +
     (!meals.edit && !need ? `<button type="button" class="banner b-meal" onclick="recBook()"><span class="bi">${ic("pot")}</span><span class="tx"><b>Plan meals</b><small>Pick from your recipe book</small></span><span class="go">${ic("chev")}</span></button>` : "") + (meals.edit ? "" : ideasHTML());
 }
@@ -3401,7 +3403,7 @@ let mlDay = null;
 window.mlNew = d => {
   mlDay = d; const favs = S.recipes || [];
   sheet({ c: "meal", icon: "pot", tag: "Dinner · " + shortDay(d), input: true, ph: "Type a dinner", title: "", sub: "Or pick one from your recipe book", body: `<datalist id="mlIdeas">${IDEAS.map(x => `<option value="${esc(x)}">`).join("")}</datalist>` +
-    (favs.length ? `<div class="k">Recipe book</div><div class="tiles">${favs.map(f => `<button type="button" class="chip" onclick="mlFromFav('${f.id}')"><span class="star">★</span>${esc(f.name)}</button>`).join("")}</div>` : "") + `<div class="rows" style="margin-bottom:14px"><button type="button" class="row" onclick="rcpOpen()"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${IC_CAM}</span><span>From a recipe<small>Scan, paste or use a link</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button></div>` + cta("Plan for " + dayName(d, { weekday: "short", day: "numeric" }), "mlNewSave()") });
+    (favs.length ? `<div class="k">Recipe book</div><div class="tiles">${favs.map(f => `<button type="button" class="chip" onclick="mlFromFav('${f.id}')"><span class="star">★</span>${esc(f.name)}</button>`).join("")}</div>` : "") + `<div class="rows" style="margin-bottom:14px"><button type="button" class="row" onclick="rcpOpen()"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${IC_CAM}</span><span>From a recipe<small>Scan, paste or use a link</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button>${signedIn() ? `<button type="button" class="row" onclick="frOpen('${d}')"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${IC_SPARK}</span><span>What can I make?<small>From a photo of the fridge</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button>` : ""}</div>` + cta("Plan for " + dayName(d, { weekday: "short", day: "numeric" }), "mlNewSave()") });
   $("shTitle").setAttribute("list", "mlIdeas");
   $("shTitle").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); mlNewSave(); } });
 };
@@ -3423,7 +3425,7 @@ function mlDraw() {
     (L.list.length ? `<div class="list rc-ing">${L.list.map((x, k) => tickRow(x, x, onList(x), `mlTile(${k})`)).join("")}</div>` : `<div class="nothing" style="padding:14px">No ingredients yet</div>`) +
     `<div class="addbar">${ic("plus")}<input id="mlIn" placeholder="Add an ingredient" enterkeyhint="done" onkeydown="if(event.key==='Enter'){mlIng();event.preventDefault()}"/><button type="button" class="send" aria-label="Add" onclick="mlIng()">${ic("tick")}</button></div>` +
     `<div class="rows"><button type="button" class="row" onclick="rcpOpen()"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${IC_CAM}</span>Add from a recipe<span class="v"><span class="chev">${ic("chev")}</span></span></button><div class="row"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("star")}</span>In the recipe book${tog(isFav(m.t), "mlFav()")}</div>` +
-    (isFav(m.t) && (recByName(m.t).steps || []).length ? `<button type="button" class="row" onclick="recView('${recByName(m.t).id}')"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("note")}</span>Open the recipe<span class="v"><span class="chev">${ic("chev")}</span></span></button>` :
+    (isFav(m.t) && (recByName(m.t).steps || []).length ? `<button type="button" class="row" onclick="recView('${recByName(m.t).id}')"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("note")}</span>Open the recipe<span class="v"><span class="chev">${ic("chev")}</span></span></button>` : m.ai && (m.ai.steps || []).length ? `<button type="button" class="row" onclick="mlAiView()"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("note")}</span>Open the method<span class="v"><span class="chev">${ic("chev")}</span></span></button>` :
       `<button type="button" class="row" onclick="recFindMeal()"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("search")}</span><span>Get a recipe<small>Ingredients and method for ${esc(m.t)}</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button>`) +
     (mlDay <= T() ? `<div class="row ml-rate"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("pot")}</span>How was it?<span class="v"><button type="button" class="thb${m.r === 1 ? " on" : ""}" aria-label="Liked it" onclick="mlRate(1)">${THUMB}</button><button type="button" class="thb dn${m.r === -1 ? " on" : ""}" aria-label="Not again" onclick="mlRate(-1)">${THUMB}</button></span></div>` : "") +
     (L.list.length ? `<button type="button" class="row" onclick="mlEditIng()"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("edit")}</span>Edit ingredients<span class="v"><span class="chev">${ic("chev")}</span></span></button><button type="button" class="row" onclick="copyIng()"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("copy")}</span>Copy the list<span class="v"><span class="chev">${ic("chev")}</span></span></button>` : "") + `</div>` +
@@ -4071,18 +4073,18 @@ window.aiReview = id => {
   aiR = { id, L }; aiDraw(true);
 };
 function aiDraw(fresh) {
-  const n = (S.notes || []).find(x => x.id === aiR.id), who = (person(n.p) || {}).n || "the family";
+  const n = aiR.id ? (S.notes || []).find(x => x.id === aiR.id) : null, who = n ? (person(n.p) || {}).n || "the family" : "";
   const row = (x, i, icon, col, sub) => `<div class="li si2 rci ai-l${x.on ? "" : " off"}"><span class="ai-ic" style="${col}">${ic(icon)}</span><span class="tx"><input class="ai-in" value="${esc(x.t)}" aria-label="Edit" onchange="aiSet(${i},'t',this.value)"/><small>${sub}</small></span><button type="button" class="ctk${x.on ? " pk" : ""}" aria-label="${x.on ? "Leave out " : "Include "}${esc(x.t)}" onclick="aiTog(${i})">${ic("tick")}</button></div>`;
   const grp = (k, title, f) => { const R = aiR.L.map((x, i) => [x, i]).filter(([x]) => x.k === k); return R.length ? `<div class="k">${title}</div><div class="list rcl">${R.map(([x, i]) => f(x, i)).join("")}</div>` : ""; };
-  const body = `<div class="ai-quote">“${esc(String(n.t).slice(0, 220))}”</div>` +
+  const body = (n ? `<div class="ai-quote">“${esc(String(n.t).slice(0, 220))}”</div>` : `<div class="rs-note">${IC_SPARK}<span><b>Read from your photo</b><br>Check the details. Tap a name, date or time to change it.</span></div>`) +
     grp("shop", "Shopping", (x, i) => row(x, i, "cart", "background:var(--c-shop-bg);color:var(--c-shop)", onList(x.t) ? "Already on the list" : esc(catLabel(shopCatOf({ t: x.t }))))) +
     grp("home", "Home and other", (x, i) => row(x, i, "bag", "background:var(--c-shop-bg);color:var(--c-shop)", "Not the weekly shop")) +
     grp("ev", "Calendar", (x, i) => row(x, i, "cal", "background:color-mix(in srgb,var(--peri) 14%,var(--card));color:var(--peri)", `<span class="ai-chips"><label class="ai-chip">${esc(fmtDay(x.d, { weekday: "short", day: "numeric", month: "short" }))}<input type="date" value="${x.d}" onchange="aiSet(${i},'d',this.value);aiDraw()"/></label><label class="ai-chip">${x.m ? esc(x.m) : "All day"}<input type="time" value="${x.m}" onchange="aiSet(${i},'m',this.value);aiDraw()"/></label>${x.who.length ? `<span class="ai-who">${esc(x.who.join(", "))}</span>` : ""}</span>`)) +
-    grp("ch", "Chores", (x, i) => row(x, i, "check", "background:var(--c-chore-bg);color:var(--c-chore)", x.who.length ? esc(x.who.join(", ")) : "Anyone, once")) +
+    grp("ch", "Chores", (x, i) => row(x, i, "check", "background:var(--c-chore-bg);color:var(--c-chore)", (x.who.length ? esc(x.who.join(", ")) : "Anyone, once") + (x.due ? ", by " + esc(fmtDay(x.due, { weekday: "short", day: "numeric", month: "short" })) : ""))) +
     `<div class="hint ai-tip">Tap a name, date or time to change it</div>`;
   const k = aiR.L.filter(x => x.on).length;
   const all = body + (k ? cta("Add " + (k === 1 ? "1 thing" : k + " things"), "aiAdd()") : cta("Done", "closeSheet()"));
-  if (fresh || !$("aiBody")) sheet({ c: "msg", icon: "chat", tag: "From " + who + "'s message", title: "Add these?", sub: "Check them, then add in one go", body: `<div id="aiBody">${all}</div>` });
+  if (fresh || !$("aiBody")) sheet(aiR.src ? { c: "cal", icon: "spark", tag: aiR.src.tag, title: aiR.src.title, sub: "Untick anything you don't want", body: `<div id="aiBody">${all}</div>` } : { c: "msg", icon: "chat", tag: "From " + who + "'s message", title: "Add these?", sub: "Check them, then add in one go", body: `<div id="aiBody">${all}</div>` });
   else $("aiBody").innerHTML = all;
 }
 window.aiTog = i => { aiR.L[i].on = !aiR.L[i].on; aiDraw(); };
@@ -4093,8 +4095,8 @@ window.aiAdd = () => {
   aiR.L.filter(x => x.on && x.t).forEach(x => { c++;
     if (x.k === "shop") shopAdd(x.t, 1);
     else if (x.k === "home") thAdd(x.t);
-    else if (x.k === "ev") newEvent(x.t, x.d, x.m, x.who, x.n);
-    else newChore(x.t, nameIds(x.who)); });
+    else if (x.k === "ev") { const id = newEvent(x.t, x.d, x.m, x.who, x.n); if (x.m2) { const e = S.events.find(y => y.id === id); if (e) e.m2 = x.m2; } }
+    else { const id = newChore(x.t, nameIds(x.who)); if (x.due) { const c = S.chores.find(y => y.id === id); if (c) c.due = x.due; } } });
   if (n && n.ai) n.ai.done = mine || "1";
   closeSheet(); save(); toast((c === 1 ? "1 thing" : c + " things") + " added", () => { S.things = before.things; S.shop = before.shop; S.events = before.events; S.chores = before.chores; if (n && n.ai) delete n.ai.done; save(); });
 };
@@ -4805,7 +4807,7 @@ function pfDraw() {
   sheetBody(`<div class="pf">${av(p, 84)}<small>${p.pic ? "Photo" : p.av ? "Emoji" : "Initial"}</small></div>` +
     `<div class="seg"><button type="button" onclick="document.getElementById('pfPic').click()">Photo</button><button type="button" onclick="pfEmojiOpen()">Emoji</button><button type="button" onclick="pfInitial()">Initial</button></div><input id="pfPic" type="file" accept="image/*" hidden onchange="pfPicSet(this)"/>` +
     `<div class="k">Colour</div><div class="cdots">${cols.map(c => `<button type="button" class="cdot${p.c === c ? " on" : ""}" style="background:${c}" aria-label="${esc(PF_COLN[c] || "Colour")}" onclick="pfSet('c','${c}')">${p.c === c ? "✓" : ""}</button>`).join("")}</div>` +
-    `<div class="rows"><label class="row"><span class="ic" style="background:#fde7ee;color:#d63d6b">${ic("cake")}</span>Birthday<input type="date" value="${p.dob || ""}" onchange="pfSet('dob',this.value)"/></label><div class="row"><span class="ic" style="background:var(--c-chore-bg);color:var(--c-chore)">${ic("people")}</span><span>Child<small>Children don't need their own phone</small></span>${tog(!!p.kid, "pfSet('kid',this.checked?1:0)")}</div>${p.id !== meId() ? `<button type="button" class="row" onclick="meSet('${p.id}')"><span class="ic" style="background:var(--c-chore-bg);color:var(--c-chore)">${ic("user")}</span>This phone is ${esc(p.n)}'s<span class="v"><span class="chev">${ic("chev")}</span></span></button>` : ""}</div>` +
+    `<div class="rows"><label class="row"><span class="ic" style="background:#fde7ee;color:#d63d6b">${ic("cake")}</span>Birthday<input type="date" value="${p.dob || ""}" onchange="pfSet('dob',this.value)"/></label><label class="row"><span class="ic" style="background:var(--c-shop-bg);color:var(--c-shop)">${ic("star")}</span><input class="rin" placeholder="Into, e.g. gardening, crime novels" value="${esc(p.into || "")}" maxlength="160" onchange="pfSet('into',this.value.trim())"/></label><div class="row"><span class="ic" style="background:var(--c-chore-bg);color:var(--c-chore)">${ic("people")}</span><span>Child<small>Children don't need their own phone</small></span>${tog(!!p.kid, "pfSet('kid',this.checked?1:0)")}</div>${p.id !== meId() ? `<button type="button" class="row" onclick="meSet('${p.id}')"><span class="ic" style="background:var(--c-chore-bg);color:var(--c-chore)">${ic("user")}</span>This phone is ${esc(p.n)}'s<span class="v"><span class="chev">${ic("chev")}</span></span></button>` : ""}</div>` +
     (dob ? `<p class="hint">Their birthday goes on the calendar every year.</p>` : "") +
     (p.id === meId() ? `<div class="rows"><button type="button" class="row" onclick="closeSheet(true);setMe()"><span class="ic" style="background:var(--soft);color:var(--tx)">${ic("user")}</span><span style="flex:1;text-align:left">This phone is ${esc(p.n)}'s<small style="display:block;color:var(--mu);font-weight:500;font-size:12.5px">Not ${esc(p.n)}? Change who uses this phone</small></span><span class="go">${ic("chev")}</span></button></div>` : "") +
     cta("Done", "closeSheet()") + `<button type="button" class="del" onclick="pfRemove()">Remove ${esc(p.n)}</button>`);
@@ -4947,10 +4949,11 @@ window.wipeGo = () => {
 };
 
 /* ---------- 24. Search and Quick add ---------- */
-window.openSearch = () => { sheet({ c: "ink", icon: "search", tag: "Search", input: true, ph: "Search everything", title: "", body: `<div id="srOut"></div>` }); $("shTitle").addEventListener("input", runSearch); runSearch(); };
+window.openSearch = () => { sheet({ c: "ink", icon: "search", tag: "Search", input: true, ph: "Search or ask anything", title: "", body: `<div id="srOut"></div>` }); $("shTitle").addEventListener("input", runSearch); $("shTitle").addEventListener("keydown", e => { if (e.key === "Enter" && signedIn() && $("shTitle").value.trim().length > 3) { e.preventDefault(); askOpen($("shTitle").value); } }); runSearch(); };
 function runSearch() {
   const q = ($("shTitle").value || "").trim().toLowerCase(), out = $("srOut"); if (!out) return;
-  if (!q) return out.innerHTML = `<p class="hint" style="margin-top:0">Events, shopping, meals, chores, info and messages.</p>`;
+  const askRow = signedIn() ? `<div class="rows" style="margin-bottom:14px"><button type="button" class="row" onclick="askOpen(document.getElementById('shTitle').value)"><span class="ic" style="background:var(--c-cal-bg);color:var(--c-cal)">${IC_SPARK}</span><span>Ask Corkboard<small>${q ? "“" + esc(($("shTitle").value || "").trim().slice(0, 50)) + "”" : "e.g. When's the next bin day?"}</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button></div>` : "";
+  if (!q) return out.innerHTML = askRow + `<p class="hint" style="margin-top:0">Events, shopping, meals, chores, info and messages.</p>`;
   const has = (...v) => v.some(x => typeof x === "string" && x.toLowerCase().includes(q)), rows = [];
   (S.events || []).forEach(e => { if (has(e.t, e.n)) rows.push(["cal", e.t, "Event · " + shortDay(e.d), `srGo('cal','${e.d}')`]); });
   (S.shop || []).forEach(x => { if (has(x.t)) rows.push(["cart", x.t, "Shopping" + (x.d ? ", ticked" : ""), "srGo('shop')"]); });
@@ -4958,7 +4961,7 @@ function runSearch() {
   (S.chores || []).forEach(c => { if (has(c.t)) rows.push(["check", c.t, "Chore", "srGo('chores')"]); });
   (S.info || []).forEach(i => { if (has(i.t, i.b)) rows.push(["info", i.t, "Info", `srGo('info','','${i.id}')`]); });
   (S.notes || []).forEach(n => { if (has(n.t)) rows.push(["chat", n.t, "Message", "srGo('notes')"]); });
-  out.innerHTML = rows.length ? `<div class="list sres">${rows.slice(0, 40).map(([i, t, s, fn]) => `<button type="button" class="li" onclick="${fn}"><span class="ic" style="background:var(--soft)">${ic(i)}</span><span class="tx"><b>${esc(t)}</b><small>${esc(s)}</small></span></button>`).join("")}</div>` : `<div class="nothing">Nothing matches “${esc(q)}”</div>`;
+  out.innerHTML = askRow + (rows.length ? `<div class="list sres">${rows.slice(0, 40).map(([i, t, s, fn]) => `<button type="button" class="li" onclick="${fn}"><span class="ic" style="background:var(--soft)">${ic(i)}</span><span class="tx"><b>${esc(t)}</b><small>${esc(s)}</small></span></button>`).join("")}</div>` : `<div class="nothing">Nothing matches “${esc(q)}”</div>`);
 }
 window.srGo = (k, d, id) => { closeSheet(true); if (d) { cal.sel = d; cal.month = d.slice(0, 7) + "-01"; } go(k); if (id) setTimeout(() => infoOpen(id), 50); };
 let qa = "shop";
@@ -4967,6 +4970,7 @@ function qaDraw() {
   sheetBody(`<div class="seg qa-seg">${[["shop", "Food"], ["home", "Home"], ["event", "Event"], ["chore", "Chore"]].map(([k, l]) => `<button type="button" class="${qa === k ? "on" : ""}" onclick="qaKind('${k}')">${l}</button>`).join("")}</div>` +
     (qa === "shop" && usual.length ? `<div class="k">Usual items</div><div class="tiles">${usual.map(u => `<button type="button" class="chip" onclick="qaUsual(${esc(JSON.stringify(u))})">${esc(u)}</button>`).join("")}</div>` : "") +
     (qa === "home" ? `<div class="hint" style="margin:2px 4px 14px;line-height:1.5">For things that aren't the weekly shop, like curtains or school shoes</div>` : "") +
+    ((qa === "event" || qa === "chore") && signedIn() ? `<div class="rows" style="margin-bottom:14px"><button type="button" class="row" onclick="ltOpen()"><span class="ic" style="background:var(--c-cal-bg);color:var(--c-cal)">${IC_CAM}</span><span>Scan a letter or card<small>School letters, invites, appointments</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button></div>` : "") +
     cta(qa === "shop" ? "Add to shopping" : qa === "home" ? "Next: details" : qa === "event" ? "Next: date and time" : "Next: who and how often", "qaGo()") + (qa === "home" ? "" : srcBtn(qa === "shop" ? "s" : qa === "event" ? "e" : "c")));
 }
 window.qaKind = k => { qa = k; qaDraw(); $("shTitle").focus(); };
@@ -5461,7 +5465,7 @@ function chHelpHtml(c) {
       (free.length ? go("cal", "Free times" + (p ? " for " + p.n : ""), fd.join(" or ") + " after school", "Add", `chAddSlot('${free[0]}','${esc((p ? p.n + "'s " : "") + prov).replace(/'/g, "\\'")}')`) : "");
     extra = `<div class="ch-draft"><b>Draft message</b>${esc(draft)}</div>`;
   }
-  if (k === "gift") { const p = chWho(c, t); rows = go("spark", "Research gift ideas", "Tell Corkboard their age and budget", "Start", `chGift('${c.id}')`) + go("bag", "Add to Home and other", "So it's on the shopping list too", "Add", `chGift('${c.id}',1)`); }
+  if (k === "gift") { const p = chWho(c, t); rows = (p ? go("cake", "Gift ideas for " + p.n, "From what they're into, in your budget", "Ideas", `closeSheet(true);setTimeout(()=>giftOpen('${p.id}'),250)`) : "") + go("spark", "Research gift ideas", "Tell Corkboard their age and budget", "Start", `chGift('${c.id}')`) + go("bag", "Add to Home and other", "So it's on the shopping list too", "Add", `chGift('${c.id}',1)`); }
   return kHead("Corkboard can help", "ready for you") + `<div class="rows th-rows ch-help">${rows}</div>` + extra;
 }
 let chDraft = "";
@@ -5510,6 +5514,256 @@ window.scGo = async () => {
   if ((j.unsure || []).length) toast("Hard to read, worth checking: " + j.unsure.slice(0, 3).join(", "));
 };
 window.scSet = (k, v) => { sc[k] = v; };
+/* ---------- 33. AI helpers: plan the week, read a letter, ask Corkboard, what can I make, gift ideas ----------
+   Everything goes to the family's own Netlify function (/api/assist), which asks the AI. Nothing is added until
+   someone taps Add. Photos are sent once and not kept. Ask Corkboard sends a short summary of the family's own
+   Corkboard, with Info titles only, never what's saved in Info. */
+async function asApi(body, ms = 29000) {
+  if (!signedIn()) throw { msg: "Sign in with your family account to use this" };
+  const tok = await sync.user.getIdToken(), ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), ms);
+  try { const r = await fetch("/api/assist", { method: "POST", signal: ctl.signal, headers: { "content-type": "application/json", authorization: "Bearer " + tok }, body: JSON.stringify(Object.assign({ today: T() }, body)) });
+    const j = await r.json().catch(() => ({})); if (r.status === 402) aiCreditOut();
+    if (!r.ok) throw { msg: j.error || (r.status === 404 ? "This isn't set up on this site yet" : "That didn't work this time"), code: r.status }; return j;
+  } catch (e) { if (e && e.msg) throw e; throw { msg: "That took too long. Try again" }; } finally { clearTimeout(tm); }
+}
+const asWait = (c, icon, tag, title, msg, sub) => sheet({ c, icon, tag, title, sub: sub || "", body: `<div class="rs-wait"><span class="rs-spin"></span><b>${esc(msg)}</b><small>This takes about 10 seconds</small></div>` });
+const asFail = (c, icon, tag, e, again, back) => sheet({ c, icon, tag, title: "That didn't work", sub: (e && e.msg) || "Try again in a moment", body: (again ? cta("Try again", again) : "") + `<button type="button" class="del" onclick="${back || "closeSheet()"}">Back</button>` });
+const asChip = (t, on, fn) => `<button type="button" class="chip${on ? " pk" : ""}" onclick="${fn}">${on ? ic("tick") : ""}${esc(t)}</button>`;
+const asFood = () => { const F = FOOD(), lab = (L, k) => (L.find(x => x[0] === k) || [k, k])[1];
+  return { diet: dietsAll().map(k => lab(DIETS, k)), likes: (F.likes || []).map(k => lab(LIKES, k)), avoid: (F.avoid || []).map(k => lab(AVOIDS, k)), no: (F.no || []).slice(0, 20) }; };
+const asPics = async (files, keep, max) => { for (const f of [...(files || [])].slice(0, max - keep.length)) { try { keep.push(await picShrink(f, 1600, .8)); } catch (e) { toast("Couldn't open that photo"); } } };
+const asTake = (fn, label, multi) => `<label class="sc-take">${IC_CAM}<span>${label || "Take a photo"}</span><input type="file" accept="image/*" capture="environment" hidden onchange="${fn}(this)"/></label><label class="sc-lib">${ic("up")}Choose from photos<input type="file" accept="image/*"${multi ? " multiple" : ""} hidden onchange="${fn}(this)"/></label>`;
+
+/* ===== 1. Plan the week ===== */
+const mp = { w: "", nights: [], busy: [], mix: "book", useUp: "", n: 0, res: null, buy: [] };
+const mpEmpty = w => [0, 1, 2, 3, 4, 5, 6].map(i => addD(w, i)).filter(d => d >= T() && !((S.meals || {})[d] || {}).t);
+function mpBanner() {
+  const w = meals.w, e = mpEmpty(w); if (e.length < 2 || !signedIn()) return "";
+  return `<button type="button" class="banner b-meal" onclick="mpOpen()"><span class="bi">${IC_SPARK}</span><span class="tx"><b>Plan ${w === wkStart(T()) ? "the rest of this week" : "this week"} for me</b><small>${e.length} empty nights, from your recipe book and likes</small></span><span class="go">${ic("chev")}</span></button>`;
+}
+window.mpOpen = () => { const w = meals.w; Object.assign(mp, { w, nights: mpEmpty(w), busy: [], res: null, n: mp.n || P().filter(p => p.n).length || 3 }); mpDraw(); };
+function mpDraw() {
+  const days = [0, 1, 2, 3, 4, 5, 6].map(i => addD(mp.w, i)), M = S.meals || {};
+  const dl = d => dayName(d, { weekday: "short" });
+  sheet({ c: "meal", icon: "spark", tag: "Meal plan", title: "Plan " + (mp.w === wkStart(T()) ? "this week" : "the week"), sub: shortDay(mp.w) + " to " + shortDay(addD(mp.w, 6)), body:
+    kHead("Which nights", mp.nights.length + (mp.nights.length === 1 ? " night" : " nights")) + `<div class="tiles rs-q">${days.filter(d => d >= T()).map(d => (M[d] || {}).t ? `<span class="chip" style="opacity:.45" title="${esc(M[d].t)}">${dl(d)}</span>` : asChip(dl(d), mp.nights.includes(d), `mpNight('${d}')`)).join("")}</div>` +
+    (mp.nights.length ? kHead("Busy nights", "quick meals, under 30 mins") + `<div class="tiles rs-q">${mp.nights.map(d => asChip(dl(d), mp.busy.includes(d), `mpBusy('${d}')`)).join("")}</div>` : "") +
+    kHead("Where from") + `<div class="tiles rs-q">${[["book", "Mostly our recipes"], ["mix", "Mix in new ideas"], ["new", "All new"]].map(([k, l]) => asChip(l, mp.mix === k, `mpMix('${k}')`)).join("")}</div>` +
+    `<div class="rows th-rows" style="margin-top:16px"><label class="row"><span class="ic">${ic("fruit")}</span><input class="rin" placeholder="Anything to use up? (optional)" value="${esc(mp.useUp)}" oninput="mpSet(this.value)"/></label>` +
+    `<div class="row"><span class="ic">${ic("people")}</span>Cooking for<span class="step2" style="margin-left:auto"><button type="button" aria-label="Fewer"${mp.n <= 1 ? " disabled" : ""} onclick="mpN(-1)">${ic("minus")}</button><b>${mp.n}</b><button type="button" aria-label="More" onclick="mpN(1)">${ic("plus")}</button></span></div></div>` +
+    `<div class="rs-note">${IC_SPARK}<span>Uses your family's likes, dislikes and food needs from Meal preferences. Picks dinners that share ingredients, so less goes to waste.</span></div>` +
+    (mp.nights.length ? cta("Plan my week", "mpGo()") : "") + backBtn("closeSheet()") });
+}
+window.mpNight = d => { mp.nights = mp.nights.includes(d) ? mp.nights.filter(x => x !== d) : [...mp.nights, d].sort(); mp.busy = mp.busy.filter(x => mp.nights.includes(x)); mpDraw(); };
+window.mpBusy = d => { mp.busy = mp.busy.includes(d) ? mp.busy.filter(x => x !== d) : [...mp.busy, d]; mpDraw(); };
+window.mpMix = k => { mp.mix = k; mpDraw(); };
+window.mpSet = v => { mp.useUp = v; };
+window.mpN = d => { mp.n = Math.max(1, Math.min(12, mp.n + d)); mpDraw(); };
+const mpBody = nights => { const M = S.meals || {}, keep = [], recent = [];
+  for (let i = -21; i < 14; i++) { const d = addD(mp.w, i), m = M[d]; if (m && m.t) (i >= 0 && i < 7 ? keep.push({ d, t: m.t }) : recent.push(m.t)); }
+  return { mode: "plan", nights: nights.map(d => ({ d, busy: mp.busy.includes(d) })), keep, recent: [...new Set(recent)], recipes: (S.recipes || []).map(r => r.name), mix: mp.mix, useUp: mp.useUp, people: mp.n, food: asFood() }; };
+window.mpGo = async () => {
+  asWait("meal", "spark", "Meal plan", "Planning your week", "Choosing " + mp.nights.length + " dinners…");
+  try { const j = await asApi(mpBody(mp.nights)); const L = (j.meals || []).filter(m => mp.nights.includes(m.d) && m.t);
+    if (!L.length) throw { msg: "No dinners came back. Try again" };
+    mp.res = L; mpBuyFix(); mpShow();
+  } catch (e) { asFail("meal", "spark", "Meal plan", e, "mpGo()", "mpDraw()"); }
+};
+const mpNames = m => ingParse((m.ing || []).join("\n")).map(x => x.n).filter(Boolean);
+function mpBuyFix() { const seen = {}, out = [];
+  (mp.res || []).forEach(m => mpNames(m).forEach(n => { const k = n.toLowerCase(); if (seen[k]) { seen[k].n++; return; } const x = { t: n, n: 1, on: !onList(n), was: onList(n) }; seen[k] = x; out.push(x); }));
+  mp.buy = out; }
+function mpShow() {
+  const M = S.meals || {}, days = [0, 1, 2, 3, 4, 5, 6].map(i => addD(mp.w, i)).filter(d => d >= T());
+  const row = (d, t, why, i, fn) => `<div class="li mcard"${fn ? ` onclick="${fn}" style="cursor:pointer"` : ""}><span class="thumb" style="background:${MEAL_TINT[i % 5]}">${mealEmoji(t)}</span><span class="tx"><small class="v3d">${esc(dayName(d, { weekday: "short", day: "numeric" }))}</small><b>${esc(t)}</b><small>${esc(why)}</small></span>${fn ? `<button type="button" class="ed-x" aria-label="Swap ${esc(t)}" style="color:var(--peri)" onclick="event.stopPropagation();mpSwap('${d}')">${ic("refresh")}</button>` : ""}</div>`;
+  const rows = days.map((d, i) => { const r = mp.res.find(m => m.d === d); return r ? row(d, r.t, r.why || (r.mins ? r.mins + " mins" : ""), i, `mpView('${d}')`) : (M[d] || {}).t ? row(d, M[d].t, "Already planned", i, "") : ""; }).join("");
+  const nb = mp.buy.filter(x => x.on).length, shared = mp.buy.filter(x => x.n > 1).length;
+  sheet({ c: "meal", icon: "spark", tag: "Meal plan", title: "Your week", sub: mp.res.length + (mp.res.length === 1 ? " new dinner" : " new dinners") + ", " + nb + " to buy", body:
+    `<div class="list">${rows}</div><div class="hint" style="margin:6px 2px 16px">Tap a dinner for the method, or the arrows to swap it</div>` +
+    (mp.buy.length ? kHead("Shopping", nb + " ticked to add" + (shared ? ", " + shared + " shared" : "")) + `<div class="list">${mp.buy.map((x, i) => `<div class="li${x.was ? " inl" : ""}"><span class="tx"><b>${esc(x.t)}</b>${x.was ? `<small>On the shopping list</small>` : x.n > 1 ? `<small>For ${x.n} dinners</small>` : ""}</span><button type="button" class="ctk${x.on && !x.was ? " pk" : x.was ? " on" : ""}" aria-label="${x.on ? "Leave out " : "Add "}${esc(x.t)}" onclick="mpBuy(${i})">${ic("tick")}</button></div>`).join("")}</div>` : "") +
+    cta("Add to the week", "mpSave()") + `<button type="button" class="del" onclick="mpDraw()">Plan again</button>` });
+}
+window.mpBuy = i => { const x = mp.buy[i]; if (x.was) return; x.on = !x.on; const s = document.querySelector("#sheet .sh-body").scrollTop; mpShow(); document.querySelector("#sheet .sh-body").scrollTop = s; };
+window.mpView = d => { const r = mp.res.find(m => m.d === d); if (!r) return;
+  sheet({ c: "meal", icon: "pot", tag: "Meal plan · " + shortDay(d), title: r.t, sub: [r.mins ? r.mins + " mins" : "", r.why].filter(Boolean).join(", "), body:
+    kHead("Ingredients", (r.ing || []).length + " items") + `<div class="list">${(r.ing || []).map(t => `<div class="li"><span class="tx"><b>${esc(t)}</b></span></div>`).join("")}</div>` +
+    kHead("Method") + `<div class="list ed-steps">${(r.steps || []).map((t, i) => `<div class="li ed-li"><span class="ed-n">${i + 1}</span><span class="tx"><b>${esc(t)}</b></span></div>`).join("")}</div>` +
+    `<button type="button" class="del" onclick="mpShow()">Back to the week</button>` }); };
+window.mpSwap = async d => {
+  const was = mp.res.find(m => m.d === d); asWait("meal", "spark", "Meal plan", "Swapping " + shortDay(d), "Finding something else…");
+  try { const b = mpBody([d]); b.keep = b.keep.concat(mp.res.filter(m => m.d !== d).map(m => ({ d: m.d, t: m.t }))); b.recent = b.recent.concat(was ? [was.t] : []);
+    const j = await asApi(b), n = (j.meals || []).find(m => m.t); if (!n) throw { msg: "Nothing came back. Try again" };
+    n.d = d; mp.res = mp.res.map(m => m.d === d ? n : m); mpBuyFix(); mpShow();
+  } catch (e) { toast(e.msg || "Couldn't swap that one"); mpShow(); }
+};
+window.mpSave = () => {
+  const before = JSON.stringify(S.meals || {}), sh = (S.shop || []).slice(); S.meals = S.meals || {};
+  mp.res.forEach(m => { S.meals[m.d] = { t: m.t, i: mpNames(m).join(", "), ai: { ing: (m.ing || []).slice(0, 30), steps: (m.steps || []).slice(0, 12) } }; });
+  const add = mp.buy.filter(x => x.on && !x.was); add.forEach(x => shopAddIng(x.t, 1));
+  closeSheet(); save(); toast(mp.res.length + (mp.res.length === 1 ? " dinner" : " dinners") + " planned" + (add.length ? ", " + add.length + " on the list" : ""), () => { S.meals = JSON.parse(before); S.shop = sh; save(); });
+};
+
+/* ===== 2. Read a letter, invite or appointment card ===== */
+const lt = { pics: [] };
+window.ltOpen = () => { lt.pics = []; ltDraw(); };
+function ltDraw() {
+  const n = lt.pics.length, row = (icon, t, sub) => `<div class="row"><span class="ic" style="background:var(--c-cal-bg);color:var(--c-cal)">${ic(icon)}</span><span>${t}<small>${sub}</small></span></div>`;
+  sheet({ c: "cal", icon: "spark", tag: "Add", title: "Add from a photo", sub: n ? (n === 1 ? "1 page" : n + " pages") : "Letters, invites, appointment cards", body:
+    (n ? `<div class="sc-strip">${lt.pics.map((p, i) => `<div class="sc-pg"><img src="${p}" alt="Page ${i + 1}"/><span>Page ${i + 1}</span><button type="button" class="ed-x" aria-label="Remove page ${i + 1}" onclick="ltDel(${i})">${ic("x")}</button></div>`).join("")}</div>` +
+      (n < 3 ? `<label class="sc-more">${IC_CAM}<span>Add another page</span><input type="file" accept="image/*" capture="environment" hidden onchange="ltFile(this)"/></label>` : "") + cta("Read it", "ltGo()")
+      : asTake("ltFile", "Take a photo", true) + `<div style="height:6px"></div>` + kHead("Works well with") + `<div class="rows">` + row("note", "School letters", "Trips, non-uniform days, payments") + row("cake", "Party invites", "Date, time, place and RSVP") + row("clock", "Appointment cards", "Dentist, doctor, hospital") + `</div>`) +
+    `<div class="hint" style="line-height:1.6;margin-top:14px">Read by Corkboard's AI. The photo isn't kept.</div>` + backBtn("closeSheet()") });
+}
+window.ltFile = async inp => { const f = inp.files; await asPics(f, lt.pics, 3); inp.value = ""; ltDraw(); };
+window.ltDel = i => { lt.pics.splice(i, 1); ltDraw(); };
+window.ltGo = async () => {
+  asWait("cal", "spark", "Add", "Reading it…", "Finding dates, jobs and things to buy");
+  try { const A = await asApi({ mode: "letter", pics: lt.pics, names: P().map(p => p.n).filter(Boolean) }), L = [];
+    (A.events || []).forEach(x => L.push({ k: "ev", t: x.t, d: /^\d{4}-\d{2}-\d{2}$/.test(x.d || "") ? x.d : T(), m: /^\d{1,2}:\d{2}$/.test(x.m || "") ? x.m.padStart(5, "0") : "", m2: /^\d{1,2}:\d{2}$/.test(x.m2 || "") ? x.m2.padStart(5, "0") : "", who: x.who || [], n: x.n || "", on: true }));
+    (A.chores || []).forEach(x => L.push({ k: "ch", t: x.t, who: x.who || [], due: /^\d{4}-\d{2}-\d{2}$/.test(x.due || "") ? x.due : "", on: true }));
+    (A.shop || []).forEach(x => L.push({ k: "shop", t: x.t, on: false }));
+    if (!L.length) { sheet({ c: "cal", icon: "spark", tag: "Add", title: "Nothing to add", sub: "Couldn't find any dates or jobs in that", body: cta("Try another photo", "ltOpen()") + backBtn("closeSheet()") }); return; }
+    lt.pics = []; aiR = { id: null, src: { title: A.title || "From a photo", tag: "From a photo" }, L }; aiDraw(true);
+  } catch (e) { asFail("cal", "spark", "Add", e, "ltGo()", "ltDraw()"); }
+};
+
+/* ===== 3. Ask Corkboard ===== */
+function askFacts() {
+  const t = T(), L = [], pn = ids => (ids || []).map(id => (person(id) || {}).n).filter(Boolean).join(", ");
+  P().forEach(p => L.push(`[p:${p.id}] Person: ${p.n}${p.kid ? " (child)" : ""}${p.dob ? ", birthday " + longDate(p.dob) + (p.kid ? " " + p.dob.slice(0, 4) : "") : ""}${p.into ? ", into " + String(p.into).slice(0, 80) : ""}`));
+  for (let i = -45; i <= 120; i++) { const d = addD(t, i); dayItems(d).forEach(r => { if (r.hol) { if (i >= 0 && i < 60) L.push(`[h] Bank holiday ${fmtDay(d)}: ${r.t}`); return; } const e = r.e;
+    L.push(`[e:${e.id}:${d}] ${fmtDay(d)}${d === t ? " (today)" : ""}: ${e.t}${allDay(e) ? "" : ", " + e.m + (e.m2 ? " to " + e.m2 : "")}${r.people.length ? ", for " + r.people.map(p => p.n).join(", ") : ""}${e.n ? ", note: " + String(e.n).slice(0, 80) : ""}`); }); }
+  Object.keys(S.meals || {}).filter(d => dd(d, t) <= 28 && dd(t, d) <= 14).sort().forEach(d => L.push(`[m:${d}] Dinner on ${fmtDay(d)}: ${S.meals[d].t}`));
+  (S.chores || []).filter(c => !choreDone(c)).slice(0, 40).forEach(c => L.push(`[c:${c.id}] Chore: ${c.t}${c.due ? ", due " + fmtDay(c.due) : ""}${pn(c.ps) ? ", for " + pn(c.ps) : ""}`));
+  (S.bins || []).forEach(b => { const n = nextBin(b); if (n) L.push(`[b:${b.id}] Bin: ${b.n}, next collection ${fmtDay(n)}`); });
+  (S.info || []).forEach(i => L.push(`[i:${i.id}] Saved in Info: ${i.t}`));
+  const sh = (S.shop || []).filter(x => !x.d).map(x => x.t); if (sh.length) L.push(`[s] On the shopping list: ${sh.slice(0, 60).join(", ")}`);
+  (S.things || []).filter(x => !x.d).slice(0, 30).forEach(x => L.push(`[t:${x.id}] Home and other to buy: ${x.t}${x.for && person(x.for) ? " for " + person(x.for).n : ""}`));
+  (S.recipes || []).slice(0, 40).forEach(r => L.push(`[r:${r.id}] Recipe book: ${r.name}`));
+  return L.join("\n").slice(0, 24000);
+}
+const ask = { q: "", a: null };
+window.askOpen = q => { ask.q = (q || "").trim(); ask.a = null; askDraw(); if (ask.q) askGoAI(); };
+function askDraw(busy) {
+  const ex = ["When's the next bin day?", "What are we having for tea on Friday?", "Who's free on Saturday?", "When's " + ((P().find(p => p.dob) || P()[0] || { n: "Mum" }).n) + "'s birthday?", "What's the WiFi password?"];
+  const ref = r => { const [k, id, d] = String(r).replace(/^\[|\]$/g, "").split(":");
+    if (k === "e") { const e = (S.events || []).find(x => x.id === id); return e ? srow("cal", "cal", e.t, d ? shortDay(d) : "", `srGo('cal','${d || e.d}')`, "Calendar") : ""; }
+    if (k === "i") { const i = (S.info || []).find(x => x.id === id); return i ? srow("info", "info", i.t, "", `srGo('info','','${id}')`, "Info") : ""; }
+    if (k === "c") { const c = (S.chores || []).find(x => x.id === id); return c ? srow("check", "chore", c.t, "", "srGo('chores')", "Chores") : ""; }
+    if (k === "m") { const m = (S.meals || {})[id]; return m ? srow("pot", "meal", m.t, shortDay(id), "srGo('meals')", "Meals") : ""; }
+    if (k === "b") { const b = (S.bins || []).find(x => x.id === id); return b ? srow("bin", "bin", b.n, "", "srGo('bins')", "Bins") : ""; }
+    if (k === "r") { const r = (S.recipes || []).find(x => x.id === id); return r ? srow("star", "meal", r.name, "", `closeSheet(true);setTimeout(()=>recView('${id}'),200)`, "Recipe book") : ""; }
+    if (k === "t") { const x = (S.things || []).find(y => y.id === id); return x ? srow("bag", "shop", x.t, "", `closeSheet(true);setTimeout(()=>thOpen('${id}'),200)`, "Home and other") : ""; }
+    return ""; };
+  const A = ask.a, refs = A ? [...new Set(A.refs || [])].map(ref).filter(Boolean) : [];
+  const body = busy ? `<div class="rs-wait" style="padding:30px 20px"><span class="rs-spin"></span><b>Looking through your Corkboard…</b></div>`
+    : A ? `<div class="rs-note" style="font-size:16px">${IC_SPARK}<span>${esc(A.a || "")}</span></div>` + (refs.length ? kHead("Found in") + `<div class="rows">${refs.join("")}</div>` : "")
+    : "";
+  sheet({ c: "cal", icon: "spark", tag: "Ask Corkboard", input: true, ph: "Ask anything about your family", title: ask.q, focus: !ask.q, body: body +
+    (busy ? "" : kHead(A ? "Ask something else" : "Try asking") + `<div class="tiles rs-q">${ex.map(t => `<button type="button" class="chip" data-q="${esc(t)}" onclick="askOpen(this.dataset.q)">${esc(t)}</button>`).join("")}</div>` +
+      (A ? "" : cta("Ask", "askGoAI()")) + `<div class="hint" style="line-height:1.6;margin-top:14px">Answers come only from your family's own Corkboard. What's saved in Info isn't sent, only its titles.</div>`) });
+  const el = $("shTitle"); if (el) el.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); ask.q = el.value.trim(); askGoAI(); } });
+}
+window.askGoAI = async () => {
+  const el = $("shTitle"); if (el && el.value.trim()) ask.q = el.value.trim(); if (!ask.q) return el && el.focus();
+  askDraw(true);
+  try { ask.a = await asApi({ mode: "ask", q: ask.q, facts: askFacts() }); } catch (e) { ask.a = { a: e.msg || "That didn't work this time", refs: [] }; }
+  askDraw();
+};
+
+/* ===== 4. What can I make? ===== */
+const fr = { d: "", pics: [], have: [], usual: [], mins: 40, ideas: null, no: [] };
+window.frOpen = d => { Object.assign(fr, { d: d || T(), pics: [], have: [], ideas: null, no: [], usual: [...new Set(S.usual || [])].slice(0, 12).map(t => ({ t, on: true })) }); frDraw(); };
+function frDraw() {
+  const items = fr.have.length;
+  sheet({ c: "meal", icon: "spark", tag: "What can I make?", title: items ? "Found in your kitchen" : "What can I make?", sub: items ? "Tap anything that's wrong to leave it out" : "Take a photo of the fridge or cupboard", body:
+    (fr.pics.length ? "" : asTake("frFile", "Take a photo of the fridge", true) + `<div style="height:14px"></div>`) +
+    (items ? kHead("You've got", fr.have.filter(x => x.on).length + "") + `<div class="tiles rs-q">${fr.have.map((x, i) => asChip(x.t, x.on, `frTog('have',${i})`)).join("")}</div>` : "") +
+    (fr.usual.length ? kHead("Cupboard", "from your usual list") + `<div class="tiles rs-q">${fr.usual.map((x, i) => asChip(x.t, x.on, `frTog('usual',${i})`)).join("")}</div>` : "") +
+    `<div class="addbar ed-add">${ic("plus")}<input id="frAdd" placeholder="Add something else" enterkeyhint="done" onkeydown="if(event.key==='Enter'){frAdd();event.preventDefault()}"/><button type="button" class="send" aria-label="Add" onclick="frAdd()">${ic("tick")}</button></div>` +
+    `<div class="rows th-rows"><button type="button" class="row" onclick="frMins()"><span class="ic">${ic("clock")}</span>Ready in<span class="v">Under ${fr.mins} mins</span><span class="chev">${ic("chev")}</span></button></div>` +
+    (items || fr.usual.some(x => x.on) ? cta("Find dinners", "frGo()") : "") + (fr.pics.length ? `<button type="button" class="del" onclick="frOpen(fr_d())">Take another photo</button>` : backBtn(`mlNew('${fr.d}')`)) });
+}
+window.fr_d = () => fr.d;
+window.frFile = async inp => { const keep = []; await asPics(inp.files, keep, 3); inp.value = ""; if (!keep.length) return;
+  fr.pics = keep; asWait("meal", "spark", "What can I make?", "Looking in your fridge", "Spotting what you've got…");
+  try { const j = await asApi({ mode: "see", pics: keep }); const seen = new Set(fr.have.map(x => x.t.toLowerCase()));
+    (j.items || []).forEach(t => { t = String(t).trim(); if (t && !seen.has(t.toLowerCase())) { seen.add(t.toLowerCase()); fr.have.push({ t, on: true }); } });
+    if (!fr.have.length) toast("Couldn't spot any food. Add it below instead");
+  } catch (e) { toast(e.msg || "Couldn't read that photo"); }
+  frDraw(); };
+window.frTog = (k, i) => { fr[k][i].on = !fr[k][i].on; frDraw(); };
+window.frAdd = () => { const el = $("frAdd"), v = noEmoji((el && el.value) || "").trim(); if (!v) return el && el.focus(); v.split(/,\s*/).filter(Boolean).forEach(t => fr.have.push({ t, on: true })); frDraw(); setTimeout(() => $("frAdd") && $("frAdd").focus(), 30); };
+window.frMins = () => { const o = [20, 30, 40, 60, 90]; fr.mins = o[(o.indexOf(fr.mins) + 1) % o.length]; frDraw(); };
+window.frGo = async more => {
+  if (!more) fr.no = [];
+  asWait("meal", "spark", "What can I make?", "Finding dinners", "Matching recipes to what you've got…");
+  try { const j = await asApi({ mode: "cook", have: fr.have.filter(x => x.on).map(x => x.t), usual: fr.usual.filter(x => x.on).map(x => x.t), mins: fr.mins, people: P().filter(p => p.n).length || 3, food: Object.assign(asFood(), { no: asFood().no.concat(fr.no) }) });
+    fr.ideas = (j.ideas || []).filter(x => x.t); if (!fr.ideas.length) throw { msg: "No ideas came back. Try again" }; fr.no = fr.no.concat(fr.ideas.map(x => x.t)); frShow();
+  } catch (e) { asFail("meal", "spark", "What can I make?", e, "frGo()", "frDraw()"); }
+};
+function frShow() {
+  const idea = (x, i) => `<button type="button" class="li mcard" onclick="frView(${i})"><span class="thumb" style="background:${MEAL_TINT[i % 5]}">${mealEmoji(x.t)}</span><span class="tx"><b>${esc(x.t)}</b><small>${[x.mins ? x.mins + " mins" : "", x.uses ? "uses " + x.uses + " of yours" : ""].filter(Boolean).join(", ")}</small><small style="font-weight:700;color:${(x.buy || []).length ? "var(--mu)" : "var(--c-shop)"}">${(x.buy || []).length ? "Buy: " + esc(x.buy.join(", ")) : "Nothing to buy"}</small></span><span class="go">${ic("chev")}</span></button>`;
+  sheet({ c: "meal", icon: "spark", tag: "What can I make?", title: fr.ideas.length + (fr.ideas.length === 1 ? " dinner" : " dinners") + " for " + (fr.d === T() ? "tonight" : dayName(fr.d)), sub: "Using what you've got", body:
+    `<div class="list">${fr.ideas.map(idea).join("")}</div><div class="hint" style="margin:6px 2px 16px">Tap one for the method</div>` +
+    cta("Show " + (fr.ideas.length === 1 ? "another" : "3 more"), "frGo(1)") + `<button type="button" class="del" onclick="frDraw()">Back</button>` });
+}
+window.frView = i => { const x = fr.ideas[i]; if (!x) return;
+  sheet({ c: "meal", icon: "pot", tag: "What can I make?", title: x.t, sub: [x.mins ? x.mins + " mins" : "", (x.buy || []).length ? "Buy: " + x.buy.join(", ") : "Nothing to buy"].filter(Boolean).join(", "), body:
+    kHead("Ingredients", (x.ing || []).length + " items") + `<div class="list">${(x.ing || []).map(t => `<div class="li"><span class="tx"><b>${esc(t)}</b></span></div>`).join("")}</div>` +
+    kHead("Method") + `<div class="list ed-steps">${(x.steps || []).map((t, j) => `<div class="li ed-li"><span class="ed-n">${j + 1}</span><span class="tx"><b>${esc(t)}</b></span></div>`).join("")}</div>` +
+    cta("Plan for " + (fr.d === T() ? "tonight" : dayName(fr.d, { weekday: "long" })), `frPlan(${i})`) + `<button type="button" class="del" onclick="frSaveBook(${i})">Save to recipe book</button><button type="button" class="del" style="color:var(--mu)" onclick="frShow()">Back</button>` }); };
+window.frPlan = i => { const x = fr.ideas[i]; S.meals = S.meals || {}; S.meals[fr.d] = { t: x.t, i: ingParse((x.ing || []).join("\n")).map(y => y.n).join(", "), ai: { ing: x.ing || [], steps: x.steps || [] } };
+  (x.buy || []).forEach(b => { if (!onList(b)) shopAddIng(b, 1); }); closeSheet(); save(); toast(x.t + " planned" + ((x.buy || []).length ? ", " + x.buy.length + " on the list" : "")); };
+window.frSaveBook = i => { const x = fr.ideas[i], ex = recByName(x.t), o = { name: x.t, ing: x.ing || [], items: ingParse((x.ing || []).join("\n")).map(y => y.n), steps: x.steps || [], serves: "", time: x.mins ? x.mins + " mins" : "", link: "", video: "" };
+  if (ex) Object.assign(ex, o); else (S.recipes = S.recipes || []).push(Object.assign({ id: uid() }, o)); save(); toast("Saved to the recipe book"); };
+
+/* ===== 5. Gift ideas ===== */
+const gf = { p: "", budget: 50, from: [], ideas: null };
+const nextBday = p => { if (!p || !/^\d{4}-\d{2}-\d{2}$/.test(p.dob || "")) return ""; const t = T(); let d = t.slice(0, 4) + p.dob.slice(4); if (d < t) d = (+t.slice(0, 4) + 1) + p.dob.slice(4); return d; };
+const intoOf = p => String((p && p.into) || "").split(/,\s*/).map(x => x.trim()).filter(Boolean);
+function giftBanner() {
+  if (!signedIn()) return ""; const t = T();
+  const p = P().filter(p => p.id !== meId() && nextBday(p) && dd(t, nextBday(p)) <= 35 && ls.get("fh2-gift-x-" + p.id, "") !== nextBday(p)).sort((a, b) => nextBday(a).localeCompare(nextBday(b)))[0]; if (!p) return "";
+  const n = dd(t, nextBday(p));
+  return `<button type="button" class="banner b-shop" style="margin-bottom:14px" onclick="giftOpen('${p.id}')"><span class="bi">${ic("cake")}</span><span class="tx"><b>${esc(p.n)}'s birthday ${n === 0 ? "is today" : n === 1 ? "is tomorrow" : "in " + (n < 14 ? n + " days" : Math.round(n / 7) + " weeks")}</b><small>Gift ideas for ${esc(p.n)}</small></span><span class="go">${ic("chev")}</span></button>`;
+}
+window.giftOpen = pid => { const p = person(pid); if (!p) return; Object.assign(gf, { p: pid, ideas: null, from: P().filter(x => x.id !== pid).map(x => x.id) }); giftDraw(); };
+function giftDraw() {
+  const p = person(gf.p); if (!p) return closeSheet(); const bd = nextBday(p), n = bd ? dd(T(), bd) : null, into = intoOf(p), past = (p.gifts || []).slice(-3).map(g => g.t);
+  sheet({ c: "shop", icon: "cake", tag: "Gift ideas", title: p.n + "'s birthday", sub: bd ? fmtDay(bd, { weekday: "short", day: "numeric", month: "short" }) + (n ? ", in " + (n < 14 ? n + (n === 1 ? " day" : " days") : Math.round(n / 7) + " weeks") : ", today") : "Add their birthday in Settings", body:
+    kHead(esc(p.n) + "'s into", into.length ? "" : "add a few things for better ideas") + `<div class="tiles rs-q">${into.map((t, i) => `<button type="button" class="chip pk" onclick="giftInto(${i})">${ic("tick")}${esc(t)}</button>`).join("")}<button type="button" class="chip" onclick="giftIntoAdd()">${ic("plus")}Add</button></div>` +
+    `<div class="rows th-rows" style="margin-top:16px"><button type="button" class="row" onclick="giftBudget()"><span class="ic">${ic("card")}</span>Budget<span class="v">Up to £${gf.budget}</span><span class="chev">${ic("chev")}</span></button>` +
+    `</div>` +
+    kHead("From") + `<div class="tiles rs-q">${P().filter(x => x.id !== gf.p).map(x => asChip(x.n, gf.from.includes(x.id), `giftFromT('${x.id}')`)).join("")}</div>` +
+    (gf.ideas ? kHead("Ideas", "tap one to add it, ✦ to research it") + `<div class="list">${gf.ideas.map((x, i) => `<div class="li"><button type="button" class="tx" style="text-align:left;flex:1;min-width:0;padding:10px 4px 10px 14px" onclick="giftAdd(${i})"><b>${esc(x.t)}</b><small>${esc(x.why || "")}</small><small style="font-weight:700;color:var(--tx)">${esc(x.price || "")}</small></button><button type="button" class="ed-x" aria-label="Research ${esc(x.t)}" style="color:var(--peri);background:var(--c-cal-bg)" onclick="giftAdd(${i},1)">${IC_SPARK}</button></div>`).join("")}</div>` : "") +
+    (past.length ? `<div class="rs-note">${IC_SPARK}<span>Given before: ${esc(past.join(", "))}. These ideas avoid repeats.</span></div>` : "") +
+    cta(gf.ideas ? "More ideas" : "Get gift ideas", "giftGo()") + (bd && n <= 35 ? `<button type="button" class="del" style="color:var(--mu)" onclick="giftHide()">Hide this until next year</button>` : backBtn("closeSheet()")) });
+}
+window.giftInto = i => { const p = person(gf.p), L = intoOf(p); L.splice(i, 1); p.into = L.join(", "); save(); giftDraw(); };
+window.giftIntoAdd = () => { const pid = gf.p, p = person(pid); askSheet({ c: "shop", icon: "cake", tag: "Gift ideas", title: "What's " + p.n + " into?", sub: "Hobbies, interests, favourite things", ph: "e.g. Gardening", max: 40, ric: "star", back: giftDraw }, v => { const L = intoOf(p); L.push(v); p.into = L.join(", ").slice(0, 160); save(); giftDraw(); }); };
+window.giftBudget = () => { const o = [20, 30, 50, 75, 100, 150]; gf.budget = o[(o.indexOf(gf.budget) + 1) % o.length]; giftDraw(); };
+window.giftFromT = id => { gf.from = gf.from.includes(id) ? (gf.from.length > 1 ? gf.from.filter(y => y !== id) : gf.from) : [...gf.from, id]; giftDraw(); };
+window.giftGo = async () => { const p = person(gf.p), bd = nextBday(p);
+  asWait("shop", "cake", "Gift ideas", p.n + "'s birthday", "Thinking of gifts for " + p.n + "…");
+  try { const j = await asApi({ mode: "gift", who: p.n, age: p.kid && bd && p.dob ? +bd.slice(0, 4) - +p.dob.slice(0, 4) : "", into: intoOf(p).join(", "), budget: gf.budget, from: andList(gf.from.map(id => (person(id) || {}).n).filter(Boolean)), past: (p.gifts || []).map(g => g.t).concat((gf.ideas || []).map(x => x.t)) });
+    gf.ideas = (j.ideas || []).filter(x => x.t); if (!gf.ideas.length) throw { msg: "No ideas came back. Try again" };
+  } catch (e) { toast(e.msg || "Couldn't get ideas"); }
+  giftDraw(); };
+window.giftAdd = (i, research) => { const p = person(gf.p), x = gf.ideas[i]; if (!p || !x) return;
+  const price = (String(x.price || "").match(/\d+/) || [""])[0], it = thAdd(x.t, { for: p.id, price, note: "Birthday present" + (nextBday(p) ? " for " + longDate(nextBday(p)) : ""), when: "m" });
+  p.gifts = (p.gifts || []).concat({ t: x.t, y: (nextBday(p) || T()).slice(0, 4) }).slice(-12); save();
+  closeSheet(true); setTimeout(() => research ? rsOpen(it.id) : (toast("Added to Home and other"), thOpen(it.id)), 250); };
+window.giftHide = () => { const p = person(gf.p); if (p) ls.set("fh2-gift-x-" + p.id, nextBday(p)); closeSheet(); render(); };
+/* a dinner planned by the AI keeps its method, so it can be opened later or saved to the recipe book */
+window.mlAiView = () => { const d = mlDay, m = (S.meals || {})[d]; if (!m || !m.ai) return;
+  sheet({ c: "meal", icon: "pot", tag: (d === T() ? "Tonight · " : "") + shortDay(d), title: m.t, sub: "Ingredients and method", body:
+    kHead("Ingredients", (m.ai.ing || []).length + " items") + `<div class="list">${(m.ai.ing || []).map(t => `<div class="li"><span class="tx"><b>${esc(t)}</b></span></div>`).join("")}</div>` +
+    kHead("Method") + `<div class="list ed-steps">${(m.ai.steps || []).map((t, j) => `<div class="li ed-li"><span class="ed-n">${j + 1}</span><span class="tx"><b>${esc(t)}</b></span></div>`).join("")}</div>` +
+    cta("Save to recipe book", "mlAiSave()") + `<button type="button" class="del" onclick="mlOpen(mlDayOf())">Back</button>` }); };
+window.mlDayOf = () => mlDay;
+window.mlAiSave = () => { const m = (S.meals || {})[mlDay]; if (!m || !m.ai) return; const ex = recByName(m.t), o = { name: m.t, ing: m.ai.ing || [], items: ingParse((m.ai.ing || []).join("\n")).map(y => y.n), steps: m.ai.steps || [], serves: "", time: "", link: "", video: "" };
+  if (ex) Object.assign(ex, o); else (S.recipes = S.recipes || []).push(Object.assign({ id: uid() }, o)); save(); toast("Saved to the recipe book"); mlOpen(mlDay); };
 /* ---------- Render and start: draws the current page, then starts the app ---------- */
 const RENDER = { home: renderHome, cal: renderCal, shop: renderShop, meals: renderMeals, chores: renderChores, bins: renderBins, info: renderInfo, notes: renderNotes, settings: renderSettings, memo: renderMemo };
 const purgeOld = () => {

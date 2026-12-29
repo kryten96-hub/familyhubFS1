@@ -5,10 +5,10 @@
 //   EBAY_CLIENT_ID, EBAY_CLIENT_SECRET        optional: eBay listings and photos (free eBay developer account)
 // Each call is kept short (under Netlify's time limit); the app calls again to carry on when needed.
 
+import { guard } from "../lib/guard.mjs";
 const FB_WEB_KEY = process.env.FIREBASE_WEB_KEY || "AIzaSyDS8DRH3ffKUEQZDtJmCuixv_fG7A8FBuQ";
 const ASK_MODEL = process.env.SMART_MODEL || "claude-haiku-5-5";
 const RUN_MODEL = process.env.RESEARCH_MODEL || "claude-sonnet-5-5";
-const day = new Map(); // best-effort limit per user: 40 calls a day
 
 const ASK_TOOL = { name: "questions", description: "Extra questions that matter for this kind of item, plus likely must-haves.", input_schema: { type: "object", properties: {
   about: { type: "string", description: "What kind of thing this is, plural and lower case, e.g. bikes, sofas, cars" },
@@ -34,18 +34,14 @@ const PICKS_TOOL = { name: "picks", description: "The researched shortlist for t
   ebayNot: { type: "array", maxItems: 6, items: { type: "string" }, description: "Single words that mark eBay listings to leave out, from what's worth avoiding or doesn't fit their answers, e.g. suspension, toy, spares. Empty if none" } }, required: ["summary", "picks", "avoid", "ebay", "ebayNot"] } };
 
 const aiFail = async (r) => { let t = ""; try { t = await r.text(); } catch {} return /credit balance is too low/i.test(t) ? Response.json({ error: "The AI credit has run out. Top up in the Claude Console", code: "credit" }, { status: 402 }) : Response.json({ error: "The AI service didn't answer" }, { status: 502 }); };
-async function userOf(req) {
-  const h = req.headers.get("authorization") || "", tok = h.startsWith("Bearer ") ? h.slice(7) : ""; if (!tok) return "";
-  const r = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=" + FB_WEB_KEY, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ idToken: tok }) });
-  if (!r.ok) return ""; const u = ((await r.json()).users || [])[0];
-  return u && u.localId && (u.email || (u.providerUserInfo || []).length) ? u.localId : "";
-}
 const ai = (body) => fetch("https://api.anthropic.com/v1/messages", { method: "POST", headers: { "content-type": "application/json", "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" }, body: JSON.stringify(body) });
 const briefText = (b) => {
   const B = b.brief || {}, L = [`Item: ${B.item || "something"}`];
   if (B.who) L.push(`For: ${B.who}${B.age ? ", age " + B.age : ""}`); if (B.budget) L.push(`Budget: up to £${B.budget}`); if (B.by) L.push(`Needed: ${B.by}`);
   L.push(`New or used: ${B.used === "new" ? "new only" : B.used === "used" ? "used is fine" : "either"}`); if (B.used !== "new" && B.grade) L.push(`Lowest used condition accepted: ${B.grade}`);
-  Object.entries(B.answers || {}).forEach(([q, a]) => L.push(`${q} ${a}`)); if ((B.must || []).length) L.push(`Must-haves: ${B.must.join(", ")}`); if (B.notes) L.push(`Also: ${B.notes}`); if (B.room) L.push(`Room: ${B.room}`);
+  Object.entries(B.answers || {}).forEach(([q, a]) => L.push(`${q} ${a}`)); if ((B.must || []).length) L.push(`Must-haves: ${B.must.join(", ")}`); if (B.notes) L.push(`Also: ${B.notes}`); const W = {}; (Array.isArray(B.prefs) ? B.prefs : []).slice(0, 12).forEach((w) => { const k = String((w && w.k) || "Other").slice(0, 10), v = String((w && w.v) || "").slice(0, 40); if (v) (W[k] = W[k] || []).push(v); });
+  if (W.Brand) L.push(`Brands they'd like (look at these first, but include a better option if there is one): ${W.Brand.join(", ")}`); if (W.Colour) L.push(`Colours they'd like: ${W.Colour.join(", ")}`);
+  if (W.Size) L.push(`Size: ${W.Size.join(", ")}`); if (W.Avoid) L.push(`Avoid, and leave out of the picks and eBay: ${W.Avoid.join(", ")}`); if (W.Other) L.push(`Other wishes: ${W.Other.join("; ")}`); if (B.room) L.push(`Room: ${B.room}`);
   return L.map(String).map((s) => s.slice(0, 200)).join("\n");
 };
 
@@ -69,9 +65,7 @@ async function ebaySearch(q, { max, used, grade, limit = 12 } = {}) {
 
 export default async (req) => {
   if (req.method !== "POST") return Response.json({ error: "POST only" }, { status: 405 });
-  let uid = ""; try { uid = await userOf(req); } catch {}
-  if (!uid) return Response.json({ error: "Sign in to use research" }, { status: 401 });
-  const k = uid + ":" + new Date().toISOString().slice(0, 10), n = (day.get(k) || 0) + 1; if (n > 40) return Response.json({ error: "That's a lot of research today. Try again tomorrow" }, { status: 429 }); day.set(k, n);
+  const G = await guard(req); if (G.res) return G.res; const uid = G.u.uid;
   let b; try { b = await req.json(); } catch { return Response.json({ error: "Bad request" }, { status: 400 }); }
   const t0 = Date.now();
   try {

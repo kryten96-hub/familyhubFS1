@@ -3,6 +3,7 @@
 // Needs ANTHROPIC_API_KEY set in Netlify (Site configuration → Environment variables). Never put the key in the app.
 // Only the text sent here is used. Nothing is stored, and the API doesn't use it for training.
 
+import { guard } from "../lib/guard.mjs";
 const FB_WEB_KEY = process.env.FIREBASE_WEB_KEY || "AIzaSyDS8DRH3ffKUEQZDtJmCuixv_fG7A8FBuQ"; // the public web key the app already uses
 const MODEL = process.env.SMART_MODEL || "claude-haiku-5-5";
 const recent = new Map(); // best-effort limit per user: 20 requests a minute
@@ -41,19 +42,11 @@ const LETTER_TOOL = {
 };
 
 const aiFail = async (r) => { let t = ""; try { t = await r.text(); } catch {} return /credit balance is too low/i.test(t) ? Response.json({ error: "The AI credit has run out. Top up in the Claude Console", code: "credit" }, { status: 402 }) : Response.json({ error: "The AI service didn't answer" }, { status: 502 }); };
-async function userOf(req) {
-  const h = req.headers.get("authorization") || ""; const tok = h.startsWith("Bearer ") ? h.slice(7) : "";
-  if (!tok) return "";
-  const r = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=" + FB_WEB_KEY, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ idToken: tok }) });
-  if (!r.ok) return ""; const j = await r.json(); const u = (j.users || [])[0];
-  return u && u.localId && (u.email || (u.providerUserInfo || []).length) ? u.localId : "";
-}
 
 export default async (req) => {
   if (req.method !== "POST") return Response.json({ error: "POST only" }, { status: 405 });
   if (!process.env.ANTHROPIC_API_KEY) return Response.json({ error: "Smart actions aren't set up yet" }, { status: 501 });
-  let uid = ""; try { uid = await userOf(req); } catch {}
-  if (!uid) return Response.json({ error: "Sign in to use smart actions" }, { status: 401 });
+  const G = await guard(req); if (G.res) return G.res; const uid = G.u.uid;
   const now = Date.now(), L = (recent.get(uid) || []).filter((t) => now - t < 60000); if (L.length >= 20) return Response.json({ error: "Too many at once" }, { status: 429 }); L.push(now); recent.set(uid, L);
   let b; try { b = await req.json(); } catch { return Response.json({ error: "Bad request" }, { status: 400 }); }
   const kind = b.kind === "letter" ? "letter" : "msg", text = String(b.text || "").slice(0, kind === "letter" ? 6000 : 1500).trim();

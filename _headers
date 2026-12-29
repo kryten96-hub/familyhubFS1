@@ -1,3 +1,13 @@
+# Security for every page: no sniffing file types, no framing by other sites, no stray permissions,
+# HTTPS only, and nothing loaded as a plugin or posted to another site.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), payment=(), usb=(), serial=(), bluetooth=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Content-Security-Policy: object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests
 /photos/*
   Cache-Control: public, max-age=604800
 /bins.jpg
@@ -8,3 +18,6 @@
   Cache-Control: no-cache
 /sw.js
   Cache-Control: no-cache
+/.well-known/*
+  Content-Type: application/json
+  Access-Control-Allow-Origin: *

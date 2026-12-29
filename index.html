@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261229144834">
+<meta name="app-build" content="20261229203242">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -1397,6 +1397,13 @@ button.bcl { width: 100%; text-align: left; font: inherit;}
 .iav.iwf svg.i { width: 22px; height: 22px;}
 .icall.icopy { background: var(--lime); color: var(--ink); margin-left: 8px;}
 .irow .pill.sm2 { flex: none; background: var(--c-msg-bg); color: var(--peri);}
+/* password protection */
+.vb { display: inline-flex; align-items: center; gap: 4px; margin-right: 4px; font-size: 11.5px; font-weight: 700; color: var(--c-shop); vertical-align: -1px;}
+.vb svg.i { width: 12px; height: 12px;}
+.vcode { font: 800 19px/1.6 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .06em; text-align: center; padding: 22px 14px; border-radius: 20px; background: var(--card); border: 2px dashed var(--line); margin-bottom: 16px; color: var(--tx);}
+button.ptip.vlock { width: 100%; text-align: left; align-items: center; margin: 0 0 18px; font: inherit; color: inherit;}
+button.ptip.vlock .go { margin-left: auto; color: var(--mu2);}
+.icall { background: var(--lime); color: var(--ink);}
 /* ---------- 13. Messages ---------- */
 .ph-top .fam { display: flex;}
 .avw { position: relative; display: inline-flex;}
@@ -1783,6 +1790,11 @@ html.is-guest #nav { display: none !important;}
 #sheet .rs-more .rs-act { display: inline-flex; width: auto; margin: 0; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 999px; background: var(--c-cal-bg); color: var(--peri); font-weight: 700; font-size: 14px; text-decoration: none;}
 .rs-act svg.i { width: 16px; height: 16px;}
 :root, [data-theme] { --c-cal: var(--c-msg); --c-cal-bg: var(--c-msg-bg);}
+.lg-g.lg-a { background: #000; color: #fff; border-color: #000; margin-bottom: 10px;} .lg-g.lg-a svg.i { width: 20px; height: 20px;} :root[data-theme="dark"] .lg-g.lg-a { background: #fff; color: #000; border-color: #fff;}
+/* research: your own wishes */
+.rs-wish .chip.pk { gap: 6px;}
+.rs-wish .chip.pk svg.i { width: 14px; height: 14px; opacity: .7;}
+.rs-wish .rs-wk { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; opacity: .7; margin-right: 2px;}
 /* "Did you mean ...?" under the name box in pop-ups */
 .sheet .spell { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; padding: 6px 8px 6px 12px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 13.5px; font-weight: 600; box-shadow: 0 6px 14px rgba(0,0,0,.18);}
 .sheet .spell[hidden] { display: none;}
@@ -2055,12 +2067,21 @@ function unreadMsgs() {
 /* ---------- 7. Sync (same Firebase project and family as before) ---------- */
 const FB = { apiKey: "AIzaSyDS8DRH3ffKUEQZDtJmCuixv_fG7A8FBuQ", authDomain: "family-hub74299.firebaseapp.com", projectId: "family-hub74299", storageBucket: "family-hub74299.firebasestorage.app", messagingSenderId: "366197185102", appId: "1:366197185102:web:f993574772da9879c3811f" };
 const FBG = "https://www.gstatic.com/firebasejs/10.12.2/";
+/* App Check proves requests come from the real Corkboard app. Paste the reCAPTCHA v3 site key from
+   Firebase console → App Check → Apps here (it's public, so it's fine in the code). Empty = off. */
+const APPCHECK_SITE_KEY = "";
+async function apiHeaders(tok, json = true) {
+  const h = json ? { "content-type": "application/json" } : {}; if (tok) h.authorization = "Bearer " + tok;
+  try { if (sync.appCheck) { const r = await sync.ac.getToken(sync.appCheck, false); if (r && r.token) h["X-Firebase-AppCheck"] = r.token; } } catch (e) {}
+  return h;
+}
 const sync = { user: null, fid: null, fam: null, a: null, f: null, db: null, auth: null, unsub: null };
 async function syncStart() {
   setTimeout(() => { if (!sync.checked) { sync.checked = true; if (typeof syncPillUpdate === "function") syncPillUpdate(); } }, 8000);
   try {
     const [{ initializeApp }, a, f] = await Promise.all([import(FBG + "firebase-app.js"), import(FBG + "firebase-auth.js"), import(FBG + "firebase-firestore.js")]);
     const app = initializeApp(FB);
+    if (APPCHECK_SITE_KEY) { try { const ac = await import(FBG + "firebase-app-check.js"); sync.ac = ac; sync.appCheck = ac.initializeAppCheck(app, { provider: new ac.ReCaptchaV3Provider(APPCHECK_SITE_KEY), isTokenAutoRefreshEnabled: true }); } catch (e) { console.warn("App Check", e); } }
     sync.app = app; sync.a = a; sync.f = f; sync.auth = a.getAuth(app);
     a.setPersistence(sync.auth, a.indexedDBLocalPersistence).catch(() => {});
     sync.db = f.initializeFirestore(app, { localCache: f.persistentLocalCache({ tabManager: f.persistentMultipleTabManager() }) });
@@ -2116,6 +2137,7 @@ function remoteRender() {
 const changedKeys = () => Object.keys(Object.assign({}, S, sync.base || {})).filter(k => k !== "rev" && mJ(S[k]) !== mJ((sync.base || {})[k]));
 async function syncEnter(fid) {
   const f = sync.f;
+  try { const me = await f.getDoc(f.doc(sync.db, "families", fid, "members", sync.user.uid)); if (me.exists() && me.data().pending === true) return famWait(fid); } catch (e) {}
   sync.fid = fid; sync.rev = 0; setTimeout(() => typeof syncPillUpdate === "function" && syncPillUpdate(), 0);
   sync.fam = (await f.getDoc(f.doc(sync.db, "families", fid))).data();
   const ref = f.doc(sync.db, "families", fid, "data", "state");
@@ -2170,7 +2192,7 @@ async function syncEnter(fid) {
       if (S.shop.length || S.bins.length || S.info.length || S.events.length || S.notes.length) cloud.set(jc(S));
     }
   }, () => {});
-  gpListen();
+  gpListen(); vaultStart(); invListen();
 }
 
 /* ---------- 8. App lock (same lock as before: fingerprint or face, backup PIN) ---------- */
@@ -2268,6 +2290,7 @@ function loginShow() {
   const up = lgMode === "up";
   e.innerHTML = `<div class="lg-top"><span class="lg-logo">${LOGO2}</span><h1>Corkboard</h1><p>The family home, sorted. Lists, plans and messages for the whole family, on every phone.</p></div>
   <div class="lg-card"><h2>${up ? "Create your account" : "Welcome back"}</h2>
+  ${onApple() ? `<button type="button" class="lg-g lg-a" onclick="lgApple()">${A_LOGO}Continue with Apple</button>` : ""}
   <button type="button" class="lg-g" onclick="lgGoogle()">${G_LOGO}Continue with Google</button>
   <div class="lg-or"><span>or</span></div>
   <label class="lg-f"><span>Email</span><input id="lgE" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"/></label>
@@ -2305,6 +2328,7 @@ function setupDraw() {
     `<div class="lg-card"><div class="su-who">${P().map(p => `<button type="button" onclick="suMe('${p.id}')">${av(p, 48)}<b>${esc(p.n)}</b></button>`).join("") || `<p class="su-note">Loading your family…</p>`}</div>${f("suYou", "Not listed? Type your name", su.you, "Your name", "suSet('you',this.value)")}${err}${cta("Add me", "suMeNew()")}</div>`;
   else if (su.step === "invite") e.innerHTML = top("Invite your family", "Each person installs Corkboard, creates an account, then chooses Join with a code.") +
     `<div class="lg-card"><h2>Your invite code</h2><div class="code">${esc(su.code)}</div><button type="button" class="ghost-btn" onclick="suShare()">${ic("send")}Share the invite</button>${cta("Start using Corkboard", "suDone()")}<p class="su-note">You'll always find the code in Settings → Family sync.</p></div>`;
+  else if (su.step === "wait") e.innerHTML = top("Waiting to be let in", "Someone in your family needs to approve you. They'll get a message, and this page moves on by itself.") + `<div class="lg-card"><div class="rcp-wait"><div class="bar"><i style="width:60%"></i></div></div></div><button type="button" class="lg-skip" onclick="famWaitCancel();su.step='join';setupDraw()">Cancel and use a different code</button>`;
   else if (su.step === "busy") e.innerHTML = top(su.busy || "Just a moment", "") + `<div class="lg-card"><div class="rcp-wait"><div class="bar"><i style="width:60%"></i></div></div></div>`;
 }
 window.suGo = st => { su.step = st; su.err = ""; setupDraw(); };
@@ -2326,12 +2350,14 @@ window.suCreate = async () => {
 };
 window.suJoin = async () => {
   su.step = "busy"; su.busy = "Joining your family"; setupDraw();
-  try { await famJoin(su.code); for (let i = 0; i < 20 && !P().length; i++) await new Promise(r => setTimeout(r, 250)); su.step = "who"; setupDraw(); }
+  try { await famJoin(su.code); if (sync.pendingFid) { su.step = "wait"; setupDraw(); return; } await suJoined(); }
   catch (x) { su.step = "join"; su.err = (x && x.message) || "Couldn't join. Check you're online."; setupDraw(); }
 };
+async function suJoined() { for (let i = 0; i < 20 && !P().length; i++) await new Promise(r => setTimeout(r, 250)); su.step = "who"; setupDraw(); }
+window.suAfterApprove = () => { if ($("setup") && su.step === "wait") suJoined(); };
 window.suMe = id => { ls.set("fam-me", id); suDone(); };
 window.suMeNew = () => { const n = noEmoji(su.you || ""); if (!n) { su.err = "Tap your name, or type it"; return setupDraw(); } const p = newPerson(n); ls.set("fam-me", p.id); save(); suDone(); };
-window.suShare = async () => { const t = `Join our family on Corkboard: ${location.origin}/ . Create an account, choose "Join my family with a code" and enter ${su.code}`; try { if (navigator.share) await navigator.share({ title: "Corkboard", text: t }); else copyText(t, "Invite copied"); } catch (e) {} };
+window.suShare = async () => { const t = `Join our family on Corkboard: ${location.origin}/ . Create an account, choose "Join my family with a code" and enter ${su.code} (it works for ${INV_DAYS} days)`; try { if (navigator.share) await navigator.share({ title: "Corkboard", text: t }); else copyText(t, "Invite copied"); } catch (e) {} };
 window.suDone = () => { S.setupDone = 1; const e = $("setup"); if (e) e.remove(); su = null; save(); go("home"); const m = me(); toast(m ? "Welcome, " + m.n + "!" : "All set"); };
 window.lgGo = async () => {
   const em = ($("lgE").value || "").trim(), pw = $("lgP").value || ""; if (!em || !pw) return lgFail({ message: "Type your email and password." });
@@ -3153,8 +3179,10 @@ function hoDraw() {
   const chip = (on, fn, t) => `<button type="button" class="chip${on ? " pk" : ""}" onclick="${fn}">${on ? ic("tick") : ""}${esc(t)}</button>`, ppl = P().filter(p => p.n);
   const rooms = roomsOnly(), fr = x.for && person(x.for) ? x.for : "";
   sheetBody(pxTop("th", x.t) +
-    kHead("Room", "pick one or more") + `<div class="tiles">${rooms.map((r, i) => chip(roomsOf(x).includes(r), `thRoom(${i})`, r)).join("")}<button type="button" class="chip addq" onclick="thNewRoom()">+ New</button></div>` +
     `<div class="k">Who it's for</div><div class="who"><button type="button" class="${fr ? "" : "on"}" onclick="thFor('')"><span class="all">${ic("home")}</span>Home</button>${ppl.map(p => `<button type="button" class="${fr === p.id ? "on" : ""}" onclick="thFor('${p.id}')">${av(p, 50)}${esc(p.n)}</button>`).join("")}</div>` +
+    (fr && !roomsOf(x).length && !thCur.roomOpen
+      ? `<div class="rows th-rows th-room"><button type="button" class="row" onclick="thRoomOpen()"><span class="ic">${ic("home")}</span>Room<span class="v">Optional</span><span class="chev">${ic("chev")}</span></button></div>`
+      : kHead("Room", fr ? "optional, if it's for a room" : "optional, pick any that apply") + `<div class="tiles">${rooms.map((r, i) => chip(roomsOf(x).includes(r), `thRoom(${i})`, r)).join("")}<button type="button" class="chip addq" onclick="thNewRoom()">+ New</button></div>`) +
     `<div class="k">When</div><div class="seg">${Object.keys(WHEN).map(k => `<button type="button" class="${x.when === k ? "on" : ""}" onclick="hoSet('when','${x.when === k ? "" : k}')">${WHEN[k]}</button>`).join("")}</div>` +
     `<div class="rows th-rows"><label class="row"><span class="ic">${ic("note")}</span><input type="text" class="rin" id="thNote" placeholder="Size, colour or model" value="${esc(x.note || "")}" onchange="hoSet('note',this.value)"/></label>` +
     `<div class="row"><span class="ic">${ic("grid")}</span>How many<span class="step2" style="margin-left:auto">${(x.q || 1) <= 1 ? `<button type="button" aria-label="Remove ${esc(x.t)}" class="bin" onclick="thDel('${x.id}')">${ic("trash")}</button>` : `<button type="button" aria-label="Fewer" onclick="thQ(-1)">${ic("minus")}</button>`}<b>${x.q || 1}</b><button type="button" aria-label="More" onclick="thQ(1)">${ic("plus")}</button></span></div>` +
@@ -3170,6 +3198,7 @@ function hoDraw() {
 window.hoSet = (k, v) => { const x = (S.things || []).find(y => y.id === thCur.id); if (!x) return; v = String(v || "").trim(); if (k === "price") v = v.replace(/^£/, "").slice(0, 12); if (k === "note") v = noEmoji(v).slice(0, 120); if (k === "link") v = /^https?:\/\//.test(v) ? v.slice(0, 400) : v ? "https://" + v.slice(0, 400) : ""; if (v) x[k] = v; else delete x[k]; save(); if (k === "when" || k === "link") hoDraw(); };
 window.thRoom = i => { const x = (S.things || []).find(y => y.id === thCur.id), r = roomsOnly()[i]; if (!x) return; const W = ROOMS0[0], had = roomsOf(x); let rs = had.includes(r) ? had.filter(y => y !== r) : r === W ? [W] : [...had.filter(y => y !== W), r]; delete x.room; if (rs.length) x.rooms = rs; else delete x.rooms; save(); hoDraw(); };
 window.thQ = d => { const x = (S.things || []).find(y => y.id === thCur.id); if (!x) return; const q = Math.max(1, Math.min(99, (x.q || 1) + d)); if (q > 1) x.q = q; else delete x.q; save(); hoDraw(); };
+window.thRoomOpen = () => { thCur.roomOpen = true; hoDraw(); };
 window.thFor = id => { const x = (S.things || []).find(y => y.id === thCur.id); if (!x) return; if (id) x.for = id; else delete x.for; save(); hoDraw(); };
 window.thNewRoom = () => { const id = thCur.id; askSheet({ icon: "home", tag: "Home and other", title: "New room", sub: "Saved for every item", ph: "e.g. Spare room or Hallway", max: 30, ric: "home", back: () => thOpen(id) }, v => { thCur.id = id; thNewRoomAdd(v); thOpen(id); }); };
 const thNewRoomAdd = v => { if (!roomsOnly().includes(v)) (S.rooms = S.rooms || []).push(v); const x = (S.things || []).find(y => y.id === thCur.id); if (x) { const rs = roomsOf(x).filter(y => y !== ROOMS0[0]); delete x.room; x.rooms = [...rs, v]; } save(); };
@@ -3532,7 +3561,7 @@ window.rcpFetch = async (u0) => {
   if (!/^https?:$/.test(location.protocol)) return toast("Recipe links work in the app online, not in a preview copy");
   const b = document.querySelector("#sheet .cta"); if (b) { b.disabled = true; b.firstChild.textContent = "Reading the recipe…"; }
   try {
-    const r = await fetch("/api/recipe?u=" + encodeURIComponent(v)), j = r.ok ? await r.json() : {};
+    const r = await fetch("/api/recipe?u=" + encodeURIComponent(v), { headers: await apiHeaders("", false) }), j = r.ok ? await r.json() : {};
     if (!j.ing || !j.ing.length) throw 0;
     rcpNm = j.name || ""; rcpShow(ingParse(j.ing.join("\n")), "Recipe link", { steps: j.steps || [], serves: j.serves || "", link: v });
   } catch (e) { if (b) { b.disabled = false; b.firstChild.textContent = "Get ingredients"; } toast("Couldn't read that page. Try Paste text instead"); if (typeof u0 === "string") rcpPaste(); }
@@ -4007,7 +4036,7 @@ async function smartCall(kind, text) {
   if (!smartCan()) throw { msg: "Smart actions need you signed in and online" };
   if (smartLeft() <= 0) throw { msg: "This month's smart actions are used up" };
   const tok = await sync.user.getIdToken(), names = P().map(p => p.n).filter(Boolean), list = (S.shop || []).filter(x => !x.d).map(x => x.t);
-  const r = await fetch("/api/smart", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + tok }, body: JSON.stringify({ kind, text, names, list, today: T() }) });
+  const r = await fetch("/api/smart", { method: "POST", headers: await apiHeaders(tok), body: JSON.stringify({ kind, text, names, list, today: T() }) });
   let j = {}; try { j = await r.json(); } catch (e) {}
   if (r.status === 402) { aiCreditOut(); throw { msg: j.error || "The AI credit has run out. Top up in the Claude Console" }; }
   if (!r.ok) throw { msg: r.status === 501 ? "Smart actions aren't set up on the server yet" : r.status === 401 ? "Sign in to use smart actions" : r.status === 429 ? "Too many at once. Try again in a minute" : "Couldn't reach the smart reader" };
@@ -4350,7 +4379,10 @@ function infoParse(k, body) {
   }
   return out;
 }
-function infoKind(i) {
+function infoKind(i0) {
+  const full = infoFull(i0);
+  if (full === null) { const p = infoParse(i0.k, i0.b) || {}; p._locked = 1; return [i0.k || "other", i0.k === "other" ? null : p]; }
+  const i = full === i0.b ? i0 : Object.assign({}, i0, { b: full });
   if (i.k && INFO_TYPES[i.k]) { const p = infoParse(i.k, i.b); if (p) return [i.k, p]; }
   const byT = (INFO_GUESS.find(([, r]) => r.test(i.t || "")) || [])[0];
   for (const k of [byT, "wifi", "contact", "login", "account", "address"].filter(Boolean)) { const p = infoParse(k, i.b); if (p && Object.keys(p).length && (k === byT || Object.keys(p).length > 1 || k === "contact")) return [k, p]; }
@@ -4363,36 +4395,40 @@ function infoAlt(sorted, sub) {
   const wifi = sorted.filter(x => x.kp[0] === "wifi"), rest = sorted.filter(x => x.kp[0] !== "wifi");
   const CL = [["var(--lime)", "var(--ink)"], ["var(--peri)", "#fff"], ["var(--ink)", "var(--lime)"]];
   const ini = (t, n) => { const c = CL[n % 3]; return `<span class="iav" style="background:${c[0]};color:${c[1]}">${esc((noEmoji(t) || "?").trim().charAt(0).toUpperCase())}</span>`; };
-  const wf = wifi.length ? `<div class="ish">WiFi</div><div class="ilist">${wifi.map(x => { const p = x.kp[1], id = x.i.id; return `<div class="irow" role="button" tabindex="0" onclick="infoOpen('${id}')"><span class="iav iwf">${ic("wifi")}</span><span class="tx"><b>${esc(p.net || x.i.t)}</b><small><span id="pw_${id}">••••••••••</span></small></span>${p.pw ? `<button type="button" class="pill sm2" onclick="event.stopPropagation();infoShow('${id}');this.textContent=this.textContent==='Show'?'Hide':'Show'">Show</button><button type="button" class="icall icopy" aria-label="Copy the WiFi password" onclick="event.stopPropagation();infoCopy('${id}','pw')">${ic("copy")}</button>` : `<span class="go">${ic("chev")}</span>`}</div>`; }).join("")}</div>` : "";
+  const wf = wifi.length ? `<div class="ish">WiFi</div><div class="ilist">${wifi.map(x => { const p = x.kp[1], id = x.i.id; return `<div class="irow" role="button" tabindex="0" onclick="infoOpen('${id}')"><span class="iav iwf">${ic("wifi")}</span><span class="tx"><b>${esc(p.net || x.i.t)}</b><small>${x.i.x ? `<span class="vb">${ic("lock")}</span>` : ""}<span id="pw_${id}">••••••••••</span></small></span>${p.pw || p._locked ? `<button type="button" class="pill sm2" onclick="event.stopPropagation();infoShow('${id}');this.textContent=this.textContent==='Show'?'Hide':'Show'">Show</button><button type="button" class="icall icopy" aria-label="Copy the WiFi password" onclick="event.stopPropagation();infoCopy('${id}','pw')">${ic("copy")}</button>` : `<span class="go">${ic("chev")}</span>`}</div>`; }).join("")}</div>` : "";
   const NAMES = { contact: "Contacts", login: "Logins", account: "Accounts", address: "Addresses", other: "Notes" };
   const kinds = ["contact", "login", "account", "address", "other"].filter(k => rest.some(x => x.kp[0] === k));
   let n = 0;
   const action = x => { const [k, p] = x.kp, id = x.i.id, tel = k === "contact" && telOf(p.tel || "");
     if (tel) return `<a class="icall" href="tel:${esc(tel)}" aria-label="Call ${esc(x.i.t)}" onclick="event.stopPropagation()">${ic("phone")}</a>`;
-    if ((k === "login" || k === "account") && p.pw) return `<button type="button" class="pill sm2" onclick="event.stopPropagation();infoShow('${id}');this.textContent=this.textContent==='Show'?'Hide':'Show'">Show</button>`;
+    if ((k === "login" || k === "account") && (p.pw || (p._locked && k === "login"))) return `<button type="button" class="pill sm2" onclick="event.stopPropagation();infoShow('${id}');this.textContent=this.textContent==='Show'?'Hide':'Show'">Show</button>`;
     return `<span class="go">${ic("chev")}</span>`; };
-  const val = x => { const [k, p] = x.kp, id = x.i.id; if ((k === "login" || k === "account") && p.pw) return `${p.us ? esc(p.us) + ", " : ""}<span id="pw_${id}">••••••••</span>`; return esc(sub(x)); };
-  const itip = sorted.length && sorted.length < 8 ? `<div class="ptip"><span class="pi">${ic("lock")}</span><span><b>Keep it safe</b><small>Passwords stay hidden until you tap Show. Turn on App lock in Settings for extra privacy.</small></span></div>` : "";
-  return wf + kinds.map(k => `<div class="ish">${NAMES[k]}</div><div class="ilist">${rest.filter(x => x.kp[0] === k).map(x => `<div class="irow" role="button" tabindex="0" onclick="infoOpen('${x.i.id}')">${ini(x.i.t, n++)}<span class="tx"><b>${esc(x.i.t)}</b><small>${val(x)}</small></span>${action(x)}</div>`).join("")}</div>`).join("") + (sorted.length ? itip : `<div class="nothing">Keep the WiFi, school number and logins here. Tap + to add.</div>`);
+  const lk = x => x.i.x ? `<span class="vb">${ic("lock")}</span>` : "";
+  const val = x => { const [k, p] = x.kp, id = x.i.id; if ((k === "login" || k === "account") && (p.pw || (p._locked && k === "login"))) return `${p.us ? esc(p.us) + ", " : ""}${lk(x)}<span id="pw_${id}">••••••••</span>`; return lk(x) + esc(sub(x)); };
+  const itip = !sorted.length ? "" : vOn() ? `<div class="ptip"><span class="pi">${ic("lock")}</span><span><b>Encrypted on your phone</b><small>Passwords and codes are scrambled before they leave this phone. Corkboard can't read them, and neither can anyone else outside your family.</small></span></div>` + (sorted.length < 10 ? `<div class="ptip"><span class="pi" style="background:var(--c-chore-bg);color:var(--c-chore)">${ic("key")}</span><span><b>Bank and email logins</b><small>Keep these in a password manager like Bitwarden or 1Password. They warn you about leaks and fill passwords in for you.</small></span></div>` : "")
+    : sorted.length < 8 ? `<div class="ptip"><span class="pi">${ic("lock")}</span><span><b>Keep it safe</b><small>Passwords stay hidden until you tap Show. Turn on App lock in Settings for extra privacy.</small></span></div>` : "";
+  const lockTop = vLockedNow() && sorted.some(x => infoLocked(x.i)) ? `<button type="button" class="ptip vlock" onclick="vUnlock()"><span class="pi">${ic("lock")}</span><span><b>Passwords are locked on this phone</b><small>Tap to unlock with another family phone or your recovery code</small></span><span class="go">${ic("chev")}</span></button>` : "";
+  return lockTop + wf + kinds.map(k => `<div class="ish">${NAMES[k]}</div><div class="ilist">${rest.filter(x => x.kp[0] === k).map(x => `<div class="irow" role="button" tabindex="0" onclick="infoOpen('${x.i.id}')">${ini(x.i.t, n++)}<span class="tx"><b>${esc(x.i.t)}</b><small>${val(x)}</small></span>${action(x)}</div>`).join("")}</div>`).join("") + (sorted.length ? itip : `<div class="nothing">Keep the WiFi, school number and logins here. Tap + to add.</div>`);
 }
 function renderInfo() {
+  if (vNeedsWork()) setTimeout(vaultRefresh, 0);
   const q = info.q.toLowerCase(), all = (S.info || []).map(i => ({ i, kp: infoKind(i) }));
   const L = all.filter(({ i }) => !q || (i.t + "\n" + i.b).toLowerCase().includes(q));
   const order = ["wifi", "contact", "login", "account", "address", "other"];
   const sorted = L.sort((a, b) => order.indexOf(a.kp[0]) - order.indexOf(b.kp[0]));
-  const sub = ({ i, kp }) => { const [k, p] = kp; if (k === "contact") return (p.tel || p.em || "Contact"); if (k === "login") return p.us || "Tap to view"; if (k === "account") return p.ac || "Account"; if (k === "address") return [p.ad, p.pc].filter(Boolean).join(", ") || "Address"; return (String(i.b || "").split("\n")[0] || "Note"); };
+  const sub = ({ i, kp }) => { const [k, p] = kp; if (k === "contact") return (p.tel || p.em || "Contact"); if (k === "login") return p.us || "Tap to view"; if (k === "account") return p.ac || "Account"; if (k === "address") return [p.ad, p.pc].filter(Boolean).join(", ") || "Address"; return infoLocked(i) ? "Locked on this phone" : (String(infoFull(i) || "").split("\n")[0] || "Note"); };
   $("p-info").innerHTML = pageHero("info", { right: roundBtn("lock", "App lock", "setLock()") }) + ((S.info || []).length > 3 ? `<label class="srch">${ic("search")}<input id="infoQ" placeholder="Search info" value="${esc(info.q)}" oninput="infoSearch(this.value)"/></label>` : "") + infoAlt(sorted, sub);
 }
 
 window.infoSearch = v => { info.q = v; renderInfo(); const e = $("infoQ"); e.focus(); e.setSelectionRange(v.length, v.length); };
-window.infoShow = id => { const i = S.info.find(x => x.id === id), p = infoKind(i)[1], el = $("pw_" + id); if (el) el.textContent = el.textContent.startsWith("•") ? p.pw : "••••••••••"; };
-window.infoCopy = (id, k) => { const i = S.info.find(x => x.id === id), p = infoKind(i)[1] || {}; copyText(p[k] || "", "Copied"); };
+window.infoShow = id => { const i = S.info.find(x => x.id === id), p = infoKind(i)[1], el = $("pw_" + id); if (!p || p._locked) return vUnlock(); if (el) el.textContent = el.textContent.startsWith("•") ? p.pw : "••••••••••"; };
+window.infoCopy = (id, k) => { const i = S.info.find(x => x.id === id), p = infoKind(i)[1] || {}; if (p._locked) return vUnlock(); copyText(p[k] || "", "Copied"); };
 let inf = null;
 window.infoOpen = id => {
-  const i = id && (S.info || []).find(x => x.id === id), kp = i ? infoKind(i) : ["other", {}];
-  inf = { id: i ? i.id : "", k: kp[0], v: Object.assign({}, kp[1] || {}), b: kp[0] === "other" && i ? i.b || "" : "", picked: !!i, show: {} };
+  const i = id && (S.info || []).find(x => x.id === id); if (infoLocked(i)) return vUnlock(); const kp = i ? infoKind(i) : ["other", {}];
+  inf = { id: i ? i.id : "", k: kp[0], v: Object.assign({}, kp[1] || {}), b: kp[0] === "other" && i ? infoFull(i) || "" : "", picked: !!i, show: {} };
   sheet({ c: "info", dark: true, icon: KN[inf.k][1], tag: "Info · " + KN[inf.k][0].toLowerCase(), input: true, ph: infoF(inf.k).t[1], title: i ? i.t : "", focus: !i, body: "" });
-  $("shTitle").addEventListener("input", () => { if (inf.picked) return; const g = (INFO_GUESS.find(([, r]) => r.test($("shTitle").value)) || ["other"])[0]; if (g !== inf.k) { inf.k = g; infDraw(); } });
+  $("shTitle").addEventListener("input", () => { const w = $("vBank"); if (w) w.style.display = vBankRe.test($("shTitle").value) && (inf.k === "login" || inf.k === "account") ? "" : "none"; if (inf.picked) return; const g = (INFO_GUESS.find(([, r]) => r.test($("shTitle").value)) || ["other"])[0]; if (g !== inf.k) { inf.k = g; infDraw(); } });
   infDraw();
 };
 function infDraw() {
@@ -4402,16 +4438,22 @@ function infDraw() {
     const act = !inf.id || !v ? "" : tel ? `<a class="act" href="tel:${esc(tel)}">Call</a>` : isPw ? `<button type="button" class="act" onclick="infPw('${f.k}')">${inf.show[f.k] ? "Hide" : "Show"}</button><button type="button" class="act" onclick="copyText(inf.v['${f.k}'],'Copied')">Copy</button>` : f.k === "nt" ? "" : `<button type="button" class="act" onclick="copyText(inf.v['${f.k}'],'Copied')">Copy</button>`;
     return `<label class="row"><span class="ic" style="background:var(--c-info-bg);color:var(--c-info)">${ic(isPw ? "lock" : f.type === "tel" ? "phone" : f.k === "em" || f.k === "us" ? "user" : f.k === "ad" || f.k === "pc" ? "pin" : f.k === "net" ? "wifi" : "note")}</span>${esc(f.s)}<input type="${isPw && !inf.show[f.k] && inf.id ? "password" : f.type || "text"}" value="${esc(v)}" placeholder="${/optional/i.test(f.l) ? "Optional" : ""}" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="infSet('${f.k}',this.value)"/>${act}</label>`; };
   sheetBody(`<div class="tiles" style="background:none;padding:0">${Object.entries(INFO_TYPES).map(([k, t]) => `<button type="button" class="chip${k === inf.k ? " on" : ""}" style="background:${k === inf.k ? "" : "var(--card)"}" onclick="infKind('${k}')">${ic(KN[k][1])}${esc(t.n)}</button>`).join("")}</div>` +
+    ((inf.k === "login" || inf.k === "account") ? `<div class="rs-note" id="vBank" style="margin-bottom:16px;${vBankRe.test(($("shTitle") || {}).value || "") ? "" : "display:none"}">${ic("info")}<span><b>This looks like a bank or email login</b><br>A password manager is safer for these. You can still save it here${vOn() ? ": it's encrypted either way" : ""}.</span></div>` : "") +
     (inf.k === "other" ? `<textarea class="fld" placeholder="Details" oninput="inf.b=this.value">${esc(inf.b)}</textarea>` : `<div class="rows">${F.f.map(row).join("")}</div>`) +
+    (vOn() && (inf.k === "other" || (VSEC[inf.k] || []).length) ? `<div class="hint" style="margin:-6px 4px 14px"><span class="vb" style="margin:0">${ic("lock")}${inf.k === "other" ? "These notes are" : (VSEC[inf.k] || []).includes("ac") ? "The account number is" : "The password is"} encrypted on this phone before it's saved</span></div>` : "") +
     cta(inf.id ? "Save changes" : "Save to Info", "infSave()") + (inf.id ? `<button type="button" class="del" onclick="infDel()">Delete</button>` : ""));
 }
 window.infSet = (k, v) => { inf.v[k] = v; };
 window.infPw = k => { inf.show[k] = !inf.show[k]; infDraw(); };
 window.infKind = k => { if (inf.k === "other" && k !== "other") { const p = infoParse(k, inf.b); if (p) Object.assign(inf.v, p); } if (k === "other" && inf.k !== "other" && !inf.b.trim()) inf.b = infoBuild(inf.k, inf.v); inf.k = k; inf.picked = true; infDraw(); };
-window.infSave = () => {
+window.infSave = async () => {
   const t = noEmoji($("shTitle").value) || $("shTitle").value.trim(); if (!t) { $("shTitle").focus(); return toast("Add a " + infoF(inf.k).t[0].toLowerCase() + " first"); }
   const b = inf.k === "other" ? inf.b.trim() : infoBuild(inf.k, inf.v);
-  const i = inf.id && S.info.find(x => x.id === inf.id); if (i) Object.assign(i, { t, b, k: inf.k }); else (S.info = S.info || []).push({ id: uid(), t, b, k: inf.k });
+  const secret = inf.k === "other" ? !!b : (VSEC[inf.k] || []).some(f => String(inf.v[f] || "").trim());
+  if (secret && vLockedNow()) { toast("Unlock passwords on this phone first"); return vUnlock(); }
+  if (secret && !V.has) await vEnsure();
+  let i = inf.id && S.info.find(x => x.id === inf.id); if (i) { Object.assign(i, { t, b, k: inf.k }); delete i.x; } else (S.info = S.info || []).push(i = { id: uid(), t, b, k: inf.k });
+  if (vOn()) { delete V.sec[i.id]; try { await vSeal(i); } catch (e) { return toast("Couldn't encrypt that. Try again"); } }
   closeSheet(); save(); toast("Saved to Info");
 };
 window.infDel = () => { const at = S.info.findIndex(x => x.id === inf.id); if (at < 0) return; const [i] = S.info.splice(at, 1); closeSheet(); save(); toast("Deleted “" + i.t + "”", () => { S.info.splice(at, 0, i); save(); }); };
@@ -4611,13 +4653,13 @@ const remOn = () => ("Notification" in window) && Notification.permission === "g
 function renderSettings() {
   const m = me(), mine = meId() && m, L = lock.get(), others = P().filter(p => !m || p.id !== m.id);
   const sy = sync.fid ? (navigator.onLine ? "Synced" : "Offline") : "";
-  const sySub = sync.fid && sync.fam ? esc(sync.fam.name || "Your family") + ", code " + esc(sync.fam.code || "") : sync.user && !sync.user.isAnonymous ? "Signed in, no family yet" : "Not set up";
+  const sySub = sync.fid && sync.fam ? esc(sync.fam.name || "Your family") + (invLive() ? ", code " + esc(sync.fam.code) : "") : sync.user && !sync.user.isAnonymous ? "Signed in, no family yet" : "Not set up";
   const bday = p => p.dob ? "Birthday " + pd(p.dob).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "Picture, colour, birthday";
   $("p-settings").innerHTML = pageHero("settings", { title: "Settings", sub: (m && mine ? "Signed in as " + esc(m.n) : "Choose who uses this phone") + ", " + (sync.fid ? (navigator.onLine ? "synced" : "offline") : "not syncing") }) +
     `<div class="rows sync-top">${srow("cloud", "shop", "Family sync", !/^https?:$/.test(location.protocol) ? "Preview" : sync.fid ? (navigator.onLine ? "On" : "Offline") : "Off", /^https?:$/.test(location.protocol) ? "setSync()" : "syncWhy()", !/^https?:$/.test(location.protocol) ? "Opened from your files, so it can't sync" : sySub.replace(/&amp;/g, "&"))}</div>` +
     `<div class="sgh">Family</div><div class="rows fam-rows">${[...(m ? [m] : []), ...others].map(p => `<button type="button" class="row prow" onclick="pfOpen('${p.id}')">${av(p, 40)}<span class="tx"><b>${esc(p.n)}${m && p.id === m.id && mine ? ` <i class="you">You</i>` : ""}</b><small>${esc(bday(p))}</small></span><span class="go">${ic("chev")}</span></button>`).join("")}<button type="button" class="row prow add" onclick="pfAdd()"><span class="pa">${ic("plus")}</span><span class="tx"><b>Add someone</b></span></button></div>` + (sync.fid ? gpRows() : "") +
     (m && mine ? "" : `<button type="button" class="notme" onclick="setMe()">Choose who uses this phone</button>`) +
-    `<div class="sgh">App settings</div><div class="rows">${srow("moon", "msg", "Appearance", themeName(), "setTheme()")}${srow("bell", "info", "Reminders", remOn() ? "On" : "Off", "setRem()")}${srow("finger", "shop", "App lock", L.on ? "On" : "Off", "setLock()", L.on ? "Fingerprint or face" : "")}${srow("star", "meal", "Pictures", pixOn() ? "On" : "Off", "setPix()")}${srow("spark", "msg", "Smart actions", smartOn() ? "AI" : rulesOn() ? "On" : "Off", "setSmart()")}</div>` +
+    `<div class="sgh">App settings</div><div class="rows">${srow("moon", "msg", "Appearance", themeName(), "setTheme()")}${srow("bell", "info", "Reminders", remOn() ? "On" : "Off", "setRem()")}${srow("finger", "shop", "App lock", L.on ? "On" : "Off", "setLock()", L.on ? "Fingerprint or face" : "")}${V.has ? srow("lock", "info", "Password protection", V.key ? "On" : "Locked", "setVault()", V.key ? "Encrypted on your phones" : "Tap to unlock this phone") : ""}${srow("star", "meal", "Pictures", pixOn() ? "On" : "Off", "setPix()")}${srow("spark", "msg", "Smart actions", smartOn() ? "AI" : rulesOn() ? "On" : "Off", "setSmart()")}</div>` +
     `<div class="sgh">Your data</div><div class="rows">${srow("download", "msg", "Backup and restore", "", "setBk()")}${srow("refresh", "msg", "App version", "", "setVer()")}${srow("trash", "red", "Wipe all data", "", "setWipe()")}${srow("user", "red", "Delete my account", "", "setDelAcc()")}</div>`;
 }
 window.setPix = () => { setSheet("star", "Settings", "Pictures", "Free photos for meals and Up next", ""); pxDraw(); };
@@ -4747,6 +4789,7 @@ async function registerPush() {
   if (remOff()) return "";
   try {
     if (!sync.fid || !sync.user) return "Reminders work while the app is open. Sync the family for closed-app alerts.";
+    if (NATIVE) { const nt = await nativePushToken(); if (!nt) return "Couldn't get an alert token for this phone."; await sync.f.setDoc(sync.f.doc(sync.db, "families", sync.fid, "tokens", nt), { uid: sync.user.uid, at: Date.now(), p: meId(), prefs: pushPrefs(), native: Capacitor.getPlatform() }); return ""; }
     const M = await import(FBG + "firebase-messaging.js");
     if (!(await M.isSupported())) return "This browser can't get closed-app alerts. On iPhone, add the app to your Home Screen first.";
     const reg = await navigator.serviceWorker.ready, tok = await M.getToken(M.getMessaging(sync.app), { vapidKey: FB_VAPID, serviceWorkerRegistration: reg });
@@ -4756,7 +4799,7 @@ async function registerPush() {
   } catch (x) { return "Couldn't set up closed-app alerts (" + (x.code || x.message || "error") + ")."; }
 }
 async function unregisterPush() {
-  try { if (!sync.fid) return; const M = await import(FBG + "firebase-messaging.js"); if (!(await M.isSupported())) return; const reg = await navigator.serviceWorker.ready, m = M.getMessaging(sync.app), tok = await M.getToken(m, { vapidKey: FB_VAPID, serviceWorkerRegistration: reg }); if (tok) { await sync.f.deleteDoc(sync.f.doc(sync.db, "families", sync.fid, "tokens", tok)); await M.deleteToken(m); } } catch (e) {}
+  try { if (!sync.fid) return; if (NATIVE) { const FM = NP("FirebaseMessaging"), r = FM && await FM.getToken().catch(() => null); if (r && r.token) await sync.f.deleteDoc(sync.f.doc(sync.db, "families", sync.fid, "tokens", r.token)); if (FM) await FM.deleteToken().catch(() => {}); return; } const M = await import(FBG + "firebase-messaging.js"); if (!(await M.isSupported())) return; const reg = await navigator.serviceWorker.ready, m = M.getMessaging(sync.app), tok = await M.getToken(m, { vapidKey: FB_VAPID, serviceWorkerRegistration: reg }); if (tok) { await sync.f.deleteDoc(sync.f.doc(sync.db, "families", sync.fid, "tokens", tok)); await M.deleteToken(m); } } catch (e) {}
 }
 /* App lock settings (this phone only, never synced) */
 const lockPut = o => ls.set("fam-lock", JSON.stringify(o));
@@ -4867,8 +4910,9 @@ let syErr = "";
 function syDraw() {
   const u = sync.user, signed = u && !u.isAnonymous, st = !navigator.onLine ? ["warn", "Offline, saved on this phone"] : sync.fid ? ["", "Synced with your family"] : signed ? ["warn", "Signed in, not in a family yet"] : ["warn", "Not signed in"];
   let h = `<div id="syBody"></div><div class="rows"><div class="row"><span>${esc(st[1])}</span><span class="badge2 ${st[0]}" style="margin-left:auto">${sync.fid ? "On" : "Off"}</span></div>${sync.fid && sync.fam ? `<div class="row"><span>${esc(sync.fam.name || "Your family")}<small>${signed ? "Signed in as " + esc(u.email || "") : "This phone is linked"}</small></span></div>` : ""}</div>`;
-  if (sync.fid && sync.fam) h += `<div class="k">Invite code</div><div class="code">${esc(sync.fam.code || "")}</div><div class="duo fit"><button type="button" class="btn2" onclick="syNewCode()">New code</button>${cta("Copy code", "syCopy()")}</div>${signed ? `<button type="button" class="del" onclick="sySignOut()">Sign out</button>` : ""}`;
-  else if (!signed) h += `<input class="fld" id="syE" type="email" autocomplete="email" placeholder="Email"/><input class="fld" id="syP" type="password" autocomplete="current-password" placeholder="Password"/><p class="err">${esc(syErr)}</p>${cta("Sign in", "sySignIn()")}<div class="duo" style="margin-top:10px"><button type="button" class="btn2" style="flex:1" onclick="sySignUp()">Create account</button><button type="button" class="btn2" style="flex:1" onclick="syGoogle()">Google</button></div><button type="button" class="del" style="color:var(--peri)" onclick="syReset()">Forgot password?</button>`;
+  if (sync.fid && sync.fam) h += invLive() ? `<div class="k">Invite code</div><div class="code">${esc(sync.fam.code)}</div><div class="hint" style="margin:-4px 0 12px">Works once, until ${esc(invUntil())}. You'll be asked to approve whoever uses it.</div><div class="duo fit"><button type="button" class="btn2" onclick="syNewCode()">New code</button>${cta("Copy code", "syCopy()")}</div>` : `<div class="k">Invite someone</div><div class="hint" style="margin:0 0 12px">Make a code to share. It works once, for ${INV_DAYS} days, and you approve whoever uses it.</div>${cta("Make an invite code", "syNewCode()")}`;
+  if (sync.fid && sync.fam) h += `${signed ? `<button type="button" class="del" onclick="sySignOut()">Sign out</button>` : ""}`;
+  else if (!signed) h += `<input class="fld" id="syE" type="email" autocomplete="email" placeholder="Email"/><input class="fld" id="syP" type="password" autocomplete="current-password" placeholder="Password"/><p class="err">${esc(syErr)}</p>${cta("Sign in", "sySignIn()")}<div class="duo" style="margin-top:10px"><button type="button" class="btn2" style="flex:1" onclick="sySignUp()">Create account</button><button type="button" class="btn2" style="flex:1" onclick="syGoogle()">Google</button>${onApple() ? `<button type="button" class="btn2" style="flex:1" onclick="syApple()">Apple</button>` : ""}</div><button type="button" class="del" style="color:var(--peri)" onclick="syReset()">Forgot password?</button>`;
   else h += `<p class="err">${esc(syErr)}</p><div class="k">Start a new family</div><input class="fld" id="syN" placeholder="Family name"/>${cta("Create family", "syCreate()")}<div class="k" style="margin-top:18px">Or join with an invite code</div><input class="fld" id="syC" placeholder="Invite code" autocapitalize="characters"/><button type="button" class="btn2" style="width:100%" onclick="syJoin()">Join family</button><button type="button" class="del" onclick="sySignOut()">Sign out</button>`;
   sheetBody(h);
 }
@@ -4878,22 +4922,23 @@ window.sySignIn = async () => { syErr = ""; ls.set("fam-signed-out", ""); try { 
 window.sySignUp = async () => { syErr = ""; ls.set("fam-signed-out", ""); try { await sync.a.createUserWithEmailAndPassword(sync.auth, $("syE").value.trim(), $("syP").value); } catch (x) { syFail(x); } };
 window.syGoogle = async () => { ls.set("fam-signed-out", ""); try { await sync.a.signInWithRedirect(sync.auth, new sync.a.GoogleAuthProvider()); } catch (x) { syFail(x); } };
 window.syReset = async () => { const e = ($("syE").value || "").trim(); if (!e) return toast("Type your email first"); try { await sync.a.sendPasswordResetEmail(sync.auth, e); toast("Reset email sent"); } catch (x) { syFail(x); } };
-window.sySignOut = async () => { if (!confirm("Sign out of family sync on this phone?")) return; if (sync.unsub) sync.unsub(); sync.unsub = null; cloud = null; window.__fbReady = false; sync.fid = null; sync.fam = null; ls.set("fam-signed-out", "1"); ls.set("fh2-login-skip", ""); try { await sync.a.signOut(sync.auth); } catch (e) {} syDraw(); render(); };
+window.sySignOut = async () => { if (!confirm("Sign out of family sync on this phone?")) return; vaultStop(); if (V.fid) { vkSet("fh2-vk-" + V.fid, ""); vkSet("fh2-vk-" + V.fid + "-old", ""); } V.key = null; V.raw = null; V.has = false; V.sec = {}; if (sync.unsub) sync.unsub(); sync.unsub = null; cloud = null; window.__fbReady = false; sync.fid = null; sync.fam = null; ls.set("fam-signed-out", "1"); ls.set("fh2-login-skip", ""); try { await sync.a.signOut(sync.auth); } catch (e) {} syDraw(); render(); };
 /* shared by Settings and the first-time setup */
 async function famCreate(name) {
-  const c = code6(), f = sync.f, db = sync.db, u = sync.user;
-  const fr = f.doc(f.collection(db, "families")); await f.setDoc(fr, { name, owner: u.uid, code: c }); await f.setDoc(f.doc(db, "families", fr.id, "members", u.uid), { email: u.email, role: "owner" }); await f.setDoc(f.doc(db, "invites", c), { fid: fr.id }); await f.setDoc(f.doc(db, "users", u.uid), { fid: fr.id }); await syncEnter(fr.id);
+  const c = code8(), f = sync.f, db = sync.db, u = sync.user, exp = invExpTs();
+  const fr = f.doc(f.collection(db, "families")); await f.setDoc(fr, { name, owner: u.uid, code: c, codeExp: exp }); await f.setDoc(f.doc(db, "families", fr.id, "members", u.uid), { email: u.email, role: "owner" }); await f.setDoc(f.doc(db, "invites", c), { fid: fr.id, exp, by: u.uid }); await f.setDoc(f.doc(db, "users", u.uid), { fid: fr.id }); await syncEnter(fr.id);
   return c;
 }
 async function famJoin(code) {
   const c = String(code || "").trim().toUpperCase().replace(/\s+/g, ""), f = sync.f, db = sync.db, u = sync.user; if (!c) throw { message: "Type the invite code" };
   const iv = await f.getDoc(f.doc(db, "invites", c)); if (!iv.exists()) { if (await guestJoin(c)) return; throw { message: "That code wasn't found. Check it with whoever sent it." }; } const fid = iv.data().fid;
-  await f.setDoc(f.doc(db, "families", fid, "members", u.uid), { email: u.email, role: "member", code: c }); await f.setDoc(f.doc(db, "users", u.uid), { fid }); await syncEnter(fid);
+  if (invExpMs(iv.data().exp) < Date.now()) throw { message: "That code has expired. Ask for a new one: codes last " + INV_DAYS + " days." };
+  await f.setDoc(f.doc(db, "families", fid, "members", u.uid), { email: u.email || "", name: (u.displayName || "").slice(0, 40), role: "member", code: c, pending: true, at: Date.now() }); await f.setDoc(f.doc(db, "users", u.uid), { fid }); await famWait(fid);
 }
 window.syCreate = async () => { try { await famCreate(($("syN").value || "").trim() || "Our family"); toast("Family created"); syDraw(); } catch (x) { syFail(x); } };
-window.syJoin = async () => { const c = ($("syC").value || "").trim(); if (!c) return; try { await famJoin(c); toast("Joined the family"); syDraw(); } catch (x) { syFail(x); } };
-window.syCopy = () => copyText(sync.fam.code, "Code copied");
-window.syNewCode = async () => { const c = code6(), f = sync.f, db = sync.db; try { await f.setDoc(f.doc(db, "invites", c), { fid: sync.fid }); await f.deleteDoc(f.doc(db, "invites", sync.fam.code)); await f.updateDoc(f.doc(db, "families", sync.fid), { code: c }); sync.fam.code = c; syDraw(); toast("New code made"); } catch (x) { syFail(x); } };
+window.syJoin = async () => { const c = ($("syC").value || "").trim(); if (!c) return; try { await famJoin(c); } catch (x) { syFail(x); } };
+window.syCopy = () => invLive() ? copyText(sync.fam.code, "Code copied. It works once, until " + invUntil()) : syNewCode();
+window.syNewCode = async () => { try { await invMake(); syDraw(); toast("New code made. It works once, until " + invUntil()); } catch (x) { syFail(x); } };
 /* Backup and restore */
 let bkPend = null;
 window.setBk = () => { bkPend = null; setSheet("download", "Settings", "Backup and restore", "Save a copy to Drive, Files or your phone", ""); bkDraw(""); };
@@ -4937,7 +4982,7 @@ window.delAccGo = async () => {
       if (sync.unsub) { sync.unsub(); sync.unsub = null; } cloud = null; window.__fbReady = false;
       if (fid && all) {
         /* members go last, and the owner's own membership very last, because the rules only let members delete the rest */
-        for (const c of ["pics", "tokens", "data", "shared", "guestbox", "gpics", "guests"]) { const q = await f.getDocs(f.collection(db, "families", fid, c)); for (const d of q.docs) await f.deleteDoc(d.ref); }
+        for (const c of ["pics", "tokens", "data", "shared", "guestbox", "gpics", "guests", "vault"]) { const q = await f.getDocs(f.collection(db, "families", fid, c)); for (const d of q.docs) await f.deleteDoc(d.ref); }
         if (sync.fam && sync.fam.code) await f.deleteDoc(f.doc(db, "invites", sync.fam.code)).catch(() => {});
         const mq = await f.getDocs(f.collection(db, "families", fid, "members")); for (const d of mq.docs) if (d.id !== u.uid) await f.deleteDoc(d.ref);
         await f.deleteDoc(f.doc(db, "families", fid, "members", u.uid));
@@ -4964,6 +5009,10 @@ window.wipeGo = () => {
   ls.set("fh_archive_cache", "{}"); closeSheet(); save(); toast("Everything has been wiped");
 };
 
+
+/* password protection: status, a new recovery code, or unlock this phone */
+window.setVault = () => { if (!V.key) return vUnlock();
+  setSheet("lock", "Settings", "Password protection", "Passwords, account numbers and Info notes are encrypted on your phones", `<div class="rows">` + srow("refresh", "info", "Make a new recovery code", "", "vNewCode()", "The old code stops working") + srow("people", "info", "Who's in this family", "", "vMembers()", "See and remove accounts") + srow("lock", "info", "Change the family key", "", "vRotateAsk()", "If someone has left the family") + `</div><div class="hint" style="line-height:1.6;margin-top:12px">New family phones are unlocked by approving them from this phone, or with the recovery code. Corkboard never sees your family's key.</div>` + backBtn("closeSheet()")); };
 /* ---------- 24. Search and Quick add ---------- */
 window.openSearch = () => { sheet({ c: "ink", icon: "search", tag: "Search", input: true, ph: "Search or ask anything", title: "", body: `<div id="srOut"></div>` }); $("shTitle").addEventListener("input", runSearch); $("shTitle").addEventListener("keydown", e => { if (e.key === "Enter" && signedIn() && $("shTitle").value.trim().length > 3) { e.preventDefault(); askOpen($("shTitle").value); } }); runSearch(); };
 function runSearch() {
@@ -5163,8 +5212,8 @@ window.gpInvite = () => {
 };
 window.gpMake = async () => {
   const n = noEmoji(($("gpN") || {}).value || "").slice(0, 30); if (!n) { $("gpN").focus(); return toast("Type their name first"); }
-  const g = { id: uid(), n, perms: { ev: 1, chat: 1, pics: 1, meals: 0 }, easy: true, at: Date.now() }, c = code6();
-  try { await sync.f.setDoc(sync.f.doc(sync.db, "ginvites", c), { fid: sync.fid, gid: g.id, n }); } catch (e) { return toast("Couldn't make the invite. Check the new Firestore rules are published"); }
+  const g = { id: uid(), n, perms: { ev: 1, chat: 1, pics: 1, meals: 0 }, easy: true, at: Date.now() }, c = code8();
+  try { await sync.f.setDoc(sync.f.doc(sync.db, "ginvites", c), { fid: sync.fid, gid: g.id, n, exp: invExpTs() }); } catch (e) { return toast("Couldn't make the invite. Check the new Firestore rules are published"); }
   g.code = c; (S.guests = S.guests || []).push(g); save(); gpCode(g.id);
 };
 const gpText = g => `Hi ${g.n.split(" ").pop()}, join our family on Corkboard so you can see what we share. Open ${location.origin}/ , create an account, choose "Join with a code" and type ${g.code}`;
@@ -5295,7 +5344,7 @@ window.gMenu = () => setSheet("dots", "Corkboard", (GV && GV.me && GV.me.n) || "
 window.gOut = async () => { if (!confirm("Sign out of Corkboard on this phone?")) return; if (gst.unsub) gst.unsub(); gst.unsub = null; sync.guest = null; sync.fid = null; ls.set("fh2-gview", ""); ls.set("fh2-gbox", ""); GV = null; gBox = null; ls.set("fam-signed-out", "1"); try { await sync.a.signOut(sync.auth); } catch (e) {} location.reload(); };
 /* joining with a grandparent code (called by famJoin when the code isn't a family code) */
 async function guestJoin(c) {
-  const f = sync.f, db = sync.db, u = sync.user, iv = await f.getDoc(f.doc(db, "ginvites", c)); if (!iv.exists()) return false;
+  const f = sync.f, db = sync.db, u = sync.user, iv = await f.getDoc(f.doc(db, "ginvites", c)); if (!iv.exists()) return false; if (invExpMs(iv.data().exp) < Date.now()) throw { message: "That code has expired. Ask the family for a new one." };
   const { fid, gid, n } = iv.data();
   await f.setDoc(f.doc(db, "families", fid, "guests", u.uid), { gid, n, code: c, at: Date.now() }); await f.setDoc(f.doc(db, "users", u.uid), { fid, guest: true, gid });
   ["login", "setup"].forEach(k => $(k) && $(k).remove()); await guestEnter(fid, { gid }); return true;
@@ -5312,7 +5361,7 @@ let rs = null;
 async function rsApi(body, ms = 29000) {
   if (!sync.user || sync.user.isAnonymous) throw { msg: "Research needs your family account" };
   const tok = await sync.user.getIdToken(), ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), ms);
-  try { const r = await fetch("/api/research", { method: "POST", signal: ctl.signal, headers: { "content-type": "application/json", authorization: "Bearer " + tok }, body: JSON.stringify(body) });
+  try { const r = await fetch("/api/research", { method: "POST", signal: ctl.signal, headers: await apiHeaders(tok), body: JSON.stringify(body) });
     const j = await r.json().catch(() => ({})); if (r.status === 402) aiCreditOut(); if (!r.ok) throw { msg: j.error || (r.status === 404 ? "Research isn't set up on this site yet" : "Research didn't work this time"), code: r.status }; return j;
   } catch (e) { if (e && e.msg) throw e; throw { msg: "Research took too long. Try again" }; } finally { clearTimeout(tm); }
 }
@@ -5321,7 +5370,7 @@ window.rsOpen = (id, again) => {
   const x = (S.things || []).find(y => y.id === id); if (!x) return;
   if (x.rs && !again) return rsDraw(id);
   const p = x.for && person(x.for);
-  rs = { id, step: "ask", item: x.t, who: p ? p.n : "", whoId: x.for || "", age: rsAge(p), budget: (x.price || "").replace(/[^\d.]/g, ""), by: x.when === "s" ? "This week" : x.when === "m" ? "This month" : "No rush", used: "either", grade: "Very good", must: [], notes: "", ans: {}, ai: null, loading: true };
+  rs = { id, step: "ask", item: x.t, who: p ? p.n : "", whoId: x.for || "", age: rsAge(p), budget: (x.price || "").replace(/[^\d.]/g, ""), by: x.when === "s" ? "This week" : x.when === "m" ? "This month" : "No rush", used: "either", grade: "Very good", must: [], notes: "", prefs: ((x.rs && x.rs.brief && x.rs.brief.prefs) || []).slice(0, 12), ans: {}, ai: null, loading: true };
   rsAskDraw(); rsAskMore();
 };
 async function rsAskMore() {
@@ -5345,9 +5394,10 @@ function rsAskDraw() {
       : rsPreview() ? `<div class="rs-note">${ic("info")}<span><b>Research can't run in this copy</b><br>This is the file opened from your phone, not the Corkboard app. Open Corkboard from your home screen to use it.<button type="button" class="link rs-ex" onclick="rsDemo()">See an example</button></span></div>`
       : rs.err ? `<div class="rs-note">${ic("info")}<span><b>${esc(rs.err)}</b><br>Sign in under Settings, Family sync, then try again.<button type="button" class="link rs-ex" onclick="closeSheet();go('settings')">Open Settings</button></span></div>` : "") +
     kHead("Must-haves", "pick any") + `<div class="tiles">${[...new Set([...(rs.mustOpts || []), ...rs.must])].map(t => chip(rs.must.includes(t), `rsMust(this.dataset.t)" data-t="${esc(t)}`, t)).join("")}<button type="button" class="chip addq" onclick="rsMustAdd()">+ Add</button></div>` +
+    kHead("Your own wishes", "brands, colours, anything") + `<div class="tiles rs-wish">${rs.prefs.map((w, i) => `<button type="button" class="chip pk" aria-label="Remove ${esc(w.k + " " + w.v)}" onclick="rsWishDel(${i})"><span class="rs-wk">${esc(w.k)}</span>${esc(w.v)}${ic("x")}</button>`).join("")}${RS_WISH.map(([k]) => `<button type="button" class="chip addq" onclick="rsWishAdd('${k}')">+ ${k}</button>`).join("")}</div>` +
     `<div class="k">New or used</div>` + seg([["new", "New only"], ["either", "Either"], ["used", "Used is fine"]], rs.used, "rsUsed") +
     (rs.used !== "new" ? kHead("If it's used", "lowest condition you'd accept") + seg(Object.keys(GRADE).map(k => [k, k]), rs.grade, "rsGrade") + `<p class="hint" style="margin:8px 6px 14px">${esc(GRADE[rs.grade])}. Listings without clear photos are left out.</p>` : "") +
-    `<div class="rows"><label class="row"><span class="ic">${ic("note")}</span><input type="text" class="rin" placeholder="Anything else? (optional)" value="${esc(rs.notes)}" oninput="rs.notes=this.value"/></label></div>` +
+    (rs.notes ? `<div class="rows"><label class="row"><span class="ic">${ic("note")}</span><input type="text" class="rin" placeholder="Anything else? (optional)" value="${esc(rs.notes)}" oninput="rsSet('notes',this.value)"/></label></div>` : "") +
     (rsLeft() > 0 ? cta("Start research", "rsGo()") + `<p class="hint" style="text-align:center;margin:10px 8px 4px">Takes about a minute. Uses 1 of your ${rsLeft()} research ${rsLeft() === 1 ? "run" : "runs"} left this month.</p>`
       : `<p class="hint" style="text-align:center;margin:10px 8px 4px">You've used this month's ${RS_FREE} research runs. More on the 1st.</p>`));
 }
@@ -5356,10 +5406,16 @@ window.rsSet = (k, v) => { rs[k] = v; };
 window.rsAns = (id, v) => { rs.ans[id] = v; rsAskDraw(); };
 window.rsUsed = k => { rs.used = k; rsAskDraw(); };
 window.rsGrade = k => { rs.grade = k; rsAskDraw(); };
+/* your own wishes: brands, colours, sizes, things to avoid, anything else */
+const RS_WISH = [["Brand", "e.g. Frog or Islabikes"], ["Colour", "e.g. Blue or green"], ["Size", "e.g. 24 inch wheels"], ["Avoid", "e.g. Pink, or anything heavy"], ["Other", "e.g. Needs a kickstand"]];
+window.rsWishAdd = k => { const w = RS_WISH.find(x => x[0] === k) || RS_WISH[4];
+  askSheet({ icon: "spark", tag: "Research", title: k === "Other" ? "Add a wish" : k === "Avoid" ? "Something to avoid" : "Add a " + k.toLowerCase(), sub: k === "Brand" ? "Corkboard looks at these first, but still shows better options" : k === "Avoid" ? "Corkboard leaves these out" : "Corkboard takes this into account", ph: w[1], max: 40, ric: "tick", back: rsAskDraw },
+    v => { if (rs.prefs.length < 12 && !rs.prefs.some(x => x.k === k && x.v.toLowerCase() === v.toLowerCase())) rs.prefs.push({ k, v }); rsAskDraw(); }); };
+window.rsWishDel = i => { rs.prefs.splice(i, 1); rsAskDraw(); };
 window.rsMust = t => { rs.must = rs.must.includes(t) ? rs.must.filter(x => x !== t) : [...rs.must, t]; rsAskDraw(); };
 window.rsMustAdd = () => askSheet({ icon: "spark", tag: "Research", title: "Add a must-have", sub: "Something it must have", ph: "e.g. Disc brakes", max: 30, ric: "tick", back: rsAskDraw }, v => { rs.must.push(v); if (!(rs.mustOpts || []).includes(v)) rs.mustOpts = [...(rs.mustOpts || []), v]; rsAskDraw(); });
 const rsBrief = () => { const x = (S.things || []).find(y => y.id === rs.id) || {}, A = {}; ((rs.ai && rs.ai.qs) || []).forEach(q => { if (rs.ans[q.id]) A[q.q] = rs.ans[q.id]; });
-  return { item: rs.item + (x.note ? " (" + x.note + ")" : ""), who: rs.who, age: rs.age, budget: rs.budget, by: rs.by, used: rs.used, grade: rs.grade, answers: A, must: rs.must, notes: rs.notes, room: (x.rooms || []).join(", ") }; };
+  return { item: rs.item + (x.note ? " (" + x.note + ")" : ""), who: rs.who, age: rs.age, budget: rs.budget, by: rs.by, used: rs.used, grade: rs.grade, answers: A, must: rs.must, notes: rs.notes, prefs: rs.prefs.slice(0, 12), room: (x.rooms || []).join(", ") }; };
 const rsPreview = () => !/^https?:$/.test(location.protocol);
 window.rsGo = async (follow) => {
   if (rsPreview()) return rsDemo();
@@ -5530,7 +5586,7 @@ window.scGo = async () => {
   sheet({ c: "meal", icon: "star", tag: "Recipe book", title: "Reading the recipe…", sub: sc.pics.length > 1 ? sc.pics.length + " pages" : "1 page", body: `<div class="rs-wait"><span class="rs-spin"></span><b>Reading the ingredients and method</b><small>This takes about 10 seconds</small></div>` });
   let j, st = 0;
   try { const tok = await sync.user.getIdToken(), ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 29000);
-    try { const r = await fetch("/api/recipe-scan", { method: "POST", signal: ctl.signal, headers: { "content-type": "application/json", authorization: "Bearer " + tok }, body: JSON.stringify({ pics: sc.pics }) }); st = r.status; j = await r.json().catch(() => ({})); } finally { clearTimeout(tm); }
+    try { const r = await fetch("/api/recipe-scan", { method: "POST", signal: ctl.signal, headers: await apiHeaders(tok), body: JSON.stringify({ pics: sc.pics }) }); st = r.status; j = await r.json().catch(() => ({})); } finally { clearTimeout(tm); }
   } catch (e) { j = { error: "That took too long. Try again" }; }
   if (st === 402) aiCreditOut();
   if (st === 404 || st === 503) return offline();
@@ -5548,7 +5604,7 @@ window.scSet = (k, v) => { sc[k] = v; };
 async function asApi(body, ms = 29000) {
   if (!signedIn()) throw { msg: "Sign in with your family account to use this" };
   const tok = await sync.user.getIdToken(), ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), ms);
-  try { const r = await fetch("/api/assist", { method: "POST", signal: ctl.signal, headers: { "content-type": "application/json", authorization: "Bearer " + tok }, body: JSON.stringify(Object.assign({ today: T() }, body)) });
+  try { const r = await fetch("/api/assist", { method: "POST", signal: ctl.signal, headers: await apiHeaders(tok), body: JSON.stringify(Object.assign({ today: T() }, body)) });
     const j = await r.json().catch(() => ({})); if (r.status === 402) aiCreditOut();
     if (!r.ok) throw { msg: j.error || (r.status === 404 ? "This isn't set up on this site yet" : "That didn't work this time"), code: r.status }; return j;
   } catch (e) { if (e && e.msg) throw e; throw { msg: "That took too long. Try again" }; } finally { clearTimeout(tm); }
@@ -5791,6 +5847,328 @@ window.mlAiView = () => { const d = mlDay, m = (S.meals || {})[d]; if (!m || !m.
 window.mlDayOf = () => mlDay;
 window.mlAiSave = () => { const m = (S.meals || {})[mlDay]; if (!m || !m.ai) return; const ex = recByName(m.t), o = { name: m.t, ing: m.ai.ing || [], items: ingParse((m.ai.ing || []).join("\n")).map(y => y.n), steps: m.ai.steps || [], serves: "", time: "", link: "", video: "" };
   if (ex) Object.assign(ex, o); else (S.recipes = S.recipes || []).push(Object.assign({ id: uid() }, o)); save(); toast("Saved to the recipe book"); mlOpen(mlDay); };
+/* ---------- 34. Password protection (end-to-end encryption for Info secrets) ----------
+   Passwords, account numbers and Info notes are encrypted on the phone with the family's own key (AES-256-GCM,
+   Web Crypto) before they reach Firebase, so the server only ever holds unreadable text.
+   - The family key is made on the first phone and kept on each family phone (never sent in readable form).
+   - A recovery code (24 characters, 120 bits) wraps a copy of the key: PBKDF2-SHA-256, 310,000 rounds.
+   - A new phone gets the key from a family phone that approves it: the two phones agree a one-off secret (ECDH
+     P-256) and the key is sent encrypted with it. Both phones show the same 4-digit check number.
+   Firestore: families/{fid}/vault/key (wrapped copy + check), families/{fid}/vault/req_{uid} (requests).
+   Items keep non-secret lines in i.b and the secrets in i.x {v, iv, ct}. */
+const V = { gen: 1, old: null, key: null, raw: null, fid: "", sec: {}, has: false, locked: false, unsubs: [], busy: false, pend: null, req: null, asked: {} };
+const VSEC = { wifi: ["pw"], login: ["pw"], account: ["ac"] };
+const te8 = new TextEncoder(), td8 = new TextDecoder();
+const vb64 = b => { const u = new Uint8Array(b); let s = ""; for (let i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); };
+const vub = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const vOk = () => !!(window.crypto && crypto.subtle && window.isSecureContext);
+const vAes = raw => crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt", "decrypt"]);
+async function vEnc(key, obj) { const iv = crypto.getRandomValues(new Uint8Array(12)), ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, te8.encode(JSON.stringify(obj))); return { v: 1, iv: vb64(iv), ct: vb64(ct) }; }
+async function vDec(key, x) { return JSON.parse(td8.decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: vub(x.iv) }, key, vub(x.ct)))); }
+const RC_AB = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"; // Crockford base32: no I, L, O or U
+const rcMake = () => { const r = crypto.getRandomValues(new Uint8Array(24)); return [...r].map(b => RC_AB[b & 31]).join(""); };
+const rcNorm = s => String(s || "").toUpperCase().replace(/[^0-9A-Z]/g, "").replace(/O/g, "0").replace(/[IL]/g, "1").replace(/U/g, "V");
+const rcShow = c => c.match(/.{4}/g).join("-");
+async function rcKey(code, salt) {
+  const base = await crypto.subtle.importKey("raw", te8.encode(rcNorm(code)), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 310000, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+}
+async function rcWrap(code, raw) { const salt = crypto.getRandomValues(new Uint8Array(16)), k = await rcKey(code, salt), w = await vEnc(k, { k: vb64(raw) }); return Object.assign(w, { salt: vb64(salt) }); }
+const vLsKey = () => "fh2-vk-" + V.fid;
+const vRef = (...p) => sync.f.doc(sync.db, "families", V.fid, "vault", ...p);
+async function vUse(raw, save) { V.raw = raw; V.key = await vAes(raw); V.locked = false; if (save) await vkSet(vLsKey(), vb64(raw)); }
+const vOn = () => !!V.key;
+const vLockedNow = () => V.has && !V.key;
+
+/* ----- start, after the family's data has synced ----- */
+async function vaultStart() {
+  vaultStop(); if (!vOk() || !sync.fid || sync.guest || !sync.f) return;
+  V.fid = sync.fid; V.sec = {}; V.has = false; V.key = null; V.raw = null;
+  const mine = await vkGet(vLsKey());
+  try {
+    if (mine) { await vUse(vub(mine)); V.has = true; }
+    const d = await sync.f.getDoc(vRef("key"));
+    const old = await vkGet(vLsKey() + "-old"); if (old && V.key) V.old = await vAes(vub(old));
+    if (d.exists()) { V.has = true; V.doc = d.data(); V.gen = V.doc.gen || 1; if (V.key && V.doc.check) { try { await vDec(V.key, V.doc.check); } catch (e) { vForget(); } } }
+    else if (V.key) await vSetup(V.raw); // key here but no copy on the server (rare): put one back
+    else if (vAnySecret()) await vSetup(); // existing passwords: protect them now. A new family waits for its first password
+  } catch (e) { console.warn("vault", e); }
+  V.locked = vLockedNow(); vListen(); await vaultRefresh(); render();
+}
+function vForget() { V.key = null; V.raw = null; V.old = null; V.sec = {}; vkSet(vLsKey(), ""); vkSet(vLsKey() + "-old", ""); }
+const vAnySecret = () => (S.info || []).some(i => !i.x && (infoKind(i)[0] === "other" ? !!String(i.b || "").trim() : (VSEC[infoKind(i)[0]] || []).some(f => (infoKind(i)[1] || {})[f])));
+/* the first password saved in a family that hasn't set up protection yet */
+async function vEnsure() { if (V.key || V.has || !vOk() || !sync.fid || sync.guest || !sync.f) return !!V.key; V.fid = sync.fid; try { await vSetup(); if (!V.unsubs.length) vListen(); } catch (e) {} return !!V.key; }
+function vaultStop() { V.unsubs.forEach(u => { try { u(); } catch (e) {} }); V.unsubs = []; }
+
+/* first phone: make the family key and a recovery code */
+async function vSetup(existing) {
+  const raw = existing || crypto.getRandomValues(new Uint8Array(32)), code = rcMake();
+  const key = await vAes(raw), doc = { v: 1, gen: 1, rc: await rcWrap(code, raw), check: await vEnc(key, { ok: 1 }), made: Date.now(), by: (sync.user && sync.user.uid) || "" };
+  const won = await sync.f.runTransaction(sync.db, async tx => { const s = await tx.get(vRef("key")); if (s.exists()) return false; tx.set(vRef("key"), doc); return true; });
+  if (!won) { const d = await sync.f.getDoc(vRef("key")); V.has = true; V.doc = d.data(); return; }
+  V.doc = doc; V.has = true; V.gen = 1; await vUse(raw, true); V.pend = code; setTimeout(vShowCode, 900);
+}
+window.vShowCode = () => { if (!V.pend) return; if (document.getElementById("sheet")) return setTimeout(vShowCode, 2500); vCodeSheet(V.pend, true); };
+function vCodeSheet(code, first) {
+  sheet({ c: "info", dark: true, icon: "lock", tag: "Password protection", title: "Your recovery code", sub: "Write it down and keep it somewhere safe", body:
+    `<div class="vcode">${rcShow(code).replace(/^(.{14})-/, "$1<br>")}</div>` +
+    `<div class="rs-note">${ic("info")}<span>${first ? "Corkboard now encrypts your passwords and codes on this phone before they're saved. " : ""}You only need this code if every family phone is lost or reset. Without it, saved passwords can't be got back by anyone, not even Corkboard.</span></div>` +
+    `<div class="rows">` + srow("copy", "info", "Copy the code", "", "vCodeCopy()", "") + srow("download", "info", "Save it as a file", "", "vCodeFile()", "To keep with your important papers") + `</div>` +
+    cta("I've written it down", "vCodeDone()") });
+}
+window.vCodeCopy = () => V.pend && copyText(rcShow(V.pend), "Recovery code copied");
+window.vCodeFile = () => { if (!V.pend) return; const b = new Blob([`Corkboard recovery code\n\n${rcShow(V.pend)}\n\nKeep this safe. You need it only if every family phone is lost or reset.\nMade ${fmtDay(T(), { day: "numeric", month: "long", year: "numeric" })}.\n`], { type: "text/plain" }), a = document.createElement("a");
+  a.href = URL.createObjectURL(b); a.download = "Corkboard recovery code.txt"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
+window.vCodeDone = () => { V.pend = null; closeSheet(); toast("Passwords are encrypted on your phones"); };
+
+/* ----- sealing and opening Info items ----- */
+const vNeeds = i => { const k = infoKind(i)[0]; return k === "other" ? !!String(i.b || "").trim() : (VSEC[k] || []).length > 0; };
+function infoFull(i) { // the item's whole body, or null while this phone is locked
+  if (!i.x) return i.b || ""; const s = V.sec[i.id]; if (!s || s._ct !== i.x.ct || s.bad) return null;
+  if (i.k === "other") return s.body || ""; const p = Object.assign(infoParse(i.k, i.b) || {}, s.f || {}); return infoBuild(i.k, p);
+}
+async function vSeal(i) {
+  if (!V.key) return false; const full = infoFull(i); if (full === null) return false;
+  const tmp = Object.assign({}, i, { b: full }); delete tmp.x; const [k, p] = infoKind(tmp);
+  if (k === "other") { if (!full.trim()) { delete i.x; i.b = ""; return true; } i.k = "other"; i.x = Object.assign(await vEnc(V.key, { body: full }), { g: V.gen }); i.b = ""; V.sec[i.id] = { body: full, _ct: i.x.ct }; return true; }
+  const keys = (VSEC[k] || []).filter(f => p && p[f]);
+  if (!keys.length) { delete i.x; i.k = k; i.b = full; return true; }
+  const f = {}, rest = Object.assign({}, p); keys.forEach(x => { f[x] = p[x]; delete rest[x]; });
+  i.k = k; i.x = Object.assign(await vEnc(V.key, { f }), { g: V.gen }); i.b = infoBuild(k, rest); V.sec[i.id] = { f, _ct: i.x.ct }; return true;
+}
+async function vaultRefresh() {
+  if (!V.key || V.busy) return; V.busy = true; let sealed = 0, opened = 0;
+  try { for (const i of S.info || []) {
+    if (i.x) { const g = i.x.g || 1, s = V.sec[i.id];
+      if (g !== V.gen) { if (V.old && g === V.gen - 1) { try { const d = await vDec(V.old, i.x); V.sec[i.id] = Object.assign(d, { _ct: i.x.ct }); if (await vSeal(i)) sealed++; } catch (e) { V.sec[i.id] = { bad: 1, _ct: i.x.ct }; } } else if (!s || s._ct !== i.x.ct) V.sec[i.id] = { bad: 1, _ct: i.x.ct }; }
+      else if (!s || s._ct !== i.x.ct) { try { const d = await vDec(V.key, i.x); V.sec[i.id] = Object.assign(d, { _ct: i.x.ct }); opened++; } catch (e) { V.sec[i.id] = { bad: 1, _ct: i.x.ct }; } } }
+    else if (vNeeds(i) && (i.k === "other" ? String(i.b || "").trim() : (VSEC[infoKind(i)[0]] || []).some(f => (infoKind(i)[1] || {})[f]))) { if (await vSeal(i)) sealed++; }
+  } } finally { V.busy = false; }
+  if (V.old && !(S.info || []).some(i => i.x && (i.x.g || 1) !== V.gen)) { V.old = null; vkSet(vLsKey() + "-old", ""); }
+  if (sealed) save(); else if (opened && page === "info") render();
+}
+const vNeedsWork = () => V.key && !V.busy && (S.info || []).some(i => i.x ? !V.sec[i.id] || V.sec[i.id]._ct !== i.x.ct || (V.old && (i.x.g || 1) !== V.gen) : (VSEC[infoKind(i)[0]] || []).some(f => (infoKind(i)[1] || {})[f]) || (infoKind(i)[0] === "other" && String(i.b || "").trim()));
+const infoLocked = i => !!(i && i.x && infoFull(i) === null);
+// a secret this phone can never open (made with a key it doesn't have): shown as locked too
+
+
+/* ----- a new phone asks; a family phone approves ----- */
+const vCheck4 = async pub => { const h = new Uint8Array(await crypto.subtle.digest("SHA-256", vub(pub))); return String(((h[0] << 8) | h[1]) % 10000).padStart(4, "0"); };
+function vListen() {
+  if (!sync.f || !V.fid) return; const me = sync.user && sync.user.uid;
+  V.unsubs.push(sync.f.onSnapshot(sync.f.collection(sync.db, "families", V.fid, "vault"), snap => {
+    snap.docChanges().forEach(ch => { const id = ch.doc.id, d = ch.doc.data();
+      if (id === "key" && ch.type !== "removed") { vKeyChanged(d); return; }
+      if (!/^req_/.test(id)) return;
+      if (id === "req_" + me) { if (d.ct && V.req) vReceive(d); return; }
+      if (ch.type !== "removed" && V.key && !d.ct && !V.asked[id] && Date.now() - (d.at || 0) < 864e5) { V.asked[id] = 1; vAskApprove(id, d); } });
+  }, () => {}));
+}
+async function vKeyChanged(d) {
+  const was = V.doc; V.doc = d; V.has = true; if ((d.gen || 1) === V.gen && was) return; V.gen = d.gen || 1; if (!V.key) return;
+  try { await vDec(V.key, d.check); } catch (e) { vForget(); V.locked = true; render(); toast("The family key was changed. Unlock this phone again"); }
+}
+async function vAskApprove(id, d) {
+  if (document.getElementById("sheet")) return setTimeout(() => vAskApprove(id, d), 3000);
+  const n = await vCheck4(d.pub);
+  sheet({ c: "info", dark: true, icon: "lock", tag: "Password protection", title: "Approve a new phone?", sub: (d.name || "Someone in your family") + " wants to see the family's passwords", body:
+    `<div class="vcode" style="font-size:30px">${n}</div><div class="rs-note">${ic("info")}<span>Check the new phone shows the same number before you approve. Only approve phones you know.</span></div>` +
+    cta("Approve this phone", `vApprove('${id}')`) + `<button type="button" class="del" onclick="vDecline('${id}')">Not now</button>` });
+}
+window.vApprove = async id => {
+  try { const s = await sync.f.getDoc(vRef(id)); if (!s.exists()) { closeSheet(); return toast("That request has gone"); } const d = s.data();
+    const eph = await crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, ["deriveKey"]);
+    const theirs = await crypto.subtle.importKey("raw", vub(d.pub), { name: "ECDH", namedCurve: "P-256" }, false, []);
+    const k = await crypto.subtle.deriveKey({ name: "ECDH", public: theirs }, eph.privateKey, { name: "AES-GCM", length: 256 }, false, ["encrypt"]);
+    const w = await vEnc(k, { k: vb64(V.raw) }), epub = vb64(await crypto.subtle.exportKey("raw", eph.publicKey));
+    await sync.f.setDoc(vRef(id), { epub, iv: w.iv, ct: w.ct, by: (sync.user && sync.user.uid) || "" }, { merge: true });
+    closeSheet(); toast("Approved. The new phone can see passwords now");
+  } catch (e) { toast("Couldn't approve that phone. Try again"); }
+};
+window.vDecline = async id => { closeSheet(); try { await sync.f.deleteDoc(vRef(id)); } catch (e) {} };
+async function vReceive(d) {
+  try { const theirs = await crypto.subtle.importKey("raw", vub(d.epub), { name: "ECDH", namedCurve: "P-256" }, false, []);
+    const k = await crypto.subtle.deriveKey({ name: "ECDH", public: theirs }, V.req.privateKey, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    const o = await vDec(k, { iv: d.iv, ct: d.ct }), raw = vub(o.k);
+    if (V.doc && V.doc.check) await vDec(await vAes(raw), V.doc.check);
+    await vUse(raw, true); V.req = null; try { await sync.f.deleteDoc(vRef("req_" + sync.user.uid)); } catch (e) {}
+    await vaultRefresh(); render(); if (document.querySelector("#sheet .vjoin")) closeSheet(); toast("Passwords unlocked on this phone");
+  } catch (e) { toast("Couldn't unlock. Ask them to approve again"); }
+}
+
+/* the unlock sheet on a new phone */
+window.vUnlock = async () => {
+  if (!V.has || V.key) return; const me = person(meId()), others = P().filter(p => p.id !== meId()).map(p => p.n).slice(0, 2);
+  sheet({ c: "info", dark: true, icon: "lock", tag: "Password protection", title: "Unlock your passwords", sub: "This phone is new to your family", body:
+    `<div class="vjoin"></div><div class="rows"><div class="row"><span class="ic" style="background:var(--c-info-bg);color:var(--c-info)">${ic("people")}</span><span>Waiting for ${esc(others.length ? others.join(" or ") : "a family phone")}<small id="vWait">Asking now…</small></span><span class="rs-spin" style="margin-left:auto;width:22px;height:22px"></span></div></div>` +
+    `<div class="k" style="margin-top:16px">Or use your recovery code</div><div class="addbar ed-add">${ic("lock")}<input id="vRc" placeholder="e.g. K7QM-2XRF-…" autocapitalize="characters" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter'){vRcGo();event.preventDefault()}"/><button type="button" class="send" aria-label="Unlock" onclick="vRcGo()">${ic("tick")}</button></div>` +
+    `<div class="hint" style="line-height:1.6">Everything else in Corkboard works straight away. Only passwords and codes wait until this phone is unlocked.</div>` + `<button type="button" class="del" onclick="closeSheet()">Do this later</button>` });
+  try { V.req = await crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, false, ["deriveKey"]);
+    const pub = vb64(await crypto.subtle.exportKey("raw", V.req.publicKey)), n = await vCheck4(pub);
+    await sync.f.setDoc(vRef("req_" + sync.user.uid), { pub, name: (me && me.n) || "", p: meId() || "", at: Date.now() });
+    const w = $("vWait"); if (w) w.textContent = "They'll get a message to approve this phone. Check they see " + n;
+  } catch (e) { const w = $("vWait"); if (w) w.textContent = "Couldn't ask right now. Use the recovery code instead"; }
+};
+window.vRcGo = async () => {
+  const el = $("vRc"), c = rcNorm(el && el.value); if (c.length !== 24) { toast("The recovery code has 24 letters and numbers"); return el && el.focus(); }
+  try { const d = V.doc || (await sync.f.getDoc(vRef("key"))).data(), k = await rcKey(c, vub(d.rc.salt)), o = await vDec(k, d.rc), raw = vub(o.k);
+    await vDec(await vAes(raw), d.check); await vUse(raw, true); try { await sync.f.deleteDoc(vRef("req_" + sync.user.uid)); } catch (e) {}
+    closeSheet(); await vaultRefresh(); render(); toast("Passwords unlocked on this phone");
+  } catch (e) { toast("That code isn't right. Check it and try again"); }
+};
+/* a fresh recovery code, from Settings */
+window.vNewCode = async () => {
+  if (!V.key) return vUnlock(); const code = rcMake();
+  try { await sync.f.setDoc(vRef("key"), { rc: await rcWrap(code, V.raw) }, { merge: true }); V.doc = Object.assign(V.doc || {}, { rc: true }); V.pend = code; vCodeSheet(code); }
+  catch (e) { toast("Couldn't make a new code. Check your connection"); }
+};
+const vBankRe = /bank|barclays|hsbc|lloyds|natwest|santander|nationwide|halifax|monzo|starling|revolut|first direct|\btsb\b|virgin money|metro bank|co-?op bank|paypal|gmail|outlook|hotmail|yahoo|e-?mail|icloud|apple id|google account|microsoft account/i;
+
+/* change the family key, e.g. after someone leaves: everything is re-encrypted with a new key and a new recovery
+   code, the old code stops working, and every other phone has to be approved again */
+window.vRotateAsk = () => { if (!V.key) return vUnlock();
+  sheet({ c: "info", dark: true, icon: "lock", tag: "Password protection", title: "Change the family key?", sub: "Use this if someone has left the family", body:
+    `<div class="rows">${[["refresh", "Passwords are re-encrypted", "With a new key and a new recovery code"], ["people", "Other phones need approving again", "From this phone, or with the new code"], ["x", "The old key and code stop working", "So a phone that's been removed can't open new passwords"]].map(([i, t, sub]) => `<div class="row"><span class="ic" style="background:var(--c-info-bg);color:var(--c-info)">${ic(i)}</span><span>${t}<small>${sub}</small></span></div>`).join("")}</div>` +
+    `<div class="rs-note">${ic("info")}<span><b>Also change the passwords themselves</b><br>A new key can't make someone forget what they've already seen. Change the WiFi password and any shared logins they knew.</span></div>` +
+    cta("Change the key", "vRotate()") + backBtn("setVault()") });
+};
+window.vRotate = async () => {
+  if (!V.key) return; await vaultRefresh();
+  if ((S.info || []).some(i => i.x && (!V.sec[i.id] || V.sec[i.id].bad))) return toast("Some passwords can't be opened on this phone, so the key can't be changed here");
+  const raw = crypto.getRandomValues(new Uint8Array(32)), code = rcMake(), key = await vAes(raw), gen = (V.gen || 1) + 1;
+  const doc = { v: 1, gen, rc: await rcWrap(code, raw), check: await vEnc(key, { ok: 1 }), made: Date.now(), by: (sync.user && sync.user.uid) || "" };
+  try { const ok = await sync.f.runTransaction(sync.db, async tx => { const s = await tx.get(vRef("key")); if (s.exists() && (s.data().gen || 1) !== V.gen) return false; tx.set(vRef("key"), doc); return true; });
+    if (!ok) return toast("The key was just changed on another phone. Try again in a moment");
+  } catch (e) { return toast("Couldn't change the key. Check your connection"); }
+  await vkSet(vLsKey() + "-old", vb64(V.raw)); V.old = V.key; V.gen = gen; V.doc = doc; await vUse(raw, true);
+  (S.info || []).forEach(i => { if (i.x && V.sec[i.id]) V.sec[i.id]._ct = i.x.ct; });
+  await vaultRefresh(); V.asked = {};
+  try { const q = await sync.f.getDocs(sync.f.collection(sync.db, "families", V.fid, "vault")); for (const d of q.docs) if (/^req_/.test(d.id)) await sync.f.deleteDoc(d.ref); } catch (e) {}
+  V.pend = code; vCodeSheet(code); toast("Family key changed");
+};
+/* who has an account in this family, so someone who has left can be removed */
+window.vMembers = async () => {
+  if (!sync.f || !sync.fid) return; let L = [];
+  try { const q = await sync.f.getDocs(sync.f.collection(sync.db, "families", sync.fid, "members")); L = q.docs.map(d => Object.assign({ uid: d.id }, d.data())); } catch (e) { return toast("Couldn't load the family's accounts"); }
+  const me = sync.user && sync.user.uid, owner = sync.fam && sync.fam.owner === me;
+  sheet({ c: "info", dark: true, icon: "people", tag: "Settings", title: "Who's in this family", sub: L.length + (L.length === 1 ? " account" : " accounts") + " can see your family's Corkboard", body:
+    `<div class="rows">${L.map(m => `<div class="row"><span class="ic" style="background:var(--c-info-bg);color:var(--c-info)">${ic(m.role === "owner" ? "star" : "user")}</span><span>${esc(m.email || "Signed in without email")}<small>${m.uid === me ? "This is you" : m.role === "owner" ? "Started the family" : "Family member"}</small></span>${owner && m.uid !== me ? `<button type="button" class="pill sm2" style="margin-left:auto;background:var(--c-chore-bg);color:var(--red, #e5484d)" onclick="vMemberDel('${m.uid}')">Remove</button>` : ""}</div>`).join("")}</div>` +
+    `<div class="hint" style="line-height:1.6;margin-top:12px">${owner ? "Removing someone stops their account seeing the family's Corkboard. Then change the family key so their phone can't open new passwords." : "Only the person who started the family can remove accounts."}</div>` + backBtn("setVault()") });
+};
+window.vMemberDel = async uid => {
+  if (!confirm("Remove this account from your family? They'll lose access straight away.")) return;
+  try { await sync.f.deleteDoc(sync.f.doc(sync.db, "families", sync.fid, "members", uid)); } catch (e) { return toast("Couldn't remove them. Check your connection"); }
+  toast("Removed"); if (V.key) vRotateAsk(); else vMembers();
+};
+/* ---------- 35. Invites that expire, and approving people who join ----------
+   An invite code has 8 characters, lasts 7 days and is deleted once someone it let in is approved.
+   Someone joining waits until a family member approves them; until then they can't see anything. */
+const INV_DAYS = 7, INV_AB = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+const code8 = () => { const out = []; while (out.length < 8) { for (const v of crypto.getRandomValues(new Uint8Array(16))) { if (v < 248 && out.length < 8) out.push(INV_AB[v % 31]); } } return out.join(""); };
+const invExpTs = () => sync.f.Timestamp.fromMillis(Date.now() + INV_DAYS * 864e5);
+const invExpMs = x => !x ? 0 : typeof x === "number" ? x : x.toMillis ? x.toMillis() : x.seconds ? x.seconds * 1000 : 0;
+const invLive = () => sync.fam && sync.fam.code && invExpMs(sync.fam.codeExp) > Date.now();
+async function invMake() {
+  const f = sync.f, db = sync.db, c = code8(), exp = invExpTs();
+  await f.setDoc(f.doc(db, "invites", c), { fid: sync.fid, exp, by: sync.user.uid });
+  if (sync.fam && sync.fam.code && sync.fam.code !== c) f.deleteDoc(f.doc(db, "invites", sync.fam.code)).catch(() => {});
+  await f.updateDoc(f.doc(db, "families", sync.fid), { code: c, codeExp: exp });
+  sync.fam.code = c; sync.fam.codeExp = exp; return c;
+}
+const invUntil = () => fmtDay(iso(new Date(invExpMs(sync.fam.codeExp))), { weekday: "short", day: "numeric", month: "short" });
+
+/* waiting to be approved, on the phone that's joining */
+let invWaitUnsub = null;
+async function famWait(fid) {
+  const f = sync.f, me = sync.user.uid; sync.pendingFid = fid; if (invWaitUnsub) invWaitUnsub();
+  invWaitUnsub = f.onSnapshot(f.doc(sync.db, "families", fid, "members", me), s => {
+    if (!s.exists()) { invWaitUnsub(); invWaitUnsub = null; sync.pendingFid = null; f.setDoc(f.doc(sync.db, "users", me), {}).catch(() => {}); if (document.querySelector("#sheet .invwait")) closeSheet(); toast("Your request to join wasn't approved"); syDrawSafe(); return; }
+    if (s.data().pending !== true) { invWaitUnsub(); invWaitUnsub = null; sync.pendingFid = null; if (document.querySelector("#sheet .invwait")) closeSheet(); syncEnter(fid).then(() => { toast("You're in. Welcome to the family"); syDrawSafe(); render(); if (window.suAfterApprove) suAfterApprove(); }); }
+  }, () => {});
+  if (!document.getElementById("setup")) invWaitDraw();
+}
+function invWaitDraw() {
+  if (!sync.pendingFid) return;
+  sheet({ c: "info", dark: true, icon: "people", tag: "Joining a family", title: "Waiting to be let in", sub: "Someone in the family needs to approve you", body:
+    `<div class="invwait"></div><div class="rows"><div class="row"><span class="ic" style="background:var(--c-info-bg);color:var(--c-info)">${ic("people")}</span><span>Request sent<small>They'll get a message. This page updates by itself once they approve</small></span><span class="rs-spin" style="margin-left:auto;width:22px;height:22px"></span></div></div>` +
+    `<div class="hint" style="line-height:1.6;margin-top:12px">Until then, Corkboard works on this phone on its own.</div>` + `<button type="button" class="del" onclick="famWaitCancel()">Cancel my request</button>` });
+}
+window.famWaitCancel = async () => { const fid = sync.pendingFid, f = sync.f; if (!fid) return closeSheet();
+  if (invWaitUnsub) { invWaitUnsub(); invWaitUnsub = null; } sync.pendingFid = null; closeSheet();
+  try { await f.deleteDoc(f.doc(sync.db, "families", fid, "members", sync.user.uid)); await f.setDoc(f.doc(sync.db, "users", sync.user.uid), {}); } catch (e) {}
+  toast("Request cancelled"); syDrawSafe(); };
+const syDrawSafe = () => { try { if (typeof syDraw === "function" && document.querySelector("#sheet .sy-root, #sheet #syE, #sheet #syC")) syDraw(); } catch (e) {} };
+
+/* approving, on a family phone */
+let invUnsub = null; const invAsked = {};
+function invListen() {
+  if (invUnsub) invUnsub(); if (!sync.f || !sync.fid) return;
+  invUnsub = sync.f.onSnapshot(sync.f.collection(sync.db, "families", sync.fid, "members"), snap => {
+    snap.docChanges().forEach(ch => { const d = ch.doc.data(); if (ch.type === "removed" || d.pending !== true || invAsked[ch.doc.id]) return; invAsked[ch.doc.id] = 1; invAsk(ch.doc.id, d); });
+  }, () => {});
+}
+function invAsk(u, d) {
+  if (document.getElementById("sheet")) return setTimeout(() => invAsk(u, d), 3000);
+  sheet({ c: "info", dark: true, icon: "people", tag: "Family", title: "Let someone join?", sub: (d.name ? d.name + ", " : "") + (d.email || "Someone") + " used your invite code", body:
+    `<div class="rs-note">${ic("info")}<span>Only approve people you know. Once in, they can see and change the family's calendar, lists, chores, info and messages.</span></div>` +
+    cta("Let them join", `invOk('${u}')`) + `<button type="button" class="del" onclick="invNo('${u}')">Don't let them join</button>` });
+}
+window.invOk = async u => { const f = sync.f, db = sync.db; closeSheet();
+  try { const s = await f.getDoc(f.doc(db, "families", sync.fid, "members", u)), d = s.exists() ? s.data() : {};
+    await f.updateDoc(f.doc(db, "families", sync.fid, "members", u), { pending: false });
+    if (d.code) { f.deleteDoc(f.doc(db, "invites", d.code)).catch(() => {}); if (sync.fam && sync.fam.code === d.code) { sync.fam.code = ""; f.updateDoc(f.doc(db, "families", sync.fid), { code: "", codeExp: null }).catch(() => {}); } }
+    toast("They're in. The invite code has been used up");
+  } catch (e) { toast("Couldn't approve them. Check your connection"); } };
+window.invNo = async u => { closeSheet(); try { await sync.f.deleteDoc(sync.f.doc(sync.db, "families", sync.fid, "members", u)); toast("They weren't let in"); } catch (e) { toast("Couldn't do that. Check your connection"); } };
+/* ---------- 36. Sign in with Apple (shown on iPhone, iPad and Mac, as Apple's App Store rules ask) ----------
+   Needs the Apple provider switched on in Firebase console → Authentication → Sign-in method. */
+const onApple = () => { try { if (window.Capacitor && Capacitor.getPlatform && Capacitor.getPlatform() === "ios") return true; } catch (e) {} return /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) || /Mac OS X/.test(navigator.userAgent); };
+const A_LOGO = `<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><path d="M16.37 12.6c-.02-2.07 1.69-3.07 1.77-3.12-.97-1.41-2.47-1.6-3-1.62-1.27-.13-2.49.75-3.13.75-.65 0-1.64-.73-2.7-.71-1.39.02-2.67.81-3.38 2.05-1.45 2.5-.37 6.2 1.03 8.23.69.99 1.5 2.1 2.57 2.06 1.03-.04 1.42-.66 2.67-.66 1.24 0 1.6.66 2.69.64 1.11-.02 1.81-1 2.49-2 .79-1.15 1.11-2.27 1.13-2.33-.02-.01-2.16-.83-2.14-3.29zM14.33 6.53c.57-.69.95-1.65.85-2.6-.82.03-1.81.55-2.4 1.23-.53.61-.99 1.58-.86 2.52.91.07 1.84-.46 2.41-1.15z"/></svg>`;
+const appleProvider = () => { const p = new sync.a.OAuthProvider("apple.com"); p.addScope("email"); p.addScope("name"); p.setCustomParameters({ locale: "en_GB" }); return p; };
+const appleFail = (x, fn) => fn(x && x.code === "auth/operation-not-allowed" ? { message: "Sign in with Apple isn't switched on yet. Use Google or email for now." } : x);
+window.lgApple = async () => { ls.set("fam-signed-out", ""); try { await sync.a.signInWithRedirect(sync.auth, appleProvider()); } catch (x) { appleFail(x, lgFail); } };
+window.syApple = async () => { ls.set("fam-signed-out", ""); try { await sync.a.signInWithRedirect(sync.auth, appleProvider()); } catch (x) { appleFail(x, syFail); } };
+/* ---------- 37. Inside the Corkboard phone app (Capacitor shell for Android and iPhone) ----------
+   The shell loads this same website, and adds native sign-in (Google won't sign in inside an app's web view),
+   the phone's secure storage (Android Keystore, iPhone Keychain) for the family's password key, and native push.
+   On the website none of this runs. */
+const NATIVE = (() => { try { return !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform()); } catch (e) { return false; } })();
+const NP = n => (NATIVE && window.Capacitor && Capacitor.Plugins && Capacitor.Plugins[n]) || null;
+if (NATIVE) document.documentElement.classList.add("native");
+
+/* sign in natively, then hand the result to Firebase */
+async function nativeSignIn(kind, fail) {
+  const FA = NP("FirebaseAuthentication"); if (!FA) return fail({ message: "Sign-in isn't available in this version of the app. Update it from the store." });
+  ls.set("fam-signed-out", "");
+  try {
+    if (kind === "google") { const r = await FA.signInWithGoogle(), c = r && r.credential; await sync.a.signInWithCredential(sync.auth, sync.a.GoogleAuthProvider.credential(c.idToken || null, c.accessToken || null)); }
+    else { const r = await FA.signInWithApple(), c = r && r.credential; await sync.a.signInWithCredential(sync.auth, new sync.a.OAuthProvider("apple.com").credential({ idToken: c.idToken, rawNonce: c.nonce })); }
+  } catch (x) { if (!/cancel/i.test(String((x && (x.message || x.code)) || ""))) fail(x); }
+}
+if (NATIVE) {
+  window.lgGoogle = () => nativeSignIn("google", lgFail); window.syGoogle = () => nativeSignIn("google", syFail);
+  window.lgApple = () => nativeSignIn("apple", lgFail); window.syApple = () => nativeSignIn("apple", syFail);
+}
+
+/* where the family's password key is kept on this phone */
+async function vkGet(k) {
+  const SS = NP("SecureStoragePlugin");
+  if (SS) { try { const r = await SS.get({ key: k }); if (r && r.value) return r.value; } catch (e) {} const old = ls.get(k, ""); if (old) { await vkSet(k, old); } return old; }
+  return ls.get(k, "");
+}
+async function vkSet(k, v) {
+  const SS = NP("SecureStoragePlugin");
+  if (SS) { try { if (v) await SS.set({ key: k, value: v }); else await SS.remove({ key: k }).catch(() => {}); ls.set(k, ""); return; } catch (e) {} }
+  ls.set(k, v);
+}
+
+/* native push: the token is marked so the reminder sender adds a visible notification for it */
+async function nativePushToken() {
+  const FM = NP("FirebaseMessaging"); if (!FM) return "";
+  const p = await FM.requestPermissions(); if (!p || p.receive !== "granted") throw { message: "Notifications are switched off for Corkboard in your phone's settings" };
+  const r = await FM.getToken(); return (r && r.token) || "";
+}
 /* functions that buttons call straight from their onclick, so they must be reachable from the page */
 Object.assign(window, { aiDraw, frDraw, frShow, mpDraw, mpShow, scDraw, guestById });
 /* ---------- Render and start: draws the current page, then starts the app ---------- */

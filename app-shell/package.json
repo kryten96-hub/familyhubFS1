@@ -1,0 +1,23 @@
+{
+  "name": "corkboard-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Corkboard for Android and iPhone: a Capacitor shell around familyhubfs.netlify.app",
+  "scripts": {
+    "prepare-android": "bash scripts/prepare.sh android",
+    "prepare-ios": "bash scripts/prepare.sh ios"
+  },
+  "dependencies": {
+    "@atroo/capacitor-secure-storage-plugin": "^8.0.0",
+    "@capacitor-firebase/authentication": "^8.0.0",
+    "@capacitor-firebase/messaging": "^8.0.0",
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/ios": "^8.0.0",
+    "firebase": "^12.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^8.0.0"
+  }
+}

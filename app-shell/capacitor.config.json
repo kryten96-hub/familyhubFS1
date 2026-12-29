@@ -1,0 +1,17 @@
+{
+  "appId": "app.corkboard.family",
+  "appName": "Corkboard",
+  "webDir": "www",
+  "server": {
+    "url": "https://familyhubfs.netlify.app",
+    "cleartext": false,
+    "errorPath": "offline.html"
+  },
+  "backgroundColor": "#14152b",
+  "android": { "allowMixedContent": false, "webContentsDebuggingEnabled": false },
+  "ios": { "contentInset": "never", "scheme": "Corkboard" },
+  "plugins": {
+    "FirebaseAuthentication": { "skipNativeAuth": true, "providers": ["google.com", "apple.com"] },
+    "FirebaseMessaging": { "presentationOptions": ["alert", "badge", "sound"] }
+  }
+}

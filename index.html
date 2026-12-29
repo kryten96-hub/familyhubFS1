@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261229224950">
+<meta name="app-build" content="20261229230859">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -1811,6 +1811,9 @@ html.is-guest #nav { display: none !important;}
 .pcard b { display: block; font-weight: 800; font-size: 15px;}
 .pcard small { display: block; margin-top: 2px; font-weight: 600; font-size: 12.5px; opacity: .7;}
 .pcard:active { transform: scale(.98);}
+
+/* Meals: shopping box sits above the week */
+#p-meals .banner.b-shop { margin: 0 0 16px;}
 /* "Did you mean ...?" under the name box in pop-ups */
 .sheet .spell { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; padding: 6px 8px 6px 12px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 13.5px; font-weight: 600; box-shadow: 0 6px 14px rgba(0,0,0,.18);}
 .sheet .spell[hidden] { display: none;}
@@ -3448,9 +3451,8 @@ function renderMeals() {
   }
   $("p-meals").innerHTML = hero +
     (meals.edit ? `<div class="strip-nav"><b>Move or remove dinners</b><div><button type="button" class="link" style="width:auto;background:none" onclick="mlEdit()">Done</button></div></div>` : "") +
-    (meals.edit ? "" : mpBanner()) + (meals.edit ? `<div class="list">${rows}</div>` : `<div class="mdays">${rows}</div>`) +
-    (need && !meals.edit ? `<button type="button" class="banner b-shop" onclick="mlWeekAdd()"><span class="bi">${ic("cart")}</span><span class="tx"><b>Add ${need} ${need === 1 ? "ingredient" : "ingredients"} to shopping</b><small>Everything this week's dinners need</small></span><span class="go">${ic("chev")}</span></button>` : "") +
-    (meals.edit ? "" : !need && !FOOD().set ? planBox()
+    (meals.edit ? "" : mpBanner()) + (need && !meals.edit ? `<button type="button" class="banner b-shop" onclick="mlWeekAdd()"><span class="bi">${ic("cart")}</span><span class="tx"><b>Add ${need} ${need === 1 ? "ingredient" : "ingredients"} to shopping</b><small>Everything this week's dinners need</small></span><span class="go">${ic("chev")}</span></button>` : "") + (meals.edit ? `<div class="list">${rows}</div>` : `<div class="mdays">${rows}</div>`) +
+    (meals.edit ? "" : !FOOD().set ? planBox()
       : (!need ? `<button type="button" class="banner b-meal" onclick="recBook()"><span class="bi">${ic("pot")}</span><span class="tx"><b>Plan meals</b><small>Pick from your recipe book</small></span><span class="go">${ic("chev")}</span></button>` : "") + ideasHTML());
 }
 

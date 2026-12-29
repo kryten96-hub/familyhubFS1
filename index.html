@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261229203242">
+<meta name="app-build" content="20261229215004">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -2067,9 +2067,9 @@ function unreadMsgs() {
 /* ---------- 7. Sync (same Firebase project and family as before) ---------- */
 const FB = { apiKey: "AIzaSyDS8DRH3ffKUEQZDtJmCuixv_fG7A8FBuQ", authDomain: "family-hub74299.firebaseapp.com", projectId: "family-hub74299", storageBucket: "family-hub74299.firebasestorage.app", messagingSenderId: "366197185102", appId: "1:366197185102:web:f993574772da9879c3811f" };
 const FBG = "https://www.gstatic.com/firebasejs/10.12.2/";
-/* App Check proves requests come from the real Corkboard app. Paste the reCAPTCHA v3 site key from
+/* App Check proves requests come from the real Corkboard app. Paste the Fraud Defense (reCAPTCHA Enterprise) key from
    Firebase console → App Check → Apps here (it's public, so it's fine in the code). Empty = off. */
-const APPCHECK_SITE_KEY = "";
+const APPCHECK_SITE_KEY = "6LfuTFQuAAAAAA4zHVLUhswSgoMVsGXO1RheLG_R";
 async function apiHeaders(tok, json = true) {
   const h = json ? { "content-type": "application/json" } : {}; if (tok) h.authorization = "Bearer " + tok;
   try { if (sync.appCheck) { const r = await sync.ac.getToken(sync.appCheck, false); if (r && r.token) h["X-Firebase-AppCheck"] = r.token; } } catch (e) {}
@@ -2081,7 +2081,7 @@ async function syncStart() {
   try {
     const [{ initializeApp }, a, f] = await Promise.all([import(FBG + "firebase-app.js"), import(FBG + "firebase-auth.js"), import(FBG + "firebase-firestore.js")]);
     const app = initializeApp(FB);
-    if (APPCHECK_SITE_KEY) { try { const ac = await import(FBG + "firebase-app-check.js"); sync.ac = ac; sync.appCheck = ac.initializeAppCheck(app, { provider: new ac.ReCaptchaV3Provider(APPCHECK_SITE_KEY), isTokenAutoRefreshEnabled: true }); } catch (e) { console.warn("App Check", e); } }
+    if (APPCHECK_SITE_KEY) { try { const ac = await import(FBG + "firebase-app-check.js"); sync.ac = ac; sync.appCheck = ac.initializeAppCheck(app, { provider: new ac.ReCaptchaEnterpriseProvider(APPCHECK_SITE_KEY), isTokenAutoRefreshEnabled: true }); } catch (e) { console.warn("App Check", e); } }
     sync.app = app; sync.a = a; sync.f = f; sync.auth = a.getAuth(app);
     a.setPersistence(sync.auth, a.indexedDBLocalPersistence).catch(() => {});
     sync.db = f.initializeFirestore(app, { localCache: f.persistentLocalCache({ tabManager: f.persistentMultipleTabManager() }) });

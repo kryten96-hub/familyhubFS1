@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261229122227">
+<meta name="app-build" content="20261229142716">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -5357,7 +5357,7 @@ window.rsGo = async (follow) => {
     const R = j.result || {}; rsWait("Checking eBay…");
     let eb = { on: false };
     try { eb = await rsApi({ mode: "ebay", q: R.ebay || brief.item, picks: (R.picks || []).slice(0, 3).map(p => p.ebay || p.name), names: (R.picks || []).slice(0, 3).map(p => p.name), not: (R.ebayNot || []).slice(0, 6), max: brief.budget, used: brief.used, grade: brief.grade }, 15000); } catch (e) {}
-    const picks = (R.picks || []).slice(0, 3).map((p, i) => { const e = ((eb.picks || [])[i] || []).filter(z => z.img); return { name: p.name, label: p.label, price: p.price, why: p.why, note: p.note, shop: p.shop, url: /^https:\/\//.test(p.url || "") ? p.url : "", imgs: [...new Set([...(e[0] ? e[0].imgs || [e[0].img] : []), ...e.slice(1).map(z => z.img), ...(/^https:\/\/\S+\.(jpe?g|png|webp)(\?|$)/i.test(p.img || "") ? [p.img] : [])])].slice(0, 4), from: e.length ? "eBay" : p.img ? p.shop : "", ebay: p.ebay || p.name }; });
+    const picks = (R.picks || []).slice(0, 3).map((p, i) => { const e = ((eb.picks || [])[i] || []).filter(z => z.img); return { name: p.name, ebay: p.ebay || p.name, label: p.label, price: p.price, why: p.why, note: p.note, shop: p.shop, url: /^https:\/\//.test(p.url || "") ? p.url : "", imgs: [...new Set([...(e[0] ? e[0].imgs || [e[0].img] : []), ...e.slice(1).map(z => z.img), ...(/^https:\/\/\S+\.(jpe?g|png|webp)(\?|$)/i.test(p.img || "") ? [p.img] : [])])].slice(0, 4), from: e.length ? "eBay" : p.img ? p.shop : "", ebay: p.ebay || p.name }; });
     x.rs = { brief, at: Date.now(), summary: R.summary || "", picks, avoid: (R.avoid || []).slice(0, 2), sources: j.sources || 0, eb: eb.on ? { q: R.ebay || brief.item, not: (R.ebayNot || []).slice(0, 6), total: eb.total || 0, matched: eb.matched || 0, items: (eb.items || []).slice(0, 16) } : null, fb: {} };
     if (!follow) rsCount(); delete x.rsDemo; save(); rs = null; rsDraw(id);
   } catch (e) { rs.step = "ask"; closeSheet(); toast(e.msg || "Research didn't work this time"); }
@@ -5386,8 +5386,8 @@ window.rsPicNext = i => { const im = document.querySelectorAll("#sheet .rs-card"
   const n = ((+im.dataset.n || 0) + 1) % p.imgs.length; im.dataset.n = n; const ph = im.querySelector(".rs-ph"); if (ph) ph.src = p.imgs[n]; else im.querySelector(".rs-img").insertAdjacentHTML("beforeend", rsPic(p.imgs[n], "rs-ph")); const c = im.querySelector(".rs-n"); if (c) c.textContent = (n + 1) + " / " + p.imgs.length; };
 window.rsFb = (id, i, v) => { const x = (S.things || []).find(y => y.id === id); if (!x || !x.rs) return; const fb = x.rs.fb = x.rs.fb || {}; if (fb[i] === v) delete fb[i]; else { if (v > 0) Object.keys(fb).forEach(k => { if (fb[k] > 0) delete fb[k]; }); fb[i] = v; } save(); rsDraw(id); };
 window.rsMore = (id, i) => { const x = (S.things || []).find(y => y.id === id), p = x && x.rs && x.rs.picks[i]; if (!p) return;
-  const back = `setTimeout(()=>rsDraw('${id}'),250)`;
-  menuSheet("shop", "spark", p.label, p.name, [["info", p.note, back, p.price], p.url ? ["bag", "Open at " + (p.shop || hostOf(p.url)), `window.open('${esc(p.url)}','fhshop');` + back, ""] : null, ["search", "Search eBay for this one", `window.open('https://www.ebay.co.uk/sch/i.html?_nkw=${encodeURIComponent(p.ebay)}','fhshop');` + back, ""], ["chevL", "Back to the picks", back, ""]]); };
+  const back = `setTimeout(()=>rsBack('${id}'),250)`;
+  menuSheet("shop", "spark", p.label, p.name, [["info", p.note, back, p.price], p.url ? ["bag", "Open at " + (p.shop || hostOf(p.url)), `window.open('${esc(p.url)}','fhshop');` + back, ""] : null, ["search", "Search eBay for this one", `window.open('https://www.ebay.co.uk/sch/i.html?_nkw=${encodeURIComponent(p.ebay || p.name)}','fhshop');` + back, ""], ["chevL", "Back to the picks", back, ""]]); };
 window.rsAgain = id => { closeSheet(); setTimeout(() => rsOpen(id, true), 250); };
 window.rsFollow = id => { const x = (S.things || []).find(y => y.id === id); if (!x || !x.rs) return; askSheet({ icon: "spark", tag: "Research", title: "Ask a follow-up", sub: "About " + x.t, ph: "e.g. What about one for a 7-year-old?", max: 300, ric: "chat", btn: "Ask", back: () => rsDraw(id) }, q => { if (x.rs.demo) return toast("This is only an example. Open Corkboard from your home screen to research for real"); rs = { id, item: x.t, brief: x.rs.brief }; rsGo(q); }); };
 window.rsWatch = id => { const x = (S.things || []).find(y => y.id === id); if (!x || !x.rs) return;
@@ -5418,6 +5418,9 @@ window.rsDemo = () => { const id = rs ? rs.id : "", x = (S.things || []).find(y 
     avoid: [{ t: "Heavy supermarket bikes", why: "Reviewers say kids this age struggle to ride them uphill" }],
     eb: { q: x.t, total: 12, items: [{ p: "£140", pv: 140, post: 0, cond: "Used", img: "", url: "https://www.ebay.co.uk/", loc: "3 miles away" }, { p: "£165", pv: 165, cond: "Used, very good", img: "", url: "https://www.ebay.co.uk/", loc: "" }, { p: "£189", pv: 189, cond: "New", img: "", url: "https://www.ebay.co.uk/", loc: "" }] } };
   rs = null; rsDraw(id); };
+
+/* back from a pick's menu to the research results (inline handlers can only reach window functions) */
+window.rsBack = id => rsDraw(id);
 /* ---------- Chore help: "Corkboard can help" ----------
    Some tasks are really admin. For those, the chore pop-up gets a box that prepares the next step:
    a drafted message, the phone number from Info, free times from the calendar, or the right official page.
@@ -5765,6 +5768,8 @@ window.mlAiView = () => { const d = mlDay, m = (S.meals || {})[d]; if (!m || !m.
 window.mlDayOf = () => mlDay;
 window.mlAiSave = () => { const m = (S.meals || {})[mlDay]; if (!m || !m.ai) return; const ex = recByName(m.t), o = { name: m.t, ing: m.ai.ing || [], items: ingParse((m.ai.ing || []).join("\n")).map(y => y.n), steps: m.ai.steps || [], serves: "", time: "", link: "", video: "" };
   if (ex) Object.assign(ex, o); else (S.recipes = S.recipes || []).push(Object.assign({ id: uid() }, o)); save(); toast("Saved to the recipe book"); mlOpen(mlDay); };
+/* functions that buttons call straight from their onclick, so they must be reachable from the page */
+Object.assign(window, { aiDraw, frDraw, frShow, mpDraw, mpShow, scDraw, guestById });
 /* ---------- Render and start: draws the current page, then starts the app ---------- */
 const RENDER = { home: renderHome, cal: renderCal, shop: renderShop, meals: renderMeals, chores: renderChores, bins: renderBins, info: renderInfo, notes: renderNotes, settings: renderSettings, memo: renderMemo };
 const purgeOld = () => {

@@ -3,17 +3,11 @@
 // and adds things themselves; nothing is changed here. Photos are read once and not kept.
 // Needs ANTHROPIC_API_KEY in Netlify (Site configuration → Environment variables), never in the app.
 
+import { guard } from "../lib/guard.mjs";
 const FB_WEB_KEY = process.env.FIREBASE_WEB_KEY || "AIzaSyDS8DRH3ffKUEQZDtJmCuixv_fG7A8FBuQ";
 const BIG = process.env.ASSIST_MODEL || "claude-sonnet-5-5";
 const SMALL = process.env.SMART_MODEL || "claude-haiku-5-5";
-const day = new Map(); // best-effort limit per user: 80 calls a day
 
-async function userOf(req) {
-  const h = req.headers.get("authorization") || "", tok = h.startsWith("Bearer ") ? h.slice(7) : ""; if (!tok) return "";
-  const r = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=" + FB_WEB_KEY, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ idToken: tok }) });
-  if (!r.ok) return ""; const u = ((await r.json()).users || [])[0];
-  return u && u.localId && (u.email || (u.providerUserInfo || []).length) ? u.localId : "";
-}
 const S = (v, m) => String(v == null ? "" : v).slice(0, m);
 const L = (a, n, m) => (Array.isArray(a) ? a : []).slice(0, n).map((x) => S(x, m)).filter(Boolean);
 const pics = (a) => (Array.isArray(a) ? a : []).slice(0, 4).map((p) => String(p).match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/)).filter(Boolean);
@@ -74,9 +68,7 @@ function build(b) {
 export default async (req) => {
   if (req.method !== "POST") return Response.json({ error: "POST only" }, { status: 405 });
   if (!process.env.ANTHROPIC_API_KEY) return Response.json({ error: "This isn't set up on this site yet" }, { status: 503 });
-  let uid = ""; try { uid = await userOf(req); } catch {}
-  if (!uid) return Response.json({ error: "Sign in to use this" }, { status: 401 });
-  const k = uid + ":" + new Date().toISOString().slice(0, 10), n = (day.get(k) || 0) + 1; if (n > 80) return Response.json({ error: "That's a lot for one day. Try again tomorrow" }, { status: 429 }); day.set(k, n);
+  const G = await guard(req); if (G.res) return G.res; const uid = G.u.uid;
   let b; try { b = await req.json(); } catch { return Response.json({ error: "Bad request" }, { status: 400 }); }
   const job = build(b || {}); if (!job) return Response.json({ error: "Nothing to read" }, { status: 400 });
   if (Array.isArray(job.content) && job.content.reduce((a, c) => a + (c.source ? c.source.data.length : 0), 0) > 5.5e6) return Response.json({ error: "Those photos are too big. Try fewer" }, { status: 413 });

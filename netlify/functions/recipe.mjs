@@ -2,6 +2,7 @@
 // Most recipe sites publish a tidy list for search engines (schema.org "Recipe" data). Browsers
 // stop the app reading other websites directly, so it asks this small Netlify function instead.
 // It only fetches public http(s) web pages, returns just the recipe name and ingredients, and keeps nothing.
+import { appOk, notApp } from "../lib/guard.mjs";
 const PRIVATE = /^(?:localhost|127\.|10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.|169\.254\.|0\.|\[?::1\]?$|\[?f[cd][0-9a-f]{2}:|metadata\.)/i;
 
 const safe = (u) => {
@@ -47,6 +48,7 @@ function findRecipe(node) {
 }
 
 export default async (req) => {
+  if (!(await appOk(req))) return notApp();
   const u = new URL(req.url).searchParams.get("u") || "";
   if (!safe(u)) return Response.json({ error: "Bad link" }, { status: 400 });
   try {

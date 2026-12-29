@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261229142716">
+<meta name="app-build" content="20261229143326">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -1768,6 +1768,16 @@ html.is-guest #nav { display: none !important;}
 .sc-pg .ed-x { position: absolute; top: 4px; right: -2px; background: rgba(20,21,43,.6); color: #fff; width: 28px; height: 28px;}
 .ctk.pk { background: var(--lime); border-color: var(--lime); color: var(--ink);}
 .rs-ebm { display: block; font-style: normal; font-weight: 700; color: var(--peri); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+/* a pick's details, opened in place */
+.rs-chev { margin-left: auto; color: var(--mu2); transition: transform .2s; display: grid; place-items: center;}
+.rs-chev svg.i { width: 18px; height: 18px; transform: rotate(90deg);}
+.rs-chev.up svg.i { transform: rotate(-90deg);}
+#sheet .rs-more { border-top: 1px solid var(--line); padding: 12px 16px 14px;}
+#sheet .rs-more p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.5; color: var(--tx);}
+.rs-acts { display: flex; flex-wrap: wrap; gap: 8px;}
+#sheet .rs-more .rs-act { display: inline-flex; width: auto; margin: 0; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 999px; background: var(--c-cal-bg); color: var(--peri); font-weight: 700; font-size: 14px; text-decoration: none;}
+.rs-act svg.i { width: 16px; height: 16px;}
+:root, [data-theme] { --c-cal: var(--c-msg); --c-cal-bg: var(--c-msg-bg);}
 /* "Did you mean ...?" under the name box in pop-ups */
 .sheet .spell { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; padding: 6px 8px 6px 12px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 13.5px; font-weight: 600; box-shadow: 0 6px 14px rgba(0,0,0,.18);}
 .sheet .spell[hidden] { display: none;}
@@ -5369,8 +5379,9 @@ function rsDraw(id) {
   const when = new Date(R.at), ago = T() === iso(when) ? "checked today" : "checked " + fmtDay(iso(when), { day: "numeric", month: "short" });
   sheet({ c: "shop", icon: "spark", tag: "Research", title: x.t, sub: (R.summary ? R.summary.replace(/\.$/, "") + ", " : "") + ago, body: "" });
   const card = (p, i) => `<div class="li mcard idea rs-card${fb[i] > 0 ? " picked" : ""}"><div class="rs-img" style="background:${MEAL_TINT[i % 5]}" onclick="rsPicNext(${i})">${thingPic(x.t)}${rsPic(p.imgs[0], "rs-ph")}${p.from && p.imgs.length ? `<span class="rs-from">Photo from ${esc(p.from)}</span>` : ""}${p.imgs.length > 1 ? `<span class="rs-n">1 / ${p.imgs.length}</span>` : ""}</div>` +
-    `<button type="button" class="idm" onclick="rsMore('${id}',${i})"><span class="tx"><b>${esc(p.name)}</b><small>${esc(p.price)}</small></span></button><span class="rs-lab">${esc(p.label)}</span>` +
-    `<div class="idf"><small>${esc(p.why)}</small><button type="button" class="thb${fb[i] > 0 ? " on" : ""}" aria-label="This one" onclick="rsFb('${id}',${i},1)">${THUMB}</button><button type="button" class="thb dn${fb[i] < 0 ? " on" : ""}" aria-label="Not this" onclick="rsFb('${id}',${i},-1)">${THUMB}</button></div></div>`;
+    `<button type="button" class="idm" aria-expanded="${rsOpenPick === id + ":" + i}" onclick="rsMore('${id}',${i})"><span class="tx"><b>${esc(p.name)}</b><small>${esc(p.price)}</small></span><span class="rs-chev${rsOpenPick === id + ":" + i ? " up" : ""}">${ic("chev")}</span></button><span class="rs-lab">${esc(p.label)}</span>` +
+    `<div class="idf"><small>${esc(p.why)}</small><button type="button" class="thb${fb[i] > 0 ? " on" : ""}" aria-label="This one" onclick="rsFb('${id}',${i},1)">${THUMB}</button><button type="button" class="thb dn${fb[i] < 0 ? " on" : ""}" aria-label="Not this" onclick="rsFb('${id}',${i},-1)">${THUMB}</button></div>` +
+    (rsOpenPick === id + ":" + i ? `<div class="rs-more">${p.note ? `<p>${esc(p.note)}</p>` : ""}<div class="rs-acts">${p.url ? `<a class="rs-act" href="${esc(p.url)}" target="fhshop" rel="noopener">${ic("bag")}Open at ${esc(p.shop || hostOf(p.url))}</a>` : ""}<a class="rs-act" href="https://www.ebay.co.uk/sch/i.html?_nkw=${encodeURIComponent(p.ebay || p.name)}" target="fhshop" rel="noopener">${ic("search")}Search eBay</a></div></div>` : "") + `</div>`;
   const eb = R.eb, best = eb && eb.items.length ? Math.min(...eb.items.map(z => z.pv || 1e9)) : 0;
   sheetBody(kHead("Best picks", "tap one to see more") + `<div class="list rs-list">${R.picks.map(card).join("")}</div>` +
     ((R.avoid || []).length ? `<div class="k">Worth avoiding</div><div class="rows">${R.avoid.map(a => `<div class="row"><span class="ic rs-warn">${ic("info")}</span><span>${esc(a.t)}<small>${esc(a.why)}</small></span></div>`).join("")}</div>` : "") +
@@ -5385,9 +5396,9 @@ let rsCur = "";
 window.rsPicNext = i => { const im = document.querySelectorAll("#sheet .rs-card")[i]; if (!im) return; const x = (S.things || []).find(y => y.id === rsCur); const p = x && x.rs && x.rs.picks[i]; if (!p || p.imgs.length < 2) return;
   const n = ((+im.dataset.n || 0) + 1) % p.imgs.length; im.dataset.n = n; const ph = im.querySelector(".rs-ph"); if (ph) ph.src = p.imgs[n]; else im.querySelector(".rs-img").insertAdjacentHTML("beforeend", rsPic(p.imgs[n], "rs-ph")); const c = im.querySelector(".rs-n"); if (c) c.textContent = (n + 1) + " / " + p.imgs.length; };
 window.rsFb = (id, i, v) => { const x = (S.things || []).find(y => y.id === id); if (!x || !x.rs) return; const fb = x.rs.fb = x.rs.fb || {}; if (fb[i] === v) delete fb[i]; else { if (v > 0) Object.keys(fb).forEach(k => { if (fb[k] > 0) delete fb[k]; }); fb[i] = v; } save(); rsDraw(id); };
-window.rsMore = (id, i) => { const x = (S.things || []).find(y => y.id === id), p = x && x.rs && x.rs.picks[i]; if (!p) return;
-  const back = `setTimeout(()=>rsBack('${id}'),250)`;
-  menuSheet("shop", "spark", p.label, p.name, [["info", p.note, back, p.price], p.url ? ["bag", "Open at " + (p.shop || hostOf(p.url)), `window.open('${esc(p.url)}','fhshop');` + back, ""] : null, ["search", "Search eBay for this one", `window.open('https://www.ebay.co.uk/sch/i.html?_nkw=${encodeURIComponent(p.ebay || p.name)}','fhshop');` + back, ""], ["chevL", "Back to the picks", back, ""]]); };
+let rsOpenPick = "";
+/* tapping a pick opens its details in place, so the results stay on screen */
+window.rsMore = (id, i) => { const k = id + ":" + i; rsOpenPick = rsOpenPick === k ? "" : k; const q = () => [document.getElementById("sheet"), document.querySelector("#sheet .sh-body")], y = q().map(e => e ? e.scrollTop : 0); rsDraw(id); q().forEach((e, n) => { if (e) e.scrollTop = y[n]; }); };
 window.rsAgain = id => { closeSheet(); setTimeout(() => rsOpen(id, true), 250); };
 window.rsFollow = id => { const x = (S.things || []).find(y => y.id === id); if (!x || !x.rs) return; askSheet({ icon: "spark", tag: "Research", title: "Ask a follow-up", sub: "About " + x.t, ph: "e.g. What about one for a 7-year-old?", max: 300, ric: "chat", btn: "Ask", back: () => rsDraw(id) }, q => { if (x.rs.demo) return toast("This is only an example. Open Corkboard from your home screen to research for real"); rs = { id, item: x.t, brief: x.rs.brief }; rsGo(q); }); };
 window.rsWatch = id => { const x = (S.things || []).find(y => y.id === id); if (!x || !x.rs) return;

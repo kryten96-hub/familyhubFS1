@@ -85,6 +85,11 @@ export default async (req) => {
       const [main, ...per] = await Promise.all([b.q ? ebaySearch(b.q, Object.assign({}, o, { limit: 30 })).catch(() => ({ total: 0, items: [] })) : { total: 0, items: [] },
         ...(b.picks || []).slice(0, 3).map((q) => q ? ebaySearch(q, Object.assign({}, o, { limit: 8 })).catch(() => ({ total: 0, items: [] })) : { total: 0, items: [] })]);
       const seen = new Set(), items = [], add = (x, m) => { if (!x.url || seen.has(x.url) || !ok(x)) return; seen.add(x.url); items.push(m ? Object.assign({}, x, { m }) : x); };
+      const PART = /\b(mudguards?|fenders?|tyres?|tires?|tubes?|saddles?|seats?|pedals?|grips?|stickers?|decals?|cover|case|charger|cable|spares?|parts?|replacement|brackets?|kickstand|stabilisers?|bell|lights?|lock|bag|manual)\b/i;
+      const isModel = (x, name) => { const t = (x.t || "").toLowerCase(); if (PART.test(t) && !PART.test(name)) return false;
+        const w = name.toLowerCase().replace(/\(.*?\)/g, " ").split(/[^a-z0-9]+/).filter((y) => y.length > 2 && !/^(19|20)\d\d$/.test(y)), key = w.filter((y) => !/^\d+$/.test(y)), K = key.length ? key : w;
+        return !K.length || K.filter((y) => t.includes(y)).length >= Math.min(2, K.length); };
+      per.forEach((r, i) => { if (names[i]) r.items = r.items.filter((x) => isModel(x, names[i])); });
       const lists = per.map((r, i) => r.items.filter(ok).slice(0, 4).map((x) => [x, names[i] || ""]));
       for (let k = 0; k < 4; k++) lists.forEach((L) => L[k] && add(...L[k]));
       main.items.forEach((x) => add(x, ""));

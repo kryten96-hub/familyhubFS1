@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261230150910">
+<meta name="app-build" content="20261230151823">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -4291,6 +4291,20 @@ window.aiReview = id => {
   (A.chores || []).forEach(x => L.push({ k: "ch", t: x.t, who: x.who || [], on: !x.maybe }));
   aiR = { id, L }; aiDraw(true);
 };
+/* spot the same job twice: in one reading, or already on the chores or calendar */
+const AI_STOP = new Set("a an the to and or of for from in on at by it its is be your you our my we with this that then get got do please and/or".split(" "));
+const aiWords = t => new Set(String(t || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(" ").filter(w => w.length > 1 && !AI_STOP.has(w)).map(w => w.replace(/(ing|ed|es|s)$/, "")));
+const aiSame = (a, b) => { const A = aiWords(a), B = aiWords(b); if (!A.size || !B.size) return false; const nm = P().map(p => String(p.n || "").toLowerCase()).filter(Boolean); if (nm.some(x => A.has(x) !== B.has(x))) return false;
+  let n = 0; A.forEach(w => { if (B.has(w)) n++; }); return (n >= 2 && n / Math.min(A.size, B.size) >= 0.75) || (n >= 3 && n / Math.max(A.size, B.size) >= 0.5); };
+function aiDedupe(L) {
+  const open = (S.chores || []).map(c => c.t), evs = S.events || [];
+  L.forEach((x, i) => {
+    if (x.k === "ch" && open.some(t => aiSame(t, x.t))) { x.on = false; x.dup = "Already in chores"; return; }
+    if (x.k === "ev" && evs.some(e => e.d === x.d && aiSame(e.t, x.t))) { x.on = false; x.dup = "Already on the calendar"; return; }
+    if (x.k !== "shop" && L.slice(0, i).some(y => y.k === x.k && !y.dup && aiSame(y.t, x.t))) { x.on = false; x.dup = "Same as one above"; }
+  });
+  return L;
+}
 function aiDraw(fresh) {
   const n = aiR.id ? (S.notes || []).find(x => x.id === aiR.id) : null, who = n ? (person(n.p) || {}).n || "the family" : "";
   const row = (x, i, icon, col, sub) => `<div class="li si2 rci ai-l${x.on ? "" : " off"}"><span class="ai-ic" style="${col}">${ic(icon)}</span><span class="tx"><input class="ai-in" value="${esc(x.t)}" aria-label="Edit" onchange="aiSet(${i},'t',this.value)"/><small>${sub}</small></span><button type="button" class="ctk${x.on ? " pk" : ""}" aria-label="${x.on ? "Leave out " : "Include "}${esc(x.t)}" onclick="aiTog(${i})">${ic("tick")}</button></div>`;
@@ -4298,8 +4312,8 @@ function aiDraw(fresh) {
   const body = (n ? `<div class="ai-quote">“${esc(String(n.t).slice(0, 220))}”</div>` : `<div class="rs-note">${IC_SPARK}<span><b>Read from your photo</b><br>Check the details. Tap a name, date or time to change it.</span></div>`) +
     grp("shop", "Shopping", (x, i) => row(x, i, "cart", "background:var(--c-shop-bg);color:var(--c-shop)", onList(x.t) ? "Already on the list" : esc(catLabel(shopCatOf({ t: x.t }))))) +
     grp("home", "Home and other", (x, i) => row(x, i, "bag", "background:var(--c-shop-bg);color:var(--c-shop)", "Not the weekly shop")) +
-    grp("ev", "Calendar", (x, i) => row(x, i, "cal", "background:color-mix(in srgb,var(--peri) 14%,var(--card));color:var(--peri)", `<span class="ai-chips"><label class="ai-chip">${esc(fmtDay(x.d, { weekday: "short", day: "numeric", month: "short" }))}<input type="date" value="${x.d}" onchange="aiSet(${i},'d',this.value);aiDraw()"/></label><label class="ai-chip">${x.m ? esc(x.m) : "All day"}<input type="time" value="${x.m}" onchange="aiSet(${i},'m',this.value);aiDraw()"/></label>${x.who.length ? `<span class="ai-who">${esc(x.who.join(", "))}</span>` : ""}</span>`)) +
-    grp("ch", "Chores", (x, i) => row(x, i, "check", "background:var(--c-chore-bg);color:var(--c-chore)", (x.who.length ? esc(x.who.join(", ")) : "Anyone, once") + (x.due ? ", by " + esc(fmtDay(x.due, { weekday: "short", day: "numeric", month: "short" })) : ""))) +
+    grp("ev", "Calendar", (x, i) => row(x, i, "cal", "background:color-mix(in srgb,var(--peri) 14%,var(--card));color:var(--peri)", `${x.dup ? esc(x.dup) + " · " : ""}<span class="ai-chips"><label class="ai-chip">${esc(fmtDay(x.d, { weekday: "short", day: "numeric", month: "short" }))}<input type="date" value="${x.d}" onchange="aiSet(${i},'d',this.value);aiDraw()"/></label><label class="ai-chip">${x.m ? esc(x.m) : "All day"}<input type="time" value="${x.m}" onchange="aiSet(${i},'m',this.value);aiDraw()"/></label>${x.who.length ? `<span class="ai-who">${esc(x.who.join(", "))}</span>` : ""}</span>`)) +
+    grp("ch", "Chores", (x, i) => row(x, i, "check", "background:var(--c-chore-bg);color:var(--c-chore)", x.dup ? esc(x.dup) : (x.who.length ? esc(x.who.join(", ")) : "Anyone, once") + (x.due ? ", by " + esc(fmtDay(x.due, { weekday: "short", day: "numeric", month: "short" })) : ""))) +
     `<div class="hint ai-tip">Tap a name, date or time to change it</div>`;
   const k = aiR.L.filter(x => x.on).length;
   const all = body + (k ? cta("Add " + (k === 1 ? "1 thing" : k + " things"), "aiAdd()") : cta("Done", "closeSheet()"));
@@ -6003,7 +6017,7 @@ window.ltGo = async () => {
     (A.chores || []).forEach(x => L.push({ k: "ch", t: x.t, who: x.who || [], due: /^\d{4}-\d{2}-\d{2}$/.test(x.due || "") ? x.due : "", on: true }));
     (A.shop || []).forEach(x => L.push({ k: "shop", t: x.t, on: false }));
     if (!L.length) { sheet({ c: "cal", icon: "spark", tag: "Add", title: "Nothing to add", sub: "Couldn't find any dates or jobs in that", body: cta("Try another photo", "ltOpen()") + backBtn("closeSheet()") }); return; }
-    lt.pics = []; aiR = { id: null, src: { title: A.title || "From a photo", tag: "From a photo" }, L }; aiDraw(true);
+    lt.pics = []; aiR = { id: null, src: { title: A.title || "From a photo", tag: "From a photo" }, L: aiDedupe(L) }; aiDraw(true);
   } catch (e) { asFail("cal", "spark", "Add", e, "ltGo()", "ltDraw()"); }
 };
 

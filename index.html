@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261230155705">
+<meta name="app-build" content="20261230160737">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -6017,7 +6017,11 @@ window.ltGo = async () => {
     (A.events || []).forEach(x => L.push({ k: "ev", t: x.t, d: /^\d{4}-\d{2}-\d{2}$/.test(x.d || "") ? x.d : T(), m: /^\d{1,2}:\d{2}$/.test(x.m || "") ? x.m.padStart(5, "0") : "", m2: /^\d{1,2}:\d{2}$/.test(x.m2 || "") ? x.m2.padStart(5, "0") : "", who: x.who || [], n: x.n || "", on: true }));
     (A.chores || []).forEach(x => L.push({ k: "ch", t: x.t, who: x.who || [], due: /^\d{4}-\d{2}-\d{2}$/.test(x.due || "") ? x.due : "", on: true }));
     (A.shop || []).forEach(x => L.push({ k: "shop", t: x.t, on: false }));
-    if (!L.length) { sheet({ c: "cal", icon: "spark", tag: "Add", title: "Nothing to add", sub: "Couldn't find any dates or jobs in that", body: cta("Try another photo", "ltOpen()") + backBtn("closeSheet()") }); return; }
+    aiDedupe(L); const have = (A.already || []).map(String).filter(Boolean).slice(0, 8);
+    if (!L.length || L.every(x => x.dup)) {
+      const H = have.length ? have : L.filter(x => x.dup).map(x => x.t);
+      if (H.length) { sheet({ c: "cal", icon: "check", tag: "Add", title: "Already on your list", sub: H.length === 1 ? "This letter's job is already in chores" : "This letter's jobs are already in chores", body: `<div class="list rcl">${H.map(t => `<div class="li si2 rci"><span class="tx"><b>${esc(t)}</b><small>Already in chores</small></span></div>`).join("")}</div>` + cta("See chores", "closeSheet();go('chores')") + backBtn("closeSheet()") }); return; }
+      sheet({ c: "cal", icon: "spark", tag: "Add", title: "Nothing to add", sub: "Couldn't find any dates or jobs in that", body: cta("Try another photo", "ltOpen()") + backBtn("closeSheet()") }); return; }
     lt.pics = []; aiR = { id: null, src: { title: A.title || "From a photo", tag: "From a photo" }, L: aiDedupe(L) }; aiDraw(true);
   } catch (e) { asFail("cal", "spark", "Add", e, "ltGo()", "ltDraw()"); }
 };

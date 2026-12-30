@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261230141141">
+<meta name="app-build" content="20261230145418">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -1404,6 +1404,7 @@ button.bcl { width: 100%; text-align: left; font: inherit;}
 button.ptip.vlock { width: 100%; text-align: left; align-items: center; margin: 0 0 18px; font: inherit; color: inherit;}
 button.ptip.vlock .go { margin-left: auto; color: var(--mu2);}
 .icall { background: var(--lime); color: var(--ink);}
+button.ptip.vlock.isafe { margin: 8px 0 18px;}
 /* ---------- 13. Messages ---------- */
 .ph-top .fam { display: flex;}
 .avw { position: relative; display: inline-flex;}
@@ -1564,6 +1565,7 @@ button.ptip.vlock .go { margin-left: auto; color: var(--mu2);}
 .bk-cmp .h { font-size: 12px; color: var(--mu); font-weight: 700; padding-bottom: 6px;}
 .bk-cmp .n { text-align: right; min-width: 64px; font-variant-numeric: tabular-nums;}
 .bk-cmp .lo { color: #d14343;}
+:root #p-settings .fam-rows .pa.sitp { background: var(--peri) !important; color: #fff !important;}
 /* ---------- 44. Sign-in page (v2) ---------- */
 #login { position: fixed; inset: 0; z-index: 300; overflow-y: auto; background: var(--page); display: flex; flex-direction: column; padding-bottom: calc(24px + env(safe-area-inset-bottom)); font-family: inherit;}
 #setup { position: fixed; inset: 0; z-index: 300; overflow-y: auto; background: var(--page); display: flex; flex-direction: column; padding-bottom: calc(24px + env(safe-area-inset-bottom)); font-family: inherit;}
@@ -2512,7 +2514,7 @@ window.loginShow = loginShow;
 /* + adds to the page you are on; on Home and Settings it opens Quick add */
 window.plus = () => {
   const firstFree = () => { for (let i = 0; i < 7; i++) { const d = addD(T(), i); if (!((S.meals || {})[d] || {}).t) return d; } return T(); };
-  ({ cal: () => evOpen("", cal.sel), shop: () => shop.mode === "h" ? (quickAdd(), qaKind("home")) : shOpen(""), meals: () => mlNew(firstFree()), chores: () => chOpen(""), bins: () => binOpen(""), memo: () => noteOpen(""), info: () => infoOpen(""), notes: () => { const e = $("msgIn"); if (e) { e.focus(); scrollEnd(); } } }[page] || quickAdd)();
+  ({ cal: () => evOpen("", cal.sel), shop: () => shop.mode === "h" ? (quickAdd(), qaKind("home")) : shOpen(""), meals: () => mlNew(firstFree()), chores: () => chOpen(""), bins: () => binOpen(""), memo: () => noteOpen("", memoF === "home"), info: () => infoOpen(""), notes: () => { const e = $("msgIn"); if (e) { e.focus(); scrollEnd(); } } }[page] || quickAdd)();
 };
 window.quickAdd = () => { qa = "shop"; sheet({ c: "ink", icon: "plus", tag: "Quick add", input: true, ph: "What do you need?", title: "", body: "" }); $("shTitle").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); qaGo(); } }); qaDraw(); };
 /* hide the bottom bar while scrolling down, bring it back when scrolling up */
@@ -4577,10 +4579,9 @@ function infoAlt(sorted, sub) {
     return `<span class="go">${ic("chev")}</span>`; };
   const lk = x => x.i.x ? `<span class="vb">${ic("lock")}</span>` : "";
   const val = x => { const [k, p] = x.kp, id = x.i.id; if ((k === "login" || k === "account") && (p.pw || (p._locked && k === "login"))) return `${p.us ? esc(p.us) + ", " : ""}${lk(x)}<span id="pw_${id}">••••••••</span>`; return lk(x) + esc(sub(x)); };
-  const itip = !sorted.length ? "" : vOn() ? `<div class="ptip"><span class="pi">${ic("lock")}</span><span><b>Encrypted on your phone</b><small>Passwords and codes are scrambled before they leave this phone. Corkboard can't read them, and neither can anyone else outside your family.</small></span></div>` + (sorted.length < 10 ? `<div class="ptip"><span class="pi">${ic("key")}</span><span><b>Bank and email logins</b><small>Keep these in a password manager like Bitwarden or 1Password. They warn you about leaks and fill passwords in for you.</small></span></div>` : "")
-    : sorted.length < 8 ? `<div class="ptip"><span class="pi">${ic("lock")}</span><span><b>Keep it safe</b><small>Passwords stay hidden until you tap Show. Turn on App lock in Settings for extra privacy.</small></span></div>` : "";
+  const itip = !sorted.length ? "" : `<button type="button" class="ptip vlock isafe" onclick="infoTips()"><span class="pi">${ic("lock")}</span><span><b>${vOn() ? "Passwords are encrypted on your phones" : "Keeping your info safe"}</b><small>Tips for keeping logins safe</small></span><span class="go">${ic("chev")}</span></button>`;
   const lockTop = vLockedNow() && sorted.some(x => infoLocked(x.i)) ? `<button type="button" class="ptip vlock" onclick="vUnlock()"><span class="pi">${ic("lock")}</span><span><b>Passwords are locked on this phone</b><small>Tap to unlock with another family phone or your recovery code</small></span><span class="go">${ic("chev")}</span></button>` : "";
-  return lockTop + wf + kinds.map(k => `<div class="ish">${NAMES[k]}</div><div class="ilist">${rest.filter(x => x.kp[0] === k).map(x => `<div class="irow" role="button" tabindex="0" onclick="infoOpen('${x.i.id}')">${ini(x.i.t, n++)}<span class="tx"><b>${esc(x.i.t)}</b><small>${val(x)}</small></span>${action(x)}</div>`).join("")}</div>`).join("") + (sorted.length ? itip : `<div class="nothing">Keep the WiFi, school number and logins here. Tap + to add.</div>`);
+  return lockTop + wf + kinds.map(k => `<div class="ish">${NAMES[k]}</div><div class="ilist">${rest.filter(x => x.kp[0] === k).map(x => `<div class="irow" role="button" tabindex="0" onclick="infoOpen('${x.i.id}')">${ini(x.i.t, n++)}<span class="tx"><b>${esc(x.i.t)}</b><small>${val(x)}</small></span>${action(x)}</div>`).join("")}</div>`).join("") + (info.q ? "" : hdatesHTML()) + (sorted.length ? itip : (S.hdates || []).length ? "" : `<div class="nothing">Keep the WiFi, school number, logins and dates like the car MOT here. Tap + to add.</div>`);
 }
 function renderInfo() {
   if (vNeedsWork()) setTimeout(vaultRefresh, 0);
@@ -4589,9 +4590,10 @@ function renderInfo() {
   const order = ["wifi", "contact", "login", "account", "address", "other"];
   const sorted = L.sort((a, b) => order.indexOf(a.kp[0]) - order.indexOf(b.kp[0]));
   const sub = ({ i, kp }) => { const [k, p] = kp; if (k === "contact") return (p.tel || p.em || "Contact"); if (k === "login") return p.us || "Tap to view"; if (k === "account") return p.ac || "Account"; if (k === "address") return [p.ad, p.pc].filter(Boolean).join(", ") || "Address"; return infoLocked(i) ? "Locked on this phone" : (String(infoFull(i) || "").split("\n")[0] || "Note"); };
-  $("p-info").innerHTML = pageHero("info", { right: roundBtn("lock", "App lock", "setLock()") }) + ((S.info || []).length > 3 ? `<label class="srch">${ic("search")}<input id="infoQ" placeholder="Search info" value="${esc(info.q)}" oninput="infoSearch(this.value)"/></label>` : "") + (info.q ? "" : hdatesHTML()) + infoAlt(sorted, sub) + (info.q ? "" : hdatesEmpty());
+  $("p-info").innerHTML = pageHero("info", { right: roundBtn("lock", "App lock", "setLock()") }) + ((S.info || []).length > 3 ? `<label class="srch">${ic("search")}<input id="infoQ" placeholder="Search info" value="${esc(info.q)}" oninput="infoSearch(this.value)"/></label>` : "") + infoAlt(sorted, sub);
 }
 
+window.infoTips = () => sheet({ c: "info", dark: true, icon: "lock", tag: "Info · keeping it safe", title: "Keeping your info safe", body: `<div class="ptip"><span class="pi">${ic("lock")}</span><span><b>${vOn() ? "Encrypted on your phones" : "Hidden until you tap Show"}</b><small>${vOn() ? "Passwords and codes are scrambled before they leave this phone. Corkboard can't read them, and neither can anyone else outside your family." : "Passwords and codes are covered on screen, so nobody sees them over your shoulder."}</small></span></div><div class="ptip"><span class="pi">${ic("key")}</span><span><b>Bank and email logins</b><small>Keep these in a password manager like Bitwarden or 1Password. They warn you about leaks and fill passwords in for you.</small></span></div><div class="ptip"><span class="pi">${ic("shield")}</span><span><b>App lock</b><small>Turn on App lock in Settings so Info needs your face, fingerprint or code to open.</small></span></div>` + cta("Got it", "closeSheet()") });
 window.infoSearch = v => { info.q = v; renderInfo(); const e = $("infoQ"); e.focus(); e.setSelectionRange(v.length, v.length); };
 window.infoShow = id => { const i = S.info.find(x => x.id === id), p = infoKind(i)[1], el = $("pw_" + id); if (!p || p._locked) return vUnlock(); if (el) el.textContent = el.textContent.startsWith("•") ? p.pw : "••••••••••"; };
 window.infoCopy = (id, k) => { const i = S.info.find(x => x.id === id), p = infoKind(i)[1] || {}; if (p._locked) return vUnlock(); copyText(p[k] || "", "Copied"); };
@@ -4600,16 +4602,19 @@ window.infoOpen = id => {
   const i = id && (S.info || []).find(x => x.id === id); if (infoLocked(i)) return vUnlock(); const kp = i ? infoKind(i) : ["other", {}];
   inf = { id: i ? i.id : "", k: kp[0], v: Object.assign({}, kp[1] || {}), b: kp[0] === "other" && i ? infoFull(i) || "" : "", picked: !!i, show: {} };
   sheet({ c: "info", dark: true, icon: KN[inf.k][1], tag: "Info · " + KN[inf.k][0].toLowerCase(), input: true, ph: infoF(inf.k).t[1], title: i ? i.t : "", focus: !i, body: "" });
-  $("shTitle").addEventListener("input", () => { const w = $("vBank"); if (w) w.style.display = vBankRe.test($("shTitle").value) && (inf.k === "login" || inf.k === "account") ? "" : "none"; if (inf.picked) return; const g = (INFO_GUESS.find(([, r]) => r.test($("shTitle").value)) || ["other"])[0]; if (g !== inf.k) { inf.k = g; infDraw(); } });
+  $("shTitle").addEventListener("input", () => { const w = $("vBank"); if (w) w.style.display = vBankRe.test($("shTitle").value) && (inf.k === "login" || inf.k === "account") ? "" : "none"; if (inf.picked) return; const g = HD_GUESS.test($("shTitle").value) ? "date" : (INFO_GUESS.find(([, r]) => r.test($("shTitle").value)) || ["other"])[0]; if (g !== inf.k) { inf.k = g; infDraw(); } });
   infDraw();
 };
+const infChips = () => Object.entries(INFO_TYPES).map(([k, t]) => [k, t.n, KN[k][1]]).concat(inf.id ? [] : [["date", "Date", "cal"]]).map(([k, n, i]) => `<button type="button" class="chip${k === inf.k ? " on" : ""}" style="background:${k === inf.k ? "" : "var(--card)"}" onclick="infKind('${k}')">${ic(i)}${esc(n)}</button>`).join("");
 function infDraw() {
+  if (inf.k === "date") { hdD = hdD && hdD.combo ? hdD : { id: "", d: "", rem: "mw", combo: 1 }; const tg = document.querySelector("#sheet .sh-tag"); if (tg) tg.innerHTML = ic("cal") + "Info · date"; $("shTitle").placeholder = "e.g. Car MOT"; return hdDraw(); }
+  hdD = null;
   const F = infoF(inf.k), tag = document.querySelector("#sheet .sh-tag"); if (tag) tag.innerHTML = ic(KN[inf.k][1]) + "Info · " + KN[inf.k][0].toLowerCase();
   $("shTitle").placeholder = F.t[1];
   const row = f => { const v = inf.v[f.k] || "", isPw = f.k === "pw", tel = f.type === "tel" && telOf(v);
     const act = !inf.id || !v ? "" : tel ? `<a class="act" href="tel:${esc(tel)}">Call</a>` : isPw ? `<button type="button" class="act" onclick="infPw('${f.k}')">${inf.show[f.k] ? "Hide" : "Show"}</button><button type="button" class="act" onclick="copyText(inf.v['${f.k}'],'Copied')">Copy</button>` : f.k === "nt" ? "" : `<button type="button" class="act" onclick="copyText(inf.v['${f.k}'],'Copied')">Copy</button>`;
     return `<label class="row"><span class="ic" style="background:var(--c-info-bg);color:var(--c-info)">${ic(isPw ? "lock" : f.type === "tel" ? "phone" : f.k === "em" || f.k === "us" ? "user" : f.k === "ad" || f.k === "pc" ? "pin" : f.k === "net" ? "wifi" : "note")}</span>${esc(f.s)}<input type="${isPw && !inf.show[f.k] && inf.id ? "password" : f.type || "text"}" value="${esc(v)}" placeholder="${/optional/i.test(f.l) ? "Optional" : ""}" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="infSet('${f.k}',this.value)"/>${act}</label>`; };
-  sheetBody(`<div class="tiles" style="background:none;padding:0">${Object.entries(INFO_TYPES).map(([k, t]) => `<button type="button" class="chip${k === inf.k ? " on" : ""}" style="background:${k === inf.k ? "" : "var(--card)"}" onclick="infKind('${k}')">${ic(KN[k][1])}${esc(t.n)}</button>`).join("")}</div>` +
+  sheetBody(`<div class="tiles" style="background:none;padding:0">${infChips()}</div>` +
     ((inf.k === "login" || inf.k === "account") ? `<div class="rs-note" id="vBank" style="margin-bottom:16px;${vBankRe.test(($("shTitle") || {}).value || "") ? "" : "display:none"}">${ic("info")}<span><b>This looks like a bank or email login</b><br>A password manager is safer for these. You can still save it here${vOn() ? ": it's encrypted either way" : ""}.</span></div>` : "") +
     (inf.k === "other" ? `<textarea class="fld" placeholder="Details" oninput="inf.b=this.value">${esc(inf.b)}</textarea>` : `<div class="rows">${F.f.map(row).join("")}</div>`) +
     (vOn() && (inf.k === "other" || (VSEC[inf.k] || []).length) ? `<div class="hint" style="margin:-6px 4px 14px"><span class="vb" style="margin:0">${ic("lock")}${inf.k === "other" ? "These notes are" : (VSEC[inf.k] || []).includes("ac") ? "The account number is" : "The password is"} encrypted on this phone before it's saved</span></div>` : "") +
@@ -4829,7 +4834,7 @@ function renderSettings() {
   const bday = p => p.dob ? "Birthday " + pd(p.dob).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "Picture, colour, birthday";
   $("p-settings").innerHTML = pageHero("settings", { title: "Settings", sub: (m && mine ? "Signed in as " + esc(m.n) : "Choose who uses this phone") + ", " + (sync.fid ? (navigator.onLine ? "synced" : "offline") : "not syncing") }) +
     `<div class="rows sync-top">${srow("cloud", "shop", "Family sync", !/^https?:$/.test(location.protocol) ? "Preview" : sync.fid ? (navigator.onLine ? "On" : "Offline") : "Off", /^https?:$/.test(location.protocol) ? "setSync()" : "syncWhy()", !/^https?:$/.test(location.protocol) ? "Opened from your files, so it can't sync" : sySub.replace(/&amp;/g, "&"))}</div>` +
-    `<div class="sgh">Family</div><div class="rows fam-rows">${[...(m ? [m] : []), ...others].map(p => `<button type="button" class="row prow" onclick="pfOpen('${p.id}')">${av(p, 40)}<span class="tx"><b>${esc(p.n)}${m && p.id === m.id && mine ? ` <i class="you">You</i>` : ""}</b><small>${esc(bday(p))}</small></span><span class="go">${ic("chev")}</span></button>`).join("")}<button type="button" class="row prow add" onclick="pfAdd()"><span class="pa">${ic("plus")}</span><span class="tx"><b>Add someone</b></span></button></div>` + (sync.fid ? gpRows() : "") + `<div class="rows" style="margin-top:12px">${srow("clock", "msg", "Babysitter link", sitLive().length ? sitLive().length + " on" : "", "setSit()", "WiFi, numbers and bedtimes, for a few hours")}</div>` +
+    `<div class="sgh">Family</div><div class="rows fam-rows">${[...(m ? [m] : []), ...others].map(p => `<button type="button" class="row prow" onclick="pfOpen('${p.id}')">${av(p, 40)}<span class="tx"><b>${esc(p.n)}${m && p.id === m.id && mine ? ` <i class="you">You</i>` : ""}</b><small>${esc(bday(p))}</small></span><span class="go">${ic("chev")}</span></button>`).join("")}<button type="button" class="row prow add" onclick="pfAdd()"><span class="pa">${ic("plus")}</span><span class="tx"><b>Add someone</b></span></button></div>` + gpRows() +
     (m && mine ? "" : `<button type="button" class="notme" onclick="setMe()">Choose who uses this phone</button>`) +
     `<div class="sgh">App settings</div><div class="rows">${srow("moon", "msg", "Appearance", themeName(), "setTheme()")}${srow("bell", "info", "Reminders", remOn() ? "On" : "Off", "setRem()")}${srow("finger", "shop", "App lock", L.on ? "On" : "Off", "setLock()", L.on ? "Fingerprint or face" : "")}${V.has ? srow("lock", "info", "Password protection", V.key ? "On" : "Locked", "setVault()", V.key ? "Encrypted on your phones" : "Tap to unlock this phone") : ""}${srow("star", "meal", "Pictures", pixOn() ? "On" : "Off", "setPix()")}${srow("school", "msg", "School terms", termEvs().length ? "On" : "Off", "setTerms()")}${srow("spark", "msg", "Smart actions", smartOn() ? "AI" : rulesOn() ? "On" : "Off", "setSmart()")}</div>` +
     `<div class="sgh">Your data</div><div class="rows">${srow("shield", "msg", "Your privacy", "", "setPriv()")}${srow("download", "msg", "Backup and restore", "", "setBk()")}${srow("refresh", "msg", "App version", "", "setVer()")}${srow("trash", "red", "Wipe all data", "", "setWipe()")}${srow("user", "red", "Delete my account", "", "setDelAcc()")}</div>`;
@@ -5380,8 +5385,7 @@ function renderMemo() {
   const N = notesSorted().filter(n => memoF === "lists" ? n.ck : memoF === "home" ? n.home : true);
   const chip = (k, l) => `<button type="button" class="chip${memoF === k ? " on" : ""}" ${memoF === k ? "" : `style="background:var(--card)"`} onclick="memoSet('${k}')">${l}</button>`;
   $("p-memo").innerHTML = pageHero("memo", {}) + `<div class="nb-f">${chip("all", "All")}${chip("lists", "Lists")}${chip("home", "On Home")}</div>` +
-    `<div class="nb-grid">${N.map(n => noteCard(n)).join("")}<button type="button" class="nb-new" onclick="noteOpen('',${memoF === "home"})"><span class="pa">${ic("plus")}</span>New note</button></div>` +
-    (!N.length && memoF !== "all" ? `<p class="hint" style="margin:14px 4px 0">${memoF === "home" ? "No notes on Home yet. Open a note and switch on Show on Home." : "No tick lists yet."}</p>` : "");
+    (N.length ? `<div class="nb-grid">${N.map(n => noteCard(n)).join("")}</div>` : `<div class="nothing">${memoF === "home" ? "Nothing on Home yet. Tap + to pin a note there." : memoF === "lists" ? "No lists yet. Tap + to start one." : "Lists, reminders and things to pin to Home. Tap + to add one."}</div>`);
 }
 /* quick pin from Home: one line, straight onto everyone's Home */
 window.pinQuick = () => {
@@ -5496,7 +5500,7 @@ const _gpPersist = persist;
 persist = function () { _gpPersist(); setTimeout(gpPublish, 600); };
 
 /* Settings: the Grandparents section */
-const gpRows = () => `<div class="sgh">Grandparents</div><div class="rows fam-rows">${guests().map(g => `<button type="button" class="row prow" onclick="gpOpen('${g.id}')">${gpAv(g, 40)}<span class="tx"><b>${esc(g.n)}</b><small>${g.uid ? "Sees " + gpSees(g) : "Invited, not joined yet"}</small></span><span class="go">${ic("chev")}</span></button>`).join("")}<button type="button" class="row prow add" onclick="gpInvite()"><span class="pa">${ic("plus")}</span><span class="tx"><b>Invite a grandparent</b><small>They only see what you share</small></span></button></div>`;
+const gpRows = () => `<div class="sgh">Guests</div><div class="rows fam-rows">${(sync.fid ? guests() : []).map(g => `<button type="button" class="row prow" onclick="gpOpen('${g.id}')">${gpAv(g, 40)}<span class="tx"><b>${esc(g.n)}</b><small>${g.uid ? "Sees " + gpSees(g) : "Invited, not joined yet"}</small></span><span class="go">${ic("chev")}</span></button>`).join("")}<button type="button" class="row prow add" onclick="gpInvite()"><span class="pa">${ic("plus")}</span><span class="tx"><b>Invite a grandparent</b><small>They only see what you share</small></span></button><button type="button" class="row prow" onclick="setSit()"><span class="pa sitp">${ic("clock")}</span><span class="tx"><b>Babysitter link</b><small>${sitLive().length ? sitLive().length + (sitLive().length === 1 ? " link" : " links") + " working now" : "WiFi, numbers and bedtimes"}</small></span><span class="go">${ic("chev")}</span></button></div>`;
 const gpSees = g => { const L = GP_PERMS.filter(([k]) => (g.perms || {})[k]).map(([, l]) => l.toLowerCase().replace("family chat", "chat").replace("shared events", "events")); return L.length ? (L.length < 3 ? L.join(" and ") : L.slice(0, -1).join(", ") + " and " + L[L.length - 1]) : "nothing yet"; };
 window.gpInvite = () => {
   if (!sync.fid) return toast("Turn on family sync first, in Settings");
@@ -6568,6 +6572,7 @@ function sitRender(el, b) {
 const HD_PICKS = [["Car MOT", "car"], ["Car tax", "car"], ["Car insurance", "shield"], ["Home insurance", "shield"], ["Passport", "user"], ["TV licence", "tv"], ["Boiler service", "flame"], ["Breakdown cover", "car"]];
 const HD_REM = [["mw", "A month and a week before"], ["w", "A week before"], ["off", "No reminder"]];
 const hdIcon = t => (HD_PICKS.find(([n]) => new RegExp(n.split(" ").pop(), "i").test(t || "")) || [0, /passport|licen[cs]e/i.test(t) ? "user" : "home"])[1];
+const HD_GUESS = /\bmot\b|passport|boiler|car tax|tv licen[cs]e|breakdown|renewal|expir/i;
 const hdLeft = d => dd(T(), d);
 function hdChip(d) {
   const n = hdLeft(d), dt = pd(d), far = n > 300;
@@ -6577,23 +6582,22 @@ function hdChip(d) {
 const hdSorted = () => (S.hdates || []).slice().sort((a, b) => a.d < b.d ? -1 : 1);
 function hdatesHTML() {
   const L = hdSorted(); if (!L.length) return "";
-  return `<div class="ish hd-h"><span>Home dates</span><button type="button" class="link" onclick="hdOpen()">Add</button></div><div class="ilist">${L.map(h => `<div class="irow" role="button" tabindex="0" onclick="hdOpen('${h.id}')"><span class="iav iwf">${ic(h.k || hdIcon(h.t))}</span><span class="tx"><b>${esc(h.t)}</b><small>${esc(pd(h.d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }))}${h.rem === "off" ? " · no reminder" : ""}</small></span>${hdChip(h.d)}</div>`).join("")}</div>`;
+  return `<div class="ish hd-h"><span>Dates to remember</span></div><div class="ilist">${L.map(h => `<div class="irow" role="button" tabindex="0" onclick="hdOpen('${h.id}')"><span class="iav iwf">${ic(h.k || hdIcon(h.t))}</span><span class="tx"><b>${esc(h.t)}</b><small>${esc(pd(h.d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }))}${h.rem === "off" ? " · no reminder" : ""}</small></span>${hdChip(h.d)}</div>`).join("")}</div>`;
 }
-const hdatesEmpty = () => (S.hdates || []).length ? "" : `<button type="button" class="pin-empty hd-empty" onclick="hdOpen()">${ic("plus")}<span><b>Add home dates</b><small>MOT, insurance, passports, boiler service</small></span></button>`;
 let hdD = null;
 window.hdOpen = id => {
   const h = id && (S.hdates || []).find(x => x.id === id);
   hdD = { id: h ? h.id : "", d: h ? h.d : "", rem: h ? h.rem || "mw" : "mw" };
-  sheet({ c: "ink", dark: true, icon: "car", tag: "Info · home dates", input: true, ph: "e.g. Car MOT", title: h ? h.t : "", focus: !h, body: "" });
+  sheet({ c: "ink", dark: true, icon: "car", tag: "Info · date", input: true, ph: "e.g. Car MOT", title: h ? h.t : "", focus: !h, body: "" });
   hdDraw();
 };
 function hdDraw() {
   const t = ($("shTitle") || {}).value || "";
-  sheetBody((hdD.id ? "" : `<div class="tiles" style="background:none;padding:0">${HD_PICKS.map(([n, i]) => `<button type="button" class="chip${t === n ? " on" : ""}" style="background:${t === n ? "" : "var(--card)"}" onclick="hdPick('${n}')">${ic(i)}${n}</button>`).join("")}</div>`) +
+  sheetBody((hdD.combo ? `<div class="tiles" style="background:none;padding:0">${infChips()}</div>` + kHead("Quick picks") : "") + (hdD.id ? "" : `<div class="tiles hd-picks" style="background:none;padding:0">${HD_PICKS.map(([n, i]) => `<button type="button" class="chip${t === n ? " on" : ""}" style="background:${t === n ? "" : "var(--card)"}" onclick="hdPick('${n}')">${ic(i)}${n}</button>`).join("")}</div>`) +
     `<div class="rows"><label class="row"><span class="ic">${ic("cal")}</span>Due<input type="date" id="hdDate" value="${esc(hdD.d)}" onchange="hdD.d=this.value"/></label></div>` +
     kHead("Remind everyone") + `<div class="sit-exp">${HD_REM.map(([k, n]) => `<button type="button" class="chip${hdD.rem === k ? " on" : ""}" onclick="hdRem('${k}')">${n}</button>`).join("")}</div>` +
     `<div class="hint" style="margin:-4px 4px 16px;line-height:1.6">Only the date is saved. Reminders come in the morning, if alerts are on in Settings → Reminders.</div>` +
-    cta(hdD.id ? "Save changes" : "Add the date", "hdSave()") +
+    cta(hdD.id ? "Save changes" : hdD.combo ? "Save to Info" : "Add the date", "hdSave()") +
     (hdD.id ? `<button type="button" class="btn2" style="width:100%;margin-top:10px" onclick="hdNext()">${ic("repeat")} Done, next one in a year</button><button type="button" class="del" onclick="hdDel()">Delete</button>` : ""));
 }
 window.hdPick = n => { $("shTitle").value = n; hdD.d = ($("hdDate") || {}).value || hdD.d; hdDraw(); };

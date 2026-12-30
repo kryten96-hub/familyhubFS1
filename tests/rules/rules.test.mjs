@@ -228,3 +228,37 @@ test("nobody can list all the babysitter links", async () => {
   const { collection, getDocs } = await import("firebase/firestore");
   await assertFails(getDocs(collection(nobody(), "sitters")));
 });
+
+/* ---------- a student sharing term dates with the family; leaving and handing over a space ---------- */
+const awayDoc = extra => Object.assign({ n: "Amy", c: "#6c6cff", terms: [], items: [], ci: null, at: 1 }, extra || {});
+test("a member can share their own term dates and the family can read them", async () => {
+  await assertSucceeds(setDoc(fam(as("amy"), "away", "amy"), awayDoc()));
+  await assertSucceeds(getDoc(fam(as("stephen"), "away", "amy")));
+});
+test("nobody can write someone else's shared dates, and outsiders can't read them", async () => {
+  await assertFails(setDoc(fam(as("stephen"), "away", "amy"), awayDoc()));
+  await assertFails(setDoc(fam(as("stranger"), "away", "stranger"), awayDoc()));
+  await assertFails(setDoc(fam(as("pat"), "away", "pat"), awayDoc()));
+  await env.withSecurityRulesDisabled(async c => { await setDoc(doc(c.firestore(), "families", FID, "away", "amy"), awayDoc()); });
+  await assertFails(getDoc(fam(as("stranger"), "away", "amy")));
+  await assertFails(getDoc(fam(as("gran"), "away", "amy")));
+});
+test("shared dates can't carry extra fields or too many items", async () => {
+  await assertFails(setDoc(fam(as("amy"), "away", "amy"), awayDoc({ notes: "private" })));
+  await assertFails(setDoc(fam(as("amy"), "away", "amy"), awayDoc({ items: Array.from({ length: 81 }, (_, i) => ({ id: "i" + i })) })));
+});
+test("the student or the owner can remove shared dates", async () => {
+  await env.withSecurityRulesDisabled(async c => { await setDoc(doc(c.firestore(), "families", FID, "away", "amy"), awayDoc()); });
+  await assertSucceeds(deleteDoc(fam(as("stephen"), "away", "amy")));
+});
+test("a member can leave by removing their own membership", async () => {
+  await assertSucceeds(deleteDoc(fam(as("amy"), "members", "amy")));
+});
+test("the owner can hand the space to an approved member, but not to someone waiting or a stranger", async () => {
+  await assertFails(updateDoc(fam(as("stephen")), { owner: "pat" }));
+  await assertFails(updateDoc(fam(as("stephen")), { owner: "stranger" }));
+  await assertSucceeds(updateDoc(fam(as("stephen")), { owner: "amy" }));
+});
+test("a member who isn't the owner can't take the space over", async () => {
+  await assertFails(updateDoc(fam(as("amy")), { owner: "amy" }));
+});

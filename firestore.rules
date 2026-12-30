@@ -24,6 +24,11 @@ service cloud.firestore {
 
     match /users/{u} {
       allow read, write: if signedIn() && request.auth.uid == u;
+      // private to one person: the Study planner. Nobody else, not even their family, can read it
+      match /private/{d} {
+        allow read, delete: if signedIn() && request.auth.uid == u;
+        allow write: if signedIn() && request.auth.uid == u && d in ['study'] && request.resource.data.keys().size() < 10;
+      }
     }
 
     match /invites/{code} {

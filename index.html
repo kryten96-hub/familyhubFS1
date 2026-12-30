@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261230160737">
+<meta name="app-build" content="20261230183613">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -19,7 +19,7 @@
 <link rel="manifest" href="manifest.webmanifest"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet"/>
 <style>
 /* =====================================================================
    Corkboard · styles
@@ -1928,6 +1928,176 @@ body.sit-mode > :not(#sit):not(#toast) { display: none !important;}
 .nadd { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 50%; background: var(--card); color: var(--peri) !important; box-shadow: 0 1px 2px rgba(20, 21, 43, .06), 0 6px 14px -8px rgba(20, 21, 43, .25);}
 :root[data-theme="dark"] .nadd { color: #aab2ff !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);}
 .nadd svg.i { width: 18px; height: 18px; stroke-width: 2.6;}
+/* spaces switcher and study */
+.sp-brand { border: 0; background: none; padding: 0; font-family: inherit; color: inherit; cursor: pointer;}
+.sp-brand .sp-dn { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-left: -2px; color: var(--mu); transform: rotate(90deg);}
+.sp-brand .sp-dn svg.i { width: 15px; height: 15px;}
+.sp-brand .sp-nm { display: inline-block; max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom;}
+.sp-row { width: 100%; text-align: left; font: inherit; color: inherit;}
+.sp-row .sp-ic { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; flex: none; margin-right: 12px;}
+.sp-row .sp-ic svg.i { width: 19px; height: 19px;}
+.sp-row .sp-on { margin-left: auto; width: 26px; height: 26px; border-radius: 50%; background: var(--lime); color: var(--ink); display: grid; place-items: center; flex: none;}
+.sp-row .sp-on svg.i { width: 15px; height: 15px;}
+.sp-row .go { margin-left: auto; color: var(--mu2);}
+.sp-code { text-align: center; padding: 18px; border-radius: 20px; background: var(--card); margin-bottom: 16px;}
+.sp-code b { display: block; font-size: 30px; font-weight: 800; letter-spacing: .12em;}
+.sp-code small { display: block; margin-top: 4px; color: var(--mu); font-weight: 600; font-size: 13px;}
+.q-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; flex: none;}
+.irow .q-tk { margin-left: 10px; flex: none;}
+.irow .hd-chip + .q-tk { margin-left: 8px;}
+.q-sw { width: 30px; height: 30px; border-radius: 10px; border: 0; flex: none; margin-right: 12px; cursor: pointer;}
+.q-x { margin-left: auto; border: 0; background: none; color: var(--mu); width: 32px; height: 32px; display: grid; place-items: center; cursor: pointer;}
+.q-x svg.i { width: 17px; height: 17px;}
+.irow .q-tk { width: 34px; height: 34px; border-radius: 50%; border: 2.5px solid color-mix(in srgb, var(--ink) 22%, var(--card)); background: var(--card); color: color-mix(in srgb, var(--ink) 24%, var(--card)); display: grid; place-items: center; cursor: pointer; padding: 0;}
+:root[data-theme="dark"] .irow .q-tk { border-color: color-mix(in srgb, #fff 28%, var(--card)); color: color-mix(in srgb, #fff 25%, var(--card));}
+.irow .q-tk svg.i { width: 16px; height: 16px; stroke-width: 3;}
+
+/* name sticker and space menu */
+.sp-logo { border: 0; background: none; padding: 0; margin: 0; cursor: pointer; display: grid; border-radius: 12px; line-height: 0;}
+.sp-tag { font-family: "Patrick Hand", "Comic Relief", "Segoe Print", cursive; font-weight: 400; font-size: 17px; line-height: 1; letter-spacing: .01em; white-space: nowrap; display: inline-block; padding: 3px 7px 2px; border-radius: 6px; transform: rotate(-4deg) translateY(-8px); margin-left: -4px; flex: none;}
+.st-fam { background: var(--lime); color: var(--ink);}
+.st-flat { background: var(--peri); color: #fff;}
+.st-stu { background: var(--ink); color: var(--lime);}
+:root[data-theme="dark"] .st-stu { background: #fff; color: var(--ink);}
+#spMenu .spm-bg { position: fixed; inset: 0; z-index: 80; background: rgba(20, 21, 43, .16);}
+#spMenu .spm { position: fixed; z-index: 81; width: min(300px, calc(100vw - 24px)); background: var(--card); border-radius: 22px; padding: 8px; box-shadow: 0 18px 50px rgba(20, 21, 43, .22);}
+:root[data-theme="dark"] #spMenu .spm { box-shadow: 0 18px 50px rgba(0, 0, 0, .6); border: 1px solid rgba(255, 255, 255, .08);}
+.spm-it { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 10px; border: 0; background: none; border-radius: 15px; text-align: left; font: inherit; color: inherit; cursor: pointer;}
+.spm-it.on { background: var(--c-msg-bg);}
+:root[data-theme="dark"] .spm-it.on { background: rgba(108, 108, 255, .16);}
+.spm-nm { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 17px; letter-spacing: -.01em;}
+.spm-nm .sp-tag { font-size: 14px; padding: 3px 6px 2px; transform: rotate(-4deg) translateY(-5px); margin-left: -3px;}
+.spm-tx small { display: block; margin-top: 1px; font-size: 12px; font-weight: 600; color: var(--mu); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 220px;}
+.spm-tk { margin-left: auto; width: 24px; height: 24px; border-radius: 50%; background: var(--lime); color: var(--ink); display: grid; place-items: center; flex: none;}
+.spm-tk svg.i { width: 14px; height: 14px;}
+.spm-sep { height: 1px; background: var(--line); margin: 6px 10px;}
+.spm-add { width: 100%; display: flex; align-items: center; gap: 8px; padding: 12px 10px; border: 0; background: none; color: var(--peri); font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; border-radius: 12px;}
+.spm-add svg.i { width: 17px; height: 17px;}
+/* search in the bottom bar, sized to match the others; the avatar's dot only when something needs attention */
+#nav .nb-srch svg.i { transform: scale(1.14);}
+.mebtn:not(.warn):not(.busy) i { display: none;}
+
+/* flat rota */
+.rt-me { background: var(--ink); border-radius: 26px; padding: 20px 18px 18px; color: #fff; margin-bottom: 22px;}
+:root[data-theme="dark"] .rt-me { background: #1d1e38;}
+.rt-me > small { color: var(--lime); font-weight: 700; font-size: 12.5px;}
+.rt-me h3 { margin: 4px 0 16px; font-size: 24px; font-weight: 800; letter-spacing: -.02em;}
+.rt-me .rt-none { margin: -6px 0 0; color: rgba(255, 255, 255, .62); font-size: 13.5px; font-weight: 600;}
+.rt-job { display: flex; align-items: center; gap: 12px; background: rgba(255, 255, 255, .07); border-radius: 20px; padding: 16px 14px 16px 16px;}
+.rt-job + .rt-job { margin-top: 10px;}
+.rt-jt { border: 0; background: none; padding: 0; text-align: left; color: inherit; font: inherit; flex: 1; min-width: 0; cursor: pointer;}
+.rt-jt b { display: block; font-size: 16px; margin-bottom: 2px;}
+.rt-jt small { color: rgba(255, 255, 255, .6); font-weight: 600; font-size: 12.5px;}
+.rt-done { margin-left: auto; height: 42px; padding: 0 16px; border-radius: 999px; background: var(--lime); color: var(--ink); border: 0; font: inherit; font-weight: 800; font-size: 13.5px; display: flex; align-items: center; gap: 6px; flex: none; cursor: pointer;}
+.rt-done svg.i { width: 15px; height: 15px; stroke-width: 3;}
+.ish.rt-h { margin-top: 0;}
+.rt-cards { display: grid; gap: 12px; margin-bottom: 22px;}
+.rt-card, .bl-row { display: flex; align-items: center; gap: 14px; width: 100%; background: var(--card); border: 0; border-radius: 22px; padding: 16px; box-shadow: var(--shc); text-align: left; font: inherit; color: inherit; cursor: pointer;}
+.rt-ct { flex: 1; min-width: 0;}
+.rt-ct b { display: block; font-size: 16px; font-weight: 800; margin-bottom: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+.rt-ct small { display: block; font-size: 13px; color: var(--mu); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+.rt-card .hd-chip { margin-left: auto;}
+.rt-card .ic3, .bl-row .ic3 { width: 44px; height: 44px; border-radius: 14px; background: var(--peri); color: #fff; display: grid; place-items: center; flex: none;}
+.rt-card .ic3 svg.i, .bl-row .ic3 svg.i { width: 20px; height: 20px;}
+/* bills */
+.bl-hero { background: var(--ink); border-radius: 26px; padding: 20px 18px 18px; color: #fff; margin-bottom: 22px;}
+:root[data-theme="dark"] .bl-hero { background: #1d1e38;}
+.bl-hero > small { color: var(--lime); font-weight: 700; font-size: 12.5px;}
+.bl-hero > b { display: block; margin: 4px 0 2px; font-size: 28px; font-weight: 800; letter-spacing: -.02em;}
+.bl-hero > span { display: block; color: rgba(255, 255, 255, .62); font-size: 13.5px; font-weight: 600;}
+.bl-sum { display: flex; gap: 10px; margin-top: 16px;}
+.bl-sum span { flex: 1; background: rgba(255, 255, 255, .07); border-radius: 16px; padding: 12px 14px;}
+.bl-sum b { display: block; font-size: 19px;}
+.bl-sum small { font-size: 12px; color: rgba(255, 255, 255, .6); font-weight: 600;}
+.bl-amt { margin-left: auto; flex: none; text-align: right; font-weight: 800; font-size: 16px;}
+.bl-amt small { display: block; font-size: 12px; color: var(--mu); font-weight: 600;}
+.bl-sp.off { opacity: .55;}
+.bl-in { border: 0; background: none; padding: 0; cursor: pointer; display: grid;}
+.bl-tk { margin-left: auto; width: 36px; height: 36px; border-radius: 50%; border: 2.5px solid color-mix(in srgb, var(--ink) 22%, var(--card)); background: var(--card); color: transparent; display: grid; place-items: center; cursor: pointer; padding: 0;}
+.bl-tk svg.i { width: 17px; height: 17px; stroke-width: 3;}
+.bl-tk.pk { background: var(--lime); border-color: var(--lime); color: var(--ink);}
+:root[data-theme="dark"] .bl-tk:not(.pk) { border-color: color-mix(in srgb, #fff 28%, var(--card));}
+.bl-row .rt-ct small { white-space: normal; line-height: 1.35;}
+
+/* money boxes: £ in front, set in from the edge like the other rows */
+.bl-money { margin-left: auto; display: inline-flex; align-items: center; gap: 0; padding-right: 0; font-weight: 800; font-size: 14.5px;}
+.bl-money > span { color: inherit; font-weight: 800;}
+.rows .row .bl-money input { max-width: none; text-align: left; font-weight: 800; margin: 0; padding: 0;}
+.bl-sp input { margin-left: 0;}
+/* date pills: one size on the rota */
+.rt-card .hd-chip, .rt-cards .hd-chip { min-width: 88px; text-align: center; box-sizing: border-box;}
+
+/* smart helpers */
+.mk-flag { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 20px; background: color-mix(in srgb, var(--peri) 10%, var(--card)); margin: 0 0 14px;}
+:root[data-theme="dark"] .mk-flag { background: color-mix(in srgb, var(--peri) 16%, var(--card));}
+.mk-flag .pi { width: 36px; height: 36px; border-radius: 12px; background: var(--peri); color: #fff; display: grid; place-items: center; flex: none;}
+.mk-flag .pi svg.i { width: 18px; height: 18px;}
+.mk-flag b { display: block; font-size: 14px; font-weight: 800;} .mk-flag small { display: block; font-size: 12.5px; color: var(--mu); font-weight: 600;}
+.mk-flag .go { margin-left: auto; color: var(--peri); font-weight: 800; font-size: 13px; border: 0; background: none; font-family: inherit; cursor: pointer; flex: none;}
+.mk-pay { display: flex; align-items: center; gap: 10px; padding: 14px 16px; background: var(--card); border-radius: 20px; margin-bottom: 10px; font-weight: 700;}
+.mk-pay .ar { color: var(--mu); font-size: 18px;} .mk-pay b { margin-left: auto; font-size: 16px;}
+.mk-card { background: var(--card); border-radius: 20px; padding: 4px 16px; margin-bottom: 14px;}
+.mk-step { display: flex; gap: 12px; align-items: center; padding: 12px 0;} .mk-step + .mk-step { border-top: 1px solid var(--line);}
+.mk-step.off { opacity: .5;}
+.mk-step .d { width: 52px; flex: none; text-align: center; font-weight: 800; font-size: 13px; color: var(--peri);}
+.mk-step b { display: block; font-size: 14.5px;} .mk-step small { color: var(--mu); font-weight: 600; font-size: 12.5px;}
+.mk-step .ctk { width: 32px; height: 32px; border-radius: 50%; border: 2.5px solid color-mix(in srgb, var(--ink) 22%, var(--card)); background: var(--card); color: transparent; display: grid; place-items: center; flex: none; padding: 0;}
+.mk-step .ctk.pk { background: var(--lime); border-color: var(--lime); color: var(--ink);} .mk-step .ctk svg.i { width: 15px; height: 15px; stroke-width: 3;}
+.mk-msg2 { font-weight: 600; line-height: 1.45;}
+.bl-snap { margin: 0 0 14px; cursor: pointer;}
+.q-hb { margin: 0 0 18px;}
+.pin-empty + .q-hb { margin-top: 12px;}
+.pay-btn { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin-bottom: 10px; text-decoration: none; background: var(--lime) !important; color: var(--ink) !important; font-weight: 800;}
+.mk-pay .pill { margin-left: 10px; text-decoration: none;}
+.tdbin .q-dt { background: var(--ink);} :root[data-theme="dark"] .tdbin .q-dt { background: var(--lime);}
+.rt-cards > * { min-width: 0;}
+
+/* setup: who's it for */
+.su-kinds { display: grid; gap: 10px; margin: 6px 0 14px;}
+.su-kind { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px; border-radius: 18px; border: 0; background: var(--soft, var(--bg)); text-align: left; font: inherit; color: inherit; cursor: pointer;}
+.su-kind b { display: block; font-size: 15px; font-weight: 800;} .su-kind small { display: block; font-size: 12.5px; color: var(--mu); font-weight: 600; margin-top: 1px;}
+.su-kind .go { margin-left: auto; color: var(--mu2); flex: none;}
+.sk-ic { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; flex: none;} .sk-ic svg.i { width: 19px; height: 19px;}
+.sk-family { background: var(--lime); color: var(--ink);} .sk-flat { background: var(--peri); color: #fff;} .sk-solo { background: var(--ink); color: var(--lime);}
+:root[data-theme="dark"] .sk-solo { background: #fff; color: var(--ink);}
+/* to-do */
+.td-card { cursor: default;}
+.td-open { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0; border: 0; background: none; padding: 0; text-align: left; font: inherit; color: inherit; cursor: pointer;}
+.td-card .rt-ct b { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;}
+.td-tk { width: 34px; height: 34px; border-radius: 50%; border: 2.5px solid color-mix(in srgb, var(--ink) 22%, var(--card)); background: var(--card); color: transparent; display: grid; place-items: center; flex: none; cursor: pointer; padding: 0; margin-left: 10px;}
+:root[data-theme="dark"] .td-tk { border-color: color-mix(in srgb, #fff 28%, var(--card));}
+.td-tk svg.i { width: 16px; height: 16px; stroke-width: 3;}
+/* Home: To-do card in Just me: blue, white job boxes (dark boxes at night) */
+.tdA { grid-column: 1 / -1; min-width: 0; background: var(--peri); color: #fff; border-radius: 26px; padding: 18px;}
+.tdA-h { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 14px;}
+.tdA-h small { display: block; font-size: 12.5px; font-weight: 700; opacity: .85;}
+.tdA-h b { display: block; font-size: 22px; font-weight: 800; letter-spacing: -.02em; margin-top: 2px;}
+.tdA-all { border: 0; background: none; color: rgba(255, 255, 255, .9); font: inherit; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 2px; padding: 4px 0; cursor: pointer;}
+.tdA-all svg.i { width: 15px; height: 15px;}
+.tdA-j { display: flex; align-items: center; gap: 12px; width: 100%; background: #fff; color: var(--ink); border-radius: 18px; padding: 12px 12px 12px 16px; border: 0; font: inherit; text-align: left;}
+.tdA-j + .tdA-j { margin-top: 8px;}
+.tdA-t { flex: 1; min-width: 0; border: 0; background: none; padding: 0; text-align: left; font: inherit; color: inherit; cursor: pointer;}
+.tdA-t b { display: block; font-size: 15px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+.tdA-t small { display: block; font-size: 12.5px; font-weight: 600; color: var(--mu); margin-top: 1px;}
+.tdA-t small.late { color: var(--danger);}
+.tdA-tk { width: 40px; height: 40px; border-radius: 50%; border: 2.5px solid color-mix(in srgb, var(--peri) 55%, #fff); background: none; color: transparent; display: grid; place-items: center; flex: none; cursor: pointer; padding: 0; transition: background .2s, border-color .2s, color .2s;}
+.tdA-tk svg.i { width: 18px; height: 18px; stroke-width: 3;}
+.tdA-tk.go { background: var(--lime); border-color: var(--lime); color: var(--ink);}
+.tdA-more { display: block; width: 100%; margin-top: 10px; border: 0; background: none; color: rgba(255, 255, 255, .9); font: inherit; font-weight: 700; font-size: 13px; text-align: center; cursor: pointer;}
+.tdA-add { cursor: pointer;}
+.tdA-plus { width: 40px; height: 40px; border-radius: 50%; background: var(--lime); color: var(--ink); display: grid; place-items: center; flex: none;}
+:root[data-theme="dark"] .tdA-j { background: var(--card); color: #fff;}
+:root[data-theme="dark"] .tdA-tk { border-color: rgba(255, 255, 255, .3);}
+.grid.hm > .td-bar { grid-column: 1 / -1; min-width: 0; max-width: 100%;}
+/* compact To-do card */
+.tdA { padding: 14px; border-radius: 24px;}
+.tdA-h { margin-bottom: 10px; align-items: center; padding: 0 2px;}
+.tdA-h b { font-size: 17px; margin: 0;}
+.tdA-j { padding: 9px 10px 9px 14px; border-radius: 15px;}
+.tdA-j + .tdA-j { margin-top: 6px;}
+.tdA-t b { font-size: 14.5px;} .tdA-t small { font-size: 12px;}
+.tdA-tk, .tdA-plus { width: 34px; height: 34px;} .tdA-tk svg.i { width: 16px; height: 16px;}
+.tdA-more { margin-top: 8px;}
 /* "Did you mean ...?" under the name box in pop-ups */
 .sheet .spell { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; padding: 6px 8px 6px 12px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 13.5px; font-weight: 600; box-shadow: 0 6px 14px rgba(0,0,0,.18);}
 .sheet .spell[hidden] { display: none;}
@@ -1976,6 +2146,8 @@ a.ghost-btn, a.ghost-btn:visited, a.pill, a.pill:visited { text-decoration: none
   <section class="page" id="p-info"></section>
   <section class="page" id="p-settings"></section>
   <section class="page" id="p-memo"></section>
+  <section class="page" id="p-study"></section>
+  <section class="page" id="p-bills"></section>
 </main>
 <nav id="nav" aria-label="Main"></nav>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -2232,7 +2404,7 @@ async function syncStart() {
     a.onAuthStateChanged(sync.auth, async u => {
       sync.user = u;
       if (!u) { if (sync.unsub) sync.unsub(); sync.unsub = null; cloud = null; window.__fbReady = false; sync.fid = null; if (!ls.get("fam-signed-out", "")) a.signInAnonymously(sync.auth).catch(() => {}); if (window.__syncUi) __syncUi(); loginCheck(); return; }
-      try { const us = await f.getDoc(f.doc(sync.db, "users", u.uid)); if (us.exists() && us.data().fid) { if (us.data().guest) await guestEnter(us.data().fid, { gid: us.data().gid }); else await syncEnter(us.data().fid); } } catch (x) {}
+      try { const us = await f.getDoc(f.doc(sync.db, "users", u.uid)); if (us.exists()) sync.spaces = us.data().spaces || []; if (us.exists() && us.data().fid) { if (us.data().guest) await guestEnter(us.data().fid, { gid: us.data().gid }); else await syncEnter(us.data().fid); } } catch (x) {}
       sync.checked = true; if (typeof syncPillUpdate === "function") syncPillUpdate();
       if (window.__syncUi) __syncUi(); setPresence(!document.hidden);
       { const was = !!$("login"); loginCheck(); if (was && !u.isAnonymous && !sync.fid && P().length) setTimeout(() => setSync(), 300); }
@@ -2336,7 +2508,7 @@ async function syncEnter(fid) {
       if (S.shop.length || S.bins.length || S.info.length || S.events.length || S.notes.length) cloud.set(jc(S));
     }
   }, () => {});
-  gpListen(); vaultStart(); invListen();
+  gpListen(); vaultStart(); invListen(); setTimeout(spaceAfterEnter, 1500);
 }
 
 /* ---------- 8. App lock (same lock as before: fingerprint or face, backup PIN) ---------- */
@@ -2404,7 +2576,7 @@ const LOGO2 = `<span class="lg2" aria-hidden="true"><svg viewBox="0 0 512 512"><
 <circle cx="322" cy="180" r="12" fill="#14152b"/><circle cx="318" cy="176" r="4" fill="#ffffff" opacity=".35"/>
 <circle cx="320" cy="282" r="11" fill="#d4f25a"/>
 </g></svg></span>`;
-const PAGES = { home: ["home", "Home"], cal: ["cal", "Calendar"], notes: ["chat", "Messages"], shop: ["cart", "Shopping"], meals: ["pot", "Meals"], chores: ["check", "Chores"], bins: ["bin", "Bins"], info: ["info", "Info"], settings: ["gear", "Settings"], memo: ["tack", "Pinboard"] };
+const PAGES = { home: ["home", "Home"], cal: ["cal", "Calendar"], notes: ["chat", "Messages"], shop: ["cart", "Shopping"], meals: ["pot", "Meals"], chores: ["check", "Chores"], bins: ["bin", "Bins"], info: ["info", "Info"], settings: ["gear", "Settings"], memo: ["tack", "Pinboard"], study: ["note", "Study"], bills: ["card", "Bills"] };
 window.go = (k, pop) => {
   k = PAGES[k] ? k : "home";
   if (!pop) { const st = history.state || {}; if (k === "home") { if (st.page) { history.back(); return; } } else if (st.page || st.sheet) history.replaceState({ page: k }, ""); else history.pushState({ page: k }, ""); }
@@ -2418,10 +2590,11 @@ window.go = (k, pop) => {
 function renderNav() {
   const mid = ["home", "cal", "notes"].includes(page) ? "cal" : page;
   const un = page !== "notes" ? unreadMsgs() : 0;
-  $("nav").innerHTML = ["home", mid, "notes"].map(k => {
-    const [i, l] = PAGES[k], on = k === page;
+  const solo = typeof isSolo === "function" && isSolo(), last = solo ? "chores" : "notes", mid2 = solo && mid === "chores" ? "cal" : mid;
+  $("nav").innerHTML = ["home", mid2, last].map(k => {
+    const [i, l] = k === "chores" && solo ? ["check", "To-do"] : k === "chores" && typeof isFlat === "function" && isFlat() ? ["repeat", "Rota"] : PAGES[k], on = k === page;
     return `<button type="button" class="nb${on ? " on" : ""}" aria-label="${l}" aria-current="${on ? "page" : "false"}" onclick="go('${k}')">${ic(i)}<span>${l}</span>${k === "notes" && un ? `<b class="badge">${un > 9 ? "9+" : un}</b>` : ""}</button>`;
-  }).join("") + `<button type="button" class="plus" aria-label="Add" onclick="plus()">${ic("plus")}</button>`;
+  }).join("") + `<button type="button" class="nb nb-srch" aria-label="Search" onclick="openSearch()">${ic("search")}</button><button type="button" class="plus" aria-label="Add" onclick="plus()">${ic("plus")}</button>`;
 }
 /* sign-in page: shown on the live site when nobody is signed in on this phone */
 const G_LOGO = `<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 2.9-2.2 5.4-4.7 7.1l7.6 5.9c4.4-4.1 6.9-10.1 6.9-17.5z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>`;
@@ -2460,12 +2633,14 @@ function setupDraw() {
   let e = $("setup"); if (!e) { e = document.createElement("div"); e.id = "setup"; e.setAttribute("role", "dialog"); e.setAttribute("aria-label", "Set up Corkboard"); document.body.appendChild(e); }
   const top = (h, p) => `<div class="lg-top"><span class="lg-logo">${LOGO2}</span><h1>${h}</h1><p>${p}</p></div>`, err = `<p class="lg-err">${esc(su.err)}</p>`;
   const f = (id, l, v, ph, on, ex) => `<label class="lg-f"><span>${l}</span><input id="${id}" value="${esc(v)}" placeholder="${ph}" maxlength="40" oninput="${on}" ${ex || ""}/></label>`;
-  if (su.step === "start") e.innerHTML = top("Welcome to Corkboard", "Lists, plans, meals, chores and messages for the whole family.") +
-    `<div class="lg-card"><h2>Let's get you set up</h2>${cta("Start a new family", "suGo('new')")}${signedIn() ? `<button type="button" class="btn2 su-b" onclick="suGo('join')">Join my family with a code</button>` : ""}<p class="su-note">${signedIn() ? "Someone already using Corkboard? Ask them for the invite code in Settings, then choose Join." : "You're using Corkboard on this phone only. Sign in from Settings later to share it with your family."}</p></div><button type="button" class="lg-skip" onclick="suSkip()">I'll do this later</button>`;
-  else if (su.step === "new") e.innerHTML = top("Your family", "Add everyone who'll use the calendar, chores and lists.") +
-    `<div class="lg-card">${f("suFam", "Family name", su.fam, "e.g. The Smiths", "suSet('fam',this.value)")}${f("suYou", "Your name", su.you, "e.g. Sam", "suSet('you',this.value)", 'autocomplete="given-name"')}
-    <div class="lg-f"><span>Who else is in the family?</span>${su.others.map((o, i) => `<div class="su-row"><input class="su-o" value="${esc(o.n)}" placeholder="${i ? "Another name" : "e.g. Alex"}" maxlength="30" oninput="suOther(${i},this.value)"/><button type="button" class="su-kid${o.kid ? " on" : ""}" aria-label="${o.kid ? "Child, tap for adult" : "Adult, tap for child"}" onclick="suKid(${i})">${o.kid ? "Child" : "Adult"}</button>${su.others.length > 1 || o.n ? `<button type="button" class="su-x" aria-label="Remove" onclick="suDel(${i})">${ic("x")}</button>` : ""}</div>`).join("")}<button type="button" class="link su-add" onclick="suMore()">${ic("plus")}Add another person</button></div>
-    <p class="su-note">You can add birthdays, colours and pictures later in Settings. Children don't need their own phone to be on chores and the calendar.</p>${err}${cta(signedIn() ? "Create family" : "Done", "suCreate()")}<button type="button" class="link su-back" onclick="suGo('start')">Back</button></div>`;
+  if (su.step === "start") e.innerHTML = top("Welcome to Corkboard", "Lists, plans, meals and chores for families, flats and students.") +
+    `<div class="lg-card"><h2>Who's it for?</h2><div class="su-kinds">${[["family", "people", "A family", "Shopping, meals, chores, calendar and kids' stuff"], ["flat", "home", "A flat or house share", "Rota, bills split and shared shopping"], ["solo", "user", "Just me", "Study planner, to-do list and my own shopping"]].map(([k, i, n, s]) => `<button type="button" class="su-kind" onclick="suKind('${k}')"><span class="sk-ic sk-${k}">${ic(i)}</span><span><b>${n}</b><small>${s}</small></span><span class="go">${ic("chev")}</span></button>`).join("")}</div>${signedIn() ? `<button type="button" class="btn2 su-b" onclick="suGo('join')">Join a family or flat with a code</button>` : ""}<p class="su-note">${signedIn() ? "Someone already using Corkboard? Ask them for the invite code in Settings, then choose Join." : "You're using Corkboard on this phone only. Sign in from Settings later to share it with your family."}</p></div><button type="button" class="lg-skip" onclick="suSkip()">I'll do this later</button>`;
+  else if (su.step === "new" && su.kind === "solo") e.innerHTML = top("Just you", "Study, your own to-do list, shopping and bills, all in one place.") +
+    `<div class="lg-card">${f("suYou", "Your name", su.you, "e.g. Sam", "suSet('you',this.value)", 'autocomplete="given-name"')}<p class="su-note">Living with flatmates too? Start a flat later from the Corkboard logo and invite them.</p>${err}${cta("Get started", "suCreate()")}<button type="button" class="link su-back" onclick="suGo('start')">Back</button></div>`;
+  else if (su.step === "new") e.innerHTML = top(su.kind === "flat" ? "Your flat" : "Your family", su.kind === "flat" ? "Add everyone you live with. They can join with a code later." : "Add everyone who'll use the calendar, chores and lists.") +
+    `<div class="lg-card">${f("suFam", su.kind === "flat" ? "Flat name" : "Family name", su.fam, su.kind === "flat" ? "e.g. Flat 4B" : "e.g. The Smiths", "suSet('fam',this.value)")}${f("suYou", "Your name", su.you, "e.g. Sam", "suSet('you',this.value)", 'autocomplete="given-name"')}
+    <div class="lg-f"><span>${su.kind === "flat" ? "Who else lives there?" : "Who else is in the family?"}</span>${su.others.map((o, i) => `<div class="su-row"><input class="su-o" value="${esc(o.n)}" placeholder="${i ? "Another name" : "e.g. Alex"}" maxlength="30" oninput="suOther(${i},this.value)"/>${su.kind === "flat" ? "" : `<button type="button" class="su-kid${o.kid ? " on" : ""}" aria-label="${o.kid ? "Child, tap for adult" : "Adult, tap for child"}" onclick="suKid(${i})">${o.kid ? "Child" : "Adult"}</button>`}${su.others.length > 1 || o.n ? `<button type="button" class="su-x" aria-label="Remove" onclick="suDel(${i})">${ic("x")}</button>` : ""}</div>`).join("")}<button type="button" class="link su-add" onclick="suMore()">${ic("plus")}Add another person</button></div>
+    <p class="su-note">${su.kind === "flat" ? "Bills and the rota are set up from Home once you're in." : "You can add birthdays, colours and pictures later in Settings. Children don't need their own phone to be on chores and the calendar."}</p>${err}${cta(signedIn() ? (su.kind === "flat" ? "Create flat" : "Create family") : "Done", "suCreate()")}<button type="button" class="link su-back" onclick="suGo('start')">Back</button></div>`;
   else if (su.step === "join") e.innerHTML = top("Join your family", "Use the 6-letter invite code from someone already in the family.") +
     `<div class="lg-card">${f("suCode", "Invite code", su.code || "", "e.g. FG98RT", "suSet('code',this.value)", 'autocapitalize="characters" autocomplete="off" style="letter-spacing:.12em;font-weight:800;text-transform:uppercase"')}<p class="su-note">They'll find it in Settings → Family sync.</p>${err}${cta("Join family", "suJoin()")}<button type="button" class="link su-back" onclick="suGo('start')">Back</button></div>`;
   else if (su.step === "who") e.innerHTML = top("Which one are you?", "So your chores and events show as yours.") +
@@ -2475,6 +2650,7 @@ function setupDraw() {
   else if (su.step === "wait") e.innerHTML = top("Waiting to be let in", "Someone in your family needs to approve you. They'll get a message, and this page moves on by itself.") + `<div class="lg-card"><div class="rcp-wait"><div class="bar"><i style="width:60%"></i></div></div></div><button type="button" class="lg-skip" onclick="famWaitCancel();su.step='join';setupDraw()">Cancel and use a different code</button>`;
   else if (su.step === "busy") e.innerHTML = top(su.busy || "Just a moment", "") + `<div class="lg-card"><div class="rcp-wait"><div class="bar"><i style="width:60%"></i></div></div></div>`;
 }
+window.suKind = k => { su.kind = k; suGo('new'); };
 window.suGo = st => { su.step = st; su.err = ""; setupDraw(); };
 window.suSet = (k, v) => { su[k] = v; };
 window.suOther = (i, v) => { su.others[i].n = v; };
@@ -2483,13 +2659,13 @@ window.suDel = i => { su.others.splice(i, 1); if (!su.others.length) su.others.p
 window.suMore = () => { su.others.push({ n: "", kid: false }); setupDraw(); const L = document.querySelectorAll("#setup .su-o"); if (L.length) L[L.length - 1].focus(); };
 window.suSkip = () => { ls.set("fh2-setup-skip", "1"); const e = $("setup"); if (e) e.remove(); };
 window.suCreate = async () => {
-  const you = noEmoji(su.you || ""), fam = (su.fam || "").trim() || (you ? you + "’s family" : "Our family");
+  const kind = su.kind || "family", you = noEmoji(su.you || ""), fam = kind === "solo" ? "Just me" : (su.fam || "").trim() || (kind === "flat" ? "Our flat" : you ? you + "’s family" : "Our family");
   if (!you) { su.err = "Type your name first"; return setupDraw(); }
-  const me0 = newPerson(you); su.others.filter(x => noEmoji(x.n || "")).forEach(x => { const q = newPerson(noEmoji(x.n)); if (x.kid) q.kid = 1; });
-  ls.set("fam-me", me0.id); S.setupDone = 1; persist();
+  const me0 = newPerson(you); if (kind !== "solo") su.others.filter(x => noEmoji(x.n || "")).forEach(x => { const q = newPerson(noEmoji(x.n)); if (x.kid && kind === "family") q.kid = 1; });
+  ls.set("fam-me", me0.id); S.setupDone = 1; S.kind = kind; persist();
   if (!signedIn()) return suDone();
-  su.step = "busy"; su.busy = "Creating your family"; setupDraw();
-  try { su.code = await famCreate(fam); su.step = "invite"; setupDraw(); }
+  su.step = "busy"; su.busy = kind === "solo" ? "Setting things up" : kind === "flat" ? "Creating your flat" : "Creating your family"; setupDraw();
+  try { su.code = await famCreate(fam, kind, kind === "flat" ? "flat" : ""); if (kind === "solo") return suDone(); su.step = "invite"; setupDraw(); }
   catch (x) { su.step = "new"; su.err = (x && x.message) || "Couldn't create the family. Check you're online."; setupDraw(); }
 };
 window.suJoin = async () => {
@@ -2514,7 +2690,7 @@ window.loginShow = loginShow;
 /* + adds to the page you are on; on Home and Settings it opens Quick add */
 window.plus = () => {
   const firstFree = () => { for (let i = 0; i < 7; i++) { const d = addD(T(), i); if (!((S.meals || {})[d] || {}).t) return d; } return T(); };
-  ({ cal: () => evOpen("", cal.sel), shop: () => shop.mode === "h" ? (quickAdd(), qaKind("home")) : shOpen(""), meals: () => mlNew(firstFree()), chores: () => chOpen(""), bins: () => binOpen(""), memo: () => noteOpen("", memoF === "home"), info: () => infoOpen(""), notes: () => { const e = $("msgIn"); if (e) { e.focus(); scrollEnd(); } } }[page] || quickAdd)();
+  ({ cal: () => evOpen("", cal.sel), shop: () => shop.mode === "h" ? (quickAdd(), qaKind("home")) : shOpen(""), meals: () => mlNew(firstFree()), chores: () => chOpen(""), bins: () => binOpen(""), memo: () => noteOpen("", memoF === "home"), study: () => qOpenItem(""), bills: () => blOpen(""), info: () => infoOpen(""), notes: () => { const e = $("msgIn"); if (e) { e.focus(); scrollEnd(); } } }[page] || quickAdd)();
 };
 window.quickAdd = () => { qa = "shop"; sheet({ c: "ink", icon: "plus", tag: "Quick add", input: true, ph: "What do you need?", title: "", body: "" }); $("shTitle").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); qaGo(); } }); qaDraw(); };
 /* hide the bottom bar while scrolling down, bring it back when scrolling up */
@@ -2669,7 +2845,7 @@ function todayCard() {
   /* if the event's own photo fails, fall back to the stock one; if that fails too, plain black */
   const err = own ? `if(!this.dataset.s){this.dataset.s=1;this.src='${stock}'}else{this.parentNode.classList.remove('ph');this.remove()}` : `this.parentNode.classList.remove('ph');this.remove()`;
   return `<div class="tdX"><button type="button" class="lb ph" onclick="go('cal')"><img class="lb-img" src="${esc(pu)}" alt="" onerror="${err}"/><span class="fz">${ic(nx ? "clock" : "cal")}${chip}</span><span class="lb-b"><small>Today</small><b>${esc(title)}</b>${ppl}</span></button>` +
-    `<div class="rb"><div class="rb-h"><b>Coming up</b></div>${later.slice(0, 3).map(row).join("") || `<p class="rb-e">Nothing planned</p>`}<button type="button" class="link rb-all" onclick="go('cal')">See all ${ic("chev")}</button></div></div>${bin}`;
+    `<div class="rb"><div class="rb-h"><b>Coming up</b></div>${later.slice(0, 3).map(row).join("") || `<p class="rb-e">Nothing planned</p>`}<button type="button" class="link rb-all" onclick="go('cal')">See all ${ic("chev")}</button></div></div>${bin}${smartStrip()}`;
 }
 /* sync status on Home: shows who is signed in and that changes are saving to the family */
 const syncState = () => !/^https?:$/.test(location.protocol) ? ["Preview copy", "warn"] : !sync.checked && navigator.onLine ? ["Connecting…", "busy"] : !sync.fid ? (sync.user && !sync.user.isAnonymous ? ["No family yet", "warn"] : ["Sign in to sync", "warn"]) : !navigator.onLine ? ["Offline", "warn"] : sync.saving ? ["Saving…", "busy"] : ["Synced", "ok"];
@@ -2692,7 +2868,7 @@ function renderHome() {
   const todayN = dayItems(t).filter(r => !r.hol).length;
   const ago = ts => { const x = Math.round((Date.now() - Date.parse(ts)) / 60000); return x < 1 ? "now" : x < 60 ? x + "m ago" : x < 1440 ? Math.round(x / 60) + "h ago" : Math.round(x / 1440) + "d ago"; };
   $("p-home").innerHTML = `
-    ${`<div class="hb-head"><div class="v3logo">${LOGO2}<span class="lgt">Corkboard</span></div><div class="h-acts"><button type="button" class="round" aria-label="Search" onclick="openSearch()">${ic("search")}</button>${syncPill()}</div></div>`}
+    ${`<div class="hb-head"><div class="v3logo"><button type="button" class="sp-logo" aria-label="Switch space" aria-haspopup="menu" onclick="spaceMenu(this)">${LOGO2}</button><span class="lgt">Corkboard</span>${spaceTag()}</div><div class="h-acts">${syncPill()}</div></div>`}
     <div class="h-top">
       <span class="hph" aria-hidden="true"></span>
       <div><div class="h-date">${esc(dayName(t, { weekday: "long", day: "numeric", month: "short" }))}</div><div class="h-hi">${m ? greet + ", " + esc(m.n) : greet}</div>${""}</div>
@@ -2701,16 +2877,16 @@ function renderHome() {
     ${todayCard()}
     ${giftBanner()}
     ${pinboardHTML()}
-    <div class="qtiles">
+    <div class="qtiles">${isSolo() ? soloTiles(left, meal) : `
       ${qtile("cal", "cal", "Calendar", "msg", todayN || "")}
       ${qtile("shop", "cart", "Shopping", "shop", left || "")}
       ${(u => u ? `<button type="button" class="qt q-meal ph" onclick="go('meals')">${imgTag(u, "px")}<b>${esc(meal)}</b><small>Tonight</small></button>` : (meal ? `<button type="button" class="qt q-meal mt2" onclick="go('meals')"><span class="qi">${ic("pot")}</span><b>Meals</b><small>${esc(meal)}</small></button>` : qtile("meals", "pot", "Meals", "meal", meal ? "" : "!")))(meal ? pix("meal", meal) : "")}
-      ${qtile("chores", "check", "Chores", "chore", chores || "")}
-      ${qtile("bins", "bin", "Bins", "bin", nb && nbIn <= 1 ? (nbIn ? "Tmrw" : "Today") : "")}
-      ${qtile("info", "info", "Info", "info", "")}
+      ${qtile("chores", isFlat() ? "repeat" : "check", isFlat() ? "Rota" : "Chores", "chore", chores || "")}
+      ${isFlat() ? `<button type="button" class="qt q-info" onclick="goBills('flat')"><span class="qi">${ic("card")}</span><b>Bills</b>${(() => { const n = (S.bills || []).filter(b => !blAllPaid(b) && b.due && b.due <= addD(t, 7)).length; return n ? `<i>${n}</i>` : ""; })()}</button>` : qtile("bins", "bin", "Bins", "bin", nb && nbIn <= 1 ? (nbIn ? "Tmrw" : "Today") : "")}
+      ${qtile("info", "info", "Info", "info", "")}`}
     </div>
-    <div class="grid hm">
-      <button type="button" class="t t-msg" onclick="go('notes')"><span class="ic">${ic("chat")}</span><span class="mm">${`<span class="mt"><b>Messages</b>${un ? `<em class="new2">${un} new</em>` : last ? `<i>${esc(ago(last.ts))}</i>` : ""}</span><span class="mx">${last ? `<span class="who">${esc((person(last.p) || {}).n || "Family")}:</span> ` + esc(last.t || "Photo") : "Say hello to the family"}</span>`}</span>${(fam => (fam.length ? `<span class="mon2">${fam.map(p => `<span class="${isOnline(p.id) ? "on" : ""}" title="${esc(p.n)}${isOnline(p.id) ? " online" : ""}">${av(p, 30)}</span>`).join("")}</span>` : "") + `<span class="mgo">${ic("chev")}</span>`)(P().filter(p => p.id !== meId()))}</button>
+    <div class="grid hm">${isSolo() ? todoBar() : `
+      <button type="button" class="t t-msg" onclick="go('notes')"><span class="ic">${ic("chat")}</span><span class="mm">${`<span class="mt"><b>Messages</b>${un ? `<em class="new2">${un} new</em>` : last ? `<i>${esc(ago(last.ts))}</i>` : ""}</span><span class="mx">${last ? `<span class="who">${esc((person(last.p) || {}).n || "Family")}:</span> ` + esc(last.t || "Photo") : "Say hello to the family"}</span>`}</span>${(fam => (fam.length ? `<span class="mon2">${fam.map(p => `<span class="${isOnline(p.id) ? "on" : ""}" title="${esc(p.n)}${isOnline(p.id) ? " online" : ""}">${av(p, 30)}</span>`).join("")}</span>` : "") + `<span class="mgo">${ic("chev")}</span>`)(P().filter(p => p.id !== meId()))}</button>`}
     </div>`;
 }
 
@@ -3141,7 +3317,8 @@ const roundBtn = (icon, label, fn) => `<button type="button" class="round" aria-
 const HERO = { cal: ["cal", 0], shop: ["shop", 0], meals: ["meal", 0], chores: ["chore", 0], bins: ["bin", 1], info: ["info", 1], notes: ["msg", 0], settings: ["ink", 0] };
 /* o: tag, title (html), sub (html), right (buttons), ring, acts (pills), can (bin drawing) */
 function pageHero(k, o) {
-  const NAME = { cal: "Calendar", shop: "Shopping", meals: "Meals", chores: "Chores", bins: "Bins", info: "Family Info", notes: "Messages", settings: "Settings", memo: "Pinboard" };
+  const NAME = { cal: "Calendar", shop: "Shopping", meals: "Meals", chores: "Chores", bins: "Bins", info: "Family Info", notes: "Messages", settings: "Settings", memo: "Pinboard", study: "Study", bills: "Bills" };
+  if (k === "chores" && typeof isSolo === "function" && isSolo()) NAME.chores = "To-do";
   const head = `<div class="v3h"><button type="button" class="bk" aria-label="Back" onclick="go('home')">${ic("chevL")}</button><h1>${NAME[k]}</h1><div class="acts">${o.right || ""}</div></div>`;
   o.sub = "";
   if (o.card) return head + (o.sub ? `<p class="v3s">${o.sub}</p>` : "") + o.card;
@@ -4175,25 +4352,27 @@ window.ideaFb = (i, v) => {
 window.mlRate = v => { const m = (S.meals || {})[mlDay], F = FOOD(); if (!m) return; const ty = typesOf(m.t + " " + (m.i || "")); F.fb = F.fb || {}; const was = m.r || 0; ty.forEach(k => F.fb[k] = (F.fb[k] || 0) - was + (was === v ? 0 : v)); m.r = was === v ? 0 : v; if (!m.r) delete m.r; save(); mlDraw(); ideaList = null; };
 /* preferences: diets (everyone, or one person), likes, not keen on */
 let fpDraft = null;
+const GOALS = [["veg", "More veg"], ["cheap", "Cheaper meals"], ["home", "More home-cooked"], ["protein", "More protein"], ["quick", "Quicker dinners"], ["fish", "Fish once a week"], ["new", "Try something new"]];
 window.foodPrefs = () => { const F = FOOD(), ppl = P().filter(p => p.n), per = JSON.parse(JSON.stringify(F.per || {}));
   /* diets used to be for everyone: give those to each person */
   if ((F.diet || []).length) ppl.forEach(p => { per[p.id] = [...new Set([...(per[p.id] || []), ...F.diet])]; });
-  fpDraft = { diet: ppl.length ? [] : (F.diet || []).slice(), per, likes: (F.likes || []).slice(), avoid: (F.avoid || []).slice(), who: "" }; fpDraw(); };
+  fpDraft = { diet: ppl.length ? [] : (F.diet || []).slice(), per, likes: (F.likes || []).slice(), avoid: (F.avoid || []).slice(), goals: (F.goals || []).slice(), who: "" }; fpDraw(); };
 function fpDraw() {
-  const d = fpDraft, cur = d.who ? (d.per[d.who] = d.per[d.who] || []) : P().some(p => p.n) ? [] : d.diet, chip = (arr, k, t) => `<button type="button" class="chip${arr.includes(k) ? " pk" : ""}" onclick="fpTog('${arr === cur ? "diet" : arr === d.likes ? "likes" : "avoid"}','${k}')">${arr.includes(k) ? ic("tick") : ""}${esc(t)}</button>`;
+  const d = fpDraft, cur = d.who ? (d.per[d.who] = d.per[d.who] || []) : P().some(p => p.n) ? [] : d.diet, chip = (arr, k, t) => `<button type="button" class="chip${arr.includes(k) ? " pk" : ""}" onclick="fpTog('${arr === cur ? "diet" : arr === d.likes ? "likes" : arr === d.goals ? "goals" : "avoid"}','${k}')">${arr.includes(k) ? ic("tick") : ""}${esc(t)}</button>`;
   const ppl = P().filter(p => p.n), nm = (person(d.who) || {}).n || "", dl = id => (d.per[id] || []).map(k => (DIETS.find(x => x[0] === k) || [k, k])[1]).join(", ");
   /* one row per person; the open row shows their diet choices */
   const ppl2 = `<div class="list fp-ppl">${ppl.map(p => { const on = d.who === p.id; return `<div class="fp-p${on ? " on" : ""}"><button type="button" class="li" aria-expanded="${on}" onclick="fpWho('${on ? "" : p.id}')">${av(p, 40)}<span class="tx"><b>${esc(p.n)}</b><small>${esc(dl(p.id) || "Eats anything")}</small></span><span class="cv">${ic("chev")}</span></button>${on ? `<div class="tiles fp-d">${DIETS.map(([k, t]) => chip(cur, k, t)).join("")}</div>` : ""}</div>`; }).join("")}</div>`;
   const body = `<div class="k">Diet · for each person</div><div class="hint fp-h">${ppl.length ? "Tap someone to set their diet. Family dinners will suit everyone" : "Ideas will only suggest meals that fit"}</div>${ppl.length ? ppl2 : `<div class="tiles">${DIETS.map(([k, t]) => chip(cur, k, t)).join("")}</div>`}` +
     `<div class="k">Likes · for the whole family</div><div class="hint fp-h">We'll suggest more of these</div><div class="tiles">${LIKES.map(([k, t]) => chip(d.likes, k, t)).join("")}</div>` +
     `<div class="k">Not keen on · for the whole family</div><div class="hint fp-h">We'll leave these out</div><div class="tiles">${AVOIDS.map(([k, t]) => chip(d.avoid, k, t)).join("")}</div>` +
+    `<div class="k">Goals for the week · optional</div><div class="hint fp-h">Meal plans lean towards these. No counting, no tracking</div><div class="tiles">${GOALS.map(([k, t]) => chip(d.goals, k, t)).join("")}</div>` +
     `<div class="hint fp-note">Gluten, dairy and nut free are checked from each recipe's ingredients. That's a good guide, not a guarantee, so always check labels for allergies.</div>` + cta("Save", "fpSave()");
   if (document.querySelector("#sheet .fp")) { sheetBody(`<div class="fp">${body}</div>`); return; }
   sheet({ c: "meal", icon: "pot", tag: "Meals", title: "What does your family eat?", sub: "Ideas will only suggest meals that fit", body: `<div class="fp">${body}</div>` });
 }
 window.fpWho = id => { fpDraft.who = id; fpDraw(); };
 window.fpTog = (g, k) => { const d = fpDraft; if (g === "diet" && !d.who && P().some(p => p.n)) return; const a = g === "diet" ? (d.who ? d.per[d.who] : d.diet) : d[g], i = a.indexOf(k); if (i >= 0) a.splice(i, 1); else { a.push(k); if (g === "likes") d.avoid = d.avoid.filter(x => x !== k); if (g === "avoid") d.likes = d.likes.filter(x => x !== k); } fpDraw(); };
-window.fpSave = () => { const F = FOOD(), d = fpDraft; Object.keys(d.per).forEach(k => { if (!d.per[k].length) delete d.per[k]; }); Object.assign(F, { set: 1, diet: d.diet, per: d.per, likes: d.likes, avoid: d.avoid }); closeSheet(); ideaList = null; save(); toast("Preferences saved"); };
+window.fpSave = () => { const F = FOOD(), d = fpDraft; Object.keys(d.per).forEach(k => { if (!d.per[k].length) delete d.per[k]; }); Object.assign(F, { set: 1, diet: d.diet, per: d.per, likes: d.likes, avoid: d.avoid, goals: d.goals || [] }); closeSheet(); ideaList = null; save(); toast("Preferences saved"); };
 
 /* one place to make a calendar event or a chore from a suggestion */
 const newEvent = (t, d, m, who, note) => { const ps = nameIds(who), id = uid(); (S.events = S.events || []).push({ id, t, d: /^\d{4}-\d{2}-\d{2}$/.test(d || "") ? d : T(), e: "", a: !m, m: m || "", m2: "", y: "event", r: "n", u: "", n: note || "", ps, p: ps[0] || "", rm: "" }); return id; };
@@ -4423,6 +4602,8 @@ const choreWho = c => (c.ps && c.ps.length ? c.ps : c.p ? [c.p] : []).map(person
 const chores = { f: "" };
 /* Chores: what's late, due today, this week and later, with a ring for this week */
 function renderChores() {
+  if (isFlat()) return renderRota();
+  if (isSolo()) return renderTodo();
   const t = T(), ws = wkStart(t), we = addD(ws, 6), all = S.chores || [], m = me();
   const mine = c => !chores.f || !choreWho(c).length || choreWho(c).some(p => p.id === chores.f);
   const L = all.filter(mine), open = L.filter(c => !choreDone(c));
@@ -4470,7 +4651,8 @@ window.chTick = id => {
 let ch = null;
 window.chOpen = id => {
   const c = id && (S.chores || []).find(x => x.id === id);
-  ch = { pic: c ? c.pic || "" : "", from: "", id: c ? c.id : "", ps: c ? choreWho(c).map(p => p.id) : [], r: c ? (FREQ[c.r] ? c.r : "w") : "n", due: c ? c.due || "" : "", turn: c ? !!c.turn : false, note: c ? c.note || "" : "", ti: c ? c.ti || 0 : 0 };
+  const fl = !c && isFlat() && P().length > 1;
+  ch = { pic: c ? c.pic || "" : "", from: "", id: c ? c.id : "", ps: c ? choreWho(c).map(p => p.id) : fl ? P().map(p => p.id) : [], r: c ? (FREQ[c.r] ? c.r : "w") : fl ? "w" : "n", due: c ? c.due || "" : "", turn: c ? !!c.turn : fl, note: c ? c.note || "" : "", ti: c ? c.ti || 0 : 0 };
   sheet({ c: "chore", icon: "check", tag: c ? "Chores · " + (FREQ[ch.r] || "").toLowerCase() : "New chore", input: true, ph: "e.g. Hoover upstairs", title: c ? c.t : "", sub: " ", focus: !c, body: "" });
   chDraw();
 };
@@ -4846,10 +5028,10 @@ function renderSettings() {
   const m = me(), mine = meId() && m, L = lock.get(), others = P().filter(p => !m || p.id !== m.id);
   const sy = sync.fid ? (navigator.onLine ? "Synced" : "Offline") : "";
   const sySub = sync.fid && sync.fam ? esc(sync.fam.name || "Your family") + (invLive() ? ", code " + esc(sync.fam.code) : "") : sync.user && !sync.user.isAnonymous ? "Signed in, no family yet" : "Not set up";
-  const bday = p => p.dob ? "Birthday " + pd(p.dob).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "Picture, colour, birthday";
+  const bday = p => p.uni && !isFlat() ? "At uni" + (p.dob ? " · birthday " + pd(p.dob).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "") : p.dob ? "Birthday " + pd(p.dob).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "Picture, colour, birthday";
   $("p-settings").innerHTML = pageHero("settings", { title: "Settings", sub: (m && mine ? "Signed in as " + esc(m.n) : "Choose who uses this phone") + ", " + (sync.fid ? (navigator.onLine ? "synced" : "offline") : "not syncing") }) +
     `<div class="rows sync-top">${srow("cloud", "shop", "Family sync", !/^https?:$/.test(location.protocol) ? "Preview" : sync.fid ? (navigator.onLine ? "On" : "Offline") : "Off", /^https?:$/.test(location.protocol) ? "setSync()" : "syncWhy()", !/^https?:$/.test(location.protocol) ? "Opened from your files, so it can't sync" : sySub.replace(/&amp;/g, "&"))}</div>` +
-    `<div class="sgh">Family</div><div class="rows fam-rows">${[...(m ? [m] : []), ...others].map(p => `<button type="button" class="row prow" onclick="pfOpen('${p.id}')">${av(p, 40)}<span class="tx"><b>${esc(p.n)}${m && p.id === m.id && mine ? ` <i class="you">You</i>` : ""}</b><small>${esc(bday(p))}</small></span><span class="go">${ic("chev")}</span></button>`).join("")}<button type="button" class="row prow add" onclick="pfAdd()"><span class="pa">${ic("plus")}</span><span class="tx"><b>Add someone</b></span></button></div>` + gpRows() +
+    `<div class="sgh">${isFlat() ? "Flatmates" : isSolo() ? "You" : "Family"}</div><div class="rows fam-rows">${[...(m ? [m] : []), ...others].map(p => `<button type="button" class="row prow" onclick="pfOpen('${p.id}')">${av(p, 40)}<span class="tx"><b>${esc(p.n)}${m && p.id === m.id && mine ? ` <i class="you">You</i>` : ""}</b><small>${esc(bday(p))}</small></span><span class="go">${ic("chev")}</span></button>`).join("")}<button type="button" class="row prow add" onclick="pfAdd()"><span class="pa">${ic("plus")}</span><span class="tx"><b>Add someone</b></span></button></div>` + (isFlat() || isSolo() ? "" : gpRows()) +
     (m && mine ? "" : `<button type="button" class="notme" onclick="setMe()">Choose who uses this phone</button>`) +
     `<div class="sgh">App settings</div><div class="rows">${srow("moon", "msg", "Appearance", themeName(), "setTheme()")}${srow("bell", "info", "Reminders", remOn() ? "On" : "Off", "setRem()")}${srow("finger", "shop", "App lock", L.on ? "On" : "Off", "setLock()", L.on ? "Fingerprint or face" : "")}${V.has ? srow("lock", "info", "Password protection", V.key ? "On" : "Locked", "setVault()", V.key ? "Encrypted on your phones" : "Tap to unlock this phone") : ""}${srow("star", "meal", "Pictures", pixOn() ? "On" : "Off", "setPix()")}${srow("school", "msg", "School terms", termEvs().length ? "On" : "Off", "setTerms()")}${srow("spark", "msg", "Smart actions", smartOn() ? "AI" : rulesOn() ? "On" : "Off", "setSmart()")}</div>` +
     `<div class="sgh">Your data</div><div class="rows">${srow("shield", "msg", "Your privacy", "", "setPriv()")}${srow("download", "msg", "Backup and restore", "", "setBk()")}${srow("refresh", "msg", "App version", "", "setVer()")}${srow("trash", "red", "Wipe all data", "", "setWipe()")}${srow("user", "red", "Delete my account", "", "setDelAcc()")}</div>`;
@@ -5075,7 +5257,7 @@ function pfDraw() {
     `<div class="rows"><label class="row"><span class="ic" style="background:#fde7ee;color:#d63d6b">${ic("cake")}</span>Birthday<input type="date" value="${p.dob || ""}" onchange="pfSet('dob',this.value)"/></label><label class="row"><span class="ic" style="background:var(--c-shop-bg);color:var(--c-shop)">${ic("star")}</span><input class="rin" placeholder="Into, e.g. gardening, crime novels" value="${esc(p.into || "")}" maxlength="160" onchange="pfSet('into',this.value.trim())"/></label><div class="row"><span class="ic" style="background:var(--c-chore-bg);color:var(--c-chore)">${ic("people")}</span><span>Child<small>Children don't need their own phone</small></span>${tog(!!p.kid, "pfSet('kid',this.checked?1:0)")}</div>${p.id !== meId() ? `<button type="button" class="row" onclick="meSet('${p.id}')"><span class="ic" style="background:var(--c-chore-bg);color:var(--c-chore)">${ic("user")}</span>This phone is ${esc(p.n)}'s<span class="v"><span class="chev">${ic("chev")}</span></span></button>` : ""}</div>` +
     (dob ? `<p class="hint">Their birthday goes on the calendar every year.</p>` : "") +
     (p.id === meId() ? `<div class="rows"><button type="button" class="row" onclick="closeSheet(true);setMe()"><span class="ic" style="background:var(--soft);color:var(--tx)">${ic("user")}</span><span style="flex:1;text-align:left">This phone is ${esc(p.n)}'s<small style="display:block;color:var(--mu);font-weight:500;font-size:12.5px">Not ${esc(p.n)}? Change who uses this phone</small></span><span class="go">${ic("chev")}</span></button></div>` : "") +
-    cta("Done", "closeSheet()") + `<button type="button" class="del" onclick="pfRemove()">Remove ${esc(p.n)}</button>`);
+    (isFlat() ? `<div class="rows"><label class="row"><span class="ic">${ic("card")}</span><input class="rin" placeholder="Pay-me link, e.g. monzo.me/name" value="${esc(p.pay || "")}" inputmode="url" autocapitalize="off" spellcheck="false" onchange="pfPay(this.value)"/></label></div><p class="hint" style="margin:-8px 4px 14px;line-height:1.5">Flatmates get a Pay button with the amount filled in. Only people in this flat can see it.</p>` : "") + (isFlat() || isSolo() ? "" : `<div class="rows"><button type="button" class="row" onclick="uniOpen('${p.id}')"><span class="ic">${ic("school")}</span><span style="flex:1;text-align:left">${p.uni ? "At uni" : "Off to uni"}<small style="display:block;color:var(--mu);font-weight:500;font-size:12.5px">Study planner and a flat space, kept apart from home</small></span><span class="go">${ic("chev")}</span></button></div>`) + cta("Done", "closeSheet()") + `<button type="button" class="del" onclick="pfRemove()">Remove ${esc(p.n)}</button>`);
 }
 window.pfSet = (k, v) => { const p = person(pfId); p[k] = v || ""; save(); pfDraw(); };
 window.pfBack = () => { pfView = "main"; pfDraw(); };
@@ -5130,16 +5312,16 @@ window.syGoogle = async () => { ls.set("fam-signed-out", ""); try { await sync.a
 window.syReset = async () => { const e = ($("syE").value || "").trim(); if (!e) return toast("Type your email first"); try { await sync.a.sendPasswordResetEmail(sync.auth, e); toast("Reset email sent"); } catch (x) { syFail(x); } };
 window.sySignOut = async () => { if (!confirm("Sign out of family sync on this phone?")) return; vaultStop(); if (V.fid) { vkSet("fh2-vk-" + V.fid, ""); vkSet("fh2-vk-" + V.fid + "-old", ""); } V.key = null; V.raw = null; V.has = false; V.sec = {}; if (sync.unsub) sync.unsub(); sync.unsub = null; cloud = null; window.__fbReady = false; sync.fid = null; sync.fam = null; ls.set("fam-signed-out", "1"); ls.set("fh2-login-skip", ""); try { await sync.a.signOut(sync.auth); } catch (e) {} syDraw(); render(); };
 /* shared by Settings and the first-time setup */
-async function famCreate(name) {
+async function famCreate(name, kind, sub) {
   const c = code8(), f = sync.f, db = sync.db, u = sync.user, exp = invExpTs();
-  const fr = f.doc(f.collection(db, "families")); await f.setDoc(fr, { name, owner: u.uid, code: c, codeExp: exp }); await f.setDoc(f.doc(db, "families", fr.id, "members", u.uid), { email: u.email, role: "owner" }); await f.setDoc(f.doc(db, "invites", c), { fid: fr.id, exp, by: u.uid }); await f.setDoc(f.doc(db, "users", u.uid), { fid: fr.id }); await syncEnter(fr.id);
+  const fr = f.doc(f.collection(db, "families")); await f.setDoc(fr, Object.assign({ name, owner: u.uid, code: c, codeExp: exp }, kind === "flat" ? { kind: "flat", sub: sub || "flat" } : kind === "solo" ? { kind: "solo" } : {})); await f.setDoc(f.doc(db, "families", fr.id, "members", u.uid), { email: u.email, role: "owner" }); await f.setDoc(f.doc(db, "invites", c), { fid: fr.id, exp, by: u.uid }); await f.setDoc(f.doc(db, "users", u.uid), spaceUserDoc(fr.id, { name, kind: kind === "flat" || kind === "solo" ? kind : "family", sub: kind === "flat" ? sub || "flat" : "" })); await syncEnter(fr.id);
   return c;
 }
 async function famJoin(code) {
   const c = String(code || "").trim().toUpperCase().replace(/\s+/g, ""), f = sync.f, db = sync.db, u = sync.user; if (!c) throw { message: "Type the invite code" };
   const iv = await f.getDoc(f.doc(db, "invites", c)); if (!iv.exists()) { if (await guestJoin(c)) return; throw { message: "That code wasn't found. Check it with whoever sent it." }; } const fid = iv.data().fid;
   if (invExpMs(iv.data().exp) < Date.now()) throw { message: "That code has expired. Ask for a new one: codes last " + INV_DAYS + " days." };
-  await f.setDoc(f.doc(db, "families", fid, "members", u.uid), { email: u.email || "", name: (u.displayName || "").slice(0, 40), role: "member", code: c, pending: true, at: Date.now() }); await f.setDoc(f.doc(db, "users", u.uid), { fid }); await famWait(fid);
+  await f.setDoc(f.doc(db, "families", fid, "members", u.uid), { email: u.email || "", name: (u.displayName || "").slice(0, 40), role: "member", code: c, pending: true, at: Date.now() }); await f.setDoc(f.doc(db, "users", u.uid), spaceUserDoc(fid)); await famWait(fid);
 }
 window.syCreate = async () => { try { await famCreate(($("syN").value || "").trim() || "Our family"); toast("Family created"); syDraw(); } catch (x) { syFail(x); } };
 window.syJoin = async () => { const c = ($("syC").value || "").trim(); if (!c) return; try { await famJoin(c); } catch (x) { syFail(x); } };
@@ -5393,7 +5575,7 @@ function pinboardHTML() {
   const L = notesSorted().filter(n => n.home), all = (S.memos || []).length;
   return `<div class="pinb">${kHead("Pinboard", "", `<span class="nlks"><button type="button" class="nadd" aria-label="Pin a note" onclick="pinQuick()">${ic("plus")}</button><button type="button" class="link nlk" onclick="go('memo')">All notes${ic("chev")}</button></span>`)}` +
     (L.length ? `<div class="pins">${L.slice(0, 4).map((n, i) => noteCard(n, true).replace('class="nbc', `style="--tilt:${["-1.4", "1.1", "0.9", "-0.9"][i]}deg" class="nbc`)).join("")}</div>`
-      : `<button type="button" class="pin-empty" onclick="pinQuick()">${ic("tack")}<span><b>Pin a note for everyone</b><small>“Back at 6”, “Window cleaner Tuesday”</small></span></button>`) + `</div>`;
+      : `<button type="button" class="pin-empty" onclick="pinQuick()">${ic("tack")}<span><b>${isSolo() ? "Pin a note to Home" : "Pin a note for everyone"}</b><small>“Back at 6”, “Window cleaner Tuesday”</small></span></button>`) + `</div>`;
 }
 let memoF = "all";
 function renderMemo() {
@@ -5925,7 +6107,7 @@ const asWait = (c, icon, tag, title, msg, sub) => sheet({ c, icon, tag, title, s
 const asFail = (c, icon, tag, e, again, back) => sheet({ c, icon, tag, title: "That didn't work", sub: (e && e.msg) || "Try again in a moment", body: (again ? cta("Try again", again) : "") + `<button type="button" class="del" onclick="${back || "closeSheet()"}">Back</button>` });
 const asChip = (t, on, fn) => `<button type="button" class="chip${on ? " pk" : ""}" onclick="${fn}">${on ? ic("tick") : ""}${esc(t)}</button>`;
 const asFood = () => { const F = FOOD(), lab = (L, k) => (L.find(x => x[0] === k) || [k, k])[1];
-  return { diet: dietsAll().map(k => lab(DIETS, k)), likes: (F.likes || []).map(k => lab(LIKES, k)), avoid: (F.avoid || []).map(k => lab(AVOIDS, k)), no: (F.no || []).slice(0, 20) }; };
+  return { diet: dietsAll().map(k => lab(DIETS, k)), likes: (F.likes || []).map(k => lab(LIKES, k)), avoid: (F.avoid || []).map(k => lab(AVOIDS, k)), no: (F.no || []).slice(0, 20), goals: (F.goals || []).map(k => lab(GOALS, k)) }; };
 const asPics = async (files, keep, max) => { for (const f of [...(files || [])].slice(0, max - keep.length)) { try { keep.push(await picShrink(f, 1600, .8)); } catch (e) { toast("Couldn't open that photo"); } } };
 const asTake = (fn, label, multi) => `<label class="sc-take">${IC_CAM}<span>${label || "Take a photo"}</span><input type="file" accept="image/*" capture="environment" hidden onchange="${fn}(this)"/></label><label class="sc-lib">${ic("up")}Choose from photos<input type="file" accept="image/*"${multi ? " multiple" : ""} hidden onchange="${fn}(this)"/></label>`;
 
@@ -6399,7 +6581,7 @@ let invWaitUnsub = null;
 async function famWait(fid) {
   const f = sync.f, me = sync.user.uid; sync.pendingFid = fid; if (invWaitUnsub) invWaitUnsub();
   invWaitUnsub = f.onSnapshot(f.doc(sync.db, "families", fid, "members", me), s => {
-    if (!s.exists()) { invWaitUnsub(); invWaitUnsub = null; sync.pendingFid = null; f.setDoc(f.doc(sync.db, "users", me), {}).catch(() => {}); if (document.querySelector("#sheet .invwait")) closeSheet(); toast("Your request to join wasn't approved"); syDrawSafe(); return; }
+    if (!s.exists()) { invWaitUnsub(); invWaitUnsub = null; sync.pendingFid = null; if (sync.prevFid) spaceBack(); else f.setDoc(f.doc(sync.db, "users", me), {}).catch(() => {}); if (document.querySelector("#sheet .invwait")) closeSheet(); toast("Your request to join wasn't approved"); syDrawSafe(); return; }
     if (s.data().pending !== true) { invWaitUnsub(); invWaitUnsub = null; sync.pendingFid = null; if (document.querySelector("#sheet .invwait")) closeSheet(); syncEnter(fid).then(() => { toast("You're in. Welcome to the family"); syDrawSafe(); render(); if (window.suAfterApprove) suAfterApprove(); }); }
   }, () => {});
   if (!document.getElementById("setup")) invWaitDraw();
@@ -6691,10 +6873,591 @@ window.tmAdd = () => {
 window.tmClear = () => { const old = S.events; S.events = (S.events || []).filter(e => e.src !== "terms"); save(); setTerms(); toast("School holidays removed", () => { S.events = old; save(); }); };
 window.tmInset = () => { closeSheet(true); evNewWith({ t: "INSET day", y: "school", a: true }); };
 Object.defineProperty(window, "tm", { get: () => tm, configurable: true });
+/* ---------- Spaces: one person can belong to the family and a flat (uni flat, house share, halls) ----------
+   Each space is its own family document. The account remembers the list in users/{uid}.spaces,
+   and users/{uid}.fid is the one open on this phone. Switching saves this space's copy on the phone,
+   stops syncing, points the account at the other space and reloads, so data never crosses between them. */
+const spaceKind = () => sync.fam ? sync.fam.kind || "family" : !sync.fid && S.kind ? S.kind : "family";
+const isFlat = () => spaceKind() === "flat";
+const isSolo = () => spaceKind() === "solo";
+const SPACE_KINDS = { flat: "Uni flat", share: "House share", halls: "Halls" };
+const spaceList = () => (sync.spaces || []).filter(s => s && s.fid);
+const spaceUserDoc = (fid, extra) => { const L = spaceList().filter(s => s.fid !== fid); L.push(Object.assign({ fid, name: "", kind: "family" }, extra || {})); return { fid, spaces: L.slice(-6) }; };
+const spaceMePerson = () => { const m = me(); return m ? { id: m.id, n: m.n, c: m.c, av: m.av || "", pic: m.pic || "" } : null; };
+const spaceFresh = () => { const D = DEF(), m = spaceMePerson(); if (m) D.people = [m]; D.setupDone = true; return D; };
+
+/* after entering a space: make sure the account's list knows it, with its current name */
+async function spaceRemember() {
+  if (!sync.f || !sync.user || sync.user.isAnonymous || !sync.fid || sync.guest) return;
+  const name = (sync.fam && sync.fam.name) || "", kind = (sync.fam && sync.fam.kind) || "family", sub = (sync.fam && sync.fam.sub) || "";
+  const L = spaceList(), cur = L.find(s => s.fid === sync.fid);
+  if (cur && cur.name === name && cur.kind === kind && (cur.sub || "") === sub) return;
+  const doc = spaceUserDoc(sync.fid, { name, kind, sub }); sync.spaces = doc.spaces;
+  try { await sync.f.setDoc(sync.f.doc(sync.db, "users", sync.user.uid), doc, { merge: true }); } catch (e) {}
+  /* a flat joined from another space: put this person in its people list if they aren't there yet */
+  const mp = (() => { try { return JSON.parse(ls.get("fh-me-person", "null")); } catch (e) { return null; } })();
+  if (mp && !P().some(p => p.id === mp.id)) { (S.people = S.people || []).push(mp); ls.set("fam-me", mp.id); ls.set("fh-me-person", ""); save(); }
+}
+/* stop syncing this space and keep its copy on the phone, ready to come back to */
+function spaceStash() {
+  if (sync.fid) ls.set("fam@" + sync.fid, JSON.stringify(S));
+  const m = spaceMePerson(); if (m) ls.set("fh-me-person", JSON.stringify(m));
+  if (sync.unsub) sync.unsub(); sync.unsub = null; cloud = null; window.__fbReady = false;
+  try { vaultStop(); } catch (e) {}
+  sync.prevFid = sync.fid; sync.fid = null; sync.fam = null;
+}
+const spaceLoadLocal = fid => { const c = ls.get("fam@" + fid, ""); ls.set("fam", c || JSON.stringify(spaceFresh())); };
+window.spaceGo = async fid => {
+  if (!sync.f || !sync.user || fid === sync.fid) return closeSheet();
+  spaceStash(); spaceLoadLocal(fid);
+  try { await sync.f.setDoc(sync.f.doc(sync.db, "users", sync.user.uid), { fid }, { merge: true }); } catch (e) { toast("Couldn't switch. Check you're online"); return; }
+  location.reload();
+};
+
+/* the space's label beside the name: a tilted sticker, one colour per kind of space */
+const SPACE_TAG = { family: ["Family", "st-fam"], flat: ["Flat", "st-flat"], student: ["Student", "st-stu"] };
+const spaceKindNow = () => page === "study" || isSolo() ? "student" : isFlat() ? "flat" : "family";
+const tagHTML = k => `<span class="sp-tag ${SPACE_TAG[k][1]}">${SPACE_TAG[k][0]}</span>`;
+const spaceTag = () => tagHTML(spaceKindNow());
+/* the logo opens a small menu: every space, then Study, then start or join */
+window.spaceMenu = btn => {
+  const old = $("spMenu"); if (old) { old.remove(); return; }
+  const L = spaceList().length ? spaceList() : (sync.fid && sync.fam ? [{ fid: sync.fid, name: sync.fam.name, kind: sync.fam.kind || "family" }] : [{ fid: "", name: "", kind: "family" }]);
+  const here = s => (s.fid && s.fid === sync.fid) || (!s.fid && !sync.fid);
+  const row = (k, sub, on, fn) => `<button type="button" role="menuitem" class="spm-it${on ? " on" : ""}" onclick="${fn}"><span class="spm-tx"><span class="spm-nm">Corkboard${tagHTML(k)}</span><small>${sub}</small></span>${on ? `<span class="spm-tk">${ic("tick")}</span>` : ""}</button>`;
+  const can = signedIn() && sync.fid && !sync.guest;
+  const m = document.createElement("div"); m.id = "spMenu"; m.setAttribute("role", "menu");
+  m.innerHTML = `<div class="spm-bg" onclick="spaceMenuClose()"></div><div class="spm">` +
+    L.filter(s => s.kind !== "solo").map(s => row(s.kind === "flat" ? "flat" : "family", esc(s.name || (s.kind === "flat" ? "Your flat" : "Your family")), here(s) && page !== "study", here(s) ? (page === "study" ? "spaceMenuClose();go('home')" : "spaceMenuClose()") : `spaceMenuClose();spaceGo('${esc(s.fid)}')`)).join("") +
+    (() => { const solo = L.find(s => s.kind === "solo"), on = page === "study" || (solo && solo.fid === sync.fid) || isSolo(); return row("student", (qOpen().length ? esc(studySummary().replace(/ · private$/, "")) : solo ? "Study, to-do and my own lists" : "Study planner") + " · just for you", on, solo && solo.fid !== sync.fid ? `spaceMenuClose();spaceGo('${esc(solo.fid)}')` : isSolo() ? "spaceMenuClose();go('home')" : "spaceMenuClose();go('study')"); })() +
+    `<div class="spm-sep"></div><button type="button" role="menuitem" class="spm-add" onclick="spaceMenuClose();${can ? "spaceNew()" : "setSync()"}">${ic("plus")}${can ? "Start or join a space" : "Turn on sync to add a flat"}</button></div>`;
+  document.body.appendChild(m);
+  const r = btn.getBoundingClientRect(); m.querySelector(".spm").style.top = Math.round(r.bottom + 10) + "px"; m.querySelector(".spm").style.left = Math.round(Math.max(12, r.left - 4)) + "px";
+};
+window.spaceMenuClose = () => { const m = $("spMenu"); if (m) m.remove(); };
+/* the older pop-up switcher, kept for places without the Home header */
+window.spaceSheet = () => {
+  const L = spaceList(), on = sync.fid;
+  const ico = s => s.kind === "flat" ? ["home", "background:var(--peri);color:#fff"] : ["people", "background:var(--lime);color:var(--ink)"];
+  const row = s => { const [i, st] = ico(s), here = s.fid === on; return `<button type="button" class="row sp-row" onclick="spaceGo('${esc(s.fid)}')"><span class="sp-ic" style="${st}">${ic(i)}</span><span>${esc(s.name || (s.kind === "flat" ? "Our flat" : "Our family"))}<small>${here ? "Open now" : s.kind === "flat" ? esc(SPACE_KINDS[s.sub] || "Flat") : "Family"}</small></span>${here ? `<span class="sp-on">${ic("tick")}</span>` : `<span class="go">${ic("chev")}</span>`}</button>`; };
+  const can = signedIn() && sync.fid && !sync.guest;
+  sheet({ c: "ink", dark: true, icon: "repeat", tag: "Your spaces", title: L.length > 1 ? "Switch to" : "Your spaces", sub: L.length > 1 ? "" : "Add a flat or house share to keep it separate from home", body:
+    (L.length ? `<div class="rows">${L.map(row).join("")}</div>` : "") +
+    `<div class="k">Just for you</div><div class="rows"><button type="button" class="row sp-row" onclick="closeSheet(true);go('study')"><span class="sp-ic" style="background:var(--ink);color:var(--lime)">${ic("note")}</span><span>Study<small>${esc(studySummary())}</small></span><span class="go">${ic("chev")}</span></button></div>` +
+    (can ? `<button type="button" class="ghost-btn srcb" onclick="spaceNew()">${ic("plus")}Start or join a space</button>` : `<p class="hint" style="margin:4px">Turn on family sync in Settings to add a flat.</p>`) });
+};
+/* start a flat, or join one with a code */
+let spN = { sub: "flat" };
+window.spaceNew = () => { spN = { sub: "flat" }; sheet({ c: "ink", dark: true, icon: "home", tag: "New space", input: true, ph: "Name it, e.g. Flat 4B", title: "", focus: true, body: "" }); spaceNewDraw(); };
+function spaceNewDraw() {
+  sheetBody(kHead("What kind of place?") + `<div class="sit-exp">${Object.entries(SPACE_KINDS).map(([k, n]) => `<button type="button" class="chip${spN.sub === k ? " on" : ""}" onclick="spN.sub='${k}';spaceNewDraw()">${n}</button>`).join("")}</div>` +
+    `<div class="rows"><div class="row"><span class="ic">${ic("check")}</span><span>Cleaning rota<small>Chores for everyone in the flat</small></span></div><div class="row"><span class="ic">${ic("cart")}</span><span>Shared shopping<small>Loo roll, washing-up liquid, milk</small></span></div><div class="row"><span class="ic">${ic("chat")}</span><span>Flat chat<small>Separate from the family chat</small></span></div></div>` +
+    `<div class="hint" style="margin:-4px 4px 16px;line-height:1.6">Flatmates only see the flat. Your family and your study stay separate.</div>` +
+    cta("Start the flat", "spaceCreate()") + `<div class="k" style="margin-top:20px">Been sent a code?</div><div class="rows"><label class="row"><span class="ic">${ic("key")}</span><input class="rin" id="spCode" placeholder="Invite code" autocapitalize="characters" autocomplete="off"/></label></div>` +
+    `<button type="button" class="btn2" style="width:100%" onclick="spaceJoin()">Join with the code</button>` +
+    (spaceList().some(s => s.kind === "solo") ? "" : `<div class="k" style="margin-top:20px">Or just for you</div><button type="button" class="pin-empty" onclick="spaceSolo()">${ic("user")}<span><b>Just me</b><small>Study, your own to-do list, shopping and bills</small></span></button>`));
+}
+Object.defineProperty(window, "spN", { get: () => spN, configurable: true });
+window.spaceCreate = async () => {
+  const name = noEmoji(($("shTitle") || {}).value || "").trim().slice(0, 40); if (!name) { $("shTitle").focus(); return toast("Name the flat first"); }
+  if (!sync.f || !sync.user || !sync.fid) return toast("Turn on family sync first");
+  spaceStash(); const fresh = spaceFresh(); S = fresh; ls.set("fam", JSON.stringify(S));
+  setSheet("home", "New space", "Starting " + esc(name) + "…", "Setting up the flat", `<div class="rcp-wait"><div class="bar"><i style="width:60%"></i></div></div>`);
+  try { await famCreate(name, "flat", spN.sub); } catch (e) { toast("Couldn't start the flat. Check you're online"); spaceBack(); return; }
+  ls.set("fh-space-invite", "1"); setTimeout(() => location.reload(), 2000);
+};
+window.spaceJoin = async () => {
+  const c = (($("spCode") || {}).value || "").trim(); if (!c) return toast("Type the code you were sent");
+  if (!sync.f || !sync.user) return;
+  const iv = await sync.f.getDoc(sync.f.doc(sync.db, "invites", c.toUpperCase().replace(/\s+/g, ""))).catch(() => null);
+  if (!iv || !iv.exists()) return toast("That code wasn't found. Check it with whoever sent it");
+  if (iv.data().fid === sync.fid) return toast("You're already in that one");
+  spaceStash(); S = spaceFresh(); S.people = []; ls.set("fam", JSON.stringify(S));
+  try { await famJoin(c); } catch (e) { toast((e && e.message) || "Couldn't join. Check the code"); spaceBack(); }
+};
+/* a join that was turned down: go back to the space this phone came from */
+async function spaceBack() {
+  const back = sync.prevFid || (spaceList().find(s => s.fid !== sync.pendingFid) || {}).fid; if (!back) return;
+  spaceLoadLocal(back);
+  try { await sync.f.setDoc(sync.f.doc(sync.db, "users", sync.user.uid), { fid: back, spaces: spaceList().filter(s => s.fid !== sync.pendingFid) }); } catch (e) {}
+  setTimeout(() => location.reload(), 1200);
+}
+/* after starting a flat, show its invite straight away */
+function spaceAfterEnter() { spaceRemember(); if (ls.get("fh-space-invite", "") && sync.fam) { ls.set("fh-space-invite", ""); setTimeout(() => spaceInvite(), 600); } }
+window.spaceInvite = () => {
+  const c = sync.fam && sync.fam.code, live = c && invLive();
+  sheet({ c: "ink", dark: true, icon: "home", tag: esc(sync.fam.name || "Your flat"), title: "Invite your flatmates", sub: "They join the flat, nothing else", body:
+    (live ? `<div class="sp-code"><b>${esc(c)}</b><small>Works once, until ${esc(invUntil())}</small></div>` + cta("Share the invite", "spaceShare()") : cta("Make an invite code", "syNewCode().then(spaceInvite)")) +
+    `<div class="hint" style="margin:12px 4px 0;line-height:1.6">They open Corkboard, choose <b>Join with a code</b> and type it in. Each code works for one person.</div>` });
+};
+window.spaceShare = () => { const c = sync.fam.code, t = `Join our flat on Corkboard. Open ${location.origin} and use the code ${c}`; if (navigator.share) navigator.share({ text: t }).catch(() => {}); else copyText(t, "Invite copied"); };
+
+/* Off to uni: from a person in the family */
+window.uniOpen = id => {
+  const p = person(id); if (!p) return;
+  const r = (i, t, s) => `<div class="row"><span class="ic">${ic(i)}</span><span>${t}<small>${s}</small></span></div>`;
+  sheet({ c: "ink", dark: true, icon: "school", tag: esc(p.n), title: "Off to uni", sub: esc(p.n) + " stays in the family, with their own space too", body:
+    kHead(esc(p.n) + " gets") + `<div class="rows">${r("note", "Study", "Modules, deadlines and exams. Private to " + esc(p.n))}${r("home", "A flat space", "Rota and shared shopping with flatmates, kept apart from home")}${r("chat", "Family chat and calendar", "Same as now")}</div>` +
+    `<div class="rows"><div class="row"><span class="ic">${ic("school")}</span><span>At uni<small>Shows on ${esc(p.n)}'s profile</small></span>${tog(!!p.uni, `uniSet('${p.id}',this.checked)`)}</div></div>` +
+    `<div class="hint" style="margin:-4px 4px 16px;line-height:1.6">On their phone, ${esc(p.n)} taps the Corkboard name on Home to start their flat or open Study. Their study is never shared with the family.</div>` +
+    (sync.fid && sync.fam ? cta(invLive() ? "Send " + esc(p.n) + " the family code" : "Make a family code", invLive() ? "uniShare()" : "syNewCode().then(()=>uniOpen('" + p.id + "'))") : cta("Done", "closeSheet()")) });
+};
+window.uniSet = (id, on) => { const p = person(id); if (!p) return; p.uni = on ? 1 : 0; save(); };
+window.uniShare = () => { const c = sync.fam.code, t = `Join our family on Corkboard: open ${location.origin}, sign in, choose Join with a code and type ${c}`; if (navigator.share) navigator.share({ text: t }).catch(() => {}); else copyText(t, "Code copied"); };
+window.spaceSolo = async () => {
+  if (!sync.f || !sync.user || !sync.fid) return toast("Turn on family sync first");
+  spaceStash(); S = spaceFresh(); S.kind = "solo"; ls.set("fam", JSON.stringify(S));
+  setSheet("user", "Just me", "Setting it up…", "Your own space", `<div class="rcp-wait"><div class="bar"><i style="width:60%"></i></div></div>`);
+  try { await famCreate("Just me", "solo"); } catch (e) { toast("Couldn't set it up. Check you're online"); spaceBack(); return; }
+  setTimeout(() => location.reload(), 2000);
+};
+/* ---------- Study: a private planner for modules, deadlines, exams and tasks ----------
+   Kept apart from every shared space: on this phone, and in users/{uid}/private/study,
+   which only this person's account can read or write. */
+const MODC = [["#6c6cff", "#fff"], ["#d4f36b", "#14152b"], ["#ff8a65", "#fff"], ["#34b98f", "#fff"], ["#e05a8a", "#fff"], ["#f2b33d", "#14152b"]];
+const STK = { due: ["Deadline", "note"], exam: ["Exam", "school"], task: ["Task", "check"] };
+let Q = null, qSub = null, qF = "", qEd = null;
+const qKey = () => "fh-study@" + (sync.user && !sync.user.isAnonymous ? sync.user.uid : "local");
+const qLoad = () => { if (Q && Q._k === qKey()) return Q; try { Q = JSON.parse(ls.get(qKey(), "null")); } catch (e) { Q = null; } Q = Object.assign({ mods: [], items: [] }, Q || {}); Q._k = qKey(); return Q; };
+const qDoc = () => sync.f && sync.user && !sync.user.isAnonymous ? sync.f.doc(sync.db, "users", sync.user.uid, "private", "study") : null;
+let qT = 0;
+function qSave() {
+  const q = qLoad(); q.at = Date.now(); const { _k, ...out } = q; ls.set(qKey(), JSON.stringify(out));
+  clearTimeout(qT); qT = setTimeout(() => { const d = qDoc(); if (d) sync.f.setDoc(d, JSON.parse(JSON.stringify(out))).catch(() => {}); }, 600);
+  if (page === "study") renderStudy();
+}
+/* follow the private copy, so a second phone or a laptop stays in step */
+function qListen() {
+  const d = qDoc(); if (!d || qSub) return;
+  qSub = sync.f.onSnapshot(d, s => {
+    if (!s.exists()) { const q = qLoad(); if (q.items.length || q.mods.length) qSave(); return; }
+    const t = s.data(), q = qLoad(); if ((t.at || 0) <= (q.at || 0)) return;
+    Q = Object.assign({ mods: [], items: [] }, t, { _k: qKey() }); const { _k, ...out } = Q; ls.set(qKey(), JSON.stringify(out));
+    if (page === "study") renderStudy();
+  }, () => {});
+}
+const qMod = id => qLoad().mods.find(m => m.id === id);
+const qCol = m => MODC[(m && m.c) || 0] || MODC[0];
+const qOpen = () => qLoad().items.filter(x => !x.done);
+function studySummary() {
+  const t = T(), wk = addD(t, 7), L = qOpen(), n = L.filter(x => x.d && x.d <= wk && x.k !== "task").length;
+  return !L.length ? "Modules, deadlines and exams · private" : (n ? n + (n === 1 ? " deadline" : " deadlines") + " this week" : L.length + " to do") + " · private";
+}
+function renderStudy() {
+  qListen();
+  const q = qLoad(), t = T(), ws = wkStart(t), we = addD(ws, 6), all = q.items.filter(x => !qF || x.mod === qF);
+  const open = all.filter(x => !x.done), done = all.filter(x => x.done && (x.doneAt || "") >= ws);
+  const leftWk = open.filter(x => x.d && x.d <= we).length, fr = done.length + leftWk ? done.length / (done.length + leftWk) : 1, CR = 2 * Math.PI * 34;
+  const late = open.filter(x => x.d && x.d < t && x.k !== "exam"), soon = open.filter(x => x.d && x.d >= t && x.d <= addD(t, 1));
+  const ring = `<div class="chr"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="10"/><circle cx="42" cy="42" r="34" fill="none" stroke="var(--lime)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${CR}" stroke-dashoffset="${CR * (1 - fr)}" transform="rotate(-90 42 42)"/></svg><span><b>${done.length}</b><small>done</small></span></div>`;
+  const hero = `<div class="chh">${ring}<div class="chh-t"><small>${qF ? esc((qMod(qF) || {}).n || "") : "This week"}</small><b>${open.length ? open.length + " to do" : "All done"}</b><span>${late.length ? `<u class="bad">${late.length} overdue</u>, ` : soon.length ? `<u class="bad">${soon.length} due by tomorrow</u>, ` : ""}${done.length} done this week</span></div></div>`;
+  const chips = q.mods.length ? `<div class="cfil">${`<button type="button" class="${qF ? "" : "on"}" onclick="qFilter('')">${ic("grid")}All<i>${q.items.filter(x => !x.done).length}</i></button>`}${q.mods.map(m => `<button type="button" class="${qF === m.id ? "on" : ""}" onclick="qFilter('${m.id}')"><span class="q-dot" style="background:${qCol(m)[0]}"></span>${esc(m.n)}<i>${q.items.filter(x => !x.done && x.mod === m.id).length}</i></button>`).join("")}<button type="button" onclick="qMods()">${ic("edit")}Modules</button></div>` : "";
+  const chip = x => x.k === "task" && !x.d ? "" : x.d ? (x.d < t && x.k !== "exam" ? `<span class="hd-chip late">Overdue</span>` : hdChip(x.d).replace(/(In \d+ days|Today|Tomorrow)/, "$1")) : "";
+  const row = x => { const m = qMod(x.mod), c = qCol(m), sub = [m ? m.n : "", x.k === "exam" && x.m ? x.m : "", x.n || ""].filter(Boolean).join(" · ");
+    return `<div class="irow" role="button" tabindex="0" onclick="qOpenItem('${x.id}')"><span class="iav iwf" style="background:${c[0]}!important;color:${c[1]}!important">${ic(STK[x.k][1])}</span><span class="tx"><b>${esc(x.t)}</b><small>${esc(sub || STK[x.k][0])}</small></span>${chip(x)}${x.k !== "exam" ? `<button type="button" class="ctk q-tk" aria-label="Done: ${esc(x.t)}" onclick="event.stopPropagation();qDone('${x.id}')">${ic("tick")}</button>` : ""}</div>`; };
+  const byD = (a, b) => (a.d || "9999") < (b.d || "9999") ? -1 : (a.d || "9999") > (b.d || "9999") ? 1 : 0;
+  const sec = (title, L) => L.length ? `<div class="ish">${title}</div><div class="ilist">${L.sort(byD).map(row).join("")}</div>` : "";
+  const dues = open.filter(x => x.k === "due"), exams = open.filter(x => x.k === "exam" && (!x.d || x.d >= t)), tasks = open.filter(x => x.k === "task");
+  $("p-study").innerHTML = pageHero("study", { right: roundBtn("card", "My bills", "goBills('me')") + roundBtn("lock", "Private", "qWhy()") }) +
+    (q.items.length || q.mods.length ? hero + chips + `<button type="button" class="ghost-btn srcb q-hb" onclick="qHandbook()">${IC_SPARK}Read a module handbook</button>` + sec("Deadlines", dues) + sec("Exams", exams) + sec("Tasks", tasks) +
+      (done.length ? `<p class="hint" style="margin:14px 4px 0">${done.length} done this week. <button type="button" class="link" onclick="qDoneList()">See them</button></p>` : "") +
+      (!open.length && q.items.length ? `<div class="nothing">Nothing left to do. Tap + to add the next one.</div>` : "")
+      : `<button type="button" class="pin-empty" onclick="qMods()">${ic("school")}<span><b>Add your modules</b><small>Then deadlines, exams and tasks. Only you can see them</small></span></button><button type="button" class="ghost-btn srcb q-hb" onclick="qHandbook()">${IC_SPARK}Or read a module handbook</button>`);
+}
+window.qFilter = id => { qF = id; renderStudy(); };
+window.qWhy = () => sheet({ c: "ink", dark: true, icon: "lock", tag: "Study", title: "Only you can see this", sub: "Not your family, not your flatmates", body: `<div class="ptip"><span class="pi">${ic("lock")}</span><span><b>Kept on your account</b><small>Study is saved to your own account, not to a shared space. ${sync.user && !sync.user.isAnonymous ? "It follows you to any phone you sign in on." : "Sign in to keep it safe if you lose this phone."}</small></span></div>` + cta("Got it", "closeSheet()") });
+window.qDone = id => { const x = qLoad().items.find(i => i.id === id); if (!x) return; x.done = 1; x.doneAt = T(); qSave(); toast("Done: " + x.t, () => { x.done = 0; delete x.doneAt; qSave(); }); };
+window.qDoneList = () => { const ws = wkStart(T()), L = qLoad().items.filter(x => x.done && (x.doneAt || "") >= ws); sheet({ c: "ink", dark: true, icon: "check", tag: "Study", title: "Done this week", body: `<div class="list rcl">${L.map(x => `<div class="li si2 rci"><span class="tx"><b>${esc(x.t)}</b><small>${esc((qMod(x.mod) || {}).n || STK[x.k][0])}</small></span><button type="button" class="btn2 sm" onclick="qUndo('${x.id}')">Undo</button></div>`).join("")}</div>` + cta("Close", "closeSheet()") }); };
+window.qUndo = id => { const x = qLoad().items.find(i => i.id === id); if (x) { x.done = 0; delete x.doneAt; qSave(); } qDoneList(); };
+
+/* add or change one thing */
+window.qOpenItem = id => {
+  const x = id && qLoad().items.find(i => i.id === id);
+  qEd = x ? JSON.parse(JSON.stringify(x)) : { id: "", t: "", k: "due", d: "", m: "", mod: qF || ((qLoad().mods[0] || {}).id || ""), n: "" };
+  sheet({ c: "ink", dark: true, icon: STK[qEd.k][1], tag: "Study · " + STK[qEd.k][0].toLowerCase(), input: true, ph: qEd.k === "exam" ? "e.g. Statistics 1" : qEd.k === "task" ? "e.g. Read chapter 4" : "e.g. Essay: memory and sleep", title: qEd.t, focus: !x, body: "" });
+  qDraw();
+};
+function qDraw() {
+  const q = qLoad(), e = qEd; const tg = document.querySelector("#sheet .sh-tag"); if (tg) tg.innerHTML = ic(STK[e.k][1]) + "Study · " + STK[e.k][0].toLowerCase();
+  sheetBody(`<div class="tiles" style="background:none;padding:0">${Object.entries(STK).map(([k, [n, i]]) => `<button type="button" class="chip${e.k === k ? " on" : ""}" style="background:${e.k === k ? "" : "var(--card)"}" onclick="qKind('${k}')">${ic(i)}${n}</button>`).join("")}</div>` +
+    (q.mods.length ? kHead("Module") + `<div class="sit-exp">${q.mods.map(m => `<button type="button" class="chip${e.mod === m.id ? " on" : ""}" onclick="qEdSet('mod','${m.id}')"><span class="q-dot" style="background:${qCol(m)[0]}"></span>${esc(m.n)}</button>`).join("")}<button type="button" class="chip" onclick="qMods(1)">${ic("plus")}New</button></div>` : `<button type="button" class="btn2" style="width:100%;margin-bottom:14px" onclick="qMods(1)">${ic("plus")} Add a module</button>`) +
+    `<div class="rows"><label class="row"><span class="ic">${ic("cal")}</span>${e.k === "exam" ? "Date" : e.k === "task" ? "Do by (optional)" : "Due"}<input type="date" id="qD" value="${esc(e.d)}" onchange="qEd.d=this.value"/></label>` +
+    (e.k === "exam" ? `<label class="row"><span class="ic">${ic("clock")}</span>Time<input type="time" id="qM" value="${esc(e.m)}" onchange="qEd.m=this.value"/></label>` : "") +
+    `<label class="row"><span class="ic">${ic("note")}</span><input class="rin" id="qN" placeholder="${e.k === "exam" ? "Where, e.g. Sports hall" : "Note, e.g. 2,000 words, upload to Moodle"}" value="${esc(e.n)}" maxlength="120" onchange="qEd.n=this.value"/></label></div>` +
+    cta(e.id ? "Save changes" : "Add to Study", "qSaveItem()") + (e.k === "due" && e.d ? `<button type="button" class="btn2" style="width:100%;margin-top:10px" onclick="qSteps()">${IC_SPARK} Break it into steps</button>` : "") + (e.id ? `<button type="button" class="del" onclick="qDel()">Delete</button>` : ""));
+}
+const qGrab = () => { const g = k => ($(k) || {}).value; const ti = $("shTitle"); if (ti && qEd && ti.tagName === "INPUT") qEd.t = ti.value; if (g("qD") !== undefined) qEd.d = g("qD"); if (g("qM") !== undefined) qEd.m = g("qM"); if (g("qN") !== undefined) qEd.n = g("qN"); };
+window.qKind = k => { qGrab(); qEd.k = k; const ti = $("shTitle"); if (ti) ti.placeholder = k === "exam" ? "e.g. Statistics 1" : k === "task" ? "e.g. Read chapter 4" : "e.g. Essay: memory and sleep"; qDraw(); };
+window.qEdSet = (k, v) => { qGrab(); qEd[k] = qEd[k] === v ? "" : v; qDraw(); };
+Object.defineProperty(window, "qEd", { get: () => qEd, configurable: true });
+window.qSaveItem = () => {
+  qGrab(); const t = noEmoji($("shTitle").value).trim().slice(0, 80); if (!t) { $("shTitle").focus(); return toast("Name it first"); }
+  if (qEd.k !== "task" && !/^\d{4}-\d{2}-\d{2}$/.test(qEd.d || "")) return toast(qEd.k === "exam" ? "Pick the exam date" : "Pick the date it's due");
+  const q = qLoad(), out = { id: qEd.id || uid(), t, k: qEd.k, d: qEd.d || "", m: qEd.k === "exam" ? qEd.m || "" : "", mod: qEd.mod || "", n: String(qEd.n || "").trim().slice(0, 120) };
+  const i = q.items.findIndex(x => x.id === out.id); if (i >= 0) q.items[i] = Object.assign(q.items[i], out); else q.items.push(out);
+  closeSheet(); qSave(); toast(qEd.id ? "Saved" : "Added to Study");
+};
+window.qDel = () => { const q = qLoad(), at = q.items.findIndex(x => x.id === qEd.id); if (at < 0) return; const [x] = q.items.splice(at, 1); closeSheet(); qSave(); toast("Deleted “" + x.t + "”", () => { q.items.splice(at, 0, x); qSave(); }); };
+
+/* modules: name and colour */
+let qBack = 0;
+window.qMods = back => { qBack = back ? 1 : 0; if (back) qGrab(); sheet({ c: "ink", dark: true, icon: "school", tag: "Study", title: "Your modules", sub: "Give each one a colour", body: "" }); qModsDraw(); };
+function qModsDraw() {
+  const q = qLoad();
+  sheetBody((q.mods.length ? `<div class="rows">${q.mods.map(m => `<div class="row"><button type="button" class="q-sw" style="background:${qCol(m)[0]}" aria-label="Change colour" onclick="qModCol('${m.id}')"></button><input class="rin" value="${esc(m.n)}" maxlength="30" onchange="qModName('${m.id}',this.value)"/><button type="button" class="q-x" aria-label="Remove ${esc(m.n)}" onclick="qModDel('${m.id}')">${ic("x")}</button></div>`).join("")}</div>` : "") +
+    `<div class="rows"><label class="row"><span class="ic">${ic("plus")}</span><input class="rin" id="qNew" placeholder="Add a module, e.g. Statistics" maxlength="30" onkeydown="if(event.key==='Enter')qModAdd()"/></label></div>` +
+    `<button type="button" class="btn2" style="width:100%;margin-bottom:14px" onclick="qModAdd()">Add module</button>` +
+    cta(qBack && qEd ? "Back to " + (qEd.id ? "the item" : "adding") : "Done", qBack && qEd ? "qBackTo()" : "closeSheet()"));
+}
+window.qModAdd = () => { const v = noEmoji(($("qNew") || {}).value || "").trim().slice(0, 30); if (!v) return $("qNew").focus(); const q = qLoad(), m = { id: uid(), n: v, c: q.mods.length % MODC.length }; q.mods.push(m); if (qEd && !qEd.mod) qEd.mod = m.id; qSave(); qModsDraw(); setTimeout(() => { const e = $("qNew"); if (e) e.focus(); }, 30); };
+window.qModName = (id, v) => { const m = qMod(id); v = noEmoji(v).trim().slice(0, 30); if (m && v) { m.n = v; qSave(); } };
+window.qModCol = id => { const m = qMod(id); if (!m) return; m.c = ((m.c || 0) + 1) % MODC.length; qSave(); qModsDraw(); };
+window.qModDel = id => { const q = qLoad(), m = qMod(id); if (!m) return; const n = q.items.filter(x => x.mod === id).length; if (n && !confirm(`Remove ${m.n}? Its ${n} item${n === 1 ? "" : "s"} stay, without a module.`)) return; q.mods = q.mods.filter(x => x.id !== id); q.items.forEach(x => { if (x.mod === id) x.mod = ""; }); if (qF === id) qF = ""; qSave(); qModsDraw(); };
+window.qBackTo = () => { const e = qEd; sheet({ c: "ink", dark: true, icon: STK[e.k][1], tag: "Study", input: true, ph: "Name it", title: e.t || "", focus: false, body: "" }); qDraw(); };
+/* ---------- Flat rota and Bills ----------
+   In a flat the Chores page becomes a rota: your turn first, then everyone else's, then one-offs for anyone.
+   Bills are for flats (split between flatmates) and for a student's own private list (no splitting).
+   Corkboard only keeps track of what people type in: no bank details, no payments. */
+/* whose turn it is, skipping anyone who's away on the day it's due */
+const turnAt = (c, k) => { const w = choreWho(c), d = c.due || T(); let n = 0; for (let i = 0; i < w.length * 2; i++) { const p = w[((c.ti || 0) + i) % w.length]; if (typeof awayOn === "function" && awayOn(p.id, d) && w.some(q => !awayOn(q.id, d))) continue; if (n === k) return p; n++; } return w[((c.ti || 0) + k) % w.length]; };
+const turnNow = (c, raw) => { const w = choreWho(c); if (!w.length) return null; if (c.turn && w.length > 1) return raw ? w[(c.ti || 0) % w.length] : turnAt(c, 0); return w.length === 1 ? w[0] : null; };
+const turnNext = c => { const w = choreWho(c); if (!(c.turn && w.length > 1)) return null; const a = turnAt(c, 0), b = turnAt(c, 1); return b && a && b.id !== a.id ? b : null; };
+function renderRota() {
+  const t = T(), m = me(), open = (S.chores || []).filter(c => !choreDone(c));
+  const byDue = (a, b) => (a.due || "9999") < (b.due || "9999") ? -1 : 1;
+  const mine = open.filter(c => { const n = turnNow(c); return n && m && n.id === m.id || (!turnNow(c) && choreWho(c).length > 1 && m && choreWho(c).some(p => p.id === m.id)); }).sort(byDue);
+  const others = open.filter(c => !mine.includes(c) && choreWho(c).length).sort(byDue), anyone = open.filter(c => !choreWho(c).length).sort(byDue);
+  const when = c => c.due ? (c.due < t ? "Overdue" : dd(t, c.due) === 0 ? "Today" : dd(t, c.due) === 1 ? "Tomorrow" : dayName(c.due, { weekday: "long" })) : (FREQ[c.r] || "");
+  const nx = c => { const n = turnNext(c); return n ? " · then " + n.n : ""; };
+  const chip = c => c.due ? (c.due < t ? `<span class="hd-chip late">Overdue</span>` : hdChip(c.due)) : "";
+  const job = c => `<div class="rt-job"><button type="button" class="rt-jt" onclick="chOpen('${c.id}')"><b>${esc(c.t)}</b><small>${esc(when(c) + nx(c))}</small></button><button type="button" class="rt-done" onclick="chTick('${c.id}')">${ic("tick")}Done</button></div>`;
+  const card = c => { const n = turnNow(c); return `<button type="button" class="rt-card" onclick="chOpen('${c.id}')">${n ? av(n, 44) : `<span class="ic3">${ic("check")}</span>`}<span class="rt-ct"><b>${esc(c.t)}</b><small>${n ? esc(n.n) + "'s turn" + esc(nx(c)) : esc(choreWho(c).map(p => p.n).join(", "))}</small></span>${chip(c)}</button>`; };
+  const any = c => `<button type="button" class="rt-card" onclick="chOpen('${c.id}')"><span class="ic3">${ic("check")}</span><span class="rt-ct"><b>${esc(c.t)}</b><small>${c.r === "n" ? "Whoever gets to it" : esc(FREQ[c.r] || "") + " · anyone"}</small></span>${chip(c)}</button>`;
+  $("p-chores").innerHTML = pageHero("chores", { right: roundBtn("home", "Away", "awayOpen()") }).replace(">Chores<", ">Flat rota<") +
+    `<div class="rt-me"><small>${mine.length ? "Your turn this week" : "Your turn"}</small><h3>${mine.length ? mine.length + (mine.length === 1 ? " job" : " jobs") + (m ? ", " + esc(m.n) : "") : "Nothing for you right now"}</h3>${mine.map(job).join("")}${mine.length ? "" : `<p class="rt-none">${m && awayOn(m.id, t) ? "You're away, so your turns have moved on." : others.length ? "Everyone else is on it this week." : "Add the flat's jobs and switch on Take turns."}</p>`}</div>` + rotaFair() +
+    (others.length ? `<div class="ish rt-h">Everyone else</div><div class="rt-cards">${others.map(card).join("")}</div>` : "") +
+    (anyone.length ? `<div class="ish rt-h">Anyone</div><div class="rt-cards">${anyone.map(any).join("")}</div>` : "") +
+    (!open.length ? `<button type="button" class="pin-empty" onclick="chOpen('')">${ic("repeat")}<span><b>Add the flat's jobs</b><small>Bins, kitchen, bathroom. Switch on Take turns and it moves round by itself</small></span></button>` : "");
+}
+
+/* ---------- Bills ---------- */
+const BREP = { m: ["Monthly", 1], q: ["Every 3 months", 3], y: ["Yearly", 12], n: ["Once", 0] };
+const BICON = t => /rent|landlord/i.test(t) ? "home" : /wi-?fi|broadband|internet/i.test(t) ? "wifi" : /tv|licen[cs]e|netflix|spotify|disney/i.test(t) ? "tv" : /energy|gas|electric|power/i.test(t) ? "flame" : /water/i.test(t) ? "drinks" : /phone|mobile/i.test(t) ? "phone" : /insur/i.test(t) ? "shield" : "card";
+const gbp = p => "£" + (Math.round(p) / 100).toLocaleString("en-GB", { minimumFractionDigits: p % 100 ? 2 : 0, maximumFractionDigits: 2 });
+const toP = v => { const n = parseFloat(String(v || "").replace(/[£,\s]/g, "")); return isFinite(n) && n >= 0 ? Math.round(n * 100) : NaN; };
+let blSrc = "flat";
+const blMine = () => blSrc === "me";
+const blList = () => blMine() ? (qLoad().bills = qLoad().bills || []) : (S.bills = S.bills || []);
+const blSave = () => blMine() ? qSave() : save();
+const blPeople = () => blMine() ? [] : P();
+const blNext = (d, rep) => { const x = pd(d); x.setMonth(x.getMonth() + BREP[rep][1]); return iso(x); };
+/* a bill that's fully paid and past its date rolls on to the next one by itself */
+function blRoll() {
+  const t = T(); let ch = false;
+  blList().forEach(b => { if (b.rep === "n" || !b.due) return; while (b.due < t && blAllPaid(b)) { b.due = blNext(b.due, b.rep); b.paid = {}; ch = true; } });
+  if (ch) blSave();
+}
+const blShare = (b, id) => b.split && b.split[id] != null ? b.split[id] : 0;
+const blAllPaid = b => blMine() ? !!(b.paid && b.paid.me) : Object.keys(b.split || {}).filter(id => blShare(b, id) > 0).every(id => (b.paid || {})[id]);
+window.goBills = src => { blSrc = src || (isFlat() ? "flat" : "me"); go("bills"); };
+function renderBills() {
+  if (!isFlat() && !blMine()) blSrc = "me";
+  blRoll();
+  const t = T(), m = me(), L = blList().slice().sort((a, b) => (a.due || "9999") < (b.due || "9999") ? -1 : 1), soon = addD(t, 31);
+  const upcoming = L.filter(b => !blAllPaid(b) && (!b.due || b.due <= soon)), done = L.filter(b => blAllPaid(b));
+  const mineOwed = blMine() ? upcoming.reduce((a, b) => a + (b.amt || 0), 0) : upcoming.reduce((a, b) => a + (m && !(b.paid || {})[m.id] && b.payer !== m.id ? blShare(b, m.id) : 0), 0);
+  const total = L.filter(b => !b.due || b.due <= soon).reduce((a, b) => a + (b.amt || 0), 0);
+  const next = upcoming.find(b => b.due);
+  const month = new Date().toLocaleDateString("en-GB", { month: "long" });
+  const hero = `<div class="bl-hero"><small>${esc(month)}</small><b>${mineOwed ? (blMine() ? gbp(mineOwed) + " to pay" : "You owe " + gbp(mineOwed)) : "All paid up"}</b><span>${next ? esc(next.t) + " due " + (next.due < t ? "now" : dd(t, next.due) === 0 ? "today" : dd(t, next.due) === 1 ? "tomorrow" : "in " + dd(t, next.due) + " days") : L.length ? "Nothing due in the next month" : "Add rent and bills to keep track"}</span>${L.length && !blMine() ? `<div class="bl-sum"><span><b>${gbp(total)}</b><small>Flat total</small></span><span><b>${done.length} of ${L.length}</b><small>Bills paid</small></span></div>` : ""}</div>`;
+  const sub = b => { const bits = [BREP[b.rep || "m"][0]]; if (!blMine()) { const pay = person(b.payer); const owed = Object.keys(b.split || {}).filter(id => blShare(b, id) > 0), paidN = owed.filter(id => (b.paid || {})[id]).length; bits.push(pay ? (m && pay.id === m.id ? "you pay it" : pay.n + " pays it") : "split"); bits.push(paidN === owed.length ? "all settled" : paidN + " of " + owed.length + " paid"); } else if (b.paid && b.paid.me) bits.push("paid"); return bits.join(" · "); };
+  const each = b => blMine() ? (b.due ? fmtDay(b.due, { day: "numeric", month: "short" }) : "") : (m && blShare(b, m.id) ? "You: " + gbp(blShare(b, m.id)) : "");
+  const row = b => `<button type="button" class="bl-row" onclick="blOpen('${b.id}')"><span class="ic3">${ic(BICON(b.t))}</span><span class="rt-ct"><b>${esc(b.t)}</b><small>${esc(sub(b))}</small></span><span class="bl-amt">${gbp(b.amt || 0)}<small>${esc(each(b))}</small></span></button>`;
+  $("p-bills").innerHTML = pageHero("bills", {}).replace(">Bills<", blMine() ? ">My bills<" : ">Bills<") + hero + blFlags() +
+    (upcoming.length ? `<div class="ish rt-h">Due soon</div><div class="rt-cards">${upcoming.map(row).join("")}</div>` : "") +
+    (L.filter(b => !upcoming.includes(b) && !done.includes(b)).length ? `<div class="ish rt-h">Later</div><div class="rt-cards">${L.filter(b => !upcoming.includes(b) && !done.includes(b)).map(row).join("")}</div>` : "") +
+    (done.length ? `<div class="ish rt-h">Paid</div><div class="rt-cards">${done.map(row).join("")}</div>` : "") +
+    (!L.length ? `<button type="button" class="pin-empty" onclick="blOpen('')">${ic("card")}<span><b>Add a bill</b><small>${blMine() ? "Rent, phone, subscriptions. Reminders before they're due" : "Rent, energy, WiFi. Split between the flat, and see who's paid"}</small></span></button>` : "") +
+    (!blMine() && blTransfers().length ? `<button type="button" class="ghost-btn srcb" style="margin-top:4px" onclick="blSettle()">${ic("people")}Settle up</button>` : "") + `<p class="hint" style="margin:16px 4px 0;line-height:1.6">Corkboard only keeps track of what you type in. No bank details, no payments.</p>`;
+}
+/* one bill: paid ticks, then edit */
+let bl = null;
+/* the money box is as wide as its number, so the £ sits right next to it */
+let blCv = null;
+window.blW = v => { try { blCv = blCv || document.createElement("canvas").getContext("2d"); const f = getComputedStyle(document.body).fontFamily; blCv.font = "800 14.5px " + f; return Math.ceil(blCv.measureText(String(v || "0.00")).width + 1) + "px"; } catch (e) { return "3.2em"; } };
+window.blOpen = id => {
+  const b = id && blList().find(x => x.id === id);
+  if (b && !bl?.edit) return blView(b);
+  const ps = blPeople().map(p => p.id);
+  bl = b ? JSON.parse(JSON.stringify(b)) : { id: "", t: "", amt: 0, due: "", rep: "m", payer: (me() || {}).id || "", split: Object.fromEntries(ps.map(id => [id, 0])), even: true, paid: {} };
+  bl.edit = false;
+  sheet({ c: "ink", dark: true, icon: BICON(bl.t || ""), tag: (blMine() ? "My bills" : esc((sync.fam && sync.fam.name) || "Flat")) + " · bill", input: true, ph: "e.g. Energy", title: bl.t, focus: !b, body: "" });
+  blDraw();
+};
+function blView(b) {
+  const m = me(), owed = Object.keys(b.split || {}).filter(id => blShare(b, id) > 0);
+  const tick = id => { const p = person(id), on = !!(b.paid || {})[id]; return `<div class="row">${p ? av(p, 32) : ""}<span style="margin-left:12px">${esc(p ? p.n : "Someone")}${m && id === m.id ? " (you)" : ""}<small>${gbp(blShare(b, id))}${b.payer === id ? " · pays the company" : ""}</small></span><button type="button" class="ctk bl-tk${on ? " pk" : ""}" aria-label="${on ? "Not paid" : "Paid"}" onclick="blPaid('${b.id}','${id}')">${ic("tick")}</button></div>`; };
+  sheet({ c: "ink", dark: true, icon: BICON(b.t), tag: BREP[b.rep || "m"][0] + (b.due ? " · due " + fmtDay(b.due, { day: "numeric", month: "short" }) : ""), title: b.t, sub: gbp(b.amt || 0) + (blMine() ? "" : " · " + (person(b.payer) ? (m && b.payer === m.id ? "you pay it" : person(b.payer).n + " pays it") : "split")), body:
+    (blMine() ? `<div class="rows"><div class="row"><span class="ic">${ic("check")}</span><span>Paid this time</span><button type="button" class="ctk bl-tk${b.paid && b.paid.me ? " pk" : ""}" onclick="blPaid('${b.id}','me')">${ic("tick")}</button></div></div>`
+      : kHead("Who's paid") + `<div class="rows">${owed.map(tick).join("")}</div><div class="hint" style="margin:-4px 4px 16px;line-height:1.6">Tick when someone's paid their share. When everyone has, it moves on to the next ${BREP[b.rep || "m"][0].toLowerCase() === "once" ? "bill" : "one"} by itself.</div>`) +
+    (() => { if (blMine() || !m || !b.payer || b.payer === m.id || (b.paid || {})[m.id] || !blShare(b, m.id)) return ""; return payBtn(b.payer, blShare(b, m.id), "Pay " + firstName(b.payer) + " " + gbp(blShare(b, m.id))); })() + (() => { if (blMine()) return ""; const late = owed.filter(id => !(b.paid || {})[id] && id !== b.payer && (!m || id !== m.id)); return late.length ? `<button type="button" class="btn2" style="width:100%;margin-bottom:10px" onclick="blNudge('${b.id}')">${ic("chat")} Nudge ${esc(andList(late.map(firstName)))}</button>` : ""; })() +
+    cta("Done", "closeSheet()") + `<button type="button" class="btn2" style="width:100%;margin-top:10px" onclick="bl={edit:true};blOpen('${b.id}')">${ic("edit")} Change the bill</button>` });
+}
+window.blPaid = (id, who) => { const b = blList().find(x => x.id === id); if (!b) return; b.paid = b.paid || {}; if (b.paid[who]) delete b.paid[who]; else b.paid[who] = T(); blSave(); blView(b); };
+function blEvenSplit() { const ids = Object.keys(bl.split).filter(id => bl.split[id] !== null && bl.inc?.[id] !== false); const n = ids.length; if (!n) return; const base = Math.floor(bl.amt / n), extra = bl.amt - base * n; ids.forEach((id, i) => { bl.split[id] = base + (i < extra ? 1 : 0); }); }
+function blDraw() {
+  const ps = blPeople(); bl.inc = bl.inc || Object.fromEntries(ps.map(p => [p.id, bl.id ? blShare(bl, p.id) > 0 : true]));
+  ps.forEach(p => { if (!(p.id in bl.split)) bl.split[p.id] = 0; if (!bl.inc[p.id]) bl.split[p.id] = 0; });
+  if (bl.even) blEvenSplit();
+  const sum = ps.reduce((a, p) => a + (bl.inc[p.id] ? bl.split[p.id] || 0 : 0), 0), off = !blMine() && bl.amt && sum !== bl.amt;
+  sheetBody((bl.id ? "" : bl.snap ? blSnapNote() : blSnapBtn()) + `<div class="rows"><label class="row"><span class="ic">${ic("card")}</span>Total<span class="bl-money"><span>£</span><input id="blAmt" inputmode="decimal" placeholder="0.00" value="${bl.amt ? (bl.amt / 100).toFixed(2) : ""}" style="width:${blW(bl.amt ? (bl.amt / 100).toFixed(2) : "0.00")}" oninput="this.style.width=blW(this.value||'0.00')" onchange="blAmt(this.value)"/></span></label><label class="row"><span class="ic">${ic("cal")}</span>Due<input type="date" id="blDue" value="${esc(bl.due)}" onchange="bl.due=this.value"/></label></div>` +
+    kHead("How often") + `<div class="sit-exp">${Object.entries(BREP).map(([k, [n]]) => `<button type="button" class="chip${bl.rep === k ? " on" : ""}" onclick="blSet('rep','${k}')">${n}</button>`).join("")}</div>` +
+    (blMine() ? "" : kHead("Who pays the company") + `<div class="sit-exp">${ps.map(p => `<button type="button" class="chip${bl.payer === p.id ? " on" : ""}" onclick="blSet('payer','${p.id}')">${esc(p.n)}</button>`).join("")}</div>` +
+      kHead("Split between") + `<div class="rows">${ps.map(p => `<div class="row bl-sp${bl.inc[p.id] ? "" : " off"}"><button type="button" class="bl-in" onclick="blInc('${p.id}')" aria-label="${bl.inc[p.id] ? "Leave out" : "Include"} ${esc(p.n)}">${av(p, 32)}</button><span style="margin-left:12px">${esc(p.n)}</span>${bl.inc[p.id] ? `<span class="bl-money"><span>£</span><input inputmode="decimal" aria-label="${esc(p.n)}'s share" value="${((bl.split[p.id] || 0) / 100).toFixed(2)}" style="width:${blW(((bl.split[p.id] || 0) / 100).toFixed(2))}" oninput="this.style.width=blW(this.value)" onchange="blShareSet('${p.id}',this.value)"/></span>` : `<small style="margin-left:auto">Not in this one</small>`}</div>`).join("")}</div>` +
+      `<div class="hint" style="margin:-4px 4px 16px;line-height:1.6">${off ? `<b style="color:var(--danger)">Shares add up to ${gbp(sum)}, not ${gbp(bl.amt)}.</b> <button type="button" class="link" onclick="bl.even=true;blDraw()">Split evenly</button>` : bl.even ? "Split evenly. Tap an amount to change it, or a picture to leave someone out." : `Custom split. <button type="button" class="link" onclick="bl.even=true;blDraw()">Split evenly again</button>`}</div>`) +
+    cta(bl.id ? "Save changes" : "Add the bill", "blSaveIt()") + (bl.id ? `<button type="button" class="del" onclick="blDel()">Delete bill</button>` : ""));
+}
+Object.defineProperty(window, "bl", { get: () => bl, set: v => { bl = v; }, configurable: true });
+const blGrab = () => { const d = $("blDue"); if (d) bl.due = d.value; const a = $("blAmt"); if (a && a.value !== "") { const p = toP(a.value); if (!isNaN(p)) bl.amt = p; } };
+window.blAmt = v => { const p = toP(v); if (isNaN(p)) return toast("Type the amount, like 48.00"); bl.amt = p; blGrab(); blDraw(); };
+window.blSet = (k, v) => { blGrab(); bl[k] = v; blDraw(); };
+window.blInc = id => { blGrab(); bl.inc[id] = !bl.inc[id]; if (!bl.inc[id]) bl.split[id] = 0; bl.even = true; blDraw(); };
+window.blShareSet = (id, v) => { const p = toP(v); if (isNaN(p)) return toast("Type an amount, like 12.00"); blGrab(); bl.split[id] = p; bl.even = false; blDraw(); };
+window.blSaveIt = () => {
+  blGrab(); const t = noEmoji(($("shTitle") || {}).value || "").trim().slice(0, 40);
+  if (!t) { $("shTitle").focus(); return toast("Name the bill first, like Energy"); }
+  if (!bl.amt) return toast("Type the total");
+  if (bl.rep !== "n" && !/^\d{4}-\d{2}-\d{2}$/.test(bl.due || "")) return toast("Pick when it's next due");
+  const out = { id: bl.id || uid(), t, amt: bl.amt, due: bl.due || "", rep: bl.rep, paid: bl.paid || {} };
+  if (!blMine()) { const sp = {}; blPeople().forEach(p => { if (bl.inc[p.id] && bl.split[p.id] > 0) sp[p.id] = bl.split[p.id]; }); const sum = Object.values(sp).reduce((a, b) => a + b, 0); if (sum !== bl.amt) return toast("The shares need to add up to " + gbp(bl.amt)); out.split = sp; out.payer = bl.payer || ""; }
+  const L = blList(), i = L.findIndex(x => x.id === out.id); if (i >= 0 && L[i].amt !== out.amt) { out.prev = L[i].amt; out.prevAt = T(); } if (i >= 0) L[i] = Object.assign(L[i], out); else L.push(out);
+  const was = bl.id; closeSheet(); blSave(); if (page === "bills") renderBills(); toast(was ? "Bill saved" : t + " added");
+};
+window.blDel = () => { const L = blList(), i = L.findIndex(x => x.id === bl.id); if (i < 0) return; const [b] = L.splice(i, 1); closeSheet(); blSave(); if (page === "bills") renderBills(); toast("Deleted “" + b.t + "”", () => { L.splice(i, 0, b); blSave(); if (page === "bills") renderBills(); }); };
+/* ---------- Smart helpers for flats and study ----------
+   Snap a bill, nudge, settle up, price changes, away mode, a fairer rota,
+   reading a module handbook and breaking work into steps. Everything is checked before it's added. */
+const chatPost = t => { (S.notes = S.notes || []).push({ id: uid(), p: (me() || {}).id || "", t, ts: new Date().toISOString(), pin: 0, replies: [] }); save(); };
+const firstName = id => (person(id) || {}).n || "someone";
+
+/* --- Snap a bill: read a photo into a new bill --- */
+let blSnapPic = [];
+window.blSnap = async inp => {
+  const f = inp.files; inp.value = ""; blSnapPic = []; await asPics(f, blSnapPic, 2); if (!blSnapPic.length) return;
+  asWait("ink", "spark", "Snap a bill", "Reading the bill…", "Finding the amount and dates");
+  try {
+    const A = await asApi({ mode: "bill", pics: blSnapPic, today: T() }); blSnapPic = [];
+    bl = null; blOpen("");
+    const ti = $("shTitle"); if (ti) ti.value = String(A.t || "").slice(0, 40);
+    const p = Math.round((+A.amt || 0) * 100); if (p > 0) bl.amt = p;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(A.due || "")) bl.due = A.due;
+    if (BREP[A.rep]) bl.rep = A.rep;
+    bl.snap = 1; bl.even = true; blDraw();
+  } catch (e) { asFail("ink", "spark", "Snap a bill", e, "", "closeSheet()"); }
+};
+const blSnapBtn = () => `<label class="ghost-btn srcb bl-snap">${IC_CAM}Snap a bill<input type="file" accept="image/*" capture="environment" hidden onchange="blSnap(this)"/></label>`;
+const blSnapNote = () => `<div class="rs-note">${IC_SPARK}<span><b>Read from your photo</b><br>Check the details. Account numbers are never kept.</span></div>`;
+
+/* --- who owes whom: the fewest payments to settle every unpaid share --- */
+function blTransfers() {
+  const bal = {};
+  (S.bills || []).forEach(b => { if (!b.payer) return; Object.entries(b.split || {}).forEach(([id, p]) => { if (id === b.payer || (b.paid || {})[id] || !p) return; bal[id] = (bal[id] || 0) - p; bal[b.payer] = (bal[b.payer] || 0) + p; }); });
+  const owe = Object.entries(bal).filter(([, v]) => v < 0).map(([id, v]) => [id, -v]).sort((a, b) => b[1] - a[1]);
+  const get = Object.entries(bal).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+  const out = []; let i = 0, j = 0;
+  while (i < owe.length && j < get.length) { const m = Math.min(owe[i][1], get[j][1]); if (m > 0) out.push({ from: owe[i][0], to: get[j][0], p: m }); owe[i][1] -= m; get[j][1] -= m; if (!owe[i][1]) i++; if (!get[j][1]) j++; }
+  return out;
+}
+window.blSettle = () => {
+  const L = blTransfers();
+  const mid = (me() || {}).id, row = x => { const u = x.from === mid ? payUrl(person(x.to), x.p) : ""; return `<div class="mk-pay">${av(person(x.from) || {}, 32)}<span class="ar">→</span>${av(person(x.to) || {}, 32)}<span>${esc(firstName(x.from))} pays ${esc(firstName(x.to))}</span><b>${gbp(x.p)}</b>${u ? `<a class="pill ink sm" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Pay</a>` : ""}</div>`; };
+  sheet({ c: "ink", dark: true, icon: "card", tag: "Bills", title: "Settle up", sub: L.length ? "The fewest payments to square everyone" : "Everyone's square", body:
+    (L.length ? L.map(row).join("") + `<div class="hint" style="margin:4px 4px 16px;line-height:1.6">After ${L.length === 1 ? "this" : "these " + L.length}, everyone's even. Tick each share on the bill when it's paid.</div>` + cta("Share in the flat chat", "blSettleShare()") : `<p class="hint" style="margin:4px">Nobody owes anyone for the bills right now.</p>` + cta("Done", "closeSheet()")) });
+};
+window.blSettleShare = () => { const L = blTransfers(); if (!L.length) return closeSheet(); chatPost("To settle the bills: " + L.map(x => `${firstName(x.from)} pays ${firstName(x.to)} ${gbp(x.p)}`).join(", ") + ". Then we're all even 👍"); closeSheet(); toast("Posted in the flat chat"); };
+
+/* --- Nudge: a friendly message to whoever hasn't paid one bill --- */
+let ndg = { id: "", tone: "f" };
+window.blNudge = id => { ndg = { id, tone: "f" }; blNudgeDraw(true); };
+const blNudgeText = () => {
+  const b = (S.bills || []).find(x => x.id === ndg.id); if (!b) return "";
+  const mid = (me() || {}).id, who = Object.keys(b.split || {}).filter(id => blShare(b, id) > 0 && !(b.paid || {})[id] && id !== b.payer && id !== mid);
+  const when = b.due ? (b.due < T() ? "was due " + fmtDay(b.due, { weekday: "long" }) : dd(T(), b.due) === 0 ? "is due today" : dd(T(), b.due) === 1 ? "is due tomorrow" : "is due " + fmtDay(b.due, { weekday: "long" })) : "is due";
+  const parts = who.map(id => `${firstName(id)}'s ${gbp(blShare(b, id))}`), to = b.payer ? " to " + firstName(b.payer) : "";
+  const link = b.payer && payOK((person(b.payer) || {}).pay) ? " Pay here: " + person(b.payer).pay : "";
+  if (ndg.tone === "s") return `${b.t}: still need ${andList(parts)}${to} 🙏${link}`;
+  if (ndg.tone === "r") return `Just a reminder, ${b.t.toLowerCase()} ${when}. ${andList(who.map(firstName))}, your share is still to pay${to}.${link}`;
+  return `${b.t} ${when} 🏠 Still need ${andList(parts)}${to}, thanks! Everyone else is sorted.${link}`;
+};
+function blNudgeDraw(fresh) {
+  const b = (S.bills || []).find(x => x.id === ndg.id); if (!b) return;
+  const mid = (me() || {}).id, who = Object.keys(b.split || {}).filter(id => blShare(b, id) > 0 && !(b.paid || {})[id] && id !== b.payer && id !== mid);
+  const body = `<div class="k">Message</div><textarea class="fld mk-msg2" id="ndT" rows="3">${esc(blNudgeText())}</textarea>` +
+    `<div class="sit-exp">${[["f", "Friendly"], ["s", "Short"], ["r", "Just a reminder"]].map(([k, n]) => `<button type="button" class="chip${ndg.tone === k ? " on" : ""}" onclick="ndg.tone='${k}';blNudgeDraw()">${n}</button>`).join("")}</div>` +
+    `<div class="hint" style="margin:-4px 4px 16px;line-height:1.6">You can change the words. Only people who haven't paid are mentioned.</div>` + cta("Send to the flat chat", "blNudgeSend()");
+  if (fresh) sheet({ c: "ink", dark: true, icon: "chat", tag: esc(b.t) + (b.due ? " · due " + fmtDay(b.due, { weekday: "short" }) : ""), title: "Nudge " + esc(andList(who.map(firstName))), sub: "Posts in the flat chat", body });
+  else sheetBody(body);
+}
+Object.defineProperty(window, "ndg", { get: () => ndg, configurable: true });
+window.blNudgeSend = () => { const t = (($("ndT") || {}).value || "").trim(); if (!t) return; chatPost(t.slice(0, 400)); closeSheet(); toast("Posted in the flat chat"); };
+
+/* --- flags at the top of Bills: a bill that went up, and settling up --- */
+function blFlags() {
+  if (blMine()) return "";
+  const t = T(), out = [];
+  (S.bills || []).forEach(b => { if (b.prev && b.amt > b.prev && b.prevAt && dd(b.prevAt, t) <= 45 && !ls.get("fh-bl-ok-" + b.id + "-" + b.amt, "")) out.push(`<div class="mk-flag"><span class="pi">${ic("spark")}</span><span><b>${esc(b.t)} is up ${gbp(b.amt - b.prev)}</b><small>${gbp(b.amt)} now, ${gbp(b.prev)} before</small></span><button type="button" class="go" onclick="ls.set('fh-bl-ok-${b.id}-${b.amt}','1');renderBills()">OK</button></div>`); });
+  const L = blTransfers(); if (L.length >= 2) out.push(`<div class="mk-flag"><span class="pi">${ic("people")}</span><span><b>${L.length} payments squares everyone</b><small>Who pays whom, worked out for you</small></span><button type="button" class="go" onclick="blSettle()">Settle</button></div>`);
+  return out.join("");
+}
+
+/* --- Away mode: your turns skip to the next person while you're away --- */
+const awayOn = (id, d) => { const a = (S.away || {})[id]; return !!(a && a.from && a.to && d >= a.from && d <= a.to); };
+window.awayOpen = () => {
+  const m = me(); if (!m) return setMe();
+  const a = (S.away || {})[m.id] || {};
+  sheet({ c: "ink", dark: true, icon: "home", tag: "Flat rota", title: "Away for a bit?", sub: "Your turns skip to the next person", body: "" });
+  awayDraw(a.from || "", a.to || "", 1);
+};
+window.awayDraw = (from, to, tell) => {
+  const m = me(), moving = from && to ? (S.chores || []).filter(c => c.turn && choreWho(c).some(p => p.id === m.id) && (!c.due || (c.due >= from && c.due <= to)) && turnNow(c, true) && turnNow(c, true).id === m.id).length : 0;
+  const has = !!((S.away || {})[m.id]);
+  sheetBody(`<div class="rows"><label class="row"><span class="ic">${ic("cal")}</span>From<input type="date" id="awF" value="${esc(from)}" onchange="awayDraw(this.value,document.getElementById('awT').value,document.getElementById('awS').checked)"/></label><label class="row"><span class="ic">${ic("cal")}</span>Back<input type="date" id="awT" value="${esc(to)}" onchange="awayDraw(document.getElementById('awF').value,this.value,document.getElementById('awS').checked)"/></label></div>` +
+    (from && to ? `<div class="rs-note">${ic("repeat")}<span><b>${moving ? moving + (moving === 1 ? " turn moves" : " turns move") : "Your turns skip while you're away"}</b><br>They go to the next person. You pick up again the week you're back.</span></div>` : "") +
+    `<div class="rows"><div class="row"><span class="ic">${ic("chat")}</span><span>Tell the flat<small>Posts your away dates in the chat</small></span><span class="tog"><input type="checkbox" id="awS" ${tell ? "checked" : ""}/><i></i></span></div></div>` +
+    cta("Set away dates", "awaySave()") + (has ? `<button type="button" class="del" onclick="awayClear()">I'm back, clear it</button>` : ""));
+}
+window.awaySave = () => {
+  const f = ($("awF") || {}).value, t = ($("awT") || {}).value, m = me(); if (!m) return;
+  if (!f || !t || t < f) return toast("Pick when you go and when you're back");
+  (S.away = S.away || {})[m.id] = { from: f, to: t }; if ($("awS") && $("awS").checked) chatPost(`I'm away ${fmtDay(f, { day: "numeric", month: "short" })} to ${fmtDay(t, { day: "numeric", month: "short" })}, so my turns on the rota skip to the next person 👋`);
+  closeSheet(); save(); toast("Away dates set");
+};
+window.awayClear = () => { const m = me(); if (m && S.away) delete S.away[m.id]; closeSheet(); save(); toast("Welcome back"); };
+
+/* --- a fairer rota: who's done most of the shared jobs lately --- */
+function rotaFair() {
+  const turnIds = new Set((S.chores || []).filter(c => c.turn).map(c => c.id)), L = (S.choreLog || []).filter(l => turnIds.has(l.id) && l.by).slice(-8);
+  if (L.length < 6 || P().length < 3) return "";
+  const n = {}; L.forEach(l => { n[l.by] = (n[l.by] || 0) + 1; });
+  const [top, c] = Object.entries(n).sort((a, b) => b[1] - a[1])[0] || [];
+  if (!top || c < 5 || ls.get("fh-fair-" + top + "-" + wkStart(T()), "")) return "";
+  return `<div class="mk-flag"><span class="pi">${ic("spark")}</span><span><b>${esc(firstName(top))}'s done ${c} of the last ${L.length} jobs</b><small>Worth a swap so it's fairer?</small></span><button type="button" class="go" onclick="ls.set('fh-fair-${top}-${wkStart(T())}','1');render()">OK</button></div>`;
+}
+
+/* --- Study: read a module handbook or assignment brief --- */
+let hbPics = [], hbR = null;
+window.qHandbook = () => sheet({ c: "ink", dark: true, icon: "spark", tag: "Study", title: "Read a handbook", sub: "Adds every deadline and exam at once", body:
+  `<div class="rows"><label class="row"><span class="ic">${IC_CAM}</span><span>Photo of the dates page<small>Up to 3 pages</small></span><input type="file" accept="image/*" multiple hidden onchange="qHbPics(this)"/><span class="v"><span class="chev">${ic("chev")}</span></span></label><button type="button" class="row" onclick="qHbPaste()"><span class="ic">${ic("note")}</span><span>Paste the text<small>From the handbook, Moodle or an email</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button></div>` +
+  `<div class="hint" style="margin:-4px 4px 0;line-height:1.6">${sync.fid ? "Read with AI, then you check it." : "Needs Family sync, so it can use the AI reader."}</div>` });
+window.qHbPics = async inp => { hbPics = []; await asPics(inp.files, hbPics, 3); inp.value = ""; if (hbPics.length) qHbGo({ pics: hbPics }); };
+window.qHbPaste = () => sheet({ c: "ink", dark: true, icon: "note", tag: "Study", title: "Paste the text", sub: "The part with the dates is enough", body: `<textarea class="fld" id="hbT" rows="9" placeholder="Assessment 1: Essay (2,000 words), due 21 January…"></textarea>` + cta("Find the dates", "qHbGo({text:document.getElementById('hbT').value})") });
+window.qHbGo = async o => {
+  if (o.text !== undefined && !String(o.text).trim()) return toast("Paste the dates first");
+  asWait("ink", "spark", "Study", "Reading it…", "Finding deadlines and exams");
+  try {
+    const A = await asApi(Object.assign({ mode: "handbook", today: T() }, o)); hbPics = [];
+    hbR = { mod: String(A.module || "").slice(0, 30), L: (A.items || []).slice(0, 30).map(x => ({ t: String(x.t || "").slice(0, 80), k: x.k === "exam" ? "exam" : "due", d: /^\d{4}-\d{2}-\d{2}$/.test(x.d || "") ? x.d : "", m: /^\d{1,2}:\d{2}$/.test(x.m || "") ? x.m.padStart(5, "0") : "", n: String(x.n || "").slice(0, 120) })).filter(x => x.t).map(x => Object.assign(x, { on: !!x.d && x.d >= T() })) };
+    if (!hbR.L.length) return sheet({ c: "ink", icon: "spark", tag: "Study", title: "No dates found", sub: "Try the page that lists the assessments", body: cta("Try again", "qHandbook()") + backBtn("closeSheet()") });
+    qHbDraw(true);
+  } catch (e) { asFail("ink", "spark", "Study", e, "qHandbook()", "closeSheet()"); }
+};
+function qHbDraw(fresh) {
+  const row = (x, i) => `<div class="li si2 rci${x.on ? "" : " off"}"><span class="tx"><b>${esc(x.t)}</b><small>${x.d ? esc(fmtDay(x.d, { weekday: "short", day: "numeric", month: "short" })) + (x.m ? " · " + esc(x.m) : "") : "Date to be confirmed"}${x.n ? " · " + esc(x.n) : ""}</small></span><button type="button" class="ctk${x.on ? " pk" : ""}" onclick="qHbTog(${i})">${ic("tick")}</button></div>`;
+  const grp = (k, h) => { const R = hbR.L.map((x, i) => [x, i]).filter(([x]) => x.k === k); return R.length ? `<div class="k">${h}</div><div class="list rcl">${R.map(([x, i]) => row(x, i)).join("")}</div>` : ""; };
+  const n = hbR.L.filter(x => x.on).length;
+  const body = `<div class="rs-note">${IC_SPARK}<span><b>Found ${hbR.L.length} ${hbR.L.length === 1 ? "date" : "dates"}</b><br>${hbR.mod ? "They go in " + esc(hbR.mod) + "." : ""} Ones without a date start unticked.</span></div>` + grp("due", "Deadlines") + grp("exam", "Exams") + (n ? cta("Add " + n + (n === 1 ? " thing" : " things"), "qHbAdd()") : cta("Done", "closeSheet()"));
+  if (fresh || !$("hbBody")) sheet({ c: "ink", dark: true, icon: "spark", tag: "Read a handbook", title: esc(hbR.mod || "From your handbook"), sub: "Untick anything you don't want", body: `<div id="hbBody">${body}</div>` }); else $("hbBody").innerHTML = body;
+}
+window.qHbTog = i => { const x = hbR.L[i]; if (!x.d && !x.on) return toast("That one has no date yet. Add it later from Study"); x.on = !x.on; qHbDraw(); };
+window.qHbAdd = () => {
+  const q = qLoad(); let mod = hbR.mod ? q.mods.find(m => m.n.toLowerCase() === hbR.mod.toLowerCase()) : null;
+  if (hbR.mod && !mod) { mod = { id: uid(), n: hbR.mod, c: q.mods.length % MODC.length }; q.mods.push(mod); }
+  let n = 0; hbR.L.filter(x => x.on && x.d).forEach(x => { if (q.items.some(y => y.t.toLowerCase() === x.t.toLowerCase() && y.d === x.d)) return; q.items.push({ id: uid(), t: x.t, k: x.k, d: x.d, m: x.k === "exam" ? x.m : "", mod: mod ? mod.id : "", n: x.n }); n++; });
+  closeSheet(); qSave(); toast(n ? "Added " + n + " to Study" : "Those were already in Study");
+};
+
+/* --- Study: break a deadline into dated steps --- */
+let stR = null;
+window.qSteps = async () => {
+  qGrab(); const t = ($("shTitle") || {}).value || qEd.t; if (!qEd.d) return toast("Add the due date first");
+  const src = Object.assign({}, qEd, { t });
+  asWait("ink", "spark", "Study", "Planning the steps…", "Working back from the deadline");
+  try {
+    const A = await asApi({ mode: "steps", t: src.t, d: src.d, n: src.n || "", today: T() });
+    stR = { src, L: (A.steps || []).slice(0, 6).map(s => ({ t: String(s.t || "").slice(0, 60), d: /^\d{4}-\d{2}-\d{2}$/.test(s.d || "") && s.d >= T() && s.d <= src.d ? s.d : "", n: String(s.n || "").slice(0, 60), on: true })).filter(s => s.t) };
+    if (!stR.L.length) throw { msg: "Couldn't plan that one. Try again" };
+    stDraw(true);
+  } catch (e) { asFail("ink", "spark", "Study", e, "qSteps()", "closeSheet()"); }
+};
+function stDraw(fresh) {
+  const q = qLoad(), s = stR.src, busy = q.items.filter(x => !x.done && x.id !== s.id && x.k !== "task" && x.d && Math.abs(dd(x.d, s.d)) <= 6);
+  const row = (x, i) => `<div class="mk-step${x.on ? "" : " off"}"><span class="d">${x.d ? esc(fmtDay(x.d, { day: "numeric", month: "short" })) : "—"}</span><span><b>${esc(x.t)}</b><small>${esc(x.n)}</small></span><button type="button" class="ctk${x.on ? " pk" : ""}" style="margin-left:auto" onclick="stR.L[${i}].on=!stR.L[${i}].on;stDraw()">${ic("tick")}</button></div>`;
+  const n = stR.L.filter(x => x.on).length;
+  const body = `<div class="rs-note">${IC_SPARK}<span><b>Break it into steps</b><br>Worked back from the deadline. You can change dates later.</span></div><div class="mk-card">${stR.L.map(row).join("")}</div>` +
+    (busy.length ? `<div class="mk-flag"><span class="pi">${ic("cal")}</span><span><b>Busy week</b><small>${esc(busy[0].t)} is due ${esc(fmtDay(busy[0].d, { weekday: "short", day: "numeric", month: "short" }))}${busy.length > 1 ? " and " + (busy.length - 1) + " more" : ""}. Start early?</small></span></div>` : "") +
+    (n ? cta("Add " + n + (n === 1 ? " task" : " tasks"), "stAdd()") : cta("Done", "closeSheet()"));
+  if (fresh || !$("stBody")) sheet({ c: "ink", dark: true, icon: "note", tag: "Study · deadline", title: esc(s.t), sub: "Due " + fmtDay(s.d, { weekday: "short", day: "numeric", month: "short" }), body: `<div id="stBody">${body}</div>` }); else $("stBody").innerHTML = body;
+}
+Object.defineProperty(window, "stR", { get: () => stR, configurable: true });
+window.stAdd = () => { const q = qLoad(); let n = 0; stR.L.filter(x => x.on).forEach(x => { q.items.push({ id: uid(), t: x.t, k: "task", d: x.d, m: "", mod: stR.src.mod || "", n: (x.n ? x.n + " · " : "") + "for " + stR.src.t }); n++; }); closeSheet(); qSave(); toast("Added " + n + " steps"); };
+
+/* --- Home: one line when a flat bill or a study deadline needs you soon --- */
+function smartStrip() {
+  const t = T(), m = me();
+  if (isFlat() && m) {
+    const b = (S.bills || []).filter(b => b.due && b.due <= addD(t, 3) && blShare(b, m.id) > 0 && !(b.paid || {})[m.id] && b.payer !== m.id).sort((a, b) => a.due < b.due ? -1 : 1)[0];
+    if (b) return `<div class="tdbin"><i class="dt" style="background:var(--peri)"></i><span class="tm">${b.due < t ? "Overdue" : dd(t, b.due) === 0 ? "Today" : dd(t, b.due) === 1 ? "Tomorrow" : esc(dayName(b.due, { weekday: "short" }))}</span><span class="tt">${esc(b.t)} · you owe ${gbp(blShare(b, m.id))}</span><button type="button" class="pill ink sm" onclick="blPaidQuick('${b.id}')">${ic("tick")}Paid</button></div>`;
+  }
+  const q = qLoad(), x = q.items.filter(x => !x.done && x.k !== "task" && x.d && x.d >= t && x.d <= addD(t, 2)).sort((a, b) => a.d < b.d ? -1 : 1)[0];
+  if (x && (q.items.length && (page === "home"))) return `<button type="button" class="tdbin" style="width:100%;font:inherit;color:inherit;border:0;text-align:left;cursor:pointer" onclick="go('study')"><i class="dt q-dt"></i><span class="tm">${x.d === t ? "Today" : dd(t, x.d) === 1 ? "Tomorrow" : esc(dayName(x.d, { weekday: "short" }))}</span><span class="tt">${esc(x.t)}</span><span class="go" style="margin-left:auto">${ic("chev")}</span></button>`;
+  return "";
+}
+Object.defineProperty(window, "blSrc", { get: () => blSrc, set: v => { blSrc = v; }, configurable: true });
+window.blPaidQuick = id => { const m = me(), b = (S.bills || []).find(x => x.id === id); if (!b || !m) return; (b.paid = b.paid || {})[m.id] = T(); save(); render(); toast("Marked as paid", () => { delete b.paid[m.id]; save(); render(); }); };
+
+/* --- pay-me links: Monzo.me, PayPal.me or any https link a flatmate chooses to share with the flat --- */
+const payOK = u => /^https:\/\/[^\s<>"']{4,200}$/i.test(String(u || "").trim());
+const payNorm = u => { u = String(u || "").trim(); if (/^(monzo\.me|paypal\.me|www\.paypal\.me)\//i.test(u)) u = "https://" + u; return u.replace(/\/+$/, ""); };
+const payUrl = (p, pence) => { const u = p && p.pay; if (!payOK(u)) return ""; const a = (pence / 100).toFixed(2);
+  if (/^https:\/\/monzo\.me\/[^/]+$/i.test(u)) return u + "/" + a; if (/^https:\/\/(www\.)?paypal\.me\/[^/]+$/i.test(u)) return u + "/" + a + "GBP"; return u; };
+const payBtn = (id, pence, label) => { const u = payUrl(person(id), pence); return u ? `<a class="btn2 pay-btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${ic("card")} ${esc(label)}</a>` : ""; };
+window.pfPay = v => { const p = person(pfId); if (!p) return; v = payNorm(v); if (v && !payOK(v)) return toast("Use a link starting https://, like monzo.me/yourname"); p.pay = v; save(); toast(v ? "Pay link saved" : "Pay link removed"); };
+/* ---------- Just me: a space for one person (often a student) ----------
+   Home shows Study, Shopping, Meals, My bills, Calendar and Info, with a To-do bar where Messages would be.
+   To-do reuses chores (repeating or one-off) without people or turns. */
+function soloTiles(left, meal) {
+  const t = T(), qn = typeof qOpen === "function" ? qOpen().filter(x => x.d && x.d <= addD(t, 7)).length : 0;
+  const bn = (qLoad().bills || []).filter(b => b.due && b.due <= addD(t, 7) && !(b.paid && b.paid.me)).length;
+  const tile = (i, l, fn, badge, cls) => `<button type="button" class="qt q-${cls || "info"}" onclick="${fn}"><span class="qi">${ic(i)}</span><b>${l}</b>${badge ? `<i>${badgeN(badge)}</i>` : ""}</button>`;
+  return tile("note", "Study", "go('study')", qn) + tile("cart", "Shopping", "go('shop')", left || "", "shop") + tile("pot", meal ? esc(meal) : "Meals", "go('meals')", "", "meal") +
+    tile("card", "My bills", "goBills('me')", bn) + tile("cal", "Calendar", "go('cal')", "", "msg") + tile("info", "Info", "go('info')", "");
+}
+function todoBar() {
+  const open = (S.chores || []).filter(c => !choreDone(c)), t = T(), we = addD(wkStart(t), 6), m = me();
+  const wk = open.filter(c => (c.due && c.due <= we) || (!c.due && c.r !== "n")).sort((a, b) => (a.due || "9999") < (b.due || "9999") ? -1 : 1);
+  const when = c => !c.due ? (FREQ[c.r] || "Any time") : (c.due < t ? "Overdue" : c.due === t ? "Today" : dd(t, c.due) === 1 ? "Tomorrow" : dayName(c.due, { weekday: "long" })) + (c.r !== "n" && FREQ[c.r] ? " · " + FREQ[c.r].toLowerCase() : "");
+  const job = c => `<div class="tdA-j"><button type="button" class="tdA-t" onclick="chOpen('${c.id}')"><b>${esc(c.t)}</b><small${c.due && c.due < t ? ' class="late"' : ""}>${esc(when(c))}</small></button><button type="button" class="tdA-tk" aria-label="Done: ${esc(c.t)}" onclick="chTickGo(this,'${c.id}')">${ic("tick")}</button></div>`;
+  return `<div class="tdA"><div class="tdA-h"><b>To-do this week${wk.length ? " · " + wk.length + (wk.length === 1 ? " job" : " jobs") : ""}</b><button type="button" class="tdA-all" onclick="go('chores')">All ${ic("chev")}</button></div>` +
+    (wk.length ? wk.slice(0, 2).map(job).join("") + (wk.length > 2 ? `<button type="button" class="tdA-more" onclick="go('chores')">+ ${wk.length - 2} more this week</button>` : "") : `<button type="button" class="tdA-j tdA-add" onclick="chOpen('')"><span class="tdA-t"><b>Add a job</b><small>Washing, food shop, top-ups</small></span><span class="tdA-plus">${ic("plus")}</span></button>`) + `</div>`;
+}
+
+function renderTodo() {
+  const t = T(), we = addD(wkStart(t), 6), open = (S.chores || []).filter(c => !choreDone(c));
+  const byDue = (a, b) => (a.due || "9999") < (b.due || "9999") ? -1 : 1;
+  const wk = open.filter(c => (c.due && c.due <= we) || (!c.due && c.r !== "n")).sort(byDue), later = open.filter(c => !wk.includes(c)).sort(byDue);
+  const ICO = c => c.r === "n" ? "check" : "repeat";
+  const chip = c => c.due ? (c.due < t ? `<span class="hd-chip late">Overdue</span>` : hdChip(c.due)) : "";
+  const card = c => `<div class="rt-card td-card"><button type="button" class="td-open" onclick="chOpen('${c.id}')"><span class="ic3">${ic(ICO(c))}</span><span class="rt-ct"><b>${esc(c.t)}</b><small>${esc(c.r === "n" ? (c.note || "Once") : FREQ[c.r] || "")}</small></span></button>${chip(c)}<button type="button" class="q-tk td-tk" aria-label="Done: ${esc(c.t)}" onclick="chTick('${c.id}')">${ic("tick")}</button></div>`;
+  $("p-chores").innerHTML = pageHero("chores", {}) +
+    (wk.length ? `<div class="ish rt-h">This week</div><div class="rt-cards">${wk.map(card).join("")}</div>` : "") +
+    (later.length ? `<div class="ish rt-h">Later</div><div class="rt-cards">${later.map(card).join("")}</div>` : "") +
+    (!open.length ? `<button type="button" class="pin-empty" onclick="chOpen('')">${ic("check")}<span><b>Add your first job</b><small>Wash bedding, food shop, top up the gas. Repeat them weekly if you like</small></span></button>` : "") +
+    `<p class="hint" style="margin:6px 4px 0;line-height:1.6">Just for you.${spaceList().some(s => s.kind === "flat") ? " Shared flat jobs stay on the flat's rota." : ""}</p>`;
+}
 /* functions that buttons call straight from their onclick, so they must be reachable from the page */
 Object.assign(window, { aiDraw, frDraw, frShow, mpDraw, mpShow, scDraw, guestById });
 /* ---------- Render and start: draws the current page, then starts the app ---------- */
-const RENDER = { home: renderHome, cal: renderCal, shop: renderShop, meals: renderMeals, chores: renderChores, bins: renderBins, info: renderInfo, notes: renderNotes, settings: renderSettings, memo: renderMemo };
+const RENDER = { home: renderHome, cal: renderCal, shop: renderShop, meals: renderMeals, chores: renderChores, bins: renderBins, info: renderInfo, notes: renderNotes, settings: renderSettings, memo: renderMemo, study: renderStudy, bills: renderBills };
 const purgeOld = () => {
   const cut = Date.now() - 30 * 864e5, keep = (x, k) => { const t = new Date(x[k] || 0).getTime(); return !t || t > cut; };
   const a = (S.choreArchive || []).length, b = (S.infoArchive || []).length;

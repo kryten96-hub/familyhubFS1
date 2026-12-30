@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261230225146">
+<meta name="app-build" content="20261230235511">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -2142,6 +2142,16 @@ body.sit-mode > :not(#sit):not(#toast) { display: none !important;}
 .aw-ask b { display: block; font-size: 16px; font-weight: 800;} .aw-ask small { display: block; color: var(--mu); font-weight: 600; font-size: 13px; margin: 2px 0 10px;}
 .aw-ch { display: flex; flex-wrap: wrap; gap: 8px;} .aw-ch .chip { margin: 0;}
 .mebtn.off i { display: none;}
+/* v121: This week's jobs on Home */
+.wk-c { grid-column: 1 / -1; min-width: 0;}
+.wk-c .wk-r { min-height: 64px;}
+.wk-c .irow .q-tk.on { background: var(--lime); border-color: var(--lime); color: var(--ink);}
+.wk-c .irow.dn .tx b { color: var(--mu); text-decoration: line-through; text-decoration-thickness: 2px;}
+.wk-c .irow.dn .iav { opacity: .45;}
+.wk-c .irow small.late { color: var(--danger);}
+.wk-add { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; border: 0; border-top: 1px solid var(--line); background: none; font: inherit; font-weight: 800; font-size: 14px; color: var(--peri); padding: 14px 0 12px; cursor: pointer;}
+.wk-add svg.i { width: 17px; height: 17px; stroke-width: 2.6;}
+:root[data-theme="dark"] .wk-add { color: #aab2ff;}
 /* "Did you mean ...?" under the name box in pop-ups */
 .sheet .spell { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; padding: 6px 8px 6px 12px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 13.5px; font-weight: 600; box-shadow: 0 6px 14px rgba(0,0,0,.18);}
 .sheet .spell[hidden] { display: none;}
@@ -2299,6 +2309,11 @@ const IP = {
   box: '<path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>',
   tack: '<path d="M9 3.5h6l-1 5.5 3 3V14H7v-2l3-3-1-5.5Z"/><path d="M12 14v7"/>',
   shield: '<path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z"/>',
+  vacuum: '<circle cx="7.5" cy="16" r="5"/><circle cx="7.5" cy="16" r="1.6"/><path d="M11.8 13.4C15 12 15.8 8 15.2 3"/><path d="M15.2 3 18.6 19.5"/><path d="M15.5 21h6"/>',
+  spray: '<path d="M8.5 10h6.5l1 2.5v7a1.5 1.5 0 0 1-1.5 1.5H9a1.5 1.5 0 0 1-1.5-1.5v-7Z"/><path d="M10 10V7h3.5"/><path d="M9 4h6l2.5 2"/><path d="M12 4v3"/><path d="M20 3.5h.01M21 6h.01M20 8.5h.01"/>',
+  laundry: '<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M4 7.5h16"/><circle cx="12" cy="14" r="4"/><path d="M7.5 5.2h.01M10 5.2h.01"/>',
+  plant: '<path d="M12 21v-8"/><path d="M12 13C12 8.5 8.5 6 5 6c0 4 2.8 7 7 7Z"/><path d="M12 11c0-3.5 2.5-6 6.5-6 0 3.8-2.6 6-6.5 6Z"/><path d="M8 21h8"/>',
+  paw: '<circle cx="7" cy="10" r="1.8"/><circle cx="10.5" cy="6.2" r="1.8"/><circle cx="15" cy="6.6" r="1.8"/><circle cx="18" cy="10.6" r="1.8"/><path d="M8.5 17.5c0-2.6 1.6-5 3.8-5s3.9 2.4 3.9 5c0 1.6-1.3 2.6-3.9 2-2.6.6-3.8-.4-3.8-2Z"/>',
   car: '<path d="M5 16V11l2-5h10l2 5v5M5 16h14M5 16v2M19 16v2"/><circle cx="8" cy="13" r="1"/><circle cx="16" cy="13" r="1"/>',
   school: '<path d="m3 9 9-5 9 5-9 5-9-5Z"/><path d="M7 11v5c0 1.5 2.5 3 5 3s5-1.5 5-3v-5M21 9v6"/>',
   tv: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="m9 3 3 3 3-3"/>',
@@ -7490,6 +7505,14 @@ const payUrl = (p, pence) => { const u = p && p.pay; if (!payOK(u)) return ""; c
   if (/^https:\/\/monzo\.me\/[^/]+$/i.test(u)) return u + "/" + a; if (/^https:\/\/(www\.)?paypal\.me\/[^/]+$/i.test(u)) return u + "/" + a + "GBP"; return u; };
 const payBtn = (id, pence, label) => { const u = payUrl(person(id), pence); return u ? `<a class="btn2 pay-btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${ic("card")} ${esc(label)}</a>` : ""; };
 window.pfPay = v => { const p = person(pfId); if (!p) return; v = payNorm(v); if (v && !payOK(v)) return toast("Use a link starting https://, like monzo.me/yourname"); p.pay = v; save(); toast(v ? "Pay link saved" : "Pay link removed"); };
+/* a picture for a job, from its name; otherwise a tick for one-offs and arrows for repeating ones */
+const JOB_IC = [[/\b(bins?|rubbish|recycl|trash|compost)/i, "bin"], [/hoover|vacuum|hoovering/i, "vacuum"], [/clean|tidy|dust|mop|wipe|scrub|bathroom|toilet|polish|kitchen|surfaces/i, "spray"],
+  [/wash(ing)?\b(?!.*(up|dish))|laundry|iron|clothes|towels|sheets|bedding/i, "laundry"], [/dish|wash(ing)? up|cook|dinner|lunch|breakfast|meal|bake/i, "pot"],
+  [/shop|grocer|food|buy|supermarket|milk/i, "cart"], [/plant|garden|lawn|mow|weed|hedge/i, "plant"], [/\b(dog|cat|pet|fish|feed|walk the)/i, "paw"],
+  [/\bcar\b|mot\b|petrol|tyres?|service/i, "car"], [/top[- ]?up|pay|bill|rent|bank|money/i, "card"], [/call|phone|ring|text/i, "phone"],
+  [/study|homework|revis|essay|read|assignment|lecture|exam/i, "school"], [/post|parcel|return|deliver/i, "box"], [/birthday|present|gift|card for/i, "cake"],
+  [/doctor|dentist|\bgp\b|appointment|prescription|optician/i, "cal"], [/key|lock/i, "key"]];
+const jobIcon = c => { const t = String((c && c.t) || ""); const m = JOB_IC.find(([r]) => r.test(t)); return m ? m[1] : c && c.r && c.r !== "n" ? "repeat" : "check"; };
 /* ---------- Just me: a space for one person (often a student) ----------
    Home shows Study, Shopping, Meals, My bills, Calendar and Info, with a To-do bar where Messages would be.
    To-do reuses chores (repeating or one-off) without people or turns. */
@@ -7500,13 +7523,21 @@ function soloTiles(left, meal) {
   return tile("note", "Study", "go('study')", qn) + tile("cart", "Shopping", "go('shop')", left || "", "shop") + tile("pot", meal ? esc(meal) : "Meals", "go('meals')", "", "meal") +
     tile("card", "My bills", "goBills('me')", bn) + tile("cal", "Calendar", "go('cal')", "", "msg") + tile("info", "Info", "go('info')", "");
 }
+/* a one-off job ticked today: put it back on the list */
+window.wkUndo = id => { const A = S.choreArchive || [], i = A.findIndex(x => x.id === id); if (i < 0) return; const c = Object.assign({}, A[i]); A.splice(i, 1); delete c.doneAt; delete c.doneBy; c.last = ""; (S.chores = S.chores || []).push(c); const L = S.choreLog || []; for (let k = L.length - 1; k >= 0; k--) if (L[k].id === id) { L.splice(k, 1); break; } save(); render(); };
 function todoBar() {
-  const open = (S.chores || []).filter(c => !choreDone(c)), t = T(), we = addD(wkStart(t), 6), m = me();
-  const wk = open.filter(c => (c.due && c.due <= we) || !c.due).sort((a, b) => (a.due || "9999") < (b.due || "9999") ? -1 : 1);
-  const when = c => !c.due ? (c.r && c.r !== "n" && FREQ[c.r] || "Any time") : (c.due < t ? "Overdue" : c.due === t ? "Today" : dd(t, c.due) === 1 ? "Tomorrow" : dayName(c.due, { weekday: "long" })) + (c.r !== "n" && FREQ[c.r] ? " · " + FREQ[c.r].toLowerCase() : "");
-  const job = c => `<div class="tdA-j"><button type="button" class="tdA-t" onclick="chOpen('${c.id}')"><b>${esc(c.t)}</b><small${c.due && c.due < t ? ' class="late"' : ""}>${esc(when(c))}</small></button><button type="button" class="tdA-tk" aria-label="Done: ${esc(c.t)}" onclick="chTickGo(this,'${c.id}')">${ic("tick")}</button></div>`;
-  return `<div class="tdA"><div class="tdA-h"><b>To-do this week${wk.length ? " · " + wk.length + (wk.length === 1 ? " job" : " jobs") : ""}</b><button type="button" class="tdA-all" onclick="go('chores')">All ${ic("chev")}</button></div>` +
-    (wk.length ? wk.slice(0, 2).map(job).join("") + (wk.length > 2 ? `<button type="button" class="tdA-more" onclick="go('chores')">+ ${wk.length - 2} more this week</button>` : "") : `<button type="button" class="tdA-j tdA-add" onclick="chOpen('')"><span class="tdA-t"><b>Add a job</b><small>Washing, food shop, top-ups</small></span><span class="tdA-plus">${ic("plus")}</span></button>`) + `</div>`;
+  const t = T(), we = addD(wkStart(t), 6), byDue = (a, b) => (a.due || "9999") < (b.due || "9999") ? -1 : 1;
+  const open = (S.chores || []).filter(c => !choreDone(c) && ((c.due && c.due <= we) || !c.due)).sort(byDue);
+  const done = (S.chores || []).filter(c => c.last === t && choreDone(c)).concat((S.choreArchive || []).filter(c => c.doneAt === t).map(c => Object.assign({}, c, { last: t, _arch: 1 })));
+  const total = open.length + done.length;
+  const all = `<span class="nlks"><button type="button" class="link nlk" onclick="go('chores')">All${ic("chev")}</button></span>`;
+  if (!total) return `<div class="wk-c">${kHead("This week's jobs", "", all)}<button type="button" class="pin-empty" onclick="chOpen('')">${ic("plus")}<span><b>Add a job</b><small>Washing, food shop, top-ups</small></span></button></div>`;
+  const sub = c => c.last === t && choreDone(c) ? "Done today" : c.due && c.due < t ? "Overdue" : c.r && c.r !== "n" ? FREQ[c.r] || "" : "";
+  const chip = c => c.last === t || !c.due || c.due < t ? "" : hdChip(c.due);
+  const row = c => { const dn = !!c._arch || (c.last === t && choreDone(c)), s = dn ? "Done today" : sub(c);
+    return `<div class="irow wk-r${dn ? " dn" : ""}" role="button" tabindex="0" onclick="${c._arch ? "" : `chOpen('${c.id}')`}"><span class="iav iwf">${ic(jobIcon(c))}</span><span class="tx"><b>${esc(c.t)}</b>${s ? `<small${s === "Overdue" ? ' class="late"' : ""}>${esc(s)}</small>` : ""}</span>${chip(c)}<button type="button" class="q-tk${dn ? " on" : ""}" aria-label="${dn ? "Not done" : "Done"}: ${esc(c.t)}" onclick="event.stopPropagation();${c._arch ? `wkUndo('${c.id}')` : `chTick('${c.id}')`}">${ic("tick")}</button></div>`; };
+  const L = open.slice(0, 3).concat(done.slice(0, Math.max(1, 4 - Math.min(open.length, 3))));
+  return `<div class="wk-c">${kHead("This week's jobs", done.length + " of " + total + " done", all)}<div class="ilist">${L.map(row).join("")}<button type="button" class="wk-add" onclick="chOpen('')">${ic("plus")}Add a job</button></div></div>`;
 }
 
 function renderTodo() {
@@ -7515,7 +7546,7 @@ function renderTodo() {
   const wk = open.filter(c => (c.due && c.due <= we) || !c.due).sort(byDue), later = open.filter(c => !wk.includes(c)).sort(byDue);
   const ICO = c => c.r === "n" ? "check" : "repeat";
   const chip = c => c.due ? (c.due < t ? `<span class="hd-chip late">Overdue</span>` : hdChip(c.due)) : "";
-  const card = c => `<div class="rt-card td-card"><button type="button" class="td-open" onclick="chOpen('${c.id}')"><span class="ic3">${ic(ICO(c))}</span><span class="rt-ct"><b>${esc(c.t)}</b><small>${esc(c.r === "n" ? (c.note || "Once") : FREQ[c.r] || "")}</small></span></button>${chip(c)}<button type="button" class="q-tk td-tk" aria-label="Done: ${esc(c.t)}" onclick="chTick('${c.id}')">${ic("tick")}</button></div>`;
+  const card = c => `<div class="rt-card td-card"><button type="button" class="td-open" onclick="chOpen('${c.id}')"><span class="ic3">${ic(jobIcon(c))}</span><span class="rt-ct"><b>${esc(c.t)}</b><small>${esc(c.r === "n" ? (c.note || "Once") : FREQ[c.r] || "")}</small></span></button>${chip(c)}<button type="button" class="q-tk td-tk" aria-label="Done: ${esc(c.t)}" onclick="chTick('${c.id}')">${ic("tick")}</button></div>`;
   $("p-chores").innerHTML = pageHero("chores", {}) +
     (wk.length ? `<div class="ish rt-h">This week</div><div class="rt-cards">${wk.map(card).join("")}</div>` : "") +
     (later.length ? `<div class="ish rt-h">Later</div><div class="rt-cards">${later.map(card).join("")}</div>` : "") +

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261230200124">
+<meta name="app-build" content="20261230203433">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -2120,6 +2120,22 @@ body.sit-mode > :not(#sit):not(#toast) { display: none !important;}
 .wk .ev { position: absolute; left: 2px; right: 2px; border: 0; border-radius: 9px; padding: 5px; font: inherit; font-size: 10.5px; font-weight: 800; line-height: 1.15; overflow: hidden; text-align: left; cursor: pointer;}
 .wk .ev small { display: block; font-weight: 600; opacity: .85; font-size: 9.5px;}
 .su-kind { min-height: 84px;}
+/* v113: rota, timetable, bills, date rows */
+.rt-done { background: transparent; color: var(--lime); box-shadow: inset 0 0 0 2px var(--lime); justify-content: center; min-width: 104px;}
+.rt-done:active { background: var(--lime); color: var(--ink);}
+.tt-now { padding: 14px 16px;} .tt-now .h { margin-bottom: 0; gap: 12px;} .tt-now .h .hd { min-width: 0;} .tt-now .h + .tt-c { margin-top: 6px;}
+.tt-now .tt-free { margin: 3px 0 0;}
+.tt-lk { flex: none; display: inline-flex; align-items: center; gap: 2px; height: 34px; padding: 0 10px 0 14px; border: 0; border-radius: 999px; background: rgba(108,108,255,.12); color: var(--peri); font: inherit; font-weight: 800; font-size: 13px; cursor: pointer;}
+.tt-lk svg.i { width: 15px; height: 15px; stroke-width: 2.6;}
+:root[data-theme="dark"] .tt-lk { background: rgba(170,178,255,.16); color: #aab2ff;}
+.bl-money:has(input:placeholder-shown) > span { display: none;}
+.rows .row .bl-money input::placeholder { font-weight: 600; color: var(--mu2);}
+.bl-money.z, .bl-money.z input { color: var(--mu2);}
+.dt-row { position: relative;}
+.row input.dt-on { position: absolute; top: 0; bottom: 0; right: 0; width: 62%; max-width: none; margin: 0; opacity: 0; z-index: 2; cursor: pointer;}
+.dt-v { margin-left: auto; text-align: right; font-weight: 700; font-size: 14.5px; color: var(--lnk, var(--peri)); white-space: nowrap;}
+.dt-v em { font-style: normal; font-weight: 600; color: var(--mu2);}
+:root[data-theme="dark"] .dt-v { color: #aab2ff;}
 /* "Did you mean ...?" under the name box in pop-ups */
 .sheet .spell { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; padding: 6px 8px 6px 12px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 13.5px; font-weight: 600; box-shadow: 0 6px 14px rgba(0,0,0,.18);}
 .sheet .spell[hidden] { display: none;}
@@ -3767,7 +3783,7 @@ function renderMeals() {
   const fav = `<button type="button" class="chip glassy" onclick="recBook()">${ic("star")}Favourites</button>`;
   const nx7 = addD(wkStart(t), 7), isNext = w === nx7;
   const planned = [0, 1, 2, 3, 4, 5, 6].filter(i => (M[addD(w, i)] || {}).t).length;
-  const hero = pageHero("meals", { sub: planned === 7 ? "Every dinner planned this week" : planned + " of 7 dinners planned", right: (meals.edit ? `<button type="button" class="round on" aria-label="Done editing" onclick="mlEdit()">${ic("tick")}</button>` : roundBtn("edit", "Edit week", "mlEdit()")) + roundBtn("star", "Recipe book", "recBook()") }) +
+  const hero = pageHero("meals", { sub: planned === 7 ? "Every dinner planned this week" : planned + " of 7 dinners planned", right: (meals.edit ? `<button type="button" class="round on" aria-label="Done editing" onclick="mlEdit()">${ic("tick")}</button>` : roundBtn("edit", "Edit week", "mlEdit()")) }) +
     `<div class="seg"><button type="button" class="${cur ? "on" : ""}" onclick="mlWk(0)">This week</button><button type="button" class="${isNext ? "on" : ""}" onclick="mlGo('${nx7}')">Next week</button></div>` + (!cur && !isNext ? `<p class="v3s">${esc(range)}</p>` : "");
   const tl = "";
   let rows = "";
@@ -7156,7 +7172,7 @@ function renderRota() {
   const when = c => c.due ? (c.due < t ? "Overdue" : dd(t, c.due) === 0 ? "Today" : dd(t, c.due) === 1 ? "Tomorrow" : dayName(c.due, { weekday: "long" })) : (FREQ[c.r] || "");
   const nx = c => { const n = turnNext(c); return n ? " · then " + n.n : ""; };
   const chip = c => c.due ? (c.due < t ? `<span class="hd-chip late">Overdue</span>` : hdChip(c.due)) : "";
-  const job = c => `<div class="rt-job"><button type="button" class="rt-jt" onclick="chOpen('${c.id}')"><b>${esc(c.t)}</b><small>${esc(when(c) + nx(c))}</small></button><button type="button" class="rt-done" onclick="chTick('${c.id}')">${ic("tick")}Done</button></div>`;
+  const job = c => `<div class="rt-job"><button type="button" class="rt-jt" onclick="chOpen('${c.id}')"><b>${esc(c.t)}</b><small>${esc(when(c) + nx(c))}</small></button><button type="button" class="rt-done" onclick="chTick('${c.id}')">Mark done</button></div>`;
   const card = c => { const n = turnNow(c); return `<button type="button" class="rt-card" onclick="chOpen('${c.id}')">${n ? av(n, 44) : `<span class="ic3">${ic("check")}</span>`}<span class="rt-ct"><b>${esc(c.t)}</b><small>${n ? esc(n.n) + "'s turn" + esc(nx(c)) : esc(choreWho(c).map(p => p.n).join(", "))}</small></span>${chip(c)}</button>`; };
   const any = c => `<button type="button" class="rt-card" onclick="chOpen('${c.id}')"><span class="ic3">${ic("check")}</span><span class="rt-ct"><b>${esc(c.t)}</b><small>${c.r === "n" ? "Whoever gets to it" : esc(FREQ[c.r] || "") + " · anyone"}</small></span>${chip(c)}</button>`;
   $("p-chores").innerHTML = pageHero("chores", { right: roundBtn("home", "Away", "awayOpen()") }).replace(">Chores<", ">Flat rota<") +
@@ -7204,7 +7220,7 @@ function renderBills() {
     (L.filter(b => !upcoming.includes(b) && !done.includes(b)).length ? `<div class="ish rt-h">Later</div><div class="rt-cards">${L.filter(b => !upcoming.includes(b) && !done.includes(b)).map(row).join("")}</div>` : "") +
     (done.length ? `<div class="ish rt-h">Paid</div><div class="rt-cards">${done.map(row).join("")}</div>` : "") +
     (!L.length ? `<button type="button" class="pin-empty" onclick="blOpen('')">${ic("card")}<span><b>Add a bill</b><small>${blMine() ? "Rent, phone, subscriptions. Reminders before they're due" : "Rent, energy, WiFi. Split between the flat, and see who's paid"}</small></span></button>` : "") +
-    (!blMine() && blTransfers().length ? `<button type="button" class="ghost-btn srcb" style="margin-top:4px" onclick="blSettle()">${ic("people")}Settle up</button>` : "") + `<p class="hint" style="margin:16px 4px 0;line-height:1.6">Corkboard only keeps track of what you type in. No bank details, no payments.</p>`;
+    `<p class="hint" style="margin:16px 4px 0;line-height:1.6">Corkboard only keeps track of what you type in. No bank details, no payments.</p>`;
 }
 /* one bill: paid ticks, then edit */
 let bl = null;
@@ -7236,10 +7252,10 @@ function blDraw() {
   ps.forEach(p => { if (!(p.id in bl.split)) bl.split[p.id] = 0; if (!bl.inc[p.id]) bl.split[p.id] = 0; });
   if (bl.even) blEvenSplit();
   const sum = ps.reduce((a, p) => a + (bl.inc[p.id] ? bl.split[p.id] || 0 : 0), 0), off = !blMine() && bl.amt && sum !== bl.amt;
-  sheetBody((bl.id ? "" : bl.snap ? blSnapNote() : blSnapBtn()) + `<div class="rows"><label class="row"><span class="ic">${ic("card")}</span>Total<span class="bl-money"><span>£</span><input id="blAmt" inputmode="decimal" placeholder="0.00" value="${bl.amt ? (bl.amt / 100).toFixed(2) : ""}" style="width:${blW(bl.amt ? (bl.amt / 100).toFixed(2) : "0.00")}" oninput="this.style.width=blW(this.value||'0.00')" onchange="blAmt(this.value)"/></span></label><label class="row"><span class="ic">${ic("cal")}</span>Due<input type="date" id="blDue" value="${esc(bl.due)}" onchange="bl.due=this.value"/></label></div>` +
+  sheetBody((bl.id ? "" : bl.snap ? blSnapNote() : blSnapBtn()) + `<div class="rows"><label class="row"><span class="ic">${ic("card")}</span>Total<span class="bl-money"><span>£</span><input id="blAmt" inputmode="decimal" placeholder="Add amount" value="${bl.amt ? (bl.amt / 100).toFixed(2) : ""}" style="width:${blW(bl.amt ? (bl.amt / 100).toFixed(2) : "Add amount")}" oninput="this.style.width=blW(this.value||'Add amount')" onchange="blAmt(this.value)"/></span></label><label class="row"><span class="ic">${ic("cal")}</span>Due<input type="date" id="blDue" value="${esc(bl.due)}" onchange="bl.due=this.value"/></label></div>` +
     kHead("How often") + `<div class="sit-exp">${Object.entries(BREP).map(([k, [n]]) => `<button type="button" class="chip${bl.rep === k ? " on" : ""}" onclick="blSet('rep','${k}')">${n}</button>`).join("")}</div>` +
     (blMine() ? "" : kHead("Who pays the company") + `<div class="sit-exp">${ps.map(p => `<button type="button" class="chip${bl.payer === p.id ? " on" : ""}" onclick="blSet('payer','${p.id}')">${esc(p.n)}</button>`).join("")}</div>` +
-      kHead("Split between") + `<div class="rows">${ps.map(p => `<div class="row bl-sp${bl.inc[p.id] ? "" : " off"}"><button type="button" class="bl-in" onclick="blInc('${p.id}')" aria-label="${bl.inc[p.id] ? "Leave out" : "Include"} ${esc(p.n)}">${av(p, 32)}</button><span style="margin-left:12px">${esc(p.n)}</span>${bl.inc[p.id] ? `<span class="bl-money"><span>£</span><input inputmode="decimal" aria-label="${esc(p.n)}'s share" value="${((bl.split[p.id] || 0) / 100).toFixed(2)}" style="width:${blW(((bl.split[p.id] || 0) / 100).toFixed(2))}" oninput="this.style.width=blW(this.value)" onchange="blShareSet('${p.id}',this.value)"/></span>` : `<small style="margin-left:auto">Not in this one</small>`}</div>`).join("")}</div>` +
+      kHead("Split between") + `<div class="rows">${ps.map(p => `<div class="row bl-sp${bl.inc[p.id] ? "" : " off"}"><button type="button" class="bl-in" onclick="blInc('${p.id}')" aria-label="${bl.inc[p.id] ? "Leave out" : "Include"} ${esc(p.n)}">${av(p, 32)}</button><span style="margin-left:12px">${esc(p.n)}</span>${bl.inc[p.id] ? `<span class="bl-money${bl.split[p.id] ? "" : " z"}"><span>£</span><input inputmode="decimal" aria-label="${esc(p.n)}'s share" value="${((bl.split[p.id] || 0) / 100).toFixed(2)}" style="width:${blW(((bl.split[p.id] || 0) / 100).toFixed(2))}" oninput="this.style.width=blW(this.value)" onchange="blShareSet('${p.id}',this.value)"/></span>` : `<small style="margin-left:auto">Not in this one</small>`}</div>`).join("")}</div>` +
       `<div class="hint" style="margin:-4px 4px 16px;line-height:1.6">${off ? `<b style="color:var(--danger)">Shares add up to ${gbp(sum)}, not ${gbp(bl.amt)}.</b> <button type="button" class="link" onclick="bl.even=true;blDraw()">Split evenly</button>` : bl.even ? "Split evenly. Tap an amount to change it, or a picture to leave someone out." : `Custom split. <button type="button" class="link" onclick="bl.even=true;blDraw()">Split evenly again</button>`}</div>`) +
     cta(bl.id ? "Save changes" : "Add the bill", "blSaveIt()") + (bl.id ? `<button type="button" class="del" onclick="blDel()">Delete bill</button>` : ""));
 }
@@ -7270,7 +7286,7 @@ const firstName = id => (person(id) || {}).n || "someone";
 let blSnapPic = [];
 window.blSnap = async inp => {
   const f = inp.files; inp.value = ""; blSnapPic = []; await asPics(f, blSnapPic, 2); if (!blSnapPic.length) return;
-  asWait("ink", "spark", "Snap a bill", "Reading the bill…", "Finding the amount and dates");
+  asWait("ink", "spark", "Photo of a bill", "Reading the bill…", "Finding the amount and dates");
   try {
     const A = await asApi({ mode: "bill", pics: blSnapPic, today: T() }); blSnapPic = [];
     bl = null; blOpen("");
@@ -7279,9 +7295,9 @@ window.blSnap = async inp => {
     if (/^\d{4}-\d{2}-\d{2}$/.test(A.due || "")) bl.due = A.due;
     if (BREP[A.rep]) bl.rep = A.rep;
     bl.snap = 1; bl.even = true; blDraw();
-  } catch (e) { asFail("ink", "spark", "Snap a bill", e, "", "closeSheet()"); }
+  } catch (e) { asFail("ink", "spark", "Photo of a bill", e, "", "closeSheet()"); }
 };
-const blSnapBtn = () => `<label class="ghost-btn srcb bl-snap">${IC_CAM}Snap a bill<input type="file" accept="image/*" capture="environment" hidden onchange="blSnap(this)"/></label>`;
+const blSnapBtn = () => `<label class="ghost-btn srcb bl-snap">${IC_CAM}Take a photo of the bill<input type="file" accept="image/*" capture="environment" hidden onchange="blSnap(this)"/></label>`;
 const blSnapNote = () => `<div class="rs-note">${IC_SPARK}<span><b>Read from your photo</b><br>Check the details. Account numbers are never kept.</span></div>`;
 
 /* --- who owes whom: the fewest payments to settle every unpaid share --- */
@@ -7332,7 +7348,7 @@ function blFlags() {
   if (blMine()) return "";
   const t = T(), out = [];
   (S.bills || []).forEach(b => { if (b.prev && b.amt > b.prev && b.prevAt && dd(b.prevAt, t) <= 45 && !ls.get("fh-bl-ok-" + b.id + "-" + b.amt, "")) out.push(`<div class="mk-flag"><span class="pi">${ic("spark")}</span><span><b>${esc(b.t)} is up ${gbp(b.amt - b.prev)}</b><small>${gbp(b.amt)} now, ${gbp(b.prev)} before</small></span><button type="button" class="go" onclick="ls.set('fh-bl-ok-${b.id}-${b.amt}','1');renderBills()">OK</button></div>`); });
-  const L = blTransfers(); if (L.length >= 2) out.push(`<div class="mk-flag"><span class="pi">${ic("people")}</span><span><b>${L.length} payments squares everyone</b><small>Who pays whom, worked out for you</small></span><button type="button" class="go" onclick="blSettle()">Settle</button></div>`);
+  const L = blTransfers(); if (L.length) out.push(`<div class="mk-flag"><span class="pi">${ic("people")}</span><span><b>${L.length === 1 ? "1 payment squares" : L.length + " payments square"} everyone</b><small>Who pays whom, worked out for you</small></span><button type="button" class="go" onclick="blSettle()">Settle</button></div>`);
   return out.join("");
 }
 
@@ -7505,7 +7521,7 @@ function ttToday() {
   const row = c => { const m = qMod(c.mod), col = qCol(m)[0]; return `<button type="button" class="tt-c" onclick="ttOpen('${c.id}')"><span class="tm">${esc(c.s)}<small>${esc(c.e || "")}</small></span><span class="bar" style="background:${col}"></span><span class="tx"><b>${esc((m && m.n) || c.t || c.k)}</b><small>${esc([c.k, c.room].filter(Boolean).join(" · "))}</small></span>${c === next ? `<span class="now">${c.s <= hm ? "Now" : "Next"}</span>` : ""}</button>`; };
   const day = dayName(t, { weekday: "long" });
   if (!ttList().length) return `<button type="button" class="pin-empty q-hb" onclick="ttOpen('')">${ic("cal")}<span><b>Add your timetable</b><small>Lectures, seminars and labs, every week in term</small></span></button>`;
-  return `<div class="tt-now"><div class="h"><b>Today · ${esc(day)}</b><button type="button" class="link" onclick="ttWeek()">Timetable ›</button></div>${L.length ? L.map(row).join("") : `<p class="tt-free">${inBreak(t) ? "No classes: it's " + esc(termWeek(t) || "a break") + "." : "No classes today."}</p>`}</div>`;
+  return `<div class="tt-now"><div class="h"><span class="hd"><b>Today · ${esc(day)}</b>${L.length ? "" : `<p class="tt-free">${inBreak(t) ? "No classes: it's " + esc(termWeek(t) || "a break") + "." : "No classes today."}</p>`}</span><button type="button" class="tt-lk" onclick="ttWeek()">Timetable${ic("chev")}</button></div>${L.map(row).join("")}</div>`;
 }
 /* the week, Monday to Friday (Saturday and Sunday if anything's on) */
 window.ttWeek = () => {
@@ -7587,6 +7603,23 @@ window.stFind = async () => {
 window.stSave = () => { const R = st.res, parts = R.parts.filter((p, i) => st.pick[i]); if (!parts.length) return toast("Pick at least one"); qLoad().terms = { name: R.name, kind: st.kind, url: R.url, year: R.year, parts, at: T() }; st.res = null; closeSheet(); qSave(); render(); toast("Term dates saved"); };
 window.stClear = () => { delete qLoad().terms; closeSheet(); qSave(); render(); toast("Term dates removed"); };
 window.stBack = () => { st.res = null; termsDraw(); };
+/* ---------- Date and time rows: a right-aligned label over the native picker (Android browsers centre the value whatever the CSS says) ---------- */
+const dtLabel = el => {
+  const v = el.value;
+  if (!v) return `<em>${el.type === "time" ? "Add time" : "Add date"}</em>`;
+  if (el.type === "time") return esc(v);
+  const d = new Date(v + "T12:00:00");
+  return isNaN(d) ? esc(v) : esc(d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" }));
+};
+const dtSync = el => { const s = el.nextElementSibling; if (s && s.classList.contains("dt-v")) s.innerHTML = dtLabel(el); };
+const dtFix = () => document.querySelectorAll('.row input[type="date"]:not(.dt-on), .row input[type="time"]:not(.dt-on)').forEach(el => {
+  el.classList.add("dt-on"); el.closest(".row").classList.add("dt-row");
+  const s = document.createElement("span"); s.className = "dt-v"; s.setAttribute("aria-hidden", "true"); el.after(s); dtSync(el);
+  el.addEventListener("input", () => dtSync(el)); el.addEventListener("change", () => dtSync(el));
+  el.addEventListener("click", () => { try { el.showPicker && el.showPicker(); } catch (e) {} });
+});
+let dtRaf = 0;
+new MutationObserver(() => { if (!dtRaf) dtRaf = requestAnimationFrame(() => { dtRaf = 0; dtFix(); }); }).observe(document.body, { childList: true, subtree: true });
 /* functions that buttons call straight from their onclick, so they must be reachable from the page */
 Object.assign(window, { aiDraw, frDraw, frShow, mpDraw, mpShow, scDraw, guestById });
 /* ---------- Render and start: draws the current page, then starts the app ---------- */

@@ -1,0 +1,41 @@
+name: Copy Firebase into the site
+
+# Press "Run workflow" once. It copies the Firebase files the app uses from Google
+# into vendor/firebase/, so the app loads them from your own site instead of Google's.
+# Run it again only if the Firebase version in the app changes.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      V: "10.12.2"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and check
+        run: |
+          set -euo pipefail
+          D="vendor/firebase/$V"
+          rm -rf "$D" && mkdir -p "$D"
+          for f in firebase-app firebase-auth firebase-firestore firebase-app-check firebase-messaging; do
+            curl -fsSL --retry 3 "https://www.gstatic.com/firebasejs/$V/$f.js" -o "$D/$f.js"
+          done
+          # the files point at each other on Google's site; point them at each other here instead
+          sed -i "s#https://www.gstatic.com/firebasejs/$V/#./#g" "$D"/*.js
+          # stop if any file still imports code from another site
+          if grep -nE "(from|import)\s*\(?\s*['\"]https?://" "$D"/*.js; then echo "A file still loads code from another site"; exit 1; fi
+          (cd "$D" && sha384sum *.js > SHA384SUMS)
+          cat "$D/SHA384SUMS"
+      - name: Save to the repository
+        run: |
+          git config user.name "corkboard-bot"
+          git config user.email "corkboard-bot@users.noreply.github.com"
+          git add vendor
+          git diff --cached --quiet && echo "Nothing changed" && exit 0
+          git commit -m "Copy Firebase $V into the site"
+          git push

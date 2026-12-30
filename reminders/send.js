@@ -136,6 +136,17 @@ async function runFamily(fam) {
     }
   }
 
+  // 3b. Home dates (MOT, insurance, passports): a month and a week before, or just a week, in the morning
+  if (now >= at(today, MORNING_TIME) && now <= at(today, MORNING_UNTIL)) {
+    for (const h of S.hdates || []) {
+      if (!h || !h.d || h.rem === "off") continue;
+      const left = dd(today, h.d), when = h.rem === "w" ? [7] : [30, 7];
+      if (!when.includes(left)) continue;
+      const day = pd(h.d).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+      queue("hd|" + h.id + "|" + h.d + "|" + left, ph => wants(ph, "hdates"), String(h.t || "Home date"), left === 7 ? `Due in a week, on ${day}` : `Due in a month, on ${day}`, "info");
+    }
+  }
+
   // 4. New messages and replies (not sent to the person who wrote them)
   const nowMs = now.getTime();
   if (!msgSince) msgSince = nowMs; // first run: don't send old messages
@@ -227,7 +238,16 @@ async function cleanAnon() {
   console.log(`Removed ${gone} unused guest account(s)`);
 }
 
+/* Once a day: delete babysitter links that have run out (they can't be opened anyway) */
+async function cleanSitters() {
+  const h = new Date().getHours(); if (h !== 3) return;
+  const old = await db.collection("sitters").where("exp", "<", admin.firestore.Timestamp.now()).limit(500).get();
+  for (const d of old.docs) await d.ref.delete().catch(() => {});
+  if (old.size) console.log(`Removed ${old.size} old babysitter link(s)`);
+}
+
 (async () => {
+  try { await cleanSitters(); } catch (x) { console.error("Sitter clean-up:", x.message); }
   try { await cleanAnon(); } catch (x) { console.error("Clean-up:", x.message); }
   const fams = await db.collection("families").get();
   for (const f of fams.docs) {

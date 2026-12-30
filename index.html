@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261230223502">
+<meta name="app-build" content="20261230225146">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -2233,7 +2233,7 @@ const wkStart = s => addD(s, -((pd(s).getDay() + 6) % 7));
 const dayName = (s, o) => pd(s).toLocaleDateString(undefined, o || { weekday: "short" });
 const fmt12 = t => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(t || "").trim()); if (!m) return t || ""; let h = +m[1]; const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return h + ":" + m[2] + " " + ap; };
 const nowHM = () => { const n = new Date(); return String(n.getHours()).padStart(2, "0") + ":" + String(n.getMinutes()).padStart(2, "0"); };
-const ls = { get: (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+const ls = { get: (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} /* each space keeps its own copy, so two windows (the app and the browser) in different spaces never mix */ if (k === "fam") { try { if (sync.fid && !sync.guest) localStorage.setItem("fam@" + sync.fid, v); } catch (e) {} } } };
 
 /* ---------- 2. Icons (line style, one set for the whole app) ---------- */
 const IP = {
@@ -2312,7 +2312,7 @@ const ic = (n, cls) => `<svg class="i${cls ? " " + cls : ""}" viewBox="0 0 24 24
 const DEF = () => ({ shop: [], bins: [], info: [], events: [], presets: [], cprods: {}, qsHide: {}, people: [], lists: [], usual: [], meals: {}, chores: [], notes: [], memos: [], recipes: [], things: [], rooms: [], choreArchive: [], notesArchive: [], infoArchive: [], lastShop: [], cdSet: {}, choreLog: [] });
 const ARCH = ["notesArchive", "choreArchive", "infoArchive", "lastShop"];
 let S = DEF(), cloud = null;
-try { const l = JSON.parse(ls.get("fam", "null")); if (l) S = Object.assign(DEF(), l); } catch (e) {}
+try { const w = (() => { try { return sessionStorage.getItem("fh-win-fid") || ""; } catch (e) { return ""; } })(); const l = JSON.parse((w && ls.get("fam@" + w, "")) || ls.get("fam", "null")); if (l) S = Object.assign(DEF(), l); } catch (e) {}
 const archFill = () => { let c = {}; try { c = JSON.parse(ls.get("fh_archive_cache", "{}")) || {}; } catch (e) {} ARCH.forEach(k => { if (!Array.isArray(S[k])) S[k] = Array.isArray(c[k]) ? c[k] : []; }); };
 archFill();
 /* Deletes made on this phone are remembered for a few days, so a slow or out-of-date copy of the family
@@ -2500,7 +2500,9 @@ async function syncEnter(fid) {
   try { const me = await f.getDoc(f.doc(sync.db, "families", fid, "members", sync.user.uid)); if (me.exists() && me.data().pending === true) return famWait(fid); if (!me.exists() && !(me.metadata && me.metadata.fromCache) && typeof spaceGone === "function") return spaceGone(fid, "That space was deleted, or you were taken out of it"); } catch (e) {}
   /* this phone's saved copy belongs to one space. If the account moved to another space (on another device), put the copy away
      and load this space's own copy, so one space's data can never be pushed into another */
-  try { const own = ls.get("fam-fid", ""); if (own && own !== fid) { ls.set("fam@" + own, JSON.stringify(S)); const c = ls.get("fam@" + fid, ""); S = c ? Object.assign(DEF(), JSON.parse(c)) : spaceFresh(); ls.set("fam", JSON.stringify(S)); } ls.set("fam-fid", fid); } catch (e) {}
+  try { const own = ls.get("fam-fid", ""), c = ls.get("fam@" + fid, "");
+    if (c) S = Object.assign(DEF(), JSON.parse(c)); else if (own && own !== fid) S = spaceFresh();
+    localStorage.setItem("fam", JSON.stringify(S)); ls.set("fam-fid", fid); try { sessionStorage.setItem("fh-win-fid", fid); } catch (e) {} } catch (e) {}
   sync.fid = fid; sync.rev = 0; setTimeout(() => typeof syncPillUpdate === "function" && syncPillUpdate(), 0);
   sync.fam = (await f.getDoc(f.doc(sync.db, "families", fid))).data();
   try { awayListen(); } catch (e) {}
@@ -6967,7 +6969,7 @@ function spaceStash() {
   try { vaultStop(); } catch (e) {}
   sync.prevFid = sync.fid; sync.fid = null; sync.fam = null; ls.set("fam-fid", "");
 }
-const spaceLoadLocal = fid => { const c = ls.get("fam@" + fid, ""); ls.set("fam", c || JSON.stringify(spaceFresh())); };
+const spaceLoadLocal = fid => { const c = ls.get("fam@" + fid, ""); ls.set("fam", c || JSON.stringify(spaceFresh())); try { sessionStorage.setItem("fh-win-fid", fid); } catch (e) {} };
 window.spaceGo = async fid => {
   if (!sync.f || !sync.user || fid === sync.fid) return closeSheet();
   spaceStash(); spaceLoadLocal(fid);
@@ -7500,8 +7502,8 @@ function soloTiles(left, meal) {
 }
 function todoBar() {
   const open = (S.chores || []).filter(c => !choreDone(c)), t = T(), we = addD(wkStart(t), 6), m = me();
-  const wk = open.filter(c => (c.due && c.due <= we) || (!c.due && c.r !== "n")).sort((a, b) => (a.due || "9999") < (b.due || "9999") ? -1 : 1);
-  const when = c => !c.due ? (FREQ[c.r] || "Any time") : (c.due < t ? "Overdue" : c.due === t ? "Today" : dd(t, c.due) === 1 ? "Tomorrow" : dayName(c.due, { weekday: "long" })) + (c.r !== "n" && FREQ[c.r] ? " · " + FREQ[c.r].toLowerCase() : "");
+  const wk = open.filter(c => (c.due && c.due <= we) || !c.due).sort((a, b) => (a.due || "9999") < (b.due || "9999") ? -1 : 1);
+  const when = c => !c.due ? (c.r && c.r !== "n" && FREQ[c.r] || "Any time") : (c.due < t ? "Overdue" : c.due === t ? "Today" : dd(t, c.due) === 1 ? "Tomorrow" : dayName(c.due, { weekday: "long" })) + (c.r !== "n" && FREQ[c.r] ? " · " + FREQ[c.r].toLowerCase() : "");
   const job = c => `<div class="tdA-j"><button type="button" class="tdA-t" onclick="chOpen('${c.id}')"><b>${esc(c.t)}</b><small${c.due && c.due < t ? ' class="late"' : ""}>${esc(when(c))}</small></button><button type="button" class="tdA-tk" aria-label="Done: ${esc(c.t)}" onclick="chTickGo(this,'${c.id}')">${ic("tick")}</button></div>`;
   return `<div class="tdA"><div class="tdA-h"><b>To-do this week${wk.length ? " · " + wk.length + (wk.length === 1 ? " job" : " jobs") : ""}</b><button type="button" class="tdA-all" onclick="go('chores')">All ${ic("chev")}</button></div>` +
     (wk.length ? wk.slice(0, 2).map(job).join("") + (wk.length > 2 ? `<button type="button" class="tdA-more" onclick="go('chores')">+ ${wk.length - 2} more this week</button>` : "") : `<button type="button" class="tdA-j tdA-add" onclick="chOpen('')"><span class="tdA-t"><b>Add a job</b><small>Washing, food shop, top-ups</small></span><span class="tdA-plus">${ic("plus")}</span></button>`) + `</div>`;
@@ -7510,7 +7512,7 @@ function todoBar() {
 function renderTodo() {
   const t = T(), we = addD(wkStart(t), 6), open = (S.chores || []).filter(c => !choreDone(c));
   const byDue = (a, b) => (a.due || "9999") < (b.due || "9999") ? -1 : 1;
-  const wk = open.filter(c => (c.due && c.due <= we) || (!c.due && c.r !== "n")).sort(byDue), later = open.filter(c => !wk.includes(c)).sort(byDue);
+  const wk = open.filter(c => (c.due && c.due <= we) || !c.due).sort(byDue), later = open.filter(c => !wk.includes(c)).sort(byDue);
   const ICO = c => c.r === "n" ? "check" : "repeat";
   const chip = c => c.due ? (c.due < t ? `<span class="hd-chip late">Overdue</span>` : hdChip(c.due)) : "";
   const card = c => `<div class="rt-card td-card"><button type="button" class="td-open" onclick="chOpen('${c.id}')"><span class="ic3">${ic(ICO(c))}</span><span class="rt-ct"><b>${esc(c.t)}</b><small>${esc(c.r === "n" ? (c.note || "Once") : FREQ[c.r] || "")}</small></span></button>${chip(c)}<button type="button" class="q-tk td-tk" aria-label="Done: ${esc(c.t)}" onclick="chTick('${c.id}')">${ic("tick")}</button></div>`;

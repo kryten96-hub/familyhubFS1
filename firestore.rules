@@ -39,6 +39,16 @@ service cloud.firestore {
       allow delete: if signedIn() && member(resource.data.fid);
     }
 
+    // babysitter links: anyone with the link can open one until it runs out (the details are encrypted,
+    // and the key is only in the link); only family members can make or stop them, and none last over a week
+    match /sitters/{id} {
+      allow get: if resource.data.exp > request.time;
+      allow create: if signedIn() && member(request.resource.data.fid) && freshExp() &&
+        request.resource.data.keys().hasOnly(['fid', 'exp', 'iv', 'ct', 'at']) &&
+        request.resource.data.ct is string && request.resource.data.ct.size() < 20000;
+      allow delete: if signedIn() && member(resource.data.fid);
+    }
+
     // AI use per account per day: the server counts with the account's own sign-in, and it can only go up by one
     match /usage/{d} {
       allow read: if signedIn() && d.matches(request.auth.uid + '_[0-9-]+');

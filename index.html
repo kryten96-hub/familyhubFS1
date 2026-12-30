@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261229230859">
+<meta name="app-build" content="20261229235846">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -1556,6 +1556,14 @@ button.ptip.vlock .go { margin-left: auto; color: var(--mu2);}
 :root #p-settings .rows .row:not(.red) .ic, :root[data-theme="dark"] #p-settings .rows .row:not(.red) .ic { background: var(--peri) !important; color: #fff !important; box-shadow: 0 6px 14px rgba(108,108,255,.25);}
 :root #p-settings .rows.sync-top .row .ic, :root[data-theme="dark"] #p-settings .rows.sync-top .row .ic { background: var(--lime) !important; color: var(--ink) !important; box-shadow: none;}
 .iav { background: var(--peri) !important; color: #fff !important;}
+
+/* Restore preview: now vs backup */
+.bk-cmp { display: grid; grid-template-columns: 1fr auto auto; background: var(--card); border-radius: 18px; padding: 6px 16px; margin-bottom: 12px;}
+.bk-cmp > div { padding: 10px 0; border-bottom: 1px solid color-mix(in srgb, var(--tx) 8%, transparent); font-size: 14px; font-weight: 600;}
+.bk-cmp > div:nth-last-child(-n+3), .bk-cmp .h { border-bottom: 0;}
+.bk-cmp .h { font-size: 12px; color: var(--mu); font-weight: 700; padding-bottom: 6px;}
+.bk-cmp .n { text-align: right; min-width: 64px; font-variant-numeric: tabular-nums;}
+.bk-cmp .lo { color: #d14343;}
 /* ---------- 44. Sign-in page (v2) ---------- */
 #login { position: fixed; inset: 0; z-index: 300; overflow-y: auto; background: var(--page); display: flex; flex-direction: column; padding-bottom: calc(24px + env(safe-area-inset-bottom)); font-family: inherit;}
 #setup { position: fixed; inset: 0; z-index: 300; overflow-y: auto; background: var(--page); display: flex; flex-direction: column; padding-bottom: calc(24px + env(safe-area-inset-bottom)); font-family: inherit;}
@@ -2085,7 +2093,11 @@ function unreadMsgs() {
 
 /* ---------- 7. Sync (same Firebase project and family as before) ---------- */
 const FB = { apiKey: "AIzaSyDS8DRH3ffKUEQZDtJmCuixv_fG7A8FBuQ", authDomain: "family-hub74299.firebaseapp.com", projectId: "family-hub74299", storageBucket: "family-hub74299.firebasestorage.app", messagingSenderId: "366197185102", appId: "1:366197185102:web:f993574772da9879c3811f" };
-const FBG = "https://www.gstatic.com/firebasejs/10.12.2/";
+/* Firebase code: from the copy on our own site (vendor/firebase, made by the "Copy Firebase" GitHub action) when it's there,
+   otherwise from Google. Picked once, so every file comes from the same place. */
+const FB_CDN = "https://www.gstatic.com/firebasejs/10.12.2/", FB_OWN = "vendor/firebase/10.12.2/";
+let FBG = FB_CDN;
+const fbBase = (async () => { try { const r = await fetch(FB_OWN + "firebase-app.js"); if (r.ok && /javascript/i.test(r.headers.get("content-type") || "")) FBG = new URL(FB_OWN, location.href).href; } catch (e) {} return FBG; })();
 /* App Check proves requests come from the real Corkboard app. Paste the Fraud Defense (reCAPTCHA Enterprise) key from
    Firebase console → App Check → Apps here (it's public, so it's fine in the code). Empty = off. */
 const APPCHECK_SITE_KEY = "6LfuTFQuAAAAAA4zHVLUhswSgoMVsGXO1RheLG_R";
@@ -2098,6 +2110,7 @@ const sync = { user: null, fid: null, fam: null, a: null, f: null, db: null, aut
 async function syncStart() {
   setTimeout(() => { if (!sync.checked) { sync.checked = true; if (typeof syncPillUpdate === "function") syncPillUpdate(); } }, 8000);
   try {
+    await fbBase;
     const [{ initializeApp }, a, f] = await Promise.all([import(FBG + "firebase-app.js"), import(FBG + "firebase-auth.js"), import(FBG + "firebase-firestore.js")]);
     const app = initializeApp(FB);
     if (APPCHECK_SITE_KEY) { try { const ac = await import(FBG + "firebase-app-check.js"); sync.ac = ac; sync.appCheck = ac.initializeAppCheck(app, { provider: new ac.ReCaptchaEnterpriseProvider(APPCHECK_SITE_KEY), isTokenAutoRefreshEnabled: true }); } catch (e) { console.warn("App Check", e); } }
@@ -4965,24 +4978,72 @@ window.syJoin = async () => { const c = ($("syC").value || "").trim(); if (!c) r
 window.syCopy = () => invLive() ? copyText(sync.fam.code, "Code copied. It works once, until " + invUntil()) : syNewCode();
 window.syNewCode = async () => { try { await invMake(); syDraw(); toast("New code made. It works once, until " + invUntil()); } catch (x) { syFail(x); } };
 /* Backup and restore */
-let bkPend = null;
-window.setBk = () => { bkPend = null; setSheet("download", "Settings", "Backup and restore", "Save a copy to Drive, Files or your phone", ""); bkDraw(""); };
-function bkDraw(msgT) {
-  sheetBody((msgT ? `<p class="hint" style="margin-top:0">${esc(msgT)}</p>` : "") + (bkPend ? cta("Restore now", "bkApply()") + `<button type="button" class="del" style="color:var(--peri)" onclick="setBk()">Cancel</button>`
-    : cta("Export backup", "bkExport()") + `<button type="button" class="btn2" style="width:100%;margin-top:10px" onclick="document.getElementById('bkF').click()">Restore from a file</button><input id="bkF" type="file" accept=".json,application/json" hidden onchange="bkLoad(this)"/>`));
+let bkPend = null, bkOwnerName = "";
+const bkCanRestore = () => !(sync.fid && sync.fam && sync.user) || sync.fam.owner === sync.user.uid;
+const bkTip = (icon, t, sub, red) => `<div class="ptip" style="margin-bottom:16px"><span class="pi"${red ? ` style="background:#d14343"` : ""}>${ic(icon)}</span><span><b>${t}</b><small>${sub}</small></span></div>`;
+const bkUndo = () => { try { return JSON.parse(ls.get("fh_undo") || "null"); } catch (e) { return null; } };
+const bkWhen = ms => { const d = new Date(ms); return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + ", " + d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }); };
+const bkDay = ms => new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+const bkAge = ms => { const d = Math.floor((Date.now() - ms) / 864e5); return d < 1 ? "today" : d === 1 ? "1 day old" : d < 14 ? d + " days old" : Math.floor(d / 7) + " weeks old"; };
+window.setBk = () => {
+  bkPend = null; setSheet("download", "Settings", "Backup and restore", "Save a copy to Drive, Files or your phone", ""); bkDraw("");
+  if (!bkCanRestore() && !bkOwnerName) sync.f.getDoc(sync.f.doc(sync.db, "families", sync.fid, "members", sync.fam.owner)).then(d => { bkOwnerName = (d.exists() && d.data().name || "").split(" ")[0]; if (!bkPend) bkDraw(""); }).catch(() => {});
+};
+function bkDraw(tip) {
+  const can = bkCanRestore(), u = can && bkUndo(), who = bkOwnerName || "the person who set up the family";
+  sheetBody((tip || "") + cta("Export backup", "bkExport()") +
+    (can ? `<button type="button" class="btn2" style="width:100%;margin-top:10px" onclick="document.getElementById('bkF').click()">Restore from a file</button><input id="bkF" type="file" accept=".json,application/json" hidden onchange="bkLoad(this)"/>` +
+      (u ? `<div style="height:16px"></div><div class="k">Last restore</div><div class="rows"><button type="button" class="row" onclick="bkUndoAsk()"><span class="ic">${ic("refresh")}</span><span>Undo the restore<small>Puts back the data from ${esc(bkWhen(u.at))}</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button></div>` : "") +
+      (sync.fid ? `<div class="hint" style="margin-top:14px;line-height:1.6">Only the person who set up the family can restore. Anyone can save a backup.</div>` : "")
+    : `<div style="height:16px"></div>` + bkTip("lock", "Restoring is for " + esc(bkOwnerName || "the family's owner"), `${bkOwnerName ? esc(bkOwnerName) + " set up the family, so only they" : "Only the person who set up the family"} can replace everyone's data with a backup.`).replace('margin-bottom:16px', 'margin-bottom:0')));
 }
-window.bkExport = async () => {
-  const t = JSON.stringify({ app: "family-hub", v: 1, saved: new Date().toISOString(), data: JSON.parse(JSON.stringify(S)) }, null, 2), name = "family-hub-backup-" + T() + ".json";
-  ls.set("fh_backup_at", String(Date.now()));
-  if (window.showSaveFilePicker) { try { const h = await showSaveFilePicker({ suggestedName: name, types: [{ description: "Corkboard backup", accept: { "application/json": [".json"] } }] }); const w = await h.createWritable(); await w.write(t); await w.close(); return bkDraw("Backup saved."); } catch (e) { if (e && e.name === "AbortError") return bkDraw("Save cancelled."); } }
-  try { const file = new File([t], name, { type: "application/json" }); if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: "Corkboard backup" }); return bkDraw("Backup sent."); } } catch (e) { if (e && e.name === "AbortError") return bkDraw("Save cancelled."); }
-  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([t], { type: "application/json" })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); bkDraw("Backup downloaded.");
+window.bkExport = async quiet => {
+  const at = Date.now(), t = JSON.stringify({ app: "family-hub", v: 1, saved: new Date(at).toISOString(), data: JSON.parse(JSON.stringify(S)) }, null, 2), name = "family-hub-backup-" + T() + ".json";
+  const ok = how => { ls.set("fh_backup_at", String(at)); if (quiet) return toast("Backup " + how); bkDraw(bkTip("tick", "Backup " + how, esc(bkWhen(at)) + ". " + (vOn() ? "Passwords and codes stay scrambled in the file, so it's safe to keep in Drive." : "Keep it somewhere private, like your own Drive."))); };
+  const cancel = () => quiet ? toast("Save cancelled") : bkDraw("");
+  if (window.showSaveFilePicker) { try { const h = await showSaveFilePicker({ suggestedName: name, types: [{ description: "Corkboard backup", accept: { "application/json": [".json"] } }] }); const w = await h.createWritable(); await w.write(t); await w.close(); return ok("saved"); } catch (e) { if (e && e.name === "AbortError") return cancel(); } }
+  try { const file = new File([t], name, { type: "application/json" }); if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: "Corkboard backup" }); return ok("saved"); } } catch (e) { if (e && e.name === "AbortError") return cancel(); }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([t], { type: "application/json" })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); ok("downloaded");
 };
+/* Passwords in a backup that today's family key can't open: sealed with a key older than the one before the current one */
+const bkLocked = d => (d.info || []).filter(i => i.x && ((i.x.g || 1) !== V.gen) && !(V.old && (i.x.g || 1) === V.gen - 1));
 window.bkLoad = inp => {
-  const f = inp.files[0]; inp.value = ""; if (!f) return;
-  const r = new FileReader(); r.onload = () => { try { const j = JSON.parse(r.result), d = j && j.data !== undefined ? j.data : j; if (!d || typeof d !== "object" || (!Array.isArray(d.shop) && !Array.isArray(d.events))) throw 0; bkPend = d; bkDraw("Found a backup" + (j.saved ? " from " + new Date(j.saved).toLocaleDateString() : "") + ": " + (d.shop || []).length + " shopping items and " + (d.events || []).length + " events. Restoring replaces everything for the whole family."); } catch (e) { bkPend = null; bkDraw("That doesn't look like a Corkboard backup."); } }; r.readAsText(f);
+  const f = inp.files[0]; inp.value = ""; if (!f || !bkCanRestore()) return;
+  const bad = () => { bkPend = null; bkDraw(bkTip("x", "That isn't a Corkboard backup", "Pick a file named family-hub-backup with a date, saved from Settings.", true)); };
+  const r = new FileReader(); r.onerror = bad; r.onload = () => {
+    let j, d; try { j = JSON.parse(r.result); d = j && j.data !== undefined ? j.data : j; } catch (e) { return bad(); }
+    if (!d || typeof d !== "object" || Array.isArray(d) || (!Array.isArray(d.shop) && !Array.isArray(d.events))) return bad();
+    const at = j.saved && Date.parse(j.saved) || 0; bkPend = { d, at }; bkPreview();
+  }; r.readAsText(f);
 };
-window.bkApply = () => { if (!bkPend) return; S = Object.assign(DEF(), bkPend); bkPend = null; closeSheet(); save(); toast("Backup restored"); };
+function bkPreview() {
+  const { d, at } = bkPend, day = at ? bkDay(at) : "";
+  const n = x => ({ shop: (x.shop || []).filter(i => !i.d).length, ev: (x.events || []).length, ch: (x.chores || []).length, ml: Object.values(x.meals || {}).filter(m => m && m.t).length, msg: (x.notes || []).length });
+  const a = n(S), b = n(d), locked = vOn() ? bkLocked(d) : [];
+  const others = P().filter(p => p !== me()).map(p => p.n).filter(Boolean), oth = others.length ? others.slice(0, 3).join(" and ").replace(/ and (?=.* and )/, ", ") : "";
+  const line = (t, k) => `<div>${t}</div><div class="n">${a[k]}</div><div class="n${b[k] < a[k] ? " lo" : ""}">${b[k]}</div>`;
+  const kd = V.doc && V.doc.made ? " on " + bkDay(V.doc.made) : "";
+  setSheet("download", "Settings", "Restore this backup?", at ? "Saved " + new Date(at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + " · " + bkAge(at) : "Date not known", "");
+  sheetBody(`<div class="ptip" style="margin-bottom:${locked.length ? 12 : 16}px"><span class="pi">${ic("people")}</span><span><b>This replaces everything${sync.fid ? ", for everyone" : ""}</b><small>${sync.fid ? (oth ? esc(oth) : "Everyone in the family") + " will see the backup's lists, calendar and chores straight away. " : ""}Anything added${day ? " since " + day : " since it was saved"} goes.</small></span></div>` +
+    (locked.length ? bkTip("lock", locked.length === 1 ? "1 password can't be opened" : locked.length + " passwords can't be opened", `${locked.length === 1 ? "It was" : "They were"} scrambled with the family key you replaced${kd}. Corkboard will keep today's version${locked.length === 1 ? "" : "s"} instead.`) : "") +
+    `<div class="k">What changes</div><div class="bk-cmp"><div class="h">&nbsp;</div><div class="h n">Now</div><div class="h n">Backup</div>${line("Shopping items", "shop")}${line("Calendar events", "ev")}${line("Chores", "ch")}${line("Planned dinners", "ml")}${line("Messages", "msg")}</div>` +
+    `<div class="hint" style="line-height:1.6;margin:0 4px 16px">Corkboard keeps a copy of today's data first, so you can undo this.</div>` +
+    cta(sync.fid ? "Restore for everyone" : "Restore now", "bkApply()") + `<button type="button" class="del" style="color:var(--peri)" onclick="setBk()">Cancel</button>`);
+}
+const bkKeep = () => { try { localStorage.setItem("fh_undo", JSON.stringify({ at: Date.now(), data: S })); return true; } catch (e) { return false; } };
+window.bkApply = () => {
+  if (!bkPend || !bkCanRestore()) return;
+  const d = JSON.parse(JSON.stringify(bkPend.d));
+  if (vOn()) { const ids = new Set(bkLocked(d).map(i => i.id)); d.info = (d.info || []).map(i => ids.has(i.id) ? (S.info || []).find(x => x.id === i.id) || i : i); }
+  if (!bkKeep()) { toast("Not enough space to keep an undo copy. Save a backup of today first"); return; }
+  bkPend = null; S = Object.assign(DEF(), d); closeSheet(); save(); render();
+  toast(sync.fid ? "Backup restored for everyone" : "Backup restored", () => bkUndoGo());
+};
+window.bkUndoAsk = () => { const u = bkUndo(); if (!u) return setBk();
+  setSheet("refresh", "Settings", "Undo the restore?", "Back to how things were at " + new Date(u.at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) + (new Date(u.at).toDateString() === new Date().toDateString() ? " today" : " on " + bkDay(u.at)), "");
+  sheetBody(bkTip("refresh", "Puts back the data from before the restore", `Lists, calendar, chores, dinners and messages go back to just before the restore${sync.fid ? ", for everyone" : ""}. Anything added since the restore goes.`) + cta(sync.fid ? "Undo for everyone" : "Undo the restore", "bkUndoGo()") + `<button type="button" class="del" style="color:var(--peri)" onclick="setBk()">Cancel</button>`);
+};
+window.bkUndoGo = () => { const u = bkUndo(); if (!u || !bkCanRestore()) return; S = Object.assign(DEF(), u.data); ls.set("fh_undo", ""); closeSheet(); save(); render(); toast("Restore undone"); };
 /* App version */
 window.setVer = () => { const m = (document.querySelector('meta[name="app-build"]') || {}).content || ""; setSheet("refresh", "Settings", "App version", m.length >= 12 ? "Built " + m.slice(6, 8) + "/" + m.slice(4, 6) + "/" + m.slice(0, 4) + " " + m.slice(8, 10) + ":" + m.slice(10, 12) : "", cta("Check for updates", "verCheck()")); };
 window.verCheck = async () => {
@@ -4996,7 +5057,7 @@ window.setDelAcc = () => {
   setSheet("trash", "Settings", "Delete my account", signedIn() ? "Signed in as " + (sync.user.email || "") : "Corkboard on this phone",
     `<div class="hint" style="line-height:1.6;margin:0 4px 12px">${signedIn() ? "This removes your sign-in, takes you out of the family and clears Corkboard from this phone." : "You're not signed in, so this clears everything Corkboard has saved on this phone."} It can't be undone.</div>` +
     (owner ? `<div class="rows"><div class="row"><span>Also delete the family's shared data<small>Lists, calendar, chores, messages and photos, for everyone in the family</small></span>${tog(false, "")}</div></div>` : "") +
-    `<button type="button" class="btn2" style="width:100%;margin:12px 0 16px" onclick="bkExport()">Save a backup first</button><div class="k">Type DELETE to confirm</div><input class="fld" id="daIn" placeholder="DELETE" autocomplete="off" autocapitalize="characters"/><button type="button" class="cta red" onclick="delAccGo()">Delete my account</button>`);
+    `<button type="button" class="btn2" style="width:100%;margin:12px 0 16px" onclick="bkExport(1)">Save a backup first</button><div class="k">Type DELETE to confirm</div><input class="fld" id="daIn" placeholder="DELETE" autocomplete="off" autocapitalize="characters"/><button type="button" class="cta red" onclick="delAccGo()">Delete my account</button>`);
 };
 window.delAccGo = async () => {
   if (($("daIn").value || "").trim().toUpperCase() !== "DELETE") return toast("Type DELETE to confirm");
@@ -5026,7 +5087,7 @@ window.delAccGo = async () => {
   toast("Your account has been deleted"); setTimeout(() => location.replace(location.pathname), 1200);
 };
 /* Wipe */
-window.setWipe = () => setSheet("trash", "Settings", "Wipe all data", "Clears everything, for the whole family if you sync", `<div class="rows"><div class="row"><span>Keep family members<small>Names, pictures and colours</small></span>${tog(true, "")}</div></div><button type="button" class="btn2" style="width:100%;margin-bottom:16px" onclick="bkExport()">Save a backup first</button><div class="k">Type WIPE to confirm</div><input class="fld" id="wpIn" placeholder="WIPE" autocomplete="off"/>` + `<button type="button" class="cta" style="background:var(--danger);color:#fff" onclick="wipeGo()">Wipe everything<i>${ic("trash")}</i></button>`);
+window.setWipe = () => setSheet("trash", "Settings", "Wipe all data", "Clears everything, for the whole family if you sync", `<div class="rows"><div class="row"><span>Keep family members<small>Names, pictures and colours</small></span>${tog(true, "")}</div></div><button type="button" class="btn2" style="width:100%;margin-bottom:16px" onclick="bkExport(1)">Save a backup first</button><div class="k">Type WIPE to confirm</div><input class="fld" id="wpIn" placeholder="WIPE" autocomplete="off"/>` + `<button type="button" class="cta" style="background:var(--danger);color:#fff" onclick="wipeGo()">Wipe everything<i>${ic("trash")}</i></button>`);
 window.wipeGo = () => {
   if (($("wpIn").value || "").trim() !== "WIPE") return toast("Type WIPE to confirm");
   const keep = document.querySelector("#sheet .tog input").checked, prev = JSON.parse(JSON.stringify(P()));

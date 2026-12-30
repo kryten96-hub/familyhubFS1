@@ -1,32 +1,123 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{db}/documents {
-    function member(fid) { return exists(/databases/$(db)/documents/families/$(fid)/members/$(request.auth.uid)); }
-    function famOwner(fid) { return get(/databases/$(db)/documents/families/$(fid)).data.owner; }
 
-    match /users/{u} { allow read, write: if request.auth != null && request.auth.uid == u; }
+    // an approved member of the family (someone who has asked to join but isn't approved yet is not)
+    function member(fid) {
+      return exists(/databases/$(db)/documents/families/$(fid)/members/$(request.auth.uid)) &&
+        get(/databases/$(db)/documents/families/$(fid)/members/$(request.auth.uid)).data.get('pending', false) != true;
+    }
+    function guest(fid) {
+      return exists(/databases/$(db)/documents/families/$(fid)/guests/$(request.auth.uid));
+    }
+    function guestId(fid) {
+      return get(/databases/$(db)/documents/families/$(fid)/guests/$(request.auth.uid)).data.gid;
+    }
+    function famOwner(fid) {
+      return get(/databases/$(db)/documents/families/$(fid)).data.owner;
+    }
+    function signedIn() { return request.auth != null; }
+    // invites last at most 8 days
+    function freshExp() {
+      return request.resource.data.exp is timestamp && request.resource.data.exp > request.time && request.resource.data.exp < request.time + duration.value(8, 'd');
+    }
+
+    match /users/{u} {
+      allow read, write: if signedIn() && request.auth.uid == u;
+    }
 
     match /invites/{code} {
-      allow get: if request.auth != null;
-      allow create: if request.auth != null && member(request.resource.data.fid);
-      allow delete: if request.auth != null && member(resource.data.fid);
+      allow get: if signedIn();
+      allow create: if signedIn() && member(request.resource.data.fid) && freshExp();
+      allow delete: if signedIn() && member(resource.data.fid);
+    }
+
+    // grandparent invite codes
+    match /ginvites/{code} {
+      allow get: if signedIn();
+      allow create: if signedIn() && member(request.resource.data.fid) && freshExp();
+      allow delete: if signedIn() && member(resource.data.fid);
+    }
+
+    // AI use per account per day: the server counts with the account's own sign-in, and it can only go up by one
+    match /usage/{d} {
+      allow read: if signedIn() && d.matches(request.auth.uid + '_[0-9-]+');
+      allow create: if signedIn() && d.matches(request.auth.uid + '_[0-9-]+') &&
+        request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == 1;
+      allow update: if signedIn() && d.matches(request.auth.uid + '_[0-9-]+') &&
+        request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == resource.data.n + 1;
     }
 
     match /families/{fid} {
-      allow create: if request.auth != null && request.resource.data.owner == request.auth.uid;
-      allow read: if request.auth != null && member(fid);
-      allow update: if request.auth != null && member(fid) && request.resource.data.owner == resource.data.owner;
+      allow create: if signedIn() && request.resource.data.owner == request.auth.uid;
+      allow read: if signedIn() && member(fid);
+      allow update: if signedIn() && member(fid) && request.resource.data.owner == resource.data.owner;
+      allow delete: if signedIn() && resource.data.owner == request.auth.uid;
 
       match /members/{u} {
-        allow read: if request.auth != null && member(fid);
-        allow create: if request.auth != null && request.auth.uid == u && (
+        allow read: if signedIn() && (member(fid) || request.auth.uid == u);
+        // the owner joins straight away; anyone else needs a valid invite and waits for approval
+        allow create: if signedIn() && request.auth.uid == u && (
           famOwner(fid) == u ||
           (request.resource.data.code is string &&
-           get(/databases/$(db)/documents/invites/$(request.resource.data.code)).data.fid == fid));
-        allow delete: if request.auth != null && member(fid) && (request.auth.uid == u || famOwner(fid) == request.auth.uid);
+           request.resource.data.pending == true &&
+           request.resource.data.role == 'member' &&
+           get(/databases/$(db)/documents/invites/$(request.resource.data.code)).data.fid == fid &&
+           get(/databases/$(db)/documents/invites/$(request.resource.data.code)).data.exp > request.time));
+        // an approved member approves someone waiting, and nothing else
+        allow update: if signedIn() && member(fid) &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pending']) &&
+          request.resource.data.pending == false;
+        allow delete: if signedIn() && (request.auth.uid == u || famOwner(fid) == request.auth.uid ||
+          (member(fid) && resource.data.get('pending', false) == true));
       }
-      match /data/{d} { allow read, write: if request.auth != null && member(fid); }
-      match /tokens/{t} { allow read, write: if request.auth != null && member(fid); }
+
+      // grandparents: they only ever see their own filtered copy, never the family's data
+      match /guests/{u} {
+        allow read: if signedIn() && (member(fid) || request.auth.uid == u);
+        allow create: if signedIn() && request.auth.uid == u &&
+          request.resource.data.code is string &&
+          get(/databases/$(db)/documents/ginvites/$(request.resource.data.code)).data.fid == fid &&
+          get(/databases/$(db)/documents/ginvites/$(request.resource.data.code)).data.gid == request.resource.data.gid &&
+          get(/databases/$(db)/documents/ginvites/$(request.resource.data.code)).data.exp > request.time;
+        allow delete: if signedIn() && (member(fid) || request.auth.uid == u);
+      }
+      match /shared/{g} {
+        allow read: if signedIn() && (member(fid) || (guest(fid) && guestId(fid) == g));
+        allow write: if signedIn() && member(fid);
+      }
+      match /guestbox/{u} {
+        allow read: if signedIn() && (member(fid) || request.auth.uid == u);
+        allow write: if signedIn() && request.auth.uid == u && guest(fid) &&
+          request.resource.data.keys().hasOnly(['gid', 'msgs', 'ans', 'at']) &&
+          (!('msgs' in request.resource.data) || request.resource.data.msgs.size() <= 60);
+        allow delete: if signedIn() && member(fid);
+      }
+      match /gpics/{p} {
+        allow read: if signedIn() && (member(fid) || guest(fid));
+        allow create, update: if signedIn() && (member(fid) || guest(fid)) &&
+          request.resource.data.keys().hasOnly(['d', 'at']) &&
+          request.resource.data.d is string && request.resource.data.d.size() < 900000;
+        allow delete: if signedIn() && member(fid);
+      }
+
+      // password protection: the family key, wrapped so only the family can open it, and new-phone requests
+      match /vault/{d} {
+        allow read: if signedIn() && member(fid);
+        allow write: if signedIn() && member(fid) && request.resource.data.keys().size() < 20;
+        allow delete: if signedIn() && member(fid);
+      }
+      match /data/{d} {
+        allow read, write: if signedIn() && member(fid);
+      }
+      match /tokens/{t} {
+        allow read, write: if signedIn() && member(fid);
+      }
+      match /pics/{p} {
+        allow read: if signedIn() && member(fid);
+        allow create, update: if signedIn() && member(fid) && request.resource.data.keys().size() < 10;
+        allow delete: if signedIn() && member(fid);
+      }
     }
   }
 }

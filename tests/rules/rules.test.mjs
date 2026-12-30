@@ -1,0 +1,187 @@
+// Tests for firestore.rules, run against Firebase's pretend database (the emulator).
+// Each test signs in as someone (a stranger, a family member, someone waiting to join,
+// a grandparent) and checks what they can and can't do.
+import { test, before, after, beforeEach } from "node:test";
+import { readFileSync } from "node:fs";
+import { initializeTestEnvironment, assertSucceeds, assertFails } from "@firebase/rules-unit-testing";
+import { doc, getDoc, setDoc, updateDoc, deleteDoc, Timestamp } from "firebase/firestore";
+
+let env;
+const FID = "fam1";
+const days = n => Timestamp.fromMillis(Date.now() + n * 864e5);
+
+before(async () => {
+  env = await initializeTestEnvironment({
+    projectId: "demo-corkboard",
+    firestore: { rules: readFileSync(new URL("../../firestore.rules", import.meta.url), "utf8"), host: "127.0.0.1", port: 8080 }
+  });
+});
+after(async () => { await env.cleanup(); });
+
+// The same family before every test: Stephen owns it, Amy is a member, Pat is waiting
+// to be approved, Gran is a grandparent guest who can see the copy called "g1".
+beforeEach(async () => {
+  await env.clearFirestore();
+  await env.withSecurityRulesDisabled(async c => {
+    const db = c.firestore();
+    await setDoc(doc(db, "families", FID), { name: "Test family", owner: "stephen" });
+    await setDoc(doc(db, "families", FID, "members", "stephen"), { role: "owner" });
+    await setDoc(doc(db, "families", FID, "members", "amy"), { role: "member" });
+    await setDoc(doc(db, "families", FID, "members", "pat"), { role: "member", pending: true, code: "GOODCODE" });
+    await setDoc(doc(db, "families", FID, "guests", "gran"), { gid: "g1", code: "GRANCODE" });
+    await setDoc(doc(db, "families", FID, "data", "state"), { j: "{}" });
+    await setDoc(doc(db, "families", FID, "vault", "key"), { v: 1, gen: 1 });
+    await setDoc(doc(db, "families", FID, "pics", "p1"), { d: "x" });
+    await setDoc(doc(db, "families", FID, "shared", "g1"), { ev: [] });
+    await setDoc(doc(db, "families", FID, "shared", "g2"), { ev: [] });
+    await setDoc(doc(db, "families", FID, "gpics", "gp1"), { d: "x", at: 1 });
+    await setDoc(doc(db, "invites", "GOODCODE"), { fid: FID, exp: days(5) });
+    await setDoc(doc(db, "invites", "OLDCODE1"), { fid: FID, exp: days(-1) });
+    await setDoc(doc(db, "ginvites", "GRANCOD2"), { fid: FID, gid: "g2", exp: days(5) });
+    await setDoc(doc(db, "usage", "amy_2026-12-30"), { n: 3 });
+  });
+});
+
+const as = uid => env.authenticatedContext(uid).firestore();
+const nobody = () => env.unauthenticatedContext().firestore();
+const fam = (db, ...p) => doc(db, "families", FID, ...p);
+
+/* ---------- people outside the family ---------- */
+test("someone not signed in can't read anything", async () => {
+  await assertFails(getDoc(fam(nobody())));
+  await assertFails(getDoc(fam(nobody(), "data", "state")));
+});
+test("a stranger can't read the family, its data, its key or its photos", async () => {
+  const db = as("stranger");
+  await assertFails(getDoc(fam(db)));
+  await assertFails(getDoc(fam(db, "data", "state")));
+  await assertFails(getDoc(fam(db, "vault", "key")));
+  await assertFails(getDoc(fam(db, "pics", "p1")));
+  await assertFails(getDoc(fam(db, "members", "amy")));
+});
+test("a stranger can't write the family's data", async () => {
+  await assertFails(setDoc(fam(as("stranger"), "data", "state"), { j: "hacked" }));
+});
+test("a stranger can't join without an invite", async () => {
+  await assertFails(setDoc(fam(as("stranger"), "members", "stranger"), { role: "member", pending: true, code: "NOTACODE" }));
+});
+test("a stranger can't join with an expired invite", async () => {
+  await assertFails(setDoc(fam(as("stranger"), "members", "stranger"), { role: "member", pending: true, code: "OLDCODE1" }));
+});
+test("joining with a good invite puts you in the waiting list, not straight in", async () => {
+  const db = as("newbie");
+  await assertFails(setDoc(fam(db, "members", "newbie"), { role: "member", pending: false, code: "GOODCODE" }));
+  await assertFails(setDoc(fam(db, "members", "newbie"), { role: "owner", pending: true, code: "GOODCODE" }));
+  await assertSucceeds(setDoc(fam(db, "members", "newbie"), { role: "member", pending: true, code: "GOODCODE" }));
+});
+test("you can't add someone else as a member", async () => {
+  await assertFails(setDoc(fam(as("newbie"), "members", "friend"), { role: "member", pending: true, code: "GOODCODE" }));
+});
+test("a stranger can't take over the family by saying they own it", async () => {
+  await assertFails(setDoc(fam(as("stranger")), { name: "Mine", owner: "stranger" }));
+});
+
+/* ---------- someone waiting to be approved ---------- */
+test("someone waiting can see their own member record", async () => {
+  await assertSucceeds(getDoc(fam(as("pat"), "members", "pat")));
+});
+test("someone waiting can't read the family's data, key or photos", async () => {
+  const db = as("pat");
+  await assertFails(getDoc(fam(db, "data", "state")));
+  await assertFails(getDoc(fam(db, "vault", "key")));
+  await assertFails(getDoc(fam(db, "pics", "p1")));
+});
+test("someone waiting can't approve themselves", async () => {
+  await assertFails(updateDoc(fam(as("pat"), "members", "pat"), { pending: false }));
+});
+
+/* ---------- family members ---------- */
+test("a member can read and write the family's data", async () => {
+  const db = as("amy");
+  await assertSucceeds(getDoc(fam(db, "data", "state")));
+  await assertSucceeds(setDoc(fam(db, "data", "state"), { j: "{\"shop\":[]}" }));
+});
+test("a member can approve someone waiting", async () => {
+  await assertSucceeds(updateDoc(fam(as("amy"), "members", "pat"), { pending: false }));
+});
+test("approving can't change anything else about them", async () => {
+  await assertFails(updateDoc(fam(as("amy"), "members", "pat"), { pending: false, role: "owner" }));
+});
+test("a member can't hand the family to someone else", async () => {
+  await assertFails(updateDoc(fam(as("amy")), { owner: "amy" }));
+});
+test("only the owner can delete the family", async () => {
+  await assertFails(deleteDoc(fam(as("amy"))));
+  await assertSucceeds(deleteDoc(fam(as("stephen"))));
+});
+test("a member can't remove another approved member, but the owner can", async () => {
+  await assertFails(deleteDoc(fam(as("amy"), "members", "stephen")));
+  await assertSucceeds(deleteDoc(fam(as("stephen"), "members", "amy")));
+});
+test("a member can turn down someone waiting", async () => {
+  await assertSucceeds(deleteDoc(fam(as("amy"), "members", "pat")));
+});
+
+/* ---------- invites ---------- */
+test("a member can make an invite that lasts a week", async () => {
+  await assertSucceeds(setDoc(doc(as("amy"), "invites", "NEWCODE1"), { fid: FID, exp: days(7) }));
+});
+test("an invite can't last longer than 8 days", async () => {
+  await assertFails(setDoc(doc(as("amy"), "invites", "NEWCODE2"), { fid: FID, exp: days(30) }));
+});
+test("a stranger can't make invites for the family", async () => {
+  await assertFails(setDoc(doc(as("stranger"), "invites", "NEWCODE3"), { fid: FID, exp: days(7) }));
+});
+test("someone waiting can't make invites", async () => {
+  await assertFails(setDoc(doc(as("pat"), "invites", "NEWCODE4"), { fid: FID, exp: days(7) }));
+});
+
+/* ---------- grandparents ---------- */
+test("a grandparent can read their own copy but not another one", async () => {
+  const db = as("gran");
+  await assertSucceeds(getDoc(fam(db, "shared", "g1")));
+  await assertFails(getDoc(fam(db, "shared", "g2")));
+});
+test("a grandparent can't read the family's data, key or members", async () => {
+  const db = as("gran");
+  await assertFails(getDoc(fam(db, "data", "state")));
+  await assertFails(getDoc(fam(db, "vault", "key")));
+  await assertFails(getDoc(fam(db, "members", "amy")));
+});
+test("a grandparent can't change what they're allowed to see", async () => {
+  await assertFails(setDoc(fam(as("gran"), "shared", "g1"), { ev: ["everything"] }));
+});
+test("a grandparent can only write the allowed fields to their own box", async () => {
+  const db = as("gran");
+  await assertSucceeds(setDoc(fam(db, "guestbox", "gran"), { gid: "g1", msgs: [], at: 1 }));
+  await assertFails(setDoc(fam(db, "guestbox", "gran"), { gid: "g1", msgs: [], at: 1, sneaky: true }));
+  await assertFails(setDoc(fam(db, "guestbox", "amy"), { gid: "g1", msgs: [], at: 1 }));
+});
+test("a grandparent's box can't hold more than 60 messages", async () => {
+  await assertFails(setDoc(fam(as("gran"), "guestbox", "gran"), { gid: "g1", msgs: Array(61).fill({ t: "hi" }), at: 1 }));
+});
+test("photos have a size limit", async () => {
+  const db = as("gran");
+  await assertSucceeds(setDoc(fam(db, "gpics", "gp2"), { d: "x".repeat(1000), at: 1 }));
+  await assertFails(setDoc(fam(db, "gpics", "gp3"), { d: "x".repeat(900001), at: 1 }));
+});
+test("a grandparent invite only lets you in to the copy it was made for", async () => {
+  const db = as("grandad");
+  await assertFails(setDoc(fam(db, "guests", "grandad"), { gid: "g1", code: "GRANCOD2" }));
+  await assertSucceeds(setDoc(fam(db, "guests", "grandad"), { gid: "g2", code: "GRANCOD2" }));
+});
+
+/* ---------- AI allowance ---------- */
+test("the AI counter can only go up by one, and only your own", async () => {
+  const db = as("amy");
+  await assertSucceeds(setDoc(doc(db, "usage", "amy_2026-12-30"), { n: 4 }));
+  await assertFails(setDoc(doc(db, "usage", "amy_2026-12-30"), { n: 1 }));
+  await assertFails(setDoc(doc(db, "usage", "amy_2026-12-30"), { n: 9 }));
+  await assertFails(setDoc(doc(db, "usage", "stephen_2026-12-30"), { n: 1 }));
+});
+
+/* ---------- your own account ---------- */
+test("you can only read your own account record", async () => {
+  await assertSucceeds(setDoc(doc(as("amy"), "users", "amy"), { fid: FID }));
+  await assertFails(getDoc(doc(as("stranger"), "users", "amy")));
+});

@@ -20,3 +20,20 @@ export async function aiFail(r) {
   if (r.status === 400 || r.status === 413) return Response.json({ error: "The AI couldn't take that: " + m, code: "bad" }, { status: 502 });
   return Response.json({ error: "The AI service didn't answer (" + r.status + ")", code: "down" }, { status: 502 });
 }
+
+// Ask for an answer through one tool. Newer models don't let us force a tool, so we ask nicely in the system
+// prompt, and if the reply comes back as plain text we ask once more. Returns { input } or { res } (an error reply).
+export async function aiTool(body, name, extraHeaders) {
+  const b = { ...body, tool_choice: { type: "auto" }, system: (body.system ? body.system + "\n\n" : "") + `Always give your answer by calling the ${name} tool, and nothing else.` };
+  const pick = (j) => (j.content || []).find((c) => c.type === "tool_use" && c.name === name);
+  let r = await aiPost(b, extraHeaders); if (!r.ok) return { res: await aiFail(r) };
+  let j = await r.json(), u = pick(j);
+  if (!u) {
+    const msgs = [...b.messages]; if ((j.content || []).length) msgs.push({ role: "assistant", content: j.content });
+    msgs.push({ role: "user", content: `Now call the ${name} tool with your answer.` });
+    r = await aiPost({ ...b, messages: msgs }, extraHeaders); if (!r.ok) return { res: await aiFail(r) };
+    j = await r.json(); u = pick(j);
+  }
+  if (!u) return { res: Response.json({ error: "The AI didn't give an answer this time. Try again", code: "noanswer" }, { status: 502 }) };
+  return { input: u.input || {} };
+}

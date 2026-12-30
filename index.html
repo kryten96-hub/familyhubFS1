@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261230183613">
+<meta name="app-build" content="20261230200124">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -2098,6 +2098,28 @@ body.sit-mode > :not(#sit):not(#toast) { display: none !important;}
 .tdA-t b { font-size: 14.5px;} .tdA-t small { font-size: 12px;}
 .tdA-tk, .tdA-plus { width: 34px; height: 34px;} .tdA-tk svg.i { width: 16px; height: 16px;}
 .tdA-more { margin-top: 8px;}
+
+/* dates sit at the right like other values (Chrome on Android centres them otherwise) */
+.row input[type="date"]::-webkit-date-and-time-value, .row input[type="time"]::-webkit-date-and-time-value { text-align: right;}
+.row input[type="date"], .row input[type="time"] { text-align: right; min-width: 0;}
+/* timetable */
+.tt-now { background: var(--card); border-radius: 24px; padding: 14px 16px 6px; box-shadow: var(--shc); margin-bottom: 18px;}
+.tt-now .h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;} .tt-now .h b { font-size: 16px; font-weight: 800;}
+.tt-now .h .link { color: var(--peri); text-decoration: none; font-weight: 700; font-size: 13.5px;}
+.tt-c { display: flex; align-items: center; gap: 12px; padding: 10px 0; width: 100%; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer;}
+.tt-c + .tt-c { border-top: 1px solid var(--line);}
+.tt-c .tm { width: 50px; flex: none; font-weight: 800; font-size: 14px;} .tt-c .tm small { display: block; font-size: 11.5px; color: var(--mu); font-weight: 600;}
+.tt-c .bar { width: 4px; align-self: stretch; border-radius: 4px; flex: none;}
+.tt-c .tx { flex: 1; min-width: 0;} .tt-c .tx b { display: block; font-size: 15px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;} .tt-c .tx small { display: block; font-size: 12.5px; color: var(--mu); font-weight: 600;}
+.tt-c .now { margin-left: auto; background: var(--lime); color: var(--ink); font-size: 11.5px; font-weight: 800; padding: 4px 9px; border-radius: 999px; flex: none;}
+.tt-free { margin: 6px 0 10px; color: var(--mu); font-weight: 600; font-size: 13.5px;}
+.wk { display: grid; gap: 4px; background: var(--card); border-radius: 22px; padding: 12px; box-shadow: var(--shc); margin-bottom: 16px;}
+.wk .d { text-align: center; font-size: 12px; font-weight: 800; color: var(--mu); padding-bottom: 6px;} .wk .d.on { color: var(--peri);}
+.wk .t { font-size: 10.5px; color: var(--mu2); font-weight: 700; height: 40px;}
+.wk .col { position: relative; border-radius: 10px; background: color-mix(in srgb, var(--peri) 5%, var(--card));}
+.wk .ev { position: absolute; left: 2px; right: 2px; border: 0; border-radius: 9px; padding: 5px; font: inherit; font-size: 10.5px; font-weight: 800; line-height: 1.15; overflow: hidden; text-align: left; cursor: pointer;}
+.wk .ev small { display: block; font-weight: 600; opacity: .85; font-size: 9.5px;}
+.su-kind { min-height: 84px;}
 /* "Did you mean ...?" under the name box in pop-ups */
 .sheet .spell { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; padding: 6px 8px 6px 12px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 13.5px; font-weight: 600; box-shadow: 0 6px 14px rgba(0,0,0,.18);}
 .sheet .spell[hidden] { display: none;}
@@ -2634,20 +2656,20 @@ function setupDraw() {
   const top = (h, p) => `<div class="lg-top"><span class="lg-logo">${LOGO2}</span><h1>${h}</h1><p>${p}</p></div>`, err = `<p class="lg-err">${esc(su.err)}</p>`;
   const f = (id, l, v, ph, on, ex) => `<label class="lg-f"><span>${l}</span><input id="${id}" value="${esc(v)}" placeholder="${ph}" maxlength="40" oninput="${on}" ${ex || ""}/></label>`;
   if (su.step === "start") e.innerHTML = top("Welcome to Corkboard", "Lists, plans, meals and chores for families, flats and students.") +
-    `<div class="lg-card"><h2>Who's it for?</h2><div class="su-kinds">${[["family", "people", "A family", "Shopping, meals, chores, calendar and kids' stuff"], ["flat", "home", "A flat or house share", "Rota, bills split and shared shopping"], ["solo", "user", "Just me", "Study planner, to-do list and my own shopping"]].map(([k, i, n, s]) => `<button type="button" class="su-kind" onclick="suKind('${k}')"><span class="sk-ic sk-${k}">${ic(i)}</span><span><b>${n}</b><small>${s}</small></span><span class="go">${ic("chev")}</span></button>`).join("")}</div>${signedIn() ? `<button type="button" class="btn2 su-b" onclick="suGo('join')">Join a family or flat with a code</button>` : ""}<p class="su-note">${signedIn() ? "Someone already using Corkboard? Ask them for the invite code in Settings, then choose Join." : "You're using Corkboard on this phone only. Sign in from Settings later to share it with your family."}</p></div><button type="button" class="lg-skip" onclick="suSkip()">I'll do this later</button>`;
+    `<div class="lg-card"><h2>Who's it for?</h2><div class="su-kinds">${[["family", "people", "A family", "Shopping, meals, chores, calendar and kids' stuff"], ["flat", "home", "A flat or house share", "Rota, bills split and shared shopping"], ["solo", "user", "Just me", "Study planner, to-do list and my own shopping"]].map(([k, i, n, s]) => `<button type="button" class="su-kind" onclick="suKind('${k}')"><span class="sk-ic sk-${k}">${ic(i)}</span><span><b>${n}</b><small>${s}</small></span><span class="go">${ic("chev")}</span></button>`).join("")}</div>${signedIn() ? `<button type="button" class="btn2 su-b" onclick="suGo('join')">Join a family or flat with a code</button>` : ""}<p class="su-note">${signedIn() ? "Someone already using Corkboard? Ask them for the invite code in Settings, then choose Join." : "You're using Corkboard on this phone only. Sign in from Settings later to share it with others."}</p></div><button type="button" class="lg-skip" onclick="suSkip()">I'll do this later</button>`;
   else if (su.step === "new" && su.kind === "solo") e.innerHTML = top("Just you", "Study, your own to-do list, shopping and bills, all in one place.") +
     `<div class="lg-card">${f("suYou", "Your name", su.you, "e.g. Sam", "suSet('you',this.value)", 'autocomplete="given-name"')}<p class="su-note">Living with flatmates too? Start a flat later from the Corkboard logo and invite them.</p>${err}${cta("Get started", "suCreate()")}<button type="button" class="link su-back" onclick="suGo('start')">Back</button></div>`;
   else if (su.step === "new") e.innerHTML = top(su.kind === "flat" ? "Your flat" : "Your family", su.kind === "flat" ? "Add everyone you live with. They can join with a code later." : "Add everyone who'll use the calendar, chores and lists.") +
     `<div class="lg-card">${f("suFam", su.kind === "flat" ? "Flat name" : "Family name", su.fam, su.kind === "flat" ? "e.g. Flat 4B" : "e.g. The Smiths", "suSet('fam',this.value)")}${f("suYou", "Your name", su.you, "e.g. Sam", "suSet('you',this.value)", 'autocomplete="given-name"')}
     <div class="lg-f"><span>${su.kind === "flat" ? "Who else lives there?" : "Who else is in the family?"}</span>${su.others.map((o, i) => `<div class="su-row"><input class="su-o" value="${esc(o.n)}" placeholder="${i ? "Another name" : "e.g. Alex"}" maxlength="30" oninput="suOther(${i},this.value)"/>${su.kind === "flat" ? "" : `<button type="button" class="su-kid${o.kid ? " on" : ""}" aria-label="${o.kid ? "Child, tap for adult" : "Adult, tap for child"}" onclick="suKid(${i})">${o.kid ? "Child" : "Adult"}</button>`}${su.others.length > 1 || o.n ? `<button type="button" class="su-x" aria-label="Remove" onclick="suDel(${i})">${ic("x")}</button>` : ""}</div>`).join("")}<button type="button" class="link su-add" onclick="suMore()">${ic("plus")}Add another person</button></div>
     <p class="su-note">${su.kind === "flat" ? "Bills and the rota are set up from Home once you're in." : "You can add birthdays, colours and pictures later in Settings. Children don't need their own phone to be on chores and the calendar."}</p>${err}${cta(signedIn() ? (su.kind === "flat" ? "Create flat" : "Create family") : "Done", "suCreate()")}<button type="button" class="link su-back" onclick="suGo('start')">Back</button></div>`;
-  else if (su.step === "join") e.innerHTML = top("Join your family", "Use the 6-letter invite code from someone already in the family.") +
-    `<div class="lg-card">${f("suCode", "Invite code", su.code || "", "e.g. FG98RT", "suSet('code',this.value)", 'autocapitalize="characters" autocomplete="off" style="letter-spacing:.12em;font-weight:800;text-transform:uppercase"')}<p class="su-note">They'll find it in Settings → Family sync.</p>${err}${cta("Join family", "suJoin()")}<button type="button" class="link su-back" onclick="suGo('start')">Back</button></div>`;
+  else if (su.step === "join") e.innerHTML = top("Join with a code", "Use the invite code from someone already in the family or flat.") +
+    `<div class="lg-card">${f("suCode", "Invite code", su.code || "", "e.g. FG98RT", "suSet('code',this.value)", 'autocapitalize="characters" autocomplete="off" style="letter-spacing:.12em;font-weight:800;text-transform:uppercase"')}<p class="su-note">They'll find it in Settings → Family sync.</p>${err}${cta("Join", "suJoin()")}<button type="button" class="link su-back" onclick="suGo('start')">Back</button></div>`;
   else if (su.step === "who") e.innerHTML = top("Which one are you?", "So your chores and events show as yours.") +
     `<div class="lg-card"><div class="su-who">${P().map(p => `<button type="button" onclick="suMe('${p.id}')">${av(p, 48)}<b>${esc(p.n)}</b></button>`).join("") || `<p class="su-note">Loading your family…</p>`}</div>${f("suYou", "Not listed? Type your name", su.you, "Your name", "suSet('you',this.value)")}${err}${cta("Add me", "suMeNew()")}</div>`;
-  else if (su.step === "invite") e.innerHTML = top("Invite your family", "Each person installs Corkboard, creates an account, then chooses Join with a code.") +
+  else if (su.step === "invite") e.innerHTML = top(su.kind === "flat" ? "Invite your flatmates" : "Invite your family", "Each person installs Corkboard, creates an account, then chooses Join with a code.") +
     `<div class="lg-card"><h2>Your invite code</h2><div class="code">${esc(su.code)}</div><button type="button" class="ghost-btn" onclick="suShare()">${ic("send")}Share the invite</button>${cta("Start using Corkboard", "suDone()")}<p class="su-note">You'll always find the code in Settings → Family sync.</p></div>`;
-  else if (su.step === "wait") e.innerHTML = top("Waiting to be let in", "Someone in your family needs to approve you. They'll get a message, and this page moves on by itself.") + `<div class="lg-card"><div class="rcp-wait"><div class="bar"><i style="width:60%"></i></div></div></div><button type="button" class="lg-skip" onclick="famWaitCancel();su.step='join';setupDraw()">Cancel and use a different code</button>`;
+  else if (su.step === "wait") e.innerHTML = top("Waiting to be let in", "Someone already in there needs to approve you. They'll get a message, and this page moves on by itself.") + `<div class="lg-card"><div class="rcp-wait"><div class="bar"><i style="width:60%"></i></div></div></div><button type="button" class="lg-skip" onclick="famWaitCancel();su.step='join';setupDraw()">Cancel and use a different code</button>`;
   else if (su.step === "busy") e.innerHTML = top(su.busy || "Just a moment", "") + `<div class="lg-card"><div class="rcp-wait"><div class="bar"><i style="width:60%"></i></div></div></div>`;
 }
 window.suKind = k => { su.kind = k; suGo('new'); };
@@ -2669,7 +2691,7 @@ window.suCreate = async () => {
   catch (x) { su.step = "new"; su.err = (x && x.message) || "Couldn't create the family. Check you're online."; setupDraw(); }
 };
 window.suJoin = async () => {
-  su.step = "busy"; su.busy = "Joining your family"; setupDraw();
+  su.step = "busy"; su.busy = "Joining"; setupDraw();
   try { await famJoin(su.code); if (sync.pendingFid) { su.step = "wait"; setupDraw(); return; } await suJoined(); }
   catch (x) { su.step = "join"; su.err = (x && x.message) || "Couldn't join. Check you're online."; setupDraw(); }
 };
@@ -2848,10 +2870,10 @@ function todayCard() {
     `<div class="rb"><div class="rb-h"><b>Coming up</b></div>${later.slice(0, 3).map(row).join("") || `<p class="rb-e">Nothing planned</p>`}<button type="button" class="link rb-all" onclick="go('cal')">See all ${ic("chev")}</button></div></div>${bin}${smartStrip()}`;
 }
 /* sync status on Home: shows who is signed in and that changes are saving to the family */
-const syncState = () => !/^https?:$/.test(location.protocol) ? ["Preview copy", "warn"] : !sync.checked && navigator.onLine ? ["Connecting…", "busy"] : !sync.fid ? (sync.user && !sync.user.isAnonymous ? ["No family yet", "warn"] : ["Sign in to sync", "warn"]) : !navigator.onLine ? ["Offline", "warn"] : sync.saving ? ["Saving…", "busy"] : ["Synced", "ok"];
+const syncState = () => !/^https?:$/.test(location.protocol) ? ["Preview copy", "warn"] : !sync.checked && navigator.onLine ? ["Connecting…", "busy"] : !sync.fid ? (sync.user && !sync.user.isAnonymous ? [(isFlat() ? "No flat yet" : isSolo() ? "No home yet" : "No family yet"), "warn"] : ["Sign in to sync", "warn"]) : !navigator.onLine ? ["Offline", "warn"] : sync.saving ? ["Saving…", "busy"] : ["Synced", "ok"];
 const syncPill = () => { const m = me(), [l, c] = syncState(); return `<button type="button" class="mebtn ${c}" id="spill" onclick="go('settings')" aria-label="Settings. ${esc(m ? m.n : "You")}: ${l}">${m ? av(m, 38) : `<span class="av0">${ic("user")}</span>`}<i></i><b>${l}</b></button>`; };
-function syncPillUpdate() { const e = $("spill"); if (!e) return; const [l, c] = syncState(); e.className = "mebtn " + c; e.querySelector("b").textContent = l; e.setAttribute("aria-label", "Family sync: " + l); }
-window.syncWhy = () => setSheet("cloud", "Family sync", "This is a preview copy", "Opened from your phone's files", `<div class="hint" style="line-height:1.6">This copy was opened from your phone's files, so it can't sign in or save to the family. Upload it to GitHub and open it from familyhubfs.netlify.app instead. It then picks up your sign-in and everything syncs as normal.</div>` + cta("OK", "closeSheet()"));
+function syncPillUpdate() { const e = $("spill"); if (!e) return; const [l, c] = syncState(); e.className = "mebtn " + c; e.querySelector("b").textContent = l; e.setAttribute("aria-label", (isFlat() ? "Sync: " : isSolo() ? "Sync: " : "Family sync: ") + l); }
+window.syncWhy = () => setSheet("cloud", (isFlat() ? "Sync" : isSolo() ? "Sync" : "Family sync"), "This is a preview copy", "Opened from your phone's files", `<div class="hint" style="line-height:1.6">This copy was opened from your phone's files, so it can't sign in or save to the family. Upload it to GitHub and open it from familyhubfs.netlify.app instead. It then picks up your sign-in and everything syncs as normal.</div>` + cta("OK", "closeSheet()"));
 window.addEventListener("online", syncPillUpdate); window.addEventListener("offline", syncPillUpdate);
 /* Home, card style: dark feature card, a row of this week's dinners, big cards for what needs doing */
 window.binDone = d => { event.stopPropagation(); const was = ls.get("fam-bin-done", ""); ls.set("fam-bin-done", d); render(); toast("Bins done 👍", () => { ls.set("fam-bin-done", was); render(); }); };
@@ -2886,7 +2908,7 @@ function renderHome() {
       ${qtile("info", "info", "Info", "info", "")}`}
     </div>
     <div class="grid hm">${isSolo() ? todoBar() : `
-      <button type="button" class="t t-msg" onclick="go('notes')"><span class="ic">${ic("chat")}</span><span class="mm">${`<span class="mt"><b>Messages</b>${un ? `<em class="new2">${un} new</em>` : last ? `<i>${esc(ago(last.ts))}</i>` : ""}</span><span class="mx">${last ? `<span class="who">${esc((person(last.p) || {}).n || "Family")}:</span> ` + esc(last.t || "Photo") : "Say hello to the family"}</span>`}</span>${(fam => (fam.length ? `<span class="mon2">${fam.map(p => `<span class="${isOnline(p.id) ? "on" : ""}" title="${esc(p.n)}${isOnline(p.id) ? " online" : ""}">${av(p, 30)}</span>`).join("")}</span>` : "") + `<span class="mgo">${ic("chev")}</span>`)(P().filter(p => p.id !== meId()))}</button>`}
+      <button type="button" class="t t-msg" onclick="go('notes')"><span class="ic">${ic("chat")}</span><span class="mm">${`<span class="mt"><b>Messages</b>${un ? `<em class="new2">${un} new</em>` : last ? `<i>${esc(ago(last.ts))}</i>` : ""}</span><span class="mx">${last ? `<span class="who">${esc((person(last.p) || {}).n || (isFlat() ? "Flat" : isSolo() ? "Just me" : "Family"))}:</span> ` + esc(last.t || "Photo") : "Say hello to the " + grpWord()}</span>`}</span>${(fam => (fam.length ? `<span class="mon2">${fam.map(p => `<span class="${isOnline(p.id) ? "on" : ""}" title="${esc(p.n)}${isOnline(p.id) ? " online" : ""}">${av(p, 30)}</span>`).join("")}</span>` : "") + `<span class="mgo">${ic("chev")}</span>`)(P().filter(p => p.id !== meId()))}</button>`}
     </div>`;
 }
 
@@ -3110,7 +3132,8 @@ const PRE_GEN = ["Away", "Holiday", "Appointment", "Birthday", "Anniversary", "S
 const PTYPE = { Training: "school", Swimming: "school", School: "school", Away: "holiday", Holiday: "holiday", Appointment: "appointment", Birthday: "birthday", Anniversary: "birthday" };
 /* quick picks are kept in the family's own data (S.picks), not in the code; the first time, they start from the
    general list plus a birthday for each person, and any picks saved before */
-const quickPicks = () => { if (!Array.isArray(S.picks)) S.picks = [...new Set([...PRE_GEN.filter(x => x !== "Birthday"), ...P().map(p => p.n + (/s$/i.test(p.n) ? "’" : "’s") + " birthday"), ...(S.presets || [])])]; return S.picks; };
+const PRE_FLAT = ["Flat meeting", "Landlord visit", "Inspection", "Party", "Away", "Going home"], PRE_SOLO = ["Lecture", "Seminar", "Exam", "Going home", "Away", "Appointment"];
+const quickPicks = () => { if ((isFlat() || isSolo()) && Array.isArray(S.picks) && S.picks.includes("Anniversary") && S.picks.includes("School")) delete S.picks; if (!Array.isArray(S.picks)) S.picks = [...new Set([...(isFlat() ? PRE_FLAT : isSolo() ? PRE_SOLO : PRE_GEN).filter(x => x !== "Birthday"), ...P().map(p => p.n + (/s$/i.test(p.n) ? "’" : "’s") + " birthday"), ...(S.presets || [])])]; return S.picks; };
 const EV_WORDS = [["work", /\b(work|working|shift|shifts|office|meeting|conference|interview|on call|deadline)\b/i], ["birthday", /\b(birthday|bday|b'day|b-day)\b/i],
   ["holiday", /\b(holiday|holidays|vacation|caravan|camping|trip|getaway|cruise|half term|away)\b/i], ["school", /\b(school|inset|term|parents'? evening|nativity|sports day|class|exam|exams|assembly|nursery|college|swimming|training)\b/i],
   ["appointment", /\b(appointment|appt|dentist|doctor|doctors|gp|hospital|clinic|vet|vets|optician|haircut|hairdresser|barber|physio|jab|check-?up|mot|service)\b/i]];
@@ -3129,7 +3152,7 @@ window.evShow = focus => {
   evDraw();
 };
 /* the family's own categories live in family data (S.cats): { k, n, u: "a" all day | "t" has a time | "y" repeats yearly } */
-const allTypes = () => [...TYPES, ...(S.cats || []).map(c => [c.k, "", c.n, c])];
+const allTypes = () => [...TYPES.map(t => t[0] === "school" && (isFlat() || isSolo()) ? [t[0], "🎓", "Uni or college", t[3]].filter(x => x !== undefined) : t), ...(S.cats || []).map(c => [c.k, "", c.n, c])];
 const catHit = v => (S.cats || []).find(c => new RegExp("\\b" + c.n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i").test(v));
 function ev_title() {
   const v = $("shTitle").value; ev.d.t = v;
@@ -3317,8 +3340,9 @@ const roundBtn = (icon, label, fn) => `<button type="button" class="round" aria-
 const HERO = { cal: ["cal", 0], shop: ["shop", 0], meals: ["meal", 0], chores: ["chore", 0], bins: ["bin", 1], info: ["info", 1], notes: ["msg", 0], settings: ["ink", 0] };
 /* o: tag, title (html), sub (html), right (buttons), ring, acts (pills), can (bin drawing) */
 function pageHero(k, o) {
-  const NAME = { cal: "Calendar", shop: "Shopping", meals: "Meals", chores: "Chores", bins: "Bins", info: "Family Info", notes: "Messages", settings: "Settings", memo: "Pinboard", study: "Study", bills: "Bills" };
+  const NAME = { cal: "Calendar", shop: "Shopping", meals: "Meals", chores: "Chores", bins: "Bins", info: (isFlat() ? "Flat Info" : isSolo() ? "My Info" : "Family Info"), notes: "Messages", settings: "Settings", memo: "Pinboard", study: "Study", bills: "Bills" };
   if (k === "chores" && typeof isSolo === "function" && isSolo()) NAME.chores = "To-do";
+  if (k === "info" && typeof isFlat === "function") NAME.info = isFlat() ? "Flat Info" : isSolo() ? "My Info" : (isFlat() ? "Flat Info" : isSolo() ? "My Info" : "Family Info");
   const head = `<div class="v3h"><button type="button" class="bk" aria-label="Back" onclick="go('home')">${ic("chevL")}</button><h1>${NAME[k]}</h1><div class="acts">${o.right || ""}</div></div>`;
   o.sub = "";
   if (o.card) return head + (o.sub ? `<p class="v3s">${o.sub}</p>` : "") + o.card;
@@ -3438,7 +3462,7 @@ function renderShop() {
     (open ? `<button type="button" class="${done ? "ghost-btn" : "ghost-btn onb"}" onclick="shOnline()">${IC_BAG}Shop online${S.shopAt && SHOPS.find(x => x.k === S.shopAt) ? " at " + esc(SHOPS.find(x => x.k === S.shopAt).n) : ""}</button>` : "") +
     (done ? `<button type="button" class="cta still" onclick="shFinish()">Finish shop · ${done} ticked<i>${ic("tick")}</i></button>` : "");
 }
-/* ---------- 17b. Home and other: things to buy that aren't the weekly shop (curtains, school shoes, a hose reel) ---------- */
+/* ---------- 17b. Home and other: things to buy that aren't the weekly shop (curtains, shoes, a hose reel) ---------- */
 /* S.things: { id, t, q (how many), note, rooms (one or more; older items have room), for (person it's for), when: s|m|n, price, who (who's buying), link, d, doneAt, by, ts }   S.rooms: extra places the family has added */
 const ROOMS0 = ["Whole house", "Living room", "Kitchen", "Bedroom", "Bathroom", "Garden"];
 const roomsOnly = () => [...new Set([...ROOMS0, ...(S.rooms || [])])];
@@ -3482,9 +3506,9 @@ function renderThings(seg) {
   const order = Object.keys(groups).sort((a, b) => Math.min(...groups[a].map(rank)) - Math.min(...groups[b].map(rank)) || (a === "Anywhere") - (b === "Anywhere") || roomsAll().indexOf(a.split(/, | and /)[0]) - roomsAll().indexOf(b.split(/, | and /)[0]));
   const secs = order.map(k => `<div class="th-h"><b>${esc(k)}</b></div><div class="aisle th-list">${groups[k].sort((a, b) => rank(a) - rank(b)).map(row).join("")}</div>`).join("");
   $("p-shop").innerHTML = pageHero("shop", { right: roundBtn("dots", "More", "shMenu()"), sub: n ? n + " to buy" + (soon ? ", " + soon + " needed this week" : "") : "Nothing to buy" }) +
-    `<div class="sb-hero"><span class="art" aria-hidden="true">${IC_BAG}<em>${badgeN(n)}</em></span><div class="tx"><small>Home and other</small><b>${n ? n + (n === 1 ? " thing" : " things") + " to buy" : "Nothing to buy"}</b><span>${open.length ? (soon ? soon + " needed this week" : "Nothing urgent") : "Curtains, school shoes, a new kettle…"}</span></div></div>` + seg +
+    `<div class="sb-hero"><span class="art" aria-hidden="true">${IC_BAG}<em>${badgeN(n)}</em></span><div class="tx"><small>Home and other</small><b>${n ? n + (n === 1 ? " thing" : " things") + " to buy" : "Nothing to buy"}</b><span>${open.length ? (soon ? soon + " needed this week" : "Nothing urgent") : "Curtains, shoes, a new kettle…"}</span></div></div>` + seg +
     `<div class="addbar top">${IC_BAG}<input id="thIn" placeholder="Add something to buy…" enterkeyhint="send" autocomplete="off" onkeydown="if(event.key==='Enter'){thQuick();event.preventDefault()}"/><button type="button" class="send" aria-label="Add" onclick="thQuick()">${ic("tick")}</button></div>` +
-    (secs || `<div class="nothing">Things that aren't the weekly shop go here, like curtains, school shoes or a new kettle. Add one above.</div>`) +
+    (secs || `<div class="nothing">Things that aren't the weekly shop go here, like curtains, shoes or a new kettle. Add one above.</div>`) +
     (open.length ? `<button type="button" class="ghost-btn" onclick="hoOnline()">${IC_BAG}${S.homeAt && homeShop(S.homeAt) ? (homeShop(S.homeAt).cmp ? "Compare prices on " : "Shop online at ") + esc(homeShop(S.homeAt).n) : "Shop online"}</button>` : "") +
     (done.length ? `<button type="button" class="ghost-btn" onclick="thDone()">${ic(thing.done ? "chevL" : "clock")}${thing.done ? "Hide what's been bought" : "Show what's been bought · " + done.length}</button>` : "") +
     (thing.done && done.length ? `<div class="th-h"><b>Bought</b></div><div class="aisle th-list">${done.sort((a, b) => (b.doneAt || "") < (a.doneAt || "") ? -1 : 1).slice(0, 40).map(row).join("")}</div>` : "");
@@ -3561,7 +3585,7 @@ const SHOPS = [
 const shopTerm = x => { const a = x.amt && !/\b(?:tsp|tbsp|pinch|clove)/i.test(x.amt) ? " " + x.amt.replace(/^\d+\s*×\s*/, "") : ""; return (x.t + a).toLowerCase().replace(/\s+/g, " ").trim(); };
 let onl = { seen: {} };
 window.shOnline = () => { const at = SHOPS.find(x => x.k === S.shopAt); if (!at) return shAtPick(); onlDraw(true); };
-window.shAtPick = () => setSheet("bag", "Shop online", "Where do you shop?", "Saved for the whole family. You can change it any time", `<div class="rows">${SHOPS.map(x => `<button type="button" class="row" onclick="shAtSet('${x.k}')"><span class="ic" style="background:var(--c-shop-bg);color:var(--c-shop)">${ic("cart")}</span>${esc(x.n)}${S.shopAt === x.k ? `<span class="v">${ic("tick")}</span>` : `<span class="v"><span class="chev">${ic("chev")}</span></span>`}</button>`).join("")}</div>`);
+window.shAtPick = () => setSheet("bag", "Shop online", "Where do you shop?", (isFlat() ? "Saved for the whole flat. You can change it any time" : isSolo() ? "Saved for you. You can change it any time" : "Saved for the whole family. You can change it any time"), `<div class="rows">${SHOPS.map(x => `<button type="button" class="row" onclick="shAtSet('${x.k}')"><span class="ic" style="background:var(--c-shop-bg);color:var(--c-shop)">${ic("cart")}</span>${esc(x.n)}${S.shopAt === x.k ? `<span class="v">${ic("tick")}</span>` : `<span class="v"><span class="chev">${ic("chev")}</span></span>`}</button>`).join("")}</div>`);
 window.shAtSet = k => { S.shopAt = k; save(); onlDraw(true); };
 function onlDraw(fresh) {
   const at = SHOPS.find(x => x.k === S.shopAt), L = (S.shop || []).filter(x => !x.d), got = (S.shop || []).filter(x => x.d).length;
@@ -4005,7 +4029,7 @@ window.shareMenu = () => {
   setSheet("send", "Shared with Corkboard", "What's this for?", shr.img ? "A photo or screenshot" : shr.url ? "A link" : "Some text", prev + `<div class="rows">` +
     (shr.img && smartOn() ? row(ic("spark"), "Read a letter or card", "Finds dates, jobs and things to buy", "shareLetter()") : "") +
     row(ic("pot"), "Recipe for a meal", "Pick the ingredients you need", "shareRecipe()") +
-    row(ic("chat"), "Send to Messages", "Share it with the family", "shareMsg()") +
+    row(ic("chat"), "Send to Messages", (isFlat() ? "Share it with the flat" : isSolo() ? "Save it" : "Share it with the family"), "shareMsg()") +
     row(ic("check"), shr.img ? "Chores from it" : "Make chores", "Each line becomes a chore", "shareTo('c')") + row(ic("cal"), "Add to calendar", "Picks up days and times", "shareTo('e')") + `</div>`);
 };
 /* A photo of a letter is full sentences broken across lines, so "each line becomes a chore" makes nonsense.
@@ -4035,7 +4059,7 @@ window.shareRecipe = () => {
 };
 window.shareRecipeGo = d => { mlDay = d; if (shr.img) rcpImg(shr.img); else if (shr.url && shr.txt.replace(shr.url, "").trim().length < 80) rcpFetch(shr.url); else rcpFromText(shr.txt); };
 window.shareMsg = async () => {
-  if (shr.img) { go("notes"); try { msgP = await picShrink(shr.img); } catch (e) { return toast("Couldn't open that photo"); } setSheet("chat", "Messages", "Send a photo", "To the family", `<img class="sendpic" src="${msgP}" alt=""/><input class="fld" id="msgCap" placeholder="Add a caption (optional)" maxlength="300"/>` + cta("Send", "msgPicSend()")); return; }
+  if (shr.img) { go("notes"); try { msgP = await picShrink(shr.img); } catch (e) { return toast("Couldn't open that photo"); } setSheet("chat", "Messages", "Send a photo", (isFlat() ? "To the flat" : isSolo() ? "Just for you" : "To the family"), `<img class="sendpic" src="${msgP}" alt=""/><input class="fld" id="msgCap" placeholder="Add a caption (optional)" maxlength="300"/>` + cta("Send", "msgPicSend()")); return; }
   closeSheet(); go("notes"); setTimeout(() => { const i = $("msgIn"); if (i) { i.value = shr.txt; i.focus(); } }, 120);
 };
 window.shareTo = async k => {
@@ -4106,7 +4130,7 @@ window.recBook = () => {
   const chip = (k, t2) => `<button type="button" class="chip${book.f === k ? " on" : ""}" onclick="recF('${k}')">${t2}</button>`;
   const row = x => { const r = x.r, n = recIng(r).length, st = (r.steps || []).length, u = pix("meal", r.name), i = Math.abs([...r.name].reduce((a, c) => a + c.charCodeAt(0), 0)) % 5;
     return `<button type="button" class="li" onclick="recView('${r.id}')"><span class="thumb${u ? " ph" : ""}" style="background:${MEAL_TINT[i]}">${mealEmoji(r.name)}${u ? imgTag(u, "px") : ""}</span><span class="tx"><b>${esc(r.name)}</b><small>${n} ${n === 1 ? "ingredient" : "ingredients"}, ${st ? st + (st === 1 ? " step" : " steps") : "No method yet"}, ${cookedTxt(x).toLowerCase()}</small></span><span class="go">${ic("chev")}</span></button>`; };
-  sheet({ c: "meal", icon: "star", tag: "Meals", title: "Recipe book", sub: R.length ? R.length + (R.length === 1 ? " saved recipe" : " saved recipes") : "Save the meals your family loves",
+  sheet({ c: "meal", icon: "star", tag: "Meals", title: "Recipe book", sub: R.length ? R.length + (R.length === 1 ? " saved recipe" : " saved recipes") : (isFlat() ? "Save the meals the flat loves" : isSolo() ? "Save the meals you loves" : "Save the meals your family loves"),
     body: (R.length > 1 ? `<div class="c-people rb-f">${chip("", "All")}${chip("o", "Cooked often")}${chip("l", "Not had lately")}</div>` : "") +
       (L.length ? `<div class="list rb-list">${L.map(row).join("")}</div>` : R.length ? `<div class="nothing">${book.f === "o" ? "Nothing cooked twice yet" : "Everything's been cooked lately"}</div>` : `<div class="nothing">Add recipes by typing them in, from a link, or with a photo of a cookbook page.</div>`) +
       `<button type="button" class="ghost-btn" onclick="recFind('')">${ic("search")}Find a recipe</button>` + cta("Add your own recipe", "recAdd()") });
@@ -4135,7 +4159,7 @@ function recEditDraw(isNew) {
     : `<div class="li ed-li" data-k="${k}" data-i="${i}">${k === "s" ? `<span class="ed-n ed-drag" onpointerdown="edDrag(event,'s',${i})">${i + 1}</span>` : `<span class="ed-h ed-drag" aria-label="Drag to move" onpointerdown="edDrag(event,'i',${i})">${ic("lines")}</span>`}<button type="button" class="tx" onclick="edEdit('${k}',${i})"><b>${k === "i" ? amt(t) : esc(t)}</b></button><button type="button" class="ed-x" aria-label="Remove" onclick="edDel('${k}',${i})">${ic("x")}</button></div>`;
   const add = (k, ph) => `<div class="addbar ed-add">${ic("plus")}<input id="edAdd${k}" placeholder="${ph}" enterkeyhint="done" autocomplete="off" onkeydown="if(event.key==='Enter'){edAdd('${k}');event.preventDefault()}"/><button type="button" class="send" aria-label="Add" onclick="edAdd('${k}')">${ic("tick")}</button></div>`;
   const sv = Math.max(0, parseInt(d.serves, 10) || 0);
-  sheetBody(`<div class="ed-root"></div>` + (d.src && d.unsure ? `<div class="rs-note">${IC_SPARK}<span><b>Read from ${esc(d.src.book || "a cookbook")}${d.src.page ? ", page " + esc(d.src.page) : ""}</b><br>Check anything that looks wrong. Tap a line to change it. Scanned recipes stay with your family.</span></div>` : "") +
+  sheetBody(`<div class="ed-root"></div>` + (d.src && d.unsure ? `<div class="rs-note">${IC_SPARK}<span><b>Read from ${esc(d.src.book || "a cookbook")}${d.src.page ? ", page " + esc(d.src.page) : ""}</b><br>Check anything that looks wrong. Tap a line to change it. Scanned recipes stay with your ${grpWord()}.</span></div>` : "") +
     kHead("Ingredients", d.ing.length ? d.ing.length + (d.ing.length === 1 ? " item" : " items") : "") + (d.ing.length ? `<div class="list ed-list" id="edLi">${d.ing.map((t, i) => row("i", t, i)).join("")}</div>` : "") + add("i", "Add an ingredient, e.g. 1 onion") +
     kHead("Method", d.steps.length ? d.steps.length + (d.steps.length === 1 ? " step" : " steps") : "") + (d.steps.length ? `<div class="list ed-list ed-steps" id="edLs">${d.steps.map((t, i) => row("s", t, i)).join("")}</div>` : "") + add("s", d.steps.length ? "Add a step" : "Add the first step, e.g. Fry the onion") +
     `<div class="rows th-rows"><div class="row"><span class="ic">${ic("people")}</span>Serves<span class="step2" style="margin-left:auto"><button type="button" aria-label="Fewer"${sv <= 1 ? " disabled" : ""} onclick="edServes(-1)">${ic("minus")}</button><b>${sv || "–"}</b><button type="button" aria-label="More" onclick="edServes(1)">${ic("plus")}</button></span></div>` +
@@ -4289,7 +4313,7 @@ function ideasOwn() {
     const age = last ? (pd(t) - pd(last)) / 864e5 : 999;
     if (last && age < 14) return null;
     let why = "", tag = "";
-    if (past.length >= 3) { const gap = (pd(last) - pd(past[0])) / 864e5 / (past.length - 1); why = age > gap * 1.5 ? "A family favourite, last had " + weeksAgo(last) : "You have it about every " + Math.max(1, Math.round(gap / 7)) + (Math.round(gap / 7) <= 1 ? " week" : " weeks"); tag = "fav"; }
+    if (past.length >= 3) { const gap = (pd(last) - pd(past[0])) / 864e5 / (past.length - 1); why = age > gap * 1.5 ? (isFlat() ? "A flat favourite, last had " : isSolo() ? "A home favourite, last had " : "A family favourite, last had ") + weeksAgo(last) : "You have it about every " + Math.max(1, Math.round(gap / 7)) + (Math.round(gap / 7) <= 1 ? " week" : " weeks"); tag = "fav"; }
     else if (past.length) { why = "Had " + (past.length === 1 ? "once" : "twice") + ", last " + weeksAgo(last); tag = "had"; }
     else if (o.rec) { why = "In your recipe book, not cooked yet"; tag = "book"; }
     else return null;
@@ -4328,7 +4352,7 @@ async function ideasLoad(force) {
 }
 function ideasHTML() {
   const F = FOOD();
-  if (!F.set) return `<button type="button" class="banner b-meal" onclick="foodPrefs()"><span class="bi">${ic("pot")}</span><span class="tx"><b>Get meal ideas</b><small>Tell us what your family eats</small></span><span class="go">${ic("chev")}</span></button>`;
+  if (!F.set) return `<button type="button" class="banner b-meal" onclick="foodPrefs()"><span class="bi">${ic("pot")}</span><span class="tx"><b>Get meal ideas</b><small>${isSolo() ? "Tell us what you like to eat" : isFlat() ? "Tell us what the flat eats" : "Tell us what your family eats"}</small></span><span class="go">${ic("chev")}</span></button>`;
   if (!ideaList) { ideasLoad(); return `<div class="hb-h id-h"><b>Ideas for next week</b><button type="button" class="link" onclick="foodPrefs()">Preferences</button></div><div class="nothing">Finding ideas…</div>`; }
   const up = THUMB;
   return `<div class="hb-h id-h"><b>Ideas for next week</b><button type="button" class="link" onclick="foodPrefs()">Preferences</button></div>` + (ideaList.length ? `<div class="ideas">${ideaList.map((x, i) => {
@@ -4336,7 +4360,7 @@ function ideasHTML() {
     return `<div class="li mcard idea"><button type="button" class="idm" onclick="ideaOpen(${i})"><span class="thumb${u ? " ph" : ""}" style="background:${MEAL_TINT[i % 5]}">${mealEmoji(x.name)}${u ? imgTag(u, "px") : ""}</span><span class="tx"><b>${esc(x.name)}</b><small>${esc(x.why)}</small></span></button><button type="button" class="plan" onclick="ideaPlan(${i})">Plan</button>` +
       `<div class="idf"><small>${esc(ideaWhy(x))}</small><button type="button" class="thb${st === "u" ? " on" : ""}" aria-label="More like this" onclick="ideaFb(${i},1)">${up}</button><button type="button" class="thb dn${st === "d" ? " on" : ""}" aria-label="Fewer like this" onclick="ideaFb(${i},-1)">${up}</button></div></div>`; }).join("")}</div>` : `<div class="nothing">No ideas fit right now. Try changing your preferences, or plan a few more meals so the app can learn.</div>`);
 }
-const ideaWhy = x => { const F = FOOD(), ty = typesOf(x.txt), l = ty.find(k => (F.likes || []).includes(k)), u = ty.find(k => ((F.fb || {})[k] || 0) > 0); return u ? "You liked " + typeName(u) + " ideas" : l ? "Because you like " + typeName(l) : x.own ? "From your family's meals" : "Something different"; };
+const ideaWhy = x => { const F = FOOD(), ty = typesOf(x.txt), l = ty.find(k => (F.likes || []).includes(k)), u = ty.find(k => ((F.fb || {})[k] || 0) > 0); return u ? "You liked " + typeName(u) + " ideas" : l ? "Because you like " + typeName(l) : x.own ? (isFlat() ? "From the flat's meals" : isSolo() ? "From your meals" : "From your family's meals") : "Something different"; };
 window.ideaOpen = i => { const x = ideaList[i]; if (!x) return; if (x.rec) return recView(x.rec.id); if (x.mdb) { recCur = Object.assign({}, x.mdb, { why: x.why }); return recDraw(); } const r = recByName(x.name); if (r) return recView(r.id); recCur = { id: "", name: x.name, ing: [], steps: [], why: x.why }; const past = Object.keys(S.meals || {}).filter(d => (S.meals[d].t || "").toLowerCase() === x.name.toLowerCase()).sort().pop(); if (past) recCur.ing = mealItems(S.meals[past]); recDraw(); };
 window.ideaPlan = i => { ideaOpen(i); recPlan(); };
 window.ideaFb = (i, v) => {
@@ -4362,13 +4386,13 @@ function fpDraw() {
   const ppl = P().filter(p => p.n), nm = (person(d.who) || {}).n || "", dl = id => (d.per[id] || []).map(k => (DIETS.find(x => x[0] === k) || [k, k])[1]).join(", ");
   /* one row per person; the open row shows their diet choices */
   const ppl2 = `<div class="list fp-ppl">${ppl.map(p => { const on = d.who === p.id; return `<div class="fp-p${on ? " on" : ""}"><button type="button" class="li" aria-expanded="${on}" onclick="fpWho('${on ? "" : p.id}')">${av(p, 40)}<span class="tx"><b>${esc(p.n)}</b><small>${esc(dl(p.id) || "Eats anything")}</small></span><span class="cv">${ic("chev")}</span></button>${on ? `<div class="tiles fp-d">${DIETS.map(([k, t]) => chip(cur, k, t)).join("")}</div>` : ""}</div>`; }).join("")}</div>`;
-  const body = `<div class="k">Diet · for each person</div><div class="hint fp-h">${ppl.length ? "Tap someone to set their diet. Family dinners will suit everyone" : "Ideas will only suggest meals that fit"}</div>${ppl.length ? ppl2 : `<div class="tiles">${DIETS.map(([k, t]) => chip(cur, k, t)).join("")}</div>`}` +
-    `<div class="k">Likes · for the whole family</div><div class="hint fp-h">We'll suggest more of these</div><div class="tiles">${LIKES.map(([k, t]) => chip(d.likes, k, t)).join("")}</div>` +
-    `<div class="k">Not keen on · for the whole family</div><div class="hint fp-h">We'll leave these out</div><div class="tiles">${AVOIDS.map(([k, t]) => chip(d.avoid, k, t)).join("")}</div>` +
+  const body = `<div class="k">Diet · for each person</div><div class="hint fp-h">${ppl.length ? (isFlat() ? "Tap someone to set their diet. Flat dinners will suit everyone" : isSolo() ? "Tap someone to set their diet. Just me dinners will suit everyone" : "Tap someone to set their diet. Family dinners will suit everyone") : "Ideas will only suggest meals that fit"}</div>${ppl.length ? ppl2 : `<div class="tiles">${DIETS.map(([k, t]) => chip(cur, k, t)).join("")}</div>`}` +
+    `<div class="k">Likes · ${isSolo() ? "for you" : isFlat() ? "for the whole flat" : "for the whole family"}</div><div class="hint fp-h">We'll suggest more of these</div><div class="tiles">${LIKES.map(([k, t]) => chip(d.likes, k, t)).join("")}</div>` +
+    `<div class="k">Not keen on · ${isSolo() ? "for you" : isFlat() ? "for the whole flat" : "for the whole family"}</div><div class="hint fp-h">We'll leave these out</div><div class="tiles">${AVOIDS.map(([k, t]) => chip(d.avoid, k, t)).join("")}</div>` +
     `<div class="k">Goals for the week · optional</div><div class="hint fp-h">Meal plans lean towards these. No counting, no tracking</div><div class="tiles">${GOALS.map(([k, t]) => chip(d.goals, k, t)).join("")}</div>` +
     `<div class="hint fp-note">Gluten, dairy and nut free are checked from each recipe's ingredients. That's a good guide, not a guarantee, so always check labels for allergies.</div>` + cta("Save", "fpSave()");
   if (document.querySelector("#sheet .fp")) { sheetBody(`<div class="fp">${body}</div>`); return; }
-  sheet({ c: "meal", icon: "pot", tag: "Meals", title: "What does your family eat?", sub: "Ideas will only suggest meals that fit", body: `<div class="fp">${body}</div>` });
+  sheet({ c: "meal", icon: "pot", tag: "Meals", title: (isFlat() ? "What does the flat eat?" : isSolo() ? "What do you eat?" : "What does your family eat?"), sub: "Ideas will only suggest meals that fit", body: `<div class="fp">${body}</div>` });
 }
 window.fpWho = id => { fpDraft.who = id; fpDraw(); };
 window.fpTog = (g, k) => { const d = fpDraft; if (g === "diet" && !d.who && P().some(p => p.n)) return; const a = g === "diet" ? (d.who ? d.per[d.who] : d.diet) : d[g], i = a.indexOf(k); if (i >= 0) a.splice(i, 1); else { a.push(k); if (g === "likes") d.avoid = d.avoid.filter(x => x !== k); if (g === "avoid") d.likes = d.likes.filter(x => x !== k); } fpDraw(); };
@@ -4485,7 +4509,7 @@ function aiDedupe(L) {
   return L;
 }
 function aiDraw(fresh) {
-  const n = aiR.id ? (S.notes || []).find(x => x.id === aiR.id) : null, who = n ? (person(n.p) || {}).n || "the family" : "";
+  const n = aiR.id ? (S.notes || []).find(x => x.id === aiR.id) : null, who = n ? (person(n.p) || {}).n || (isFlat() ? "the flat" : isSolo() ? "you" : "the family") : "";
   const row = (x, i, icon, col, sub) => `<div class="li si2 rci ai-l${x.on ? "" : " off"}"><span class="ai-ic" style="${col}">${ic(icon)}</span><span class="tx"><input class="ai-in" value="${esc(x.t)}" aria-label="Edit" onchange="aiSet(${i},'t',this.value)"/><small>${sub}</small></span><button type="button" class="ctk${x.on ? " pk" : ""}" aria-label="${x.on ? "Leave out " : "Include "}${esc(x.t)}" onclick="aiTog(${i})">${ic("tick")}</button></div>`;
   const grp = (k, title, f) => { const R = aiR.L.map((x, i) => [x, i]).filter(([x]) => x.k === k); return R.length ? `<div class="k">${title}</div><div class="list rcl">${R.map(([x, i]) => f(x, i)).join("")}</div>` : ""; };
   const body = (n ? `<div class="ai-quote">“${esc(String(n.t).slice(0, 220))}”</div>` : `<div class="rs-note">${IC_SPARK}<span><b>Read from your photo</b><br>Check the details. Tap a name, date or time to change it.</span></div>`) +
@@ -4776,8 +4800,8 @@ function infoAlt(sorted, sub) {
   const lk = x => x.i.x ? `<span class="vb">${ic("lock")}</span>` : "";
   const val = x => { const [k, p] = x.kp, id = x.i.id; if ((k === "login" || k === "account") && (p.pw || (p._locked && k === "login"))) return `${p.us ? esc(p.us) + ", " : ""}${lk(x)}<span id="pw_${id}">••••••••</span>`; return lk(x) + esc(sub(x)); };
   const itip = !sorted.length ? "" : `<button type="button" class="ptip vlock isafe" onclick="infoTips()"><span class="pi">${ic("lock")}</span><span><b>${vOn() ? "Passwords are encrypted on your phones" : "Keeping your info safe"}</b><small>Tips for keeping logins safe</small></span><span class="go">${ic("chev")}</span></button>`;
-  const lockTop = vLockedNow() && sorted.some(x => infoLocked(x.i)) ? `<button type="button" class="ptip vlock" onclick="vUnlock()"><span class="pi">${ic("lock")}</span><span><b>Passwords are locked on this phone</b><small>Tap to unlock with another family phone or your recovery code</small></span><span class="go">${ic("chev")}</span></button>` : "";
-  return lockTop + wf + kinds.map(k => `<div class="ish">${NAMES[k]}</div><div class="ilist">${rest.filter(x => x.kp[0] === k).map(x => `<div class="irow" role="button" tabindex="0" onclick="infoOpen('${x.i.id}')">${ini(x.i.t, n++)}<span class="tx"><b>${esc(x.i.t)}</b><small>${val(x)}</small></span>${action(x)}</div>`).join("")}</div>`).join("") + (info.q ? "" : hdatesHTML()) + (sorted.length ? itip : (S.hdates || []).length ? "" : `<div class="nothing">Keep the WiFi, school number, logins and dates like the car MOT here. Tap + to add.</div>`);
+  const lockTop = vLockedNow() && sorted.some(x => infoLocked(x.i)) ? `<button type="button" class="ptip vlock" onclick="vUnlock()"><span class="pi">${ic("lock")}</span><span><b>Passwords are locked on this phone</b><small>Tap to unlock with another ${grpWord()} phone or your recovery code</small></span><span class="go">${ic("chev")}</span></button>` : "";
+  return lockTop + wf + kinds.map(k => `<div class="ish">${NAMES[k]}</div><div class="ilist">${rest.filter(x => x.kp[0] === k).map(x => `<div class="irow" role="button" tabindex="0" onclick="infoOpen('${x.i.id}')">${ini(x.i.t, n++)}<span class="tx"><b>${esc(x.i.t)}</b><small>${val(x)}</small></span>${action(x)}</div>`).join("")}</div>`).join("") + (info.q ? "" : hdatesHTML()) + (sorted.length ? itip : (S.hdates || []).length ? "" : `<div class="nothing">${isFlat() ? "Keep the WiFi, landlord's number, meter readings and dates like the tenancy end here. Tap + to add." : isSolo() ? "Keep the WiFi, logins, your landlord's number and dates like your railcard here. Tap + to add." : "Keep the WiFi, school number, logins and dates like the car MOT here. Tap + to add."}</div>`);
 }
 function renderInfo() {
   if (vNeedsWork()) setTimeout(vaultRefresh, 0);
@@ -4786,10 +4810,10 @@ function renderInfo() {
   const order = ["wifi", "contact", "login", "account", "address", "other"];
   const sorted = L.sort((a, b) => order.indexOf(a.kp[0]) - order.indexOf(b.kp[0]));
   const sub = ({ i, kp }) => { const [k, p] = kp; if (k === "contact") return (p.tel || p.em || "Contact"); if (k === "login") return p.us || "Tap to view"; if (k === "account") return p.ac || "Account"; if (k === "address") return [p.ad, p.pc].filter(Boolean).join(", ") || "Address"; return infoLocked(i) ? "Locked on this phone" : (String(infoFull(i) || "").split("\n")[0] || "Note"); };
-  $("p-info").innerHTML = pageHero("info", { right: roundBtn("lock", "App lock", "setLock()") }) + ((S.info || []).length > 3 ? `<label class="srch">${ic("search")}<input id="infoQ" placeholder="Search info" value="${esc(info.q)}" oninput="infoSearch(this.value)"/></label>` : "") + infoAlt(sorted, sub);
+  $("p-info").innerHTML = pageHero("info", {}) + ((S.info || []).length > 3 ? `<label class="srch">${ic("search")}<input id="infoQ" placeholder="Search info" value="${esc(info.q)}" oninput="infoSearch(this.value)"/></label>` : "") + infoAlt(sorted, sub);
 }
 
-window.infoTips = () => sheet({ c: "info", dark: true, icon: "lock", tag: "Info · keeping it safe", title: "Keeping your info safe", body: `<div class="ptip"><span class="pi">${ic("lock")}</span><span><b>${vOn() ? "Encrypted on your phones" : "Hidden until you tap Show"}</b><small>${vOn() ? "Passwords and codes are scrambled before they leave this phone. Corkboard can't read them, and neither can anyone else outside your family." : "Passwords and codes are covered on screen, so nobody sees them over your shoulder."}</small></span></div><div class="ptip"><span class="pi">${ic("key")}</span><span><b>Bank and email logins</b><small>Keep these in a password manager like Bitwarden or 1Password. They warn you about leaks and fill passwords in for you.</small></span></div><div class="ptip"><span class="pi">${ic("shield")}</span><span><b>App lock</b><small>Turn on App lock in Settings so Info needs your face, fingerprint or code to open.</small></span></div>` + cta("Got it", "closeSheet()") });
+window.infoTips = () => sheet({ c: "info", dark: true, icon: "lock", tag: "Info · keeping it safe", title: "Keeping your info safe", body: `<div class="ptip"><span class="pi">${ic("lock")}</span><span><b>${vOn() ? "Encrypted on your phones" : "Hidden until you tap Show"}</b><small>${vOn() ? (isFlat() ? "Passwords and codes are scrambled before they leave this phone. Corkboard can't read them, and neither can anyone else outside the flat." : isSolo() ? "Passwords and codes are scrambled before they leave this phone. Corkboard can't read them, and neither can anyone else outside you." : "Passwords and codes are scrambled before they leave this phone. Corkboard can't read them, and neither can anyone else outside your ${grpWord()}.") : "Passwords and codes are covered on screen, so nobody sees them over your shoulder."}</small></span></div><div class="ptip"><span class="pi">${ic("key")}</span><span><b>Bank and email logins</b><small>Keep these in a password manager like Bitwarden or 1Password. They warn you about leaks and fill passwords in for you.</small></span></div><div class="ptip"><span class="pi">${ic("shield")}</span><span><b>App lock</b><small>Turn on App lock in Settings so Info needs your face, fingerprint or code to open.</small></span></div>` + cta("Got it", "closeSheet()") });
 window.infoSearch = v => { info.q = v; renderInfo(); const e = $("infoQ"); e.focus(); e.setSelectionRange(v.length, v.length); };
 window.infoShow = id => { const i = S.info.find(x => x.id === id), p = infoKind(i)[1], el = $("pw_" + id); if (!p || p._locked) return vUnlock(); if (el) el.textContent = el.textContent.startsWith("•") ? p.pw : "••••••••••"; };
 window.infoCopy = (id, k) => { const i = S.info.find(x => x.id === id), p = infoKind(i)[1] || {}; if (p._locked) return vUnlock(); copyText(p[k] || "", "Copied"); };
@@ -4849,16 +4873,16 @@ function renderNotes() {
     const k = (() => { const d = new Date(n.ts); return isNaN(d) ? "" : iso(d); })(), p = person(n.p), my = n.p === mine;
     if (k && k !== lastDay) { h += `<div class="mday2">${esc(dayLbl(k))}</div>`; lastDay = k; lastWho = ""; }
     const first = n.p !== lastWho; lastWho = n.p;
-    h += `<div class="mg${my ? " mine" : ""}">${my ? "" : first ? av(p, 28) : `<span class="sp"></span>`}<div class="mc">${!my && first ? `<div class="mn">${esc(p ? p.n : "Family")}</div>` : ""}<button type="button" class="bub${n.pic ? " hp" : ""}" onclick="msgAct('${n.id}','')">${n.pic ? `<img class="mpic" data-pic="${n.pic}" alt="Photo"/>` : ""}${n.pic && n.t === PHOTO_T ? "" : esc(n.t)}</button>${rxs(n)}<div class="mt">${timeOf(n.ts)}${n.edited ? ", edited" : ""}</div></div></div>` + aiCard(n);
+    h += `<div class="mg${my ? " mine" : ""}">${my ? "" : first ? av(p, 28) : `<span class="sp"></span>`}<div class="mc">${!my && first ? `<div class="mn">${esc(p ? p.n : (isFlat() ? "Flat" : isSolo() ? "Just me" : "Family"))}</div>` : ""}<button type="button" class="bub${n.pic ? " hp" : ""}" onclick="msgAct('${n.id}','')">${n.pic ? `<img class="mpic" data-pic="${n.pic}" alt="Photo"/>` : ""}${n.pic && n.t === PHOTO_T ? "" : esc(n.t)}</button>${rxs(n)}<div class="mt">${timeOf(n.ts)}${n.edited ? ", edited" : ""}</div></div></div>` + aiCard(n);
     (n.replies || []).forEach(r => { const rp = person(r.p), rm = r.p === mine;
-      h += `<div class="mg${rm ? " mine" : ""}">${rm ? "" : av(rp, 28)}<div class="mc"><button type="button" class="bub rep" onclick="msgAct('${n.id}','${r.id}')"><span class="quote"><b>${esc((person(n.p) || {}).n || "Family")}</b>${esc(String(n.t).slice(0, 60))}${n.t.length > 60 ? "…" : ""}</span>${esc(r.t)}</button><div class="mt">${timeOf(r.ts)}</div></div></div>`; lastWho = ""; });
+      h += `<div class="mg${rm ? " mine" : ""}">${rm ? "" : av(rp, 28)}<div class="mc"><button type="button" class="bub rep" onclick="msgAct('${n.id}','${r.id}')"><span class="quote"><b>${esc((person(n.p) || {}).n || (isFlat() ? "Flat" : isSolo() ? "Just me" : "Family"))}</b>${esc(String(n.t).slice(0, 60))}${n.t.length > 60 ? "…" : ""}</span>${esc(r.t)}</button><div class="mt">${timeOf(r.ts)}</div></div></div>`; lastWho = ""; });
   });
   const rn = msg.reply && (S.notes || []).find(x => x.id === msg.reply);
   const fam = P().map(p => `<span class="avw${isOnline(p.id) && p.id !== mine ? " on" : ""}" title="${esc(p.n)}${isOnline(p.id) ? ", online" : ""}">${av(p, 36)}</span>`).join("");
   const online = P().filter(p => p.id !== mine && isOnline(p.id)).map(p => p.n);
-  $("p-notes").innerHTML = pageHero("notes", { title: "Messages", sub: online.length ? esc(online.join(" and ")) + " online now" : esc((sync.fam && sync.fam.name) || "Just the family"), right: "" }) + gpSeg() +
-    `<div class="chat"><div class="msgs" id="msgs">${h || `<div class="nothing">No messages yet. Say hello to the family.</div>`}</div>` +
-    `<div class="compose">${rn ? `<div class="replying"><span>Replying to “${esc(rn.t.slice(0, 40))}”</span><button type="button" aria-label="Cancel reply" onclick="msgReply('')">${ic("x")}</button></div>` : ""}<div class="addbar"><button type="button" class="cam" aria-label="Send a photo" onclick="document.getElementById('msgFile').click()">${IC_CAM}</button><input type="file" id="msgFile" accept="image/*" hidden onchange="msgPic(this)"/><input id="msgIn" placeholder="${rn ? "Write a reply…" : "Message the family…"}" enterkeyhint="send" autocomplete="off" onkeydown="if(event.key==='Enter'){msgSend();event.preventDefault()}"/><button type="button" class="send" aria-label="Send" onclick="msgSend()">${ic("send")}</button></div></div></div>`;
+  $("p-notes").innerHTML = pageHero("notes", { title: "Messages", sub: online.length ? esc(online.join(" and ")) + " online now" : esc((sync.fam && sync.fam.name) || (isFlat() ? "Just the flat" : (isFlat() ? "Just the flat" : isSolo() ? "Just you" : "Just the family"))), right: "" }) + gpSeg() +
+    `<div class="chat"><div class="msgs" id="msgs">${h || `<div class="nothing">No messages yet. Say hello to the ${grpWord()}.</div>`}</div>` +
+    `<div class="compose">${rn ? `<div class="replying"><span>Replying to “${esc(rn.t.slice(0, 40))}”</span><button type="button" aria-label="Cancel reply" onclick="msgReply('')">${ic("x")}</button></div>` : ""}<div class="addbar"><button type="button" class="cam" aria-label="Send a photo" onclick="document.getElementById('msgFile').click()">${IC_CAM}</button><input type="file" id="msgFile" accept="image/*" hidden onchange="msgPic(this)"/><input id="msgIn" placeholder="${rn ? "Write a reply…" : "Message the " + grpWord() + "…"}" enterkeyhint="send" autocomplete="off" onkeydown="if(event.key==='Enter'){msgSend();event.preventDefault()}"/><button type="button" class="send" aria-label="Send" onclick="msgSend()">${ic("send")}</button></div></div></div>`;
 }
 const scrollEnd = () => setTimeout(() => { const s = $("msgs") || $("scroll"); s.scrollTop = s.scrollHeight; }, 30);
 window.msgSend = () => {
@@ -4874,7 +4898,7 @@ let msgP = null;
 window.msgPic = async inp => {
   const f = inp.files && inp.files[0]; inp.value = ""; if (!f) return;
   try { msgP = await picShrink(f); } catch (e) { return toast("Couldn't open that photo"); }
-  setSheet("chat", "Messages", "Send a photo", "To the family", `<img class="sendpic" src="${msgP}" alt=""/><input class="fld" id="msgCap" placeholder="Add a caption (optional)" maxlength="300" enterkeyhint="send" onkeydown="if(event.key==='Enter'){msgPicSend();event.preventDefault()}"/>` + cta("Send", "msgPicSend()"));
+  setSheet("chat", "Messages", "Send a photo", "To the " + grpWord(), `<img class="sendpic" src="${msgP}" alt=""/><input class="fld" id="msgCap" placeholder="Add a caption (optional)" maxlength="300" enterkeyhint="send" onkeydown="if(event.key==='Enter'){msgPicSend();event.preventDefault()}"/>` + cta("Send", "msgPicSend()"));
 };
 window.msgPicSend = async () => {
   if (!msgP) return; const id = uid(), t = ($("msgCap").value || "").trim() || PHOTO_T, b = document.querySelector("#sheet .cta");
@@ -4898,7 +4922,7 @@ window.msgAct = (id, rid) => {
   const r = rid && (n.replies || []).find(x => x.id === rid), it = r || n, mine = (me() || {}).id, my = it.p === mine, p = person(it.p);
   const rowT = (icon, l, sub, fn) => `<button type="button" class="row" onclick="${fn}"><span class="ic" style="background:var(--c-msg-bg);color:var(--c-msg)">${ic(icon)}</span><span>${l}<small>${sub}</small></span></button>`;
   const rowB = (icon, l, fn, red) => `<button type="button" class="row${red ? " red" : ""}" onclick="${fn}"><span class="ic" style="${red ? "background:#fde8e6;color:var(--danger)" : "background:var(--c-msg-bg);color:var(--c-msg)"}">${ic(icon)}</span>${l}</button>`;
-  sheet({ c: "cal", icon: "chat", tag: (p ? p.n : "Family") + " · " + timeOf(it.ts), title: it.pic && it.t === PHOTO_T ? "Photo" : it.t.length > 60 ? it.t.slice(0, 60) + "…" : it.t, body:
+  sheet({ c: "cal", icon: "chat", tag: (p ? p.n : (isFlat() ? "Flat" : isSolo() ? "Just me" : "Family")) + " · " + timeOf(it.ts), title: it.pic && it.t === PHOTO_T ? "Photo" : it.t.length > 60 ? it.t.slice(0, 60) + "…" : it.t, body:
     (r ? "" : `<div class="rxbar">${RX.map(e => `<button type="button" class="${((n.rx || {})[e] || []).includes(mine) ? "on" : ""}" aria-label="React with ${e}" onclick="msgReact('${n.id}','${e}')">${e}</button>`).join("")}</div>`) +
     (it.pic ? `<img class="actpic" data-pic="${it.pic}" alt="Photo" onclick="picView('${it.pic}')"/>` : "") +
     `<div class="k">Turn into</div><div class="rows">${(smartOn("msg") || rulesOn()) && !(it.pic && it.t === PHOTO_T) ? rowT("spark", "Find actions", "Shopping, events and chores in one go", `aiNow('${n.id}','${rid}')`) : ""}${rowT("check", "Make a chore", it.pic ? "The photo goes with it" : "Opens a new chore", `msgTo('c','${n.id}','${rid}')`)}${rowT("cart", "Add to shopping", "Each line or comma becomes an item", `msgTo('s','${n.id}','${rid}')`)}${rowT("cal", "Add to calendar", "Picks up days and times like “Tues 3pm”", `msgTo('e','${n.id}','${rid}')`)}${rowT("bag", "Add to Home and other", "For things to buy that aren't food", `msgTo('h','${n.id}','${rid}')`)}${rowT("note", "Save to Info", "For codes, numbers and details to keep", `msgTo('i','${n.id}','${rid}')`)}</div><div class="k">Message</div>` +
@@ -5027,27 +5051,27 @@ const remOn = () => ("Notification" in window) && Notification.permission === "g
 function renderSettings() {
   const m = me(), mine = meId() && m, L = lock.get(), others = P().filter(p => !m || p.id !== m.id);
   const sy = sync.fid ? (navigator.onLine ? "Synced" : "Offline") : "";
-  const sySub = sync.fid && sync.fam ? esc(sync.fam.name || "Your family") + (invLive() ? ", code " + esc(sync.fam.code) : "") : sync.user && !sync.user.isAnonymous ? "Signed in, no family yet" : "Not set up";
+  const sySub = sync.fid && sync.fam ? esc(sync.fam.name || (isFlat() ? "Your flat" : isSolo() ? "You" : "Your family")) + (invLive() ? ", code " + esc(sync.fam.code) : "") : sync.user && !sync.user.isAnonymous ? (isFlat() ? "Signed in, no flat yet" : isSolo() ? "Signed in, no home yet" : "Signed in, no family yet") : "Not set up";
   const bday = p => p.uni && !isFlat() ? "At uni" + (p.dob ? " · birthday " + pd(p.dob).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "") : p.dob ? "Birthday " + pd(p.dob).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "Picture, colour, birthday";
   $("p-settings").innerHTML = pageHero("settings", { title: "Settings", sub: (m && mine ? "Signed in as " + esc(m.n) : "Choose who uses this phone") + ", " + (sync.fid ? (navigator.onLine ? "synced" : "offline") : "not syncing") }) +
-    `<div class="rows sync-top">${srow("cloud", "shop", "Family sync", !/^https?:$/.test(location.protocol) ? "Preview" : sync.fid ? (navigator.onLine ? "On" : "Offline") : "Off", /^https?:$/.test(location.protocol) ? "setSync()" : "syncWhy()", !/^https?:$/.test(location.protocol) ? "Opened from your files, so it can't sync" : sySub.replace(/&amp;/g, "&"))}</div>` +
-    `<div class="sgh">${isFlat() ? "Flatmates" : isSolo() ? "You" : "Family"}</div><div class="rows fam-rows">${[...(m ? [m] : []), ...others].map(p => `<button type="button" class="row prow" onclick="pfOpen('${p.id}')">${av(p, 40)}<span class="tx"><b>${esc(p.n)}${m && p.id === m.id && mine ? ` <i class="you">You</i>` : ""}</b><small>${esc(bday(p))}</small></span><span class="go">${ic("chev")}</span></button>`).join("")}<button type="button" class="row prow add" onclick="pfAdd()"><span class="pa">${ic("plus")}</span><span class="tx"><b>Add someone</b></span></button></div>` + (isFlat() || isSolo() ? "" : gpRows()) +
+    `<div class="rows sync-top">${srow("cloud", "shop", (isFlat() ? "Sync" : isSolo() ? "Sync" : "Family sync"), !/^https?:$/.test(location.protocol) ? "Preview" : sync.fid ? (navigator.onLine ? "On" : "Offline") : "Off", /^https?:$/.test(location.protocol) ? "setSync()" : "syncWhy()", !/^https?:$/.test(location.protocol) ? "Opened from your files, so it can't sync" : sySub.replace(/&amp;/g, "&"))}</div>` +
+    `<div class="sgh">${isFlat() ? "Flatmates" : isSolo() ? "You" : (isFlat() ? "Flat" : isSolo() ? "Just me" : "Family")}</div><div class="rows fam-rows">${[...(m ? [m] : []), ...others].map(p => `<button type="button" class="row prow" onclick="pfOpen('${p.id}')">${av(p, 40)}<span class="tx"><b>${esc(p.n)}${m && p.id === m.id && mine ? ` <i class="you">You</i>` : ""}</b><small>${esc(bday(p))}</small></span><span class="go">${ic("chev")}</span></button>`).join("")}<button type="button" class="row prow add" onclick="pfAdd()"><span class="pa">${ic("plus")}</span><span class="tx"><b>Add someone</b></span></button></div>` + (isFlat() || isSolo() ? "" : gpRows()) +
     (m && mine ? "" : `<button type="button" class="notme" onclick="setMe()">Choose who uses this phone</button>`) +
-    `<div class="sgh">App settings</div><div class="rows">${srow("moon", "msg", "Appearance", themeName(), "setTheme()")}${srow("bell", "info", "Reminders", remOn() ? "On" : "Off", "setRem()")}${srow("finger", "shop", "App lock", L.on ? "On" : "Off", "setLock()", L.on ? "Fingerprint or face" : "")}${V.has ? srow("lock", "info", "Password protection", V.key ? "On" : "Locked", "setVault()", V.key ? "Encrypted on your phones" : "Tap to unlock this phone") : ""}${srow("star", "meal", "Pictures", pixOn() ? "On" : "Off", "setPix()")}${srow("school", "msg", "School terms", termEvs().length ? "On" : "Off", "setTerms()")}${srow("spark", "msg", "Smart actions", smartOn() ? "AI" : rulesOn() ? "On" : "Off", "setSmart()")}</div>` +
+    `<div class="sgh">App settings</div><div class="rows">${srow("moon", "msg", "Appearance", themeName(), "setTheme()")}${srow("bell", "info", "Reminders", remOn() ? "On" : "Off", "setRem()")}${srow("finger", "shop", "App lock", L.on ? "On" : "Off", "setLock()", L.on ? "Fingerprint or face" : "")}${V.has ? srow("lock", "info", "Password protection", V.key ? "On" : "Locked", "setVault()", V.key ? "Encrypted on your phones" : "Tap to unlock this phone") : ""}${srow("star", "meal", "Pictures", pixOn() ? "On" : "Off", "setPix()")}${isSolo() ? srow("school", "msg", "Term dates", sTerms() ? "On" : "Off", "termsOpen()") : ""}${isFlat() || isSolo() ? "" : srow("school", "msg", "School terms", termEvs().length ? "On" : "Off", "setTerms()")}${srow("spark", "msg", "Smart actions", smartOn() ? "AI" : rulesOn() ? "On" : "Off", "setSmart()")}</div>` +
     `<div class="sgh">Your data</div><div class="rows">${srow("shield", "msg", "Your privacy", "", "setPriv()")}${srow("download", "msg", "Backup and restore", "", "setBk()")}${srow("refresh", "msg", "App version", "", "setVer()")}${srow("trash", "red", "Wipe all data", "", "setWipe()")}${srow("user", "red", "Delete my account", "", "setDelAcc()")}</div>`;
 }
 /* Your privacy: the privacy policy in plain words. Keep it in step with privacy.html */
 const PRIVACY_URL = "";   /* set to "privacy.html" once that page is on the site */
 window.setPriv = () => {
   const t = (i, a, b) => `<div class="ptip" style="margin-bottom:10px"><span class="pi">${ic(i)}</span><span><b>${a}</b><small>${b}</small></span></div>`;
-  setSheet("shield", "Settings", "Your privacy", "What Corkboard does with your family's info", "");
+  setSheet("shield", "Settings", "Your privacy", (isFlat() ? "What Corkboard does with the flat's info" : isSolo() ? "What Corkboard does with your info" : "What Corkboard does with your family's info"), "");
   sheetBody(t("lock", "Passwords stay scrambled", "Passwords, account numbers and Info notes are encrypted on your phones before they're saved. Not even Corkboard can read them.") +
     t("x", "No ads or trackers", "Corkboard has no adverts, and no advertising or analytics trackers.") +
-    t("people", "Only for your family", "Your family's info is only used to run the app, and is never sold. Only people in your family can see it.") +
+    t("people", (isFlat() ? "Only for the flat" : isSolo() ? "Only for you" : "Only for your family"), (isFlat() ? "The flat's info is only used to run the app, and is never sold. Only people in the flat can see it." : isSolo() ? "Your info is only used to run the app, and is never sold. Only people in you can see it." : "Your family's info is only used to run the app, and is never sold. Only people in your family can see it.")) +
     t("spark", "AI only when you tap", "Smart features send what they need to Claude, by Anthropic, only when someone taps one. It isn't used to train AI, and Anthropic deletes it within 30 days.") +
     t("pin", "No tracking where you are", "Corkboard doesn't collect your location, contacts or browsing history.") +
     t("clock", "Babysitter links run out", "A sitter only sees what you pick. The link is scrambled and stops working when it expires.") +
-    t("trash", "Delete it, any time", "Settings → Delete my account removes your account, and all your family's data if you're the last one in the family.") +
+    t("trash", "Delete it, any time", (isFlat() ? "Settings → Delete my account removes your account, and all the flat's data if you're the last one in the flat." : isSolo() ? "Settings → Delete my account removes your account, and all your data if you're the last one in you." : "Settings → Delete my account removes your account, and all your family's data if you're the last one in the family.")) +
     (PRIVACY_URL ? `<div style="height:6px"></div>` + cta("Read the privacy policy", "window.open(PRIVACY_URL,'_blank')") : `<div class="hint" style="margin:6px 4px 0;line-height:1.6">The full privacy policy will be linked here.</div>`));
 };
 window.setPix = () => { setSheet("star", "Settings", "Pictures", "Free photos for meals and Up next", ""); pxDraw(); };
@@ -5176,7 +5200,7 @@ const FB_VAPID = "BLConmjwBWAn5TXdZOr16hXwkpuoq8stNSE2xTV9dOBr3htbK9GUtw7A2GhMl0
 async function registerPush() {
   if (remOff()) return "";
   try {
-    if (!sync.fid || !sync.user) return "Reminders work while the app is open. Sync the family for closed-app alerts.";
+    if (!sync.fid || !sync.user) return (isFlat() ? "Reminders work while the app is open. Sync the flat for closed-app alerts." : isSolo() ? "Reminders work while the app is open. Sync you for closed-app alerts." : "Reminders work while the app is open. Sync the family for closed-app alerts.");
     if (NATIVE) { const nt = await nativePushToken(); if (!nt) return "Couldn't get an alert token for this phone."; await sync.f.setDoc(sync.f.doc(sync.db, "families", sync.fid, "tokens", nt), { uid: sync.user.uid, at: Date.now(), p: meId(), prefs: pushPrefs(), native: Capacitor.getPlatform() }); return ""; }
     const M = await import(FBG + "firebase-messaging.js");
     if (!(await M.isSupported())) return "This browser can't get closed-app alerts. On iPhone, add the app to your Home Screen first.";
@@ -5243,9 +5267,9 @@ window.meNew = () => { const n = noEmoji($("meNew").value); if (!n) return toast
 function newPerson(name) { const used = P().map(p => p.c), c = NEW_COLS.find(x => !used.includes(x)) || NEW_COLS[P().length % NEW_COLS.length]; const p = { id: "p" + Date.now().toString(36) + Math.floor(Math.random() * 1000), n: name, c }; (S.people = S.people || []).push(p); return p; }
 /* Profiles */
 let pfId = null, pfView = "main", pfCat = 0;
-window.pfAdd = () => setSheet("plus", "Family", "Add someone", "They'll appear on events, chores and messages", `<input class="fld" id="pfNew" placeholder="Their name" maxlength="24"/>` + cta("Add", "pfAddSave()"));
+window.pfAdd = () => setSheet("plus", (isFlat() ? "Flat" : isSolo() ? "Just me" : "Family"), "Add someone", "They'll appear on events, chores and messages", `<input class="fld" id="pfNew" placeholder="Their name" maxlength="24"/>` + cta("Add", "pfAddSave()"));
 window.pfAddSave = () => { const n = noEmoji($("pfNew").value); if (!n) return toast("Type a name first"); const p = newPerson(n); save(); pfOpen(p.id); toast(n + " added"); };
-window.pfOpen = id => { pfId = id; pfView = "main"; const p = person(id); if (!p) return; sheet({ c: "ink", icon: "user", tag: p.id === meId() ? "You" : "Family", input: true, title: p.n, sub: "Tap the name to change it", focus: false, body: "" }); $("shTitle").addEventListener("change", () => { const v = noEmoji($("shTitle").value); if (v) { person(pfId).n = v; save(); } }); pfDraw(); };
+window.pfOpen = id => { pfId = id; pfView = "main"; const p = person(id); if (!p) return; sheet({ c: "ink", icon: "user", tag: p.id === meId() ? "You" : (isFlat() ? "Flat" : isSolo() ? "Just me" : "Family"), input: true, title: p.n, sub: "Tap the name to change it", focus: false, body: "" }); $("shTitle").addEventListener("change", () => { const v = noEmoji($("shTitle").value); if (v) { person(pfId).n = v; save(); } }); pfDraw(); };
 function pfDraw() {
   const p = person(pfId); if (!p) return closeSheet();
   if (pfView === "emoji") { const cat = AVS[pfCat]; return sheetBody(`<div class="scrollx">${AVS.map((c, i) => `<button type="button" class="chip${i === pfCat ? " on" : ""}" onclick="pfCatSet(${i})">${c[1][0]} ${esc(c[0].split(" ")[0])}</button>`).join("")}</div><div class="emo">${cat[1].map(e => `<button type="button" class="${p.av === e && !p.pic ? "on" : ""}" onclick="pfEmoji('${e}')">${e}</button>`).join("")}</div>` + `<button type="button" class="btn2" style="width:100%" onclick="pfBack()">Back</button>`); }
@@ -5292,16 +5316,16 @@ function syncBirthdays() {
   return ch;
 }
 /* Family sync: sign in, create or join a family, invite code */
-window.setSync = () => { setSheet("cloud", "Settings", "Family sync", "Keeps every phone in the family up to date", ""); syDraw(); };
+window.setSync = () => { setSheet("cloud", "Settings", (isFlat() ? "Sync" : isSolo() ? "Sync" : "Family sync"), (isFlat() ? "Keeps every phone in the flat up to date" : isSolo() ? "Keeps every phone in you up to date" : "Keeps every phone in the family up to date"), ""); syDraw(); };
 window.__syncUi = () => { if ($("syBody")) syDraw(); if (page === "settings") render(); };
 let syErr = "";
 function syDraw() {
-  const u = sync.user, signed = u && !u.isAnonymous, st = !navigator.onLine ? ["warn", "Offline, saved on this phone"] : sync.fid ? ["", "Synced with your family"] : signed ? ["warn", "Signed in, not in a family yet"] : ["warn", "Not signed in"];
-  let h = `<div id="syBody"></div><div class="rows"><div class="row"><span>${esc(st[1])}</span><span class="badge2 ${st[0]}" style="margin-left:auto">${sync.fid ? "On" : "Off"}</span></div>${sync.fid && sync.fam ? `<div class="row"><span>${esc(sync.fam.name || "Your family")}<small>${signed ? "Signed in as " + esc(u.email || "") : "This phone is linked"}</small></span></div>` : ""}</div>`;
+  const u = sync.user, signed = u && !u.isAnonymous, st = !navigator.onLine ? ["warn", "Offline, saved on this phone"] : sync.fid ? ["", (isFlat() ? "Synced with the flat" : isSolo() ? "Synced with you" : "Synced with your family")] : signed ? ["warn", (isFlat() ? "Signed in, not in a flat yet" : isSolo() ? "Signed in, not in a home yet" : "Signed in, not in a family yet")] : ["warn", "Not signed in"];
+  let h = `<div id="syBody"></div><div class="rows"><div class="row"><span>${esc(st[1])}</span><span class="badge2 ${st[0]}" style="margin-left:auto">${sync.fid ? "On" : "Off"}</span></div>${sync.fid && sync.fam ? `<div class="row"><span>${esc(sync.fam.name || (isFlat() ? "Your flat" : isSolo() ? "You" : "Your family"))}<small>${signed ? "Signed in as " + esc(u.email || "") : "This phone is linked"}</small></span></div>` : ""}</div>`;
   if (sync.fid && sync.fam) h += invLive() ? `<div class="k">Invite code</div><div class="code">${esc(sync.fam.code)}</div><div class="hint" style="margin:-4px 0 12px">Works once, until ${esc(invUntil())}. You'll be asked to approve whoever uses it.</div><div class="duo fit"><button type="button" class="btn2" onclick="syNewCode()">New code</button>${cta("Copy code", "syCopy()")}</div>` : `<div class="k">Invite someone</div><div class="hint" style="margin:0 0 12px">Make a code to share. It works once, for ${INV_DAYS} days, and you approve whoever uses it.</div>${cta("Make an invite code", "syNewCode()")}`;
   if (sync.fid && sync.fam) h += `${signed ? `<button type="button" class="del" onclick="sySignOut()">Sign out</button>` : ""}`;
   else if (!signed) h += `<input class="fld" id="syE" type="email" autocomplete="email" placeholder="Email"/><input class="fld" id="syP" type="password" autocomplete="current-password" placeholder="Password"/><p class="err">${esc(syErr)}</p>${cta("Sign in", "sySignIn()")}<div class="duo" style="margin-top:10px"><button type="button" class="btn2" style="flex:1" onclick="sySignUp()">Create account</button><button type="button" class="btn2" style="flex:1" onclick="syGoogle()">Google</button>${onApple() ? `<button type="button" class="btn2" style="flex:1" onclick="syApple()">Apple</button>` : ""}</div><button type="button" class="del" style="color:var(--peri)" onclick="syReset()">Forgot password?</button>`;
-  else h += `<p class="err">${esc(syErr)}</p><div class="k">Start a new family</div><input class="fld" id="syN" placeholder="Family name"/>${cta("Create family", "syCreate()")}<div class="k" style="margin-top:18px">Or join with an invite code</div><input class="fld" id="syC" placeholder="Invite code" autocapitalize="characters"/><button type="button" class="btn2" style="width:100%" onclick="syJoin()">Join family</button><button type="button" class="del" onclick="sySignOut()">Sign out</button>`;
+  else h += `<p class="err">${esc(syErr)}</p><div class="k">Start a new family</div><input class="fld" id="syN" placeholder="Family name"/>${cta((isFlat() ? "Create flat" : isSolo() ? "Create home" : "Create family"), "syCreate()")}<div class="k" style="margin-top:18px">Or join with an invite code</div><input class="fld" id="syC" placeholder="Invite code" autocapitalize="characters"/><button type="button" class="btn2" style="width:100%" onclick="syJoin()">Join family</button><button type="button" class="del" onclick="sySignOut()">Sign out</button>`;
   sheetBody(h);
 }
 const syFail = x => { syErr = (x && (x.message || x.code)) || "Something went wrong"; syDraw(); };
@@ -5310,7 +5334,7 @@ window.sySignIn = async () => { syErr = ""; ls.set("fam-signed-out", ""); try { 
 window.sySignUp = async () => { syErr = ""; ls.set("fam-signed-out", ""); try { await sync.a.createUserWithEmailAndPassword(sync.auth, $("syE").value.trim(), $("syP").value); } catch (x) { syFail(x); } };
 window.syGoogle = async () => { ls.set("fam-signed-out", ""); try { await sync.a.signInWithRedirect(sync.auth, new sync.a.GoogleAuthProvider()); } catch (x) { syFail(x); } };
 window.syReset = async () => { const e = ($("syE").value || "").trim(); if (!e) return toast("Type your email first"); try { await sync.a.sendPasswordResetEmail(sync.auth, e); toast("Reset email sent"); } catch (x) { syFail(x); } };
-window.sySignOut = async () => { if (!confirm("Sign out of family sync on this phone?")) return; vaultStop(); if (V.fid) { vkSet("fh2-vk-" + V.fid, ""); vkSet("fh2-vk-" + V.fid + "-old", ""); } V.key = null; V.raw = null; V.has = false; V.sec = {}; if (sync.unsub) sync.unsub(); sync.unsub = null; cloud = null; window.__fbReady = false; sync.fid = null; sync.fam = null; ls.set("fam-signed-out", "1"); ls.set("fh2-login-skip", ""); try { await sync.a.signOut(sync.auth); } catch (e) {} syDraw(); render(); };
+window.sySignOut = async () => { if (!confirm((isFlat() ? "Sign out of flat sync on this phone?" : isSolo() ? "Sign out of home sync on this phone?" : "Sign out of family sync on this phone?"))) return; vaultStop(); if (V.fid) { vkSet("fh2-vk-" + V.fid, ""); vkSet("fh2-vk-" + V.fid + "-old", ""); } V.key = null; V.raw = null; V.has = false; V.sec = {}; if (sync.unsub) sync.unsub(); sync.unsub = null; cloud = null; window.__fbReady = false; sync.fid = null; sync.fam = null; ls.set("fam-signed-out", "1"); ls.set("fh2-login-skip", ""); try { await sync.a.signOut(sync.auth); } catch (e) {} syDraw(); render(); };
 /* shared by Settings and the first-time setup */
 async function famCreate(name, kind, sub) {
   const c = code8(), f = sync.f, db = sync.db, u = sync.user, exp = invExpTs();
@@ -5323,7 +5347,7 @@ async function famJoin(code) {
   if (invExpMs(iv.data().exp) < Date.now()) throw { message: "That code has expired. Ask for a new one: codes last " + INV_DAYS + " days." };
   await f.setDoc(f.doc(db, "families", fid, "members", u.uid), { email: u.email || "", name: (u.displayName || "").slice(0, 40), role: "member", code: c, pending: true, at: Date.now() }); await f.setDoc(f.doc(db, "users", u.uid), spaceUserDoc(fid)); await famWait(fid);
 }
-window.syCreate = async () => { try { await famCreate(($("syN").value || "").trim() || "Our family"); toast("Family created"); syDraw(); } catch (x) { syFail(x); } };
+window.syCreate = async () => { try { await famCreate(($("syN").value || "").trim() || (isFlat() ? "Our flat" : isSolo() ? "Our home" : "Our family")); toast((isFlat() ? "Flat created" : isSolo() ? "Just me created" : "Family created")); syDraw(); } catch (x) { syFail(x); } };
 window.syJoin = async () => { const c = ($("syC").value || "").trim(); if (!c) return; try { await famJoin(c); } catch (x) { syFail(x); } };
 window.syCopy = () => invLive() ? copyText(sync.fam.code, "Code copied. It works once, until " + invUntil()) : syNewCode();
 window.syNewCode = async () => { try { await invMake(); syDraw(); toast("New code made. It works once, until " + invUntil()); } catch (x) { syFail(x); } };
@@ -5340,12 +5364,12 @@ window.setBk = () => {
   if (!bkCanRestore() && !bkOwnerName) sync.f.getDoc(sync.f.doc(sync.db, "families", sync.fid, "members", sync.fam.owner)).then(d => { bkOwnerName = (d.exists() && d.data().name || "").split(" ")[0]; if (!bkPend) bkDraw(""); }).catch(() => {});
 };
 function bkDraw(tip) {
-  const can = bkCanRestore(), u = can && bkUndo(), who = bkOwnerName || "the person who set up the family";
+  const can = bkCanRestore(), u = can && bkUndo(), who = bkOwnerName || (isFlat() ? "the person who set up the flat" : isSolo() ? "the person who set up you" : "the person who set up the family");
   sheetBody((tip || "") + cta("Export backup", "bkExport()") +
     (can ? `<button type="button" class="btn2" style="width:100%;margin-top:10px" onclick="document.getElementById('bkF').click()">Restore from a file</button><input id="bkF" type="file" accept=".json,application/json" hidden onchange="bkLoad(this)"/>` +
       (u ? `<div style="height:16px"></div><div class="k">Last restore</div><div class="rows"><button type="button" class="row" onclick="bkUndoAsk()"><span class="ic">${ic("refresh")}</span><span>Undo the restore<small>Puts back the data from ${esc(bkWhen(u.at))}</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button></div>` : "") +
       (sync.fid ? `<div class="hint" style="margin-top:14px;line-height:1.6">Only the person who set up the family can restore. Anyone can save a backup.</div>` : "")
-    : `<div style="height:16px"></div>` + bkTip("lock", "Restoring is for " + esc(bkOwnerName || "the family's owner"), `${bkOwnerName ? esc(bkOwnerName) + " set up the family, so only they" : "Only the person who set up the family"} can replace everyone's data with a backup.`).replace('margin-bottom:16px', 'margin-bottom:0')));
+    : `<div style="height:16px"></div>` + bkTip("lock", "Restoring is for " + esc(bkOwnerName || (isFlat() ? "the flat's owner" : isSolo() ? "you's owner" : "the family's owner")), `${bkOwnerName ? esc(bkOwnerName) + (isFlat() ? " set up the flat, so only they" : isSolo() ? " set up you, so only they" : " set up the family, so only they") : (isFlat() ? "Only the person who set up the flat" : isSolo() ? "Only the person who set up you" : "Only the person who set up the family")} can replace everyone's data with a backup.`).replace('margin-bottom:16px', 'margin-bottom:0')));
 }
 window.bkExport = async quiet => {
   const at = Date.now(), t = JSON.stringify({ app: "family-hub", v: 1, saved: new Date(at).toISOString(), data: JSON.parse(JSON.stringify(S)) }, null, 2), name = "family-hub-backup-" + T() + ".json";
@@ -5374,7 +5398,7 @@ function bkPreview() {
   const line = (t, k) => `<div>${t}</div><div class="n">${a[k]}</div><div class="n${b[k] < a[k] ? " lo" : ""}">${b[k]}</div>`;
   const kd = V.doc && V.doc.made ? " on " + bkDay(V.doc.made) : "";
   setSheet("download", "Settings", "Restore this backup?", at ? "Saved " + new Date(at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + " · " + bkAge(at) : "Date not known", "");
-  sheetBody(`<div class="ptip" style="margin-bottom:${locked.length ? 12 : 16}px"><span class="pi">${ic("people")}</span><span><b>This replaces everything${sync.fid ? ", for everyone" : ""}</b><small>${sync.fid ? (oth ? esc(oth) : "Everyone in the family") + " will see the backup's lists, calendar and chores straight away. " : ""}Anything added${day ? " since " + day : " since it was saved"} goes.</small></span></div>` +
+  sheetBody(`<div class="ptip" style="margin-bottom:${locked.length ? 12 : 16}px"><span class="pi">${ic("people")}</span><span><b>This replaces everything${sync.fid ? ", for everyone" : ""}</b><small>${sync.fid ? (oth ? esc(oth) : (isFlat() ? "Everyone in the flat" : isSolo() ? "Everyone in you" : "Everyone in the family")) + " will see the backup's lists, calendar and chores straight away. " : ""}Anything added${day ? " since " + day : " since it was saved"} goes.</small></span></div>` +
     (locked.length ? bkTip("lock", locked.length === 1 ? "1 password can't be opened" : locked.length + " passwords can't be opened", `${locked.length === 1 ? "It was" : "They were"} scrambled with the family key you replaced${kd}. Corkboard will keep today's version${locked.length === 1 ? "" : "s"} instead.`) : "") +
     `<div class="k">What changes</div><div class="bk-cmp"><div class="h">&nbsp;</div><div class="h n">Now</div><div class="h n">Backup</div>${line("Shopping items", "shop")}${line("Calendar events", "ev")}${line("Chores", "ch")}${line("Planned dinners", "ml")}${line("Messages", "msg")}</div>` +
     `<div class="hint" style="line-height:1.6;margin:0 4px 16px">Corkboard keeps a copy of today's data first, so you can undo this.</div>` +
@@ -5405,7 +5429,7 @@ window.verCheck = async () => {
 window.setDelAcc = () => {
   const owner = sync.fid && sync.fam && sync.user && sync.fam.owner === sync.user.uid;
   setSheet("trash", "Settings", "Delete my account", signedIn() ? "Signed in as " + (sync.user.email || "") : "Corkboard on this phone",
-    `<div class="hint" style="line-height:1.6;margin:0 4px 12px">${signedIn() ? "This removes your sign-in, takes you out of the family and clears Corkboard from this phone." : "You're not signed in, so this clears everything Corkboard has saved on this phone."} It can't be undone.</div>` +
+    `<div class="hint" style="line-height:1.6;margin:0 4px 12px">${signedIn() ? (isFlat() ? "This removes your sign-in, takes you out of the flat and clears Corkboard from this phone." : isSolo() ? "This removes your sign-in, takes you out of you and clears Corkboard from this phone." : "This removes your sign-in, takes you out of the family and clears Corkboard from this phone.") : "You're not signed in, so this clears everything Corkboard has saved on this phone."} It can't be undone.</div>` +
     (owner ? `<div class="rows"><div class="row"><span>Also delete the family's shared data<small>Lists, calendar, chores, messages and photos, for everyone in the family</small></span>${tog(false, "")}</div></div>` : "") +
     `<button type="button" class="btn2" style="width:100%;margin:12px 0 16px" onclick="bkExport(1)">Save a backup first</button><div class="k">Type DELETE to confirm</div><input class="fld" id="daIn" placeholder="DELETE" autocomplete="off" autocapitalize="characters"/><button type="button" class="cta red" onclick="delAccGo()">Delete my account</button>`);
 };
@@ -5437,7 +5461,7 @@ window.delAccGo = async () => {
   toast("Your account has been deleted"); setTimeout(() => location.replace(location.pathname), 1200);
 };
 /* Wipe */
-window.setWipe = () => setSheet("trash", "Settings", "Wipe all data", "Clears everything, for the whole family if you sync", `<div class="rows"><div class="row"><span>Keep family members<small>Names, pictures and colours</small></span>${tog(true, "")}</div></div><button type="button" class="btn2" style="width:100%;margin-bottom:16px" onclick="bkExport(1)">Save a backup first</button><div class="k">Type WIPE to confirm</div><input class="fld" id="wpIn" placeholder="WIPE" autocomplete="off"/>` + `<button type="button" class="cta" style="background:var(--danger);color:#fff" onclick="wipeGo()">Wipe everything<i>${ic("trash")}</i></button>`);
+window.setWipe = () => setSheet("trash", "Settings", "Wipe all data", (isFlat() ? "Clears everything, for the whole flat if you sync" : isSolo() ? "Clears everything, for you if you sync" : "Clears everything, for the whole family if you sync"), `<div class="rows"><div class="row"><span>Keep family members<small>Names, pictures and colours</small></span>${tog(true, "")}</div></div><button type="button" class="btn2" style="width:100%;margin-bottom:16px" onclick="bkExport(1)">Save a backup first</button><div class="k">Type WIPE to confirm</div><input class="fld" id="wpIn" placeholder="WIPE" autocomplete="off"/>` + `<button type="button" class="cta" style="background:var(--danger);color:#fff" onclick="wipeGo()">Wipe everything<i>${ic("trash")}</i></button>`);
 window.wipeGo = () => {
   if (($("wpIn").value || "").trim() !== "WIPE") return toast("Type WIPE to confirm");
   const keep = document.querySelector("#sheet .tog input").checked, prev = JSON.parse(JSON.stringify(P()));
@@ -5448,7 +5472,7 @@ window.wipeGo = () => {
 
 /* password protection: status, a new recovery code, or unlock this phone */
 window.setVault = () => { if (!V.key) return vUnlock();
-  setSheet("lock", "Settings", "Password protection", "Passwords, account numbers and Info notes are encrypted on your phones", `<div class="rows">` + srow("refresh", "info", "Make a new recovery code", "", "vNewCode()", "The old code stops working") + srow("people", "info", "Who's in this family", "", "vMembers()", "See and remove accounts") + srow("lock", "info", "Change the family key", "", "vRotateAsk()", "If someone has left the family") + `</div><div class="hint" style="line-height:1.6;margin-top:12px">New family phones are unlocked by approving them from this phone, or with the recovery code. Corkboard never sees your family's key.</div>` + backBtn("closeSheet()")); };
+  setSheet("lock", "Settings", "Password protection", "Passwords, account numbers and Info notes are encrypted on your phones", `<div class="rows">` + srow("refresh", "info", "Make a new recovery code", "", "vNewCode()", "The old code stops working") + srow("people", "info", (isFlat() ? "Who's in this flat" : isSolo() ? "Who's in this home" : "Who's in this family"), "", "vMembers()", "See and remove accounts") + srow("lock", "info", (isFlat() ? "Change the flat key" : isSolo() ? "Change you key" : "Change the family key"), "", "vRotateAsk()", (isFlat() ? "If someone has left the flat" : isSolo() ? "If someone has left you" : "If someone has left the family")) + `</div><div class="hint" style="line-height:1.6;margin-top:12px">New family phones are unlocked by approving them from this phone, or with the recovery code. Corkboard never sees your family's key.</div>` + backBtn("closeSheet()")); };
 /* ---------- 24. Search and Quick add ---------- */
 window.openSearch = () => { sheet({ c: "ink", icon: "search", tag: "Search", input: true, ph: "Search or ask anything", title: "", body: `<div id="srOut"></div>` }); $("shTitle").addEventListener("input", runSearch); $("shTitle").addEventListener("keydown", e => { if (e.key === "Enter" && signedIn() && $("shTitle").value.trim().length > 3) { e.preventDefault(); askOpen($("shTitle").value); } }); runSearch(); };
 function runSearch() {
@@ -5470,7 +5494,7 @@ function qaDraw() {
   const usual = [...new Set([...(S.usual || []), "Milk", "Bread", "Eggs", "Bananas"])].filter(x => !onList(x)).slice(0, 8);
   sheetBody(`<div class="seg qa-seg">${[["shop", "Food"], ["home", "House"], ["event", "Event"], ["chore", "Chore"]].map(([k, l]) => `<button type="button" class="${qa === k ? "on" : ""}" onclick="qaKind('${k}')">${l}</button>`).join("")}</div>` +
     (qa === "shop" && usual.length ? `<div class="k">Usual items</div><div class="tiles">${usual.map(u => `<button type="button" class="chip" onclick="qaUsual(${esc(JSON.stringify(u))})">${esc(u)}</button>`).join("")}</div>` : "") +
-    (qa === "home" ? `<div class="hint" style="margin:2px 4px 14px;line-height:1.5">For things that aren't the weekly shop, like curtains or school shoes</div>` : "") +
+    (qa === "home" ? `<div class="hint" style="margin:2px 4px 14px;line-height:1.5">For things that aren't the weekly shop, like curtains or shoes</div>` : "") +
     ((qa === "event" || qa === "chore") && signedIn() ? `<div class="rows" style="margin-bottom:14px"><button type="button" class="row" onclick="ltOpen()"><span class="ic" style="background:var(--c-cal-bg);color:var(--c-cal)">${IC_CAM}</span><span>Scan a letter or card<small>School letters, invites, appointments</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button></div>` : "") +
     cta(qa === "shop" ? "Add to shopping" : qa === "home" ? "Next: details" : qa === "event" ? "Next: date and time" : "Next: who and how often", "qaGo()") + (qa === "home" ? "" : srcBtn(qa === "shop" ? "s" : qa === "event" ? "e" : "c")));
 }
@@ -6880,6 +6904,7 @@ Object.defineProperty(window, "tm", { get: () => tm, configurable: true });
 const spaceKind = () => sync.fam ? sync.fam.kind || "family" : !sync.fid && S.kind ? S.kind : "family";
 const isFlat = () => spaceKind() === "flat";
 const isSolo = () => spaceKind() === "solo";
+const grpWord = () => isFlat() ? "flat" : "family";
 const SPACE_KINDS = { flat: "Uni flat", share: "House share", halls: "Halls" };
 const spaceList = () => (sync.spaces || []).filter(s => s && s.fid);
 const spaceUserDoc = (fid, extra) => { const L = spaceList().filter(s => s.fid !== fid); L.push(Object.assign({ fid, name: "", kind: "family" }, extra || {})); return { fid, spaces: L.slice(-6) }; };
@@ -7050,7 +7075,7 @@ function renderStudy() {
   const leftWk = open.filter(x => x.d && x.d <= we).length, fr = done.length + leftWk ? done.length / (done.length + leftWk) : 1, CR = 2 * Math.PI * 34;
   const late = open.filter(x => x.d && x.d < t && x.k !== "exam"), soon = open.filter(x => x.d && x.d >= t && x.d <= addD(t, 1));
   const ring = `<div class="chr"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="10"/><circle cx="42" cy="42" r="34" fill="none" stroke="var(--lime)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${CR}" stroke-dashoffset="${CR * (1 - fr)}" transform="rotate(-90 42 42)"/></svg><span><b>${done.length}</b><small>done</small></span></div>`;
-  const hero = `<div class="chh">${ring}<div class="chh-t"><small>${qF ? esc((qMod(qF) || {}).n || "") : "This week"}</small><b>${open.length ? open.length + " to do" : "All done"}</b><span>${late.length ? `<u class="bad">${late.length} overdue</u>, ` : soon.length ? `<u class="bad">${soon.length} due by tomorrow</u>, ` : ""}${done.length} done this week</span></div></div>`;
+  const hero = `<div class="chh">${ring}<div class="chh-t"><small>${qF ? esc((qMod(qF) || {}).n || "") : "This week" + (termWeek(t) ? " · " + esc(termWeek(t)) : "")}</small><b>${open.length ? open.length + " to do" : "All done"}</b><span>${late.length ? `<u class="bad">${late.length} overdue</u>, ` : soon.length ? `<u class="bad">${soon.length} due by tomorrow</u>, ` : ""}${done.length} done this week</span></div></div>`;
   const chips = q.mods.length ? `<div class="cfil">${`<button type="button" class="${qF ? "" : "on"}" onclick="qFilter('')">${ic("grid")}All<i>${q.items.filter(x => !x.done).length}</i></button>`}${q.mods.map(m => `<button type="button" class="${qF === m.id ? "on" : ""}" onclick="qFilter('${m.id}')"><span class="q-dot" style="background:${qCol(m)[0]}"></span>${esc(m.n)}<i>${q.items.filter(x => !x.done && x.mod === m.id).length}</i></button>`).join("")}<button type="button" onclick="qMods()">${ic("edit")}Modules</button></div>` : "";
   const chip = x => x.k === "task" && !x.d ? "" : x.d ? (x.d < t && x.k !== "exam" ? `<span class="hd-chip late">Overdue</span>` : hdChip(x.d).replace(/(In \d+ days|Today|Tomorrow)/, "$1")) : "";
   const row = x => { const m = qMod(x.mod), c = qCol(m), sub = [m ? m.n : "", x.k === "exam" && x.m ? x.m : "", x.n || ""].filter(Boolean).join(" · ");
@@ -7058,7 +7083,8 @@ function renderStudy() {
   const byD = (a, b) => (a.d || "9999") < (b.d || "9999") ? -1 : (a.d || "9999") > (b.d || "9999") ? 1 : 0;
   const sec = (title, L) => L.length ? `<div class="ish">${title}</div><div class="ilist">${L.sort(byD).map(row).join("")}</div>` : "";
   const dues = open.filter(x => x.k === "due"), exams = open.filter(x => x.k === "exam" && (!x.d || x.d >= t)), tasks = open.filter(x => x.k === "task");
-  $("p-study").innerHTML = pageHero("study", { right: roundBtn("card", "My bills", "goBills('me')") + roundBtn("lock", "Private", "qWhy()") }) +
+  $("p-study").innerHTML = pageHero("study", { right: roundBtn("lock", "Private", "qWhy()") }) + ttToday() +
+    (sTerms() ? "" : `<button type="button" class="ghost-btn srcb q-hb" onclick="termsOpen()">${ic("school")}Add your college or university term dates</button>`) +
     (q.items.length || q.mods.length ? hero + chips + `<button type="button" class="ghost-btn srcb q-hb" onclick="qHandbook()">${IC_SPARK}Read a module handbook</button>` + sec("Deadlines", dues) + sec("Exams", exams) + sec("Tasks", tasks) +
       (done.length ? `<p class="hint" style="margin:14px 4px 0">${done.length} done this week. <button type="button" class="link" onclick="qDoneList()">See them</button></p>` : "") +
       (!open.length && q.items.length ? `<div class="nothing">Nothing left to do. Tap + to add the next one.</div>` : "")
@@ -7071,7 +7097,7 @@ window.qDoneList = () => { const ws = wkStart(T()), L = qLoad().items.filter(x =
 window.qUndo = id => { const x = qLoad().items.find(i => i.id === id); if (x) { x.done = 0; delete x.doneAt; qSave(); } qDoneList(); };
 
 /* add or change one thing */
-window.qOpenItem = id => {
+window.qOpenItem = id => { tc = null;
   const x = id && qLoad().items.find(i => i.id === id);
   qEd = x ? JSON.parse(JSON.stringify(x)) : { id: "", t: "", k: "due", d: "", m: "", mod: qF || ((qLoad().mods[0] || {}).id || ""), n: "" };
   sheet({ c: "ink", dark: true, icon: STK[qEd.k][1], tag: "Study · " + STK[qEd.k][0].toLowerCase(), input: true, ph: qEd.k === "exam" ? "e.g. Statistics 1" : qEd.k === "task" ? "e.g. Read chapter 4" : "e.g. Essay: memory and sleep", title: qEd.t, focus: !x, body: "" });
@@ -7107,7 +7133,7 @@ function qModsDraw() {
   sheetBody((q.mods.length ? `<div class="rows">${q.mods.map(m => `<div class="row"><button type="button" class="q-sw" style="background:${qCol(m)[0]}" aria-label="Change colour" onclick="qModCol('${m.id}')"></button><input class="rin" value="${esc(m.n)}" maxlength="30" onchange="qModName('${m.id}',this.value)"/><button type="button" class="q-x" aria-label="Remove ${esc(m.n)}" onclick="qModDel('${m.id}')">${ic("x")}</button></div>`).join("")}</div>` : "") +
     `<div class="rows"><label class="row"><span class="ic">${ic("plus")}</span><input class="rin" id="qNew" placeholder="Add a module, e.g. Statistics" maxlength="30" onkeydown="if(event.key==='Enter')qModAdd()"/></label></div>` +
     `<button type="button" class="btn2" style="width:100%;margin-bottom:14px" onclick="qModAdd()">Add module</button>` +
-    cta(qBack && qEd ? "Back to " + (qEd.id ? "the item" : "adding") : "Done", qBack && qEd ? "qBackTo()" : "closeSheet()"));
+    cta(qBack && (qEd || tc) ? "Back to " + (tc && !qEd ? "the class" : qEd.id ? "the item" : "adding") : "Done", qBack && (qEd || tc) ? "qBackTo()" : "closeSheet()"));
 }
 window.qModAdd = () => { const v = noEmoji(($("qNew") || {}).value || "").trim().slice(0, 30); if (!v) return $("qNew").focus(); const q = qLoad(), m = { id: uid(), n: v, c: q.mods.length % MODC.length }; q.mods.push(m); if (qEd && !qEd.mod) qEd.mod = m.id; qSave(); qModsDraw(); setTimeout(() => { const e = $("qNew"); if (e) e.focus(); }, 30); };
 window.qModName = (id, v) => { const m = qMod(id); v = noEmoji(v).trim().slice(0, 30); if (m && v) { m.n = v; qSave(); } };
@@ -7408,6 +7434,8 @@ function smartStrip() {
     const b = (S.bills || []).filter(b => b.due && b.due <= addD(t, 3) && blShare(b, m.id) > 0 && !(b.paid || {})[m.id] && b.payer !== m.id).sort((a, b) => a.due < b.due ? -1 : 1)[0];
     if (b) return `<div class="tdbin"><i class="dt" style="background:var(--peri)"></i><span class="tm">${b.due < t ? "Overdue" : dd(t, b.due) === 0 ? "Today" : dd(t, b.due) === 1 ? "Tomorrow" : esc(dayName(b.due, { weekday: "short" }))}</span><span class="tt">${esc(b.t)} · you owe ${gbp(blShare(b, m.id))}</span><button type="button" class="pill ink sm" onclick="blPaidQuick('${b.id}')">${ic("tick")}Paid</button></div>`;
   }
+  const now = new Date(), hm = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0"), nc = (qLoad().tt || []).length ? classesOn(t).filter(c => (c.e || c.s) > hm).sort((a, b) => a.s < b.s ? -1 : 1)[0] : null;
+  if (nc) { const mm = qMod(nc.mod); return `<button type="button" class="tdbin" style="width:100%;font:inherit;color:inherit;border:0;text-align:left;cursor:pointer" onclick="go('study')"><i class="dt" style="background:${qCol(mm)[0]}"></i><span class="tm">${nc.s <= hm ? "Now" : esc(nc.s)}</span><span class="tt">${esc(nc.k)} · ${esc((mm && mm.n) || nc.t || "")}${nc.room ? " · " + esc(nc.room) : ""}</span><span class="go" style="margin-left:auto">${ic("chev")}</span></button>`; }
   const q = qLoad(), x = q.items.filter(x => !x.done && x.k !== "task" && x.d && x.d >= t && x.d <= addD(t, 2)).sort((a, b) => a.d < b.d ? -1 : 1)[0];
   if (x && (q.items.length && (page === "home"))) return `<button type="button" class="tdbin" style="width:100%;font:inherit;color:inherit;border:0;text-align:left;cursor:pointer" onclick="go('study')"><i class="dt q-dt"></i><span class="tm">${x.d === t ? "Today" : dd(t, x.d) === 1 ? "Tomorrow" : esc(dayName(x.d, { weekday: "short" }))}</span><span class="tt">${esc(x.t)}</span><span class="go" style="margin-left:auto">${ic("chev")}</span></button>`;
   return "";
@@ -7454,6 +7482,111 @@ function renderTodo() {
     (!open.length ? `<button type="button" class="pin-empty" onclick="chOpen('')">${ic("check")}<span><b>Add your first job</b><small>Wash bedding, food shop, top up the gas. Repeat them weekly if you like</small></span></button>` : "") +
     `<p class="hint" style="margin:6px 4px 0;line-height:1.6">Just for you.${spaceList().some(s => s.kind === "flat") ? " Shared flat jobs stay on the flat's rota." : ""}</p>`;
 }
+/* ---------- Study: weekly timetable and college or university term dates ----------
+   Both live in the private study copy (Q), so flatmates and family never see them. */
+const TT_K = ["Lecture", "Seminar", "Lab", "Tutorial", "Workshop", "Class"];
+const TT_D = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const ttList = () => (qLoad().tt = qLoad().tt || []);
+const sTerms = () => qLoad().terms || null;
+const dow = d => (pd(d).getDay() + 6) % 7;   /* Monday 0 */
+/* is this date in a holiday, going by the saved term dates? no dates saved: treat every week as term */
+const inBreak = d => { const R = sTerms(); if (!R || !(R.parts || []).length) return false; const P = R.parts; if (P.some(p => (p.k === "break" || p.k === "reading") && d >= p.d && d <= p.e)) return true; const terms = P.filter(p => p.k === "term"); return terms.length ? !terms.some(p => d >= p.d && d <= p.e) && !P.some(p => p.k === "exam" && d >= p.d && d <= p.e) : false; };
+const classesOn = d => inBreak(d) ? ttList().filter(c => c.term === false && c.day === dow(d)) : ttList().filter(c => c.day === dow(d));
+const fmtT = m => { if (!m) return ""; const [h, mm] = m.split(":").map(Number); return h === 12 ? "12" + (mm ? ":" + String(mm).padStart(2, "0") : "") + "pm" : (h % 12) + (mm ? ":" + String(mm).padStart(2, "0") : "") + (h < 12 ? "am" : "pm"); };
+function termWeek(d) {
+  const R = sTerms(); if (!R) return ""; const t = (R.parts || []).filter(p => p.k === "term").sort((a, b) => a.d < b.d ? -1 : 1);
+  const cur = t.find(p => d >= p.d && d <= p.e); if (cur) return "Week " + (Math.floor(dd(wkStart(cur.d), d) / 7) + 1) + " of " + cur.t.toLowerCase();
+  const brk = (R.parts || []).find(p => p.k !== "term" && d >= p.d && d <= p.e); return brk ? brk.t : "";
+}
+/* Study page: today's classes */
+function ttToday() {
+  const t = T(), now = new Date(), hm = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+  const L = classesOn(t).sort((a, b) => a.s < b.s ? -1 : 1), next = L.find(c => (c.e || c.s) > hm);
+  const row = c => { const m = qMod(c.mod), col = qCol(m)[0]; return `<button type="button" class="tt-c" onclick="ttOpen('${c.id}')"><span class="tm">${esc(c.s)}<small>${esc(c.e || "")}</small></span><span class="bar" style="background:${col}"></span><span class="tx"><b>${esc((m && m.n) || c.t || c.k)}</b><small>${esc([c.k, c.room].filter(Boolean).join(" · "))}</small></span>${c === next ? `<span class="now">${c.s <= hm ? "Now" : "Next"}</span>` : ""}</button>`; };
+  const day = dayName(t, { weekday: "long" });
+  if (!ttList().length) return `<button type="button" class="pin-empty q-hb" onclick="ttOpen('')">${ic("cal")}<span><b>Add your timetable</b><small>Lectures, seminars and labs, every week in term</small></span></button>`;
+  return `<div class="tt-now"><div class="h"><b>Today · ${esc(day)}</b><button type="button" class="link" onclick="ttWeek()">Timetable ›</button></div>${L.length ? L.map(row).join("") : `<p class="tt-free">${inBreak(t) ? "No classes: it's " + esc(termWeek(t) || "a break") + "." : "No classes today."}</p>`}</div>`;
+}
+/* the week, Monday to Friday (Saturday and Sunday if anything's on) */
+window.ttWeek = () => {
+  const L = ttList(), days = L.some(c => c.day >= 5) ? 7 : 5, today = dow(T());
+  const mins = s => { const [h, m] = String(s || "09:00").split(":").map(Number); return h * 60 + m; };
+  let lo = Math.min(9 * 60, ...L.map(c => mins(c.s))), hi = Math.max(17 * 60, ...L.map(c => mins(c.e || c.s) + (c.e ? 0 : 60)));
+  lo = Math.floor(lo / 60) * 60; hi = Math.ceil(hi / 60) * 60; const H = (hi - lo) / 60, PX = 40;
+  const ev = c => { const m = qMod(c.mod), [bg, fg] = qCol(m), top = (mins(c.s) - lo) / 60 * PX, h = Math.max(PX * .6, ((mins(c.e || c.s) + (c.e ? 0 : 60)) - mins(c.s)) / 60 * PX); return `<button type="button" class="ev" style="top:${top + 2}px;height:${h - 4}px;background:${bg};color:${fg}" onclick="ttOpen('${c.id}')">${esc((m && m.n) || c.t || c.k)}<small>${esc([c.k, c.room].filter(Boolean).join(" · "))}</small></button>`; };
+  const hours = Array.from({ length: H }, (_, i) => { const h = lo / 60 + i; return `<div class="t">${h % 12 || 12}</div>`; }).join("");
+  const grid = `<div class="wk" style="grid-template-columns:28px repeat(${days},1fr)"><div></div>${TT_D.slice(0, days).map((d, i) => `<div class="d${i === today ? " on" : ""}">${d}</div>`).join("")}<div>${hours}</div>${TT_D.slice(0, days).map((d, i) => `<div class="col" style="height:${H * PX}px">${L.filter(c => c.day === i).map(ev).join("")}</div>`).join("")}</div>`;
+  const tw = termWeek(T());
+  sheet({ c: "ink", dark: true, icon: "cal", tag: "Study · timetable", title: "Your week", sub: (tw ? tw + " · " : "") + (L.length ? "Repeats every week in term" : "Add your classes"), body: (L.length ? grid : `<p class="hint" style="margin:4px">Nothing yet. Add your lectures, seminars and labs.</p>`) + cta("Add a class", "ttOpen('')") });
+};
+/* add or change a class */
+let tc = null;
+window.ttOpen = id => { qEd = null;
+  const c = id && ttList().find(x => x.id === id);
+  tc = c ? JSON.parse(JSON.stringify(c)) : { id: "", k: "Lecture", mod: (qLoad().mods[0] || {}).id || "", day: Math.min(dow(T()), 4), s: "10:00", e: "11:00", room: "", term: true, t: "" };
+  sheet({ c: "ink", dark: true, icon: "school", tag: "Study · " + (c ? "class" : "new class"), title: c ? esc(((qMod(c.mod) || {}).n) || c.t || c.k) : "Add a class", sub: c ? esc(TT_D[c.day] + " " + c.s + (c.e ? "–" + c.e : "")) : "Repeats every week", body: "" });
+  ttDraw();
+};
+function ttDraw() {
+  const q = qLoad(), c = tc;
+  sheetBody(`<div class="tiles" style="background:none;padding:0">${TT_K.map(k => `<button type="button" class="chip${c.k === k ? " on" : ""}" style="background:${c.k === k ? "" : "var(--card)"}" onclick="ttSet('k','${k}')">${k}</button>`).join("")}</div>` +
+    kHead("Module") + `<div class="sit-exp">${q.mods.map(m => `<button type="button" class="chip${c.mod === m.id ? " on" : ""}" onclick="ttSet('mod','${m.id}')"><span class="q-dot" style="background:${qCol(m)[0]}"></span>${esc(m.n)}</button>`).join("")}<button type="button" class="chip" onclick="ttGrab();qMods(1)">${ic("plus")}New</button></div>` +
+    (q.mods.length ? "" : `<div class="rows"><label class="row"><span class="ic">${ic("note")}</span><input class="rin" id="ttT" placeholder="Or type the subject" value="${esc(c.t)}" maxlength="40"/></label></div>`) +
+    kHead("Day") + `<div class="sit-exp">${TT_D.map((d, i) => `<button type="button" class="chip${c.day === i ? " on" : ""}" onclick="ttSet('day',${i})">${d}</button>`).join("")}</div>` +
+    `<div class="rows"><label class="row"><span class="ic">${ic("clock")}</span>Starts<input type="time" id="ttS" value="${esc(c.s)}"/></label><label class="row"><span class="ic">${ic("clock")}</span>Ends<input type="time" id="ttE" value="${esc(c.e)}"/></label><label class="row"><span class="ic">${ic("pin")}</span><input class="rin" id="ttR" placeholder="Room, e.g. Arts LT2" value="${esc(c.room)}" maxlength="40"/></label><div class="row"><span class="ic">${ic("repeat")}</span><span>Term time only<small>${sTerms() ? "Skips holidays and reading weeks" : "Add your term dates to skip holidays"}</small></span>${tog(c.term !== false, "ttSet('term',this.checked)")}</div></div>` +
+    cta(c.id ? "Save changes" : "Add to timetable", "ttSave()") + (c.id ? `<button type="button" class="del" onclick="ttDel()">Delete class</button>` : ""));
+}
+const ttGrab = () => { const g = k => ($(k) || {}).value; if (g("ttS") !== undefined) tc.s = g("ttS"); if (g("ttE") !== undefined) tc.e = g("ttE"); if (g("ttR") !== undefined) tc.room = g("ttR"); if (g("ttT") !== undefined) tc.t = g("ttT"); };
+window.ttGrab = ttGrab;
+window.ttSet = (k, v) => { ttGrab(); tc[k] = v; ttDraw(); };
+window.ttSave = () => {
+  ttGrab(); if (!/^\d{2}:\d{2}$/.test(tc.s || "")) return toast("Pick a start time");
+  if (tc.e && tc.e <= tc.s) return toast("It needs to end after it starts");
+  if (!tc.mod && !String(tc.t || "").trim()) return toast("Pick a module or type the subject");
+  const L = ttList(), out = { id: tc.id || uid(), k: tc.k, mod: tc.mod || "", t: String(tc.t || "").trim().slice(0, 40), day: tc.day, s: tc.s, e: tc.e || "", room: String(tc.room || "").trim().slice(0, 40), term: tc.term !== false };
+  const i = L.findIndex(x => x.id === out.id); if (i >= 0) L[i] = out; else L.push(out);
+  closeSheet(); qSave(); render(); toast(tc.id ? "Class saved" : "Added to your timetable");
+};
+window.ttDel = () => { const L = ttList(), i = L.findIndex(x => x.id === tc.id); if (i < 0) return; const [c] = L.splice(i, 1); closeSheet(); qSave(); render(); toast("Class deleted", () => { L.splice(i, 0, c); qSave(); render(); }); };
+/* qMods "back" goes to the class pop-up when we came from there */
+const _qBackTo = window.qBackTo;
+window.qBackTo = () => { if (tc && !qEd) { const c = tc; ttOpen(c.id || ""); tc = c; if (!tc.mod && qLoad().mods.length) tc.mod = qLoad().mods[qLoad().mods.length - 1].id; ttDraw(); return; } _qBackTo(); };
+
+/* term dates for a college or university */
+let st = { kind: "university", name: "", busy: false, res: null, pick: {} };
+window.termsOpen = () => { const R = sTerms(); st = { kind: (R && R.kind) || "university", name: (R && R.name) || "", busy: false, res: null, pick: {} }; sheet({ c: "ink", dark: true, icon: "school", tag: "Study · term dates", title: "Term dates", sub: R ? esc(R.name) + (R.year ? " · " + esc(R.year) : "") : "From your college or university's own website", body: "" }); termsDraw(); };
+function termsDraw() {
+  const R = sTerms();
+  if (st.res) {
+    const P = st.res.parts, row = (p, i) => `<div class="li si2 rci${st.pick[i] ? "" : " off"}"><span class="tx"><b>${esc(p.t)}</b><small>${esc(fmtDay(p.d, { day: "numeric", month: "short" }))} – ${esc(fmtDay(p.e, { day: "numeric", month: "short", year: "numeric" }))}</small></span><button type="button" class="ctk${st.pick[i] ? " pk" : ""}" onclick="stTog(${i})">${ic("tick")}</button></div>`;
+    return sheetBody(`<div class="rs-note">${IC_SPARK}<span><b>Found ${esc(st.res.name)}'s dates${st.res.year ? " for " + esc(st.res.year) : ""}</b><br>${esc(st.res.note || "Check them against your course handbook: some courses start earlier.")}</span></div><div class="list rcl">${P.map(row).join("")}</div>` +
+      (st.res.url ? `<p class="hint" style="margin:-4px 4px 14px">From <a href="${esc(st.res.url)}" target="_blank" rel="noopener noreferrer">${esc(st.res.url.replace(/^https?:\/\//, "").split("/")[0])}</a></p>` : "") + cta("Save term dates", "stSave()") + backBtn("stBack()"));
+  }
+  sheetBody(`<div class="sit-exp">${[["university", "University"], ["college", "College"]].map(([k, n]) => `<button type="button" class="chip${st.kind === k ? " on" : ""}" onclick="stKind('${k}')">${n}</button>`).join("")}</div>` +
+    `<div class="rows"><label class="row"><span class="ic">${ic("school")}</span><input class="rin" id="stN" placeholder="${st.kind === "college" ? "e.g. Newcastle College" : "e.g. Newcastle University"}" value="${esc(st.name)}" maxlength="80"/></label></div>` +
+    (R && (R.parts || []).length ? `<div class="k">Saved</div><div class="list rcl">${R.parts.map(p => `<div class="li si2 rci"><span class="tx"><b>${esc(p.t)}</b><small>${esc(fmtDay(p.d, { day: "numeric", month: "short" }))} – ${esc(fmtDay(p.e, { day: "numeric", month: "short", year: "numeric" }))}</small></span></div>`).join("")}</div>` : "") +
+    `<div class="hint" style="margin:-4px 4px 14px;line-height:1.6">${sync.fid ? "Found with AI from their own website, then you check them." : "Needs sync turned on, so it can use the AI search."}</div>` +
+    (st.busy ? `<div class="rs-wait"><span class="rs-spin"></span><b>Looking it up…</b><small>This can take up to a minute</small></div>` : cta(R ? "Find them again" : "Find the dates", "stFind()")) + (R ? `<button type="button" class="del" onclick="stClear()">Remove term dates</button>` : ""));
+}
+Object.defineProperty(window, "st", { get: () => st, configurable: true });
+window.stKind = k => { st.name = ($("stN") || {}).value || st.name; st.kind = k; termsDraw(); };
+window.stTog = i => { st.pick[i] = !st.pick[i]; termsDraw(); };
+window.stFind = async () => {
+  st.name = (($("stN") || {}).value || "").trim(); if (!st.name) return toast("Type the name first"); if (st.busy) return;
+  st.busy = true; termsDraw();
+  try {
+    let r = await rsApi({ mode: "sterms", inst: st.name, kind: st.kind });
+    for (let i = 0; i < 4 && !r.done; i++) r = await rsApi({ mode: "sterms", state: r.state });
+    const R = r.result || {}, ok = x => /^\d{4}-\d{2}-\d{2}$/.test(x || "");
+    const parts = (R.parts || []).filter(p => ok(p.d) && ok(p.e) && p.e >= p.d && p.e >= T() && dd(p.d, p.e) < 200).map(p => ({ t: String(p.t || "").slice(0, 40), k: ["term", "break", "exam", "reading"].includes(p.k) ? p.k : "term", d: p.d, e: p.e })).sort((a, b) => a.d < b.d ? -1 : 1);
+    st.busy = false;
+    if (!r.done || !R.found || !parts.length) { termsDraw(); return toast("Couldn't find the dates on their website. Try the full name"); }
+    st.res = { name: String(R.name || st.name).slice(0, 80), url: /^https:\/\//i.test(R.url || "") ? R.url : "", year: String(R.year || "").slice(0, 10), note: String(R.note || "").slice(0, 160), parts }; parts.forEach((p, i) => st.pick[i] = true); termsDraw();
+  } catch (e) { st.busy = false; termsDraw(); toast((e && e.msg) || "That didn't work this time"); }
+};
+window.stSave = () => { const R = st.res, parts = R.parts.filter((p, i) => st.pick[i]); if (!parts.length) return toast("Pick at least one"); qLoad().terms = { name: R.name, kind: st.kind, url: R.url, year: R.year, parts, at: T() }; st.res = null; closeSheet(); qSave(); render(); toast("Term dates saved"); };
+window.stClear = () => { delete qLoad().terms; closeSheet(); qSave(); render(); toast("Term dates removed"); };
+window.stBack = () => { st.res = null; termsDraw(); };
 /* functions that buttons call straight from their onclick, so they must be reachable from the page */
 Object.assign(window, { aiDraw, frDraw, frShow, mpDraw, mpShow, scDraw, guestById });
 /* ---------- Render and start: draws the current page, then starts the app ---------- */

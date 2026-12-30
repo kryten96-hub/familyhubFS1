@@ -64,6 +64,16 @@ async function ebaySearch(q, { max, used, grade, limit = 12 } = {}) {
   return { total: j.total || 0, items: (j.itemSummaries || []).map((x) => ({ t: x.title, p: x.price ? "£" + Number(x.price.value).toFixed(0) : "", pv: x.price ? Number(x.price.value) : 0, post: x.shippingOptions && x.shippingOptions[0] && x.shippingOptions[0].shippingCost ? Number(x.shippingOptions[0].shippingCost.value) : null, cond: x.condition || "", img: (x.image && x.image.imageUrl) || (x.thumbnailImages && x.thumbnailImages[0] && x.thumbnailImages[0].imageUrl) || "", imgs: [x.image && x.image.imageUrl, ...(x.additionalImages || []).map((a) => a.imageUrl)].filter(Boolean).slice(0, 4), url: x.itemWebUrl || "", loc: (x.itemLocation && (x.itemLocation.city || x.itemLocation.postalCode)) || "", auction: (x.buyingOptions || []).includes("AUCTION") && !(x.buyingOptions || []).includes("FIXED_PRICE"), seller: x.seller ? x.seller.feedbackPercentage : "" })) };
 }
 
+const STERMS_TOOL = { name: "sterms", description: "Term dates for a UK college or university, from its own website.", input_schema: { type: "object", properties: {
+  found: { type: "boolean", description: "false if its own website doesn't give the dates" },
+  name: { type: "string", description: "The college or university's name, as on its website" },
+  url: { type: "string", description: "The page the dates came from" },
+  year: { type: "string", description: "Academic year, e.g. 2026-27" },
+  parts: { type: "array", items: { type: "object", properties: {
+    t: { type: "string", description: "e.g. Autumn term, Christmas break, Spring term, Reading week, Easter break, Summer term, Exam period, Half term" },
+    k: { type: "string", enum: ["term", "break", "exam", "reading"] },
+    d: { type: "string", description: "First day YYYY-MM-DD" }, e: { type: "string", description: "Last day YYYY-MM-DD" } }, required: ["t", "k", "d", "e"] } },
+  note: { type: "string", description: "One short line if courses differ, e.g. Medicine starts earlier" } }, required: ["found", "name", "url", "year", "parts"] } };
 const TERMS_TOOL = { name: "terms", description: "School holidays for the council's schools, from the council's own website.", input_schema: { type: "object", properties: {
   found: { type: "boolean", description: "false if the council's own site doesn't give the dates" },
   council: { type: "string", description: "The council's name, as on its website" },
@@ -108,6 +118,26 @@ export default async (req) => {
         system: "A UK family wants to buy something and has asked for research. Suggest up to 3 short multiple-choice questions that most change which product is right (for a bike: where it will be ridden, height, experience; for a sofa: seats, fabric; for a car: mileage, fuel, seats). Don't ask about budget, age, new or used, or when it's needed: those are already asked. British spelling.",
         messages: [{ role: "user", content: `Item: ${String(B.item || "").slice(0, 80)}\nFor: ${String(B.who || "the home").slice(0, 40)}${B.age ? ", age " + B.age : ""}` }] }, "questions");
       return A.res ? A.res : Response.json(A.input || { about: "", qs: [], must: [] });
+    }
+    if (b.mode === "sterms") {
+      const st = b.state && Array.isArray(b.state.messages) ? b.state : null, inst = String(b.inst || "").slice(0, 80), kind = b.kind === "college" ? "college" : "university", today = new Date().toISOString().slice(0, 10);
+      if (!inst && !st) return Response.json({ error: "Which college or university?" }, { status: 400 });
+      const msgs = st ? st.messages : [{ role: "user", content: `${kind === "college" ? "College" : "University"}: ${inst}\nToday: ${today}\nFind its term dates for this academic year and the next if published.` }];
+      let forced = !!(st && st.forced);
+      const sys = `You find UK ${kind} term dates for a student. Search the ${kind}'s own official website${kind === "university" ? " (usually ending .ac.uk)" : " (often ending .ac.uk; sixth-form and FE colleges may use their own domain)"}. Never use third-party sites. List the terms (or semesters), breaks between them, reading weeks and exam periods from today for the next 12 months, with first and last days. ${kind === "college" ? "Colleges often follow half terms: include them as breaks." : ""} Never guess dates the page doesn't give. If dates differ by course, use the general ones and say so in the note.`;
+      for (let i = 0; i < 6; i++) {
+        if (Date.now() - t0 > 14000) return Response.json({ done: false, state: { messages: msgs, forced } });
+        const r = await ai({ model: RUN_MODEL, max_tokens: 2500, system: sys, messages: msgs,
+          tools: forced ? [STERMS_TOOL] : [{ type: "web_search_20250305", name: "web_search", max_uses: 4, user_location: { type: "approximate", country: "GB", timezone: "Europe/London" } }, STERMS_TOOL],
+          tool_choice: { type: "auto" } });
+        if (!r.ok) return aiFail(r);
+        const j = await r.json(), content = j.content || [], out = content.find((c) => c.type === "tool_use" && c.name === "sterms");
+        if (out) return Response.json({ done: true, result: out.input }, { headers: { "cache-control": "no-store" } });
+        msgs.push({ role: "assistant", content });
+        if (j.stop_reason === "pause_turn") continue;
+        msgs.push({ role: "user", content: "Now give the dates with the sterms tool." }); forced = true;
+      }
+      return Response.json({ done: false, state: { messages: msgs, forced: true } });
     }
     if (b.mode === "terms") {
       const st = b.state && Array.isArray(b.state.messages) ? b.state : null, council = String(b.council || "").slice(0, 80), today = new Date().toISOString().slice(0, 10);

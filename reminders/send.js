@@ -1,5 +1,5 @@
 // Corkboard: sends reminders to family phones when the app is closed:
-// event reminders, bin night (7pm), morning summary (7am) and new message alerts.
+// event reminders, bin night (7pm), morning summary (7am), bills due in two days and new message alerts.
 // GitHub runs this on a timer (see .github/workflows/reminders.yml).
 // It reads each family's events from Firebase, works out which reminders are due,
 // and sends them through Firebase Cloud Messaging (free).
@@ -147,6 +147,64 @@ async function runFamily(fam) {
     }
   }
 
+  // 3c. Bills: two days before one is due, in the morning, to whoever still owes on it
+  if (now >= at(today, MORNING_TIME) && now <= at(today, MORNING_UNTIL)) {
+    const money = p => "£" + (p / 100).toFixed(2);
+    const dayOf = d => pd(d).toLocaleDateString("en-GB", { weekday: "long" });
+    // shared bills in a flat: each person who hasn't ticked their share, plus the person who pays the company
+    for (const b of S.bills || []) {
+      if (!b || !b.due || dd(today, b.due) !== 2) continue;
+      const split = b.split || {}, paid = b.paid || {};
+      const owe = Object.keys(split).filter(id => split[id] > 0 && !paid[id] && id !== b.payer);
+      for (const id of owe) queue("bill|" + b.id + "|" + b.due + "|" + id, ph => wants(ph, "bills") && ph.p === id,
+        String(b.t || "Bill"), `Your share is ${money(split[id])}, due ${dayOf(b.due)}. Pay ${nameOf(b.payer)} and tick it in Corkboard.`, "bills");
+      if (b.payer && b.amt) queue("bill|" + b.id + "|" + b.due + "|payer", ph => wants(ph, "bills") && ph.p === b.payer,
+        String(b.t || "Bill"), `${money(b.amt)} is due ${dayOf(b.due)}. You pay the company.`, "bills");
+    }
+    // My bills (Just me): kept privately for each account; only from the Just me space, so nobody gets it twice
+        const uids = (((typeof fam.data === "function" ? fam.data() : fam) || {}).kind) !== "solo" ? [] : [...new Set(phones.filter(ph => ph.uid && wants(ph, "bills")).map(ph => ph.uid))];
+    for (const uid of uids) {
+      let q = {};
+      try { const snap = await db.doc(`users/${uid}/private/study`).get(); q = (snap.exists && snap.data()) || {}; } catch (x) { continue; }
+      for (const b of q.bills || []) {
+        if (!b || !b.due || (b.paid && b.paid.me) || dd(today, b.due) !== 2) continue;
+        queue("mybill|" + uid + "|" + b.id + "|" + b.due, ph => wants(ph, "bills") && ph.uid === uid,
+          String(b.t || "Bill"), `${b.amt ? money(b.amt) + " is due" : "Due"} ${dayOf(b.due)}.`, "bills");
+      }
+    }
+  }
+
+  // 3d. Away at uni: tell the family when someone checks in, and remind the student on Sunday evening
+  const fdata = (typeof fam.data === "function" ? fam.data() : fam) || {};
+  const CI = { good: "Good week", busy: "Busy week", tough: "Tough week" };
+  if ((fdata.kind || "family") === "family") {
+    try {
+      const aw = await db.collection(`families/${fid}/away`).get();
+      for (const d of aw.docs) {
+        const a = d.data() || {}, ci = a.ci;
+        if (!ci || !CI[ci.m] || !ci.at || now - ci.at > 6 * 3600000) continue;   // only fresh check-ins
+        queue("awci|" + d.id + "|" + ci.at, ph => wants(ph, "checkin") && ph.uid !== d.id,
+          `${a.n || "Uni"} checked in`, CI[ci.m] + (ci.t ? `: ${String(ci.t).slice(0, 120)}` : ""), "home");
+      }
+    } catch (x) { console.error(`Family ${fid}: check-ins`, x.message); }
+  }
+  if (now.getDay() === 0 && now >= at(today, [18, 0]) && now <= at(today, [21, 0])) {
+    const seen = new Set();
+    for (const ph of phones) {
+      if (!ph.uid || seen.has(ph.uid) || !wants(ph, "checkin")) continue; seen.add(ph.uid);
+      try {
+        const u = (await db.doc(`users/${ph.uid}`).get()).data() || {};
+        if (u.fid !== fid) continue;                                   // remind from the space they're using, once
+        const q = (await db.doc(`users/${ph.uid}/private/study`).get()).data() || {};
+        const sh = q.share; if (!sh || !sh.fid || !sh.ci) continue;
+        if (q.ci && q.ci.at && now - q.ci.at < 5 * 864e5) continue;    // already checked in this week
+        const uid = ph.uid;
+        queue("cirem|" + uid + "|" + today, p => p.uid === uid && wants(p, "checkin"), "How's your week?",
+          `Send ${sh.name || "your family"} a quick check-in from Study.`, "study");
+      } catch (x) { continue; }
+    }
+  }
+
   // 4. New messages and replies (not sent to the person who wrote them)
   const nowMs = now.getTime();
   if (!msgSince) msgSince = nowMs; // first run: don't send old messages
@@ -179,7 +237,7 @@ async function runFamily(fam) {
     for (const d of ms.docs) {
       const m = d.data() || {};
       if (m.at && nowMs - m.at > 7 * 24 * 3600 * 1000) { await d.ref.delete().catch(() => {}); continue; } // a week unanswered: drop it
-      queue("join|" + d.id, () => true, "Corkboard", `${m.name || m.email || "Someone"} wants to join your family. Open Corkboard to let them in`, "settings");
+      queue("join|" + d.id, () => true, "Corkboard", `${m.name || m.email || "Someone"} wants to join ${(((typeof fam.data === "function" ? fam.data() : fam) || {}).kind === "flat") ? "the flat" : "your family"}. Open Corkboard to let them in`, "settings");
     }
   } catch (x) { console.error(`Family ${fid}: joins`, x.message); }
 

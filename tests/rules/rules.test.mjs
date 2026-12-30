@@ -39,6 +39,8 @@ beforeEach(async () => {
     await setDoc(doc(db, "invites", "OLDCODE1"), { fid: FID, exp: days(-1) });
     await setDoc(doc(db, "ginvites", "GRANCOD2"), { fid: FID, gid: "g2", exp: days(5) });
     await setDoc(doc(db, "usage", "amy_2026-12-30"), { n: 3 });
+    await setDoc(doc(db, "sitters", "LIVELINK0000000001"), { fid: FID, exp: days(1), iv: "a", ct: "b", at: 1 });
+    await setDoc(doc(db, "sitters", "OLDLINK00000000001"), { fid: FID, exp: days(-1), iv: "a", ct: "b", at: 1 });
   });
 });
 
@@ -184,4 +186,33 @@ test("the AI counter can only go up by one, and only your own", async () => {
 test("you can only read your own account record", async () => {
   await assertSucceeds(setDoc(doc(as("amy"), "users", "amy"), { fid: FID }));
   await assertFails(getDoc(doc(as("stranger"), "users", "amy")));
+});
+
+/* ---------- babysitter links ---------- */
+const sitDoc = (exp, extra = {}) => ({ fid: FID, exp, iv: "a", ct: "b", at: 1, ...extra });
+test("anyone with a babysitter link can open it while it lasts, even without signing in", async () => {
+  await assertSucceeds(getDoc(doc(nobody(), "sitters", "LIVELINK0000000001")));
+});
+test("an expired babysitter link can't be opened", async () => {
+  await assertFails(getDoc(doc(nobody(), "sitters", "OLDLINK00000000001")));
+});
+test("a member can make a babysitter link for up to a week", async () => {
+  await assertSucceeds(setDoc(doc(as("amy"), "sitters", "NEWLINK00000000001"), sitDoc(days(7))));
+  await assertFails(setDoc(doc(as("amy"), "sitters", "NEWLINK00000000002"), sitDoc(days(30))));
+});
+test("a stranger, someone waiting or a grandparent can't make a babysitter link", async () => {
+  await assertFails(setDoc(doc(as("stranger"), "sitters", "BADLINK00000000001"), sitDoc(days(1))));
+  await assertFails(setDoc(doc(as("pat"), "sitters", "BADLINK00000000002"), sitDoc(days(1))));
+  await assertFails(setDoc(doc(as("gran"), "sitters", "BADLINK00000000003"), sitDoc(days(1))));
+});
+test("a babysitter link can't carry extra fields", async () => {
+  await assertFails(setDoc(doc(as("amy"), "sitters", "BADLINK00000000004"), sitDoc(days(1), { wifi: "plain text" })));
+});
+test("only family members can stop a babysitter link", async () => {
+  await assertFails(deleteDoc(doc(as("stranger"), "sitters", "LIVELINK0000000001")));
+  await assertSucceeds(deleteDoc(doc(as("amy"), "sitters", "LIVELINK0000000001")));
+});
+test("nobody can list all the babysitter links", async () => {
+  const { collection, getDocs } = await import("firebase/firestore");
+  await assertFails(getDocs(collection(nobody(), "sitters")));
 });

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261229235846">
+<meta name="app-build" content="20261230141141">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -1822,6 +1822,110 @@ html.is-guest #nav { display: none !important;}
 
 /* Meals: shopping box sits above the week */
 #p-meals .banner.b-shop { margin: 0 0 16px;}
+/* ---------- Pinboard on Home ---------- */
+.pinb { margin: 0 0 16px;}
+.pins { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 6px;}
+.pin-empty { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 16px; border-radius: 20px; border: 2px dashed var(--line); background: none; text-align: left; font: inherit; color: var(--tx);}
+.pin-empty > svg.i { width: 22px; height: 22px; color: var(--peri); flex: none;}
+.pin-empty b { display: block; font-size: 14px; font-weight: 700;}
+.pin-empty small { display: block; font-size: 12.5px; font-weight: 600; color: var(--mu);}
+.pin-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px;}
+.pin-col { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 8px; border-radius: 16px; background: var(--card); font: inherit; font-size: 13px; font-weight: 700; color: var(--tx); box-shadow: inset 0 0 0 2px transparent;}
+.pin-col span { width: 34px; height: 34px; border-radius: 11px; box-shadow: inset 0 0 0 1px var(--line);}
+.pin-col.c-l span { background: var(--lime);} .pin-col.c-w span { background: #fff;} .pin-col.c-k span { background: var(--ink-grad);}
+.pin-col.on { box-shadow: inset 0 0 0 2px var(--peri);}
+
+/* ---------- Babysitter link ---------- */
+.sit-exp { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;}
+.sit-url { padding: 14px 16px; margin-bottom: 14px; border-radius: 16px; background: var(--card); font-size: 13px; font-weight: 600; color: var(--mu); word-break: break-all; line-height: 1.5;}
+body.sit-mode > :not(#sit):not(#toast) { display: none !important;}
+#sit { max-width: 560px; margin: 0 auto; min-height: 100vh; padding: calc(20px + var(--safe-t)) 20px calc(30px + var(--safe-b)); font-family: var(--font); color: var(--tx); background: var(--page);}
+#sit .s-hd { position: relative; overflow: hidden; margin-bottom: 8px; padding: 20px; border-radius: 26px; background: var(--ink-grad); color: #fff;}
+#sit .s-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: rgba(255, 255, 255, .1); color: var(--lime); font-size: 12px; font-weight: 700;}
+#sit .s-chip svg.i { width: 15px; height: 15px;}
+#sit h1 { margin: 12px 0 4px; font-size: 24px; font-weight: 800; line-height: 1.15;}
+#sit .s-hd p { margin: 0; color: rgba(255, 255, 255, .65); font-weight: 600; font-size: 13px;}
+#sit .k { margin: 18px 4px 8px;}
+#sit .sc { padding: 4px 16px; border-radius: 22px; background: var(--card);}
+#sit .sr { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line);}
+#sit .sr:last-child { border-bottom: 0;}
+#sit .sr .pi { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 13px; background: var(--peri); color: #fff; font-weight: 800;}
+#sit .sr .pi svg.i { width: 20px; height: 20px;}
+#sit .sr .tx { flex: 1; min-width: 0;}
+#sit .sr b { display: block; font-size: 14.5px; font-weight: 700;}
+#sit .sr small { display: block; color: var(--mu); font-weight: 600; font-size: 12.5px; white-space: pre-line;}
+#sit .gb { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 50%; background: var(--lime); color: var(--ink);}
+#sit .gb svg.i { width: 19px; height: 19px;}
+#sit .s-ft { margin: 20px 8px 0; text-align: center; font-size: 12.5px; font-weight: 600; color: var(--mu); line-height: 1.6;}
+
+/* ---------- Home dates ---------- */
+.hd-chip { margin-left: auto; flex: none; padding: 5px 10px; border-radius: 999px; background: var(--c-msg-bg); color: var(--peri); font-size: 12px; font-weight: 700; white-space: nowrap;}
+:root[data-theme="dark"] .hd-chip:not(.soon):not(.late) { background: rgba(108, 108, 255, .2); color: #b9b9ff;}
+.hd-chip.soon { background: var(--lime); color: var(--ink);}
+.hd-chip.late { background: #fde8e6; color: var(--danger);}
+
+.ish.hd-h { display: flex; align-items: baseline; justify-content: space-between;}
+.ish.hd-h .link { width: auto; background: none; padding: 0; font-size: 13px; font-weight: 800; color: var(--peri);}
+.irow .tx small { display: block;}
+.hd-empty { margin-bottom: 18px;}
+.pin-empty > svg.i { padding: 8px; width: 40px; height: 40px; border-radius: 13px; background: var(--peri); color: #fff;}
+#sheet a.btn2, a.btn2 { color: var(--tx);}
+#sheet a.btn2 svg.i { color: var(--peri);}
+/* Links beside a section heading: peri text, so they read as something to tap rather than part of the heading */
+.rc-k .link, .ish .link { color: var(--peri) !important; text-decoration: none; font-size: 13.5px; font-weight: 800;}
+:root[data-theme="dark"] .rc-k .link, :root[data-theme="dark"] .ish .link { color: #aab2ff !important;}
+/* other underlined links: keep the lime line clear of the letters */
+.link, .today .more { text-underline-offset: 6px; text-decoration-skip-ink: auto;}
+
+/* ---------- Notes (also shown on Home's pinboard) ---------- */
+.nb-f { display: flex; gap: 8px; margin: 0 0 14px;}
+.nb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start;}
+.nbc { position: relative; display: flex; flex-direction: column; gap: 7px; min-height: 120px; padding: 14px; border-radius: 22px; background: var(--card); color: var(--tx); text-align: left; cursor: pointer;
+  box-shadow: 0 1px 2px rgba(20, 21, 43, .04), 0 10px 24px -16px rgba(20, 21, 43, .22); overflow-wrap: anywhere;}
+.nbc.c-l { background: var(--lime); color: var(--ink);}
+.nbc.c-k { background: var(--ink-grad); color: #fff;}
+:root[data-theme="dark"] .nbc.c-k { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12);}
+.nbc h4 { margin: 0; padding-right: 24px; font-size: 15px; font-weight: 800; line-height: 1.25;}
+.nbc.pin h4 { padding-right: 0;}
+.nbc p { margin: 0; font-size: 13.5px; font-weight: 600; line-height: 1.45; opacity: .85; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;}
+.nbc .nci { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; line-height: 1.3;}
+.nbc .nci.d span { text-decoration: line-through; opacity: .5;}
+.nbc .ncm { font-size: 12px; font-weight: 700; opacity: .6;}
+.nbc .nft { margin-top: auto; padding-top: 4px; font-size: 11.5px; font-weight: 600; opacity: .62;}
+.nbc .nhm { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--peri); color: #fff;}
+.nbc.c-l .nhm { background: var(--ink); color: var(--lime);}
+.nbc .nhm svg.i { width: 14px; height: 14px;}
+.ntk { flex: none; display: grid; place-items: center; width: 20px; height: 20px; padding: 0; border-radius: 50%; background: none; color: inherit; box-shadow: inset 0 0 0 2px color-mix(in srgb, currentColor 32%, transparent);}
+.ntk.on { background: var(--peri); color: #fff; box-shadow: none;}
+.nbc.c-l .ntk.on { background: var(--ink); color: var(--lime);}
+.nbc.c-k .ntk.on { background: var(--lime); color: var(--ink);}
+.ntk svg.i { width: 12px; height: 12px; stroke-width: 3;}
+.nbc.pin { min-height: 104px; transform: rotate(var(--tilt, 0deg)); cursor: pointer;}
+.nbc.pin::before { content: ""; position: absolute; top: -6px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--peri); box-shadow: 0 2px 3px rgba(0, 0, 0, .2);}
+.nbc.pin.c-k::before { background: var(--lime);}
+.nb-new { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 120px; border-radius: 22px; border: 2px dashed var(--line); background: none; color: var(--mu); font: inherit; font-weight: 700; font-size: 14px;}
+.nb-new .pa { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px; background: var(--peri); color: #fff;}
+.nb-new .pa svg.i { width: 20px; height: 20px;}
+.nt-list { padding: 2px 16px; margin-bottom: 16px;}
+.nt-it { display: flex; align-items: center; gap: 12px; min-height: 50px; border-bottom: 1px solid var(--line); font-size: 15px; font-weight: 600;}
+.nt-it:last-child { border-bottom: 0;}
+.nt-it .ntk { width: 26px; height: 26px; box-shadow: inset 0 0 0 2.5px var(--line);}
+.nt-it .ntk.on { background: var(--lime); color: var(--ink); box-shadow: none;}
+.nt-it .ntk svg.i { width: 14px; height: 14px;}
+.nt-it .tx { flex: 1; min-width: 0;}
+.nt-it.d .tx { text-decoration: line-through; opacity: .5;}
+.nt-it .nt-x, .nt-it .nt-plus { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: none; color: var(--mu); flex: none;}
+.nt-it .nt-plus { background: var(--peri); color: #fff;}
+.nt-it svg.i { width: 16px; height: 16px;}
+.nt-add input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; font-size: 15px; font-weight: 600; color: var(--tx); outline: none;}
+.nt-add .ntk { box-shadow: inset 0 0 0 2.5px var(--line); opacity: .5;}
+.pinb .rc-k { align-items: center;}
+.rc-k .link.nlk { display: inline-flex; align-items: center; gap: 2px;}
+.rc-k .link.nlk svg.i { width: 16px; height: 16px;}
+.nlks { display: inline-flex; align-items: center; gap: 12px;}
+.nadd { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 50%; background: var(--card); color: var(--peri) !important; box-shadow: 0 1px 2px rgba(20, 21, 43, .06), 0 6px 14px -8px rgba(20, 21, 43, .25);}
+:root[data-theme="dark"] .nadd { color: #aab2ff !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);}
+.nadd svg.i { width: 18px; height: 18px; stroke-width: 2.6;}
 /* "Did you mean ...?" under the name box in pop-ups */
 .sheet .spell { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; padding: 6px 8px 6px 12px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 13.5px; font-weight: 600; box-shadow: 0 6px 14px rgba(0,0,0,.18);}
 .sheet .spell[hidden] { display: none;}
@@ -1975,6 +2079,12 @@ const IP = {
   drinks: '<path d="M6.5 7h11l-1 12a2 2 0 0 1-2 1.8h-5a2 2 0 0 1-2-1.8L6.5 7Z"/><path d="M12 7 14.5 3h3M7 11.5h10"/>',
   household: '<path d="M9 3h5v3h2.5v2H14l1.5 3v7.5a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V11L9 8V3Z"/>',
   box: '<path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>',
+  tack: '<path d="M9 3.5h6l-1 5.5 3 3V14H7v-2l3-3-1-5.5Z"/><path d="M12 14v7"/>',
+  shield: '<path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z"/>',
+  car: '<path d="M5 16V11l2-5h10l2 5v5M5 16h14M5 16v2M19 16v2"/><circle cx="8" cy="13" r="1"/><circle cx="16" cy="13" r="1"/>',
+  school: '<path d="m3 9 9-5 9 5-9 5-9-5Z"/><path d="M7 11v5c0 1.5 2.5 3 5 3s5-1.5 5-3v-5M21 9v6"/>',
+  tv: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="m9 3 3 3 3-3"/>',
+  flame: '<path d="M12 3c3 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-5 1-8Z"/>',
   lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   finger: '<path d="M12 10a2 2 0 0 0-2 2c0 1 .1 2.5-.5 4M14 13.1c0 2.3 0 4.9-1 6.9M17.3 21.5c.1-.6.6-3.3.7-4.5M2 12a10 10 0 0 1 18-6M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .3-2M8.6 22c.2-.7.4-1.4.5-2.1M9 6.8a6 6 0 0 1 9 5.2v2"/>'
 };
@@ -2292,7 +2402,7 @@ const LOGO2 = `<span class="lg2" aria-hidden="true"><svg viewBox="0 0 512 512"><
 <circle cx="322" cy="180" r="12" fill="#14152b"/><circle cx="318" cy="176" r="4" fill="#ffffff" opacity=".35"/>
 <circle cx="320" cy="282" r="11" fill="#d4f25a"/>
 </g></svg></span>`;
-const PAGES = { home: ["home", "Home"], cal: ["cal", "Calendar"], notes: ["chat", "Messages"], shop: ["cart", "Shopping"], meals: ["pot", "Meals"], chores: ["check", "Chores"], bins: ["bin", "Bins"], info: ["info", "Info"], settings: ["gear", "Settings"], memo: ["note", "Notes"] };
+const PAGES = { home: ["home", "Home"], cal: ["cal", "Calendar"], notes: ["chat", "Messages"], shop: ["cart", "Shopping"], meals: ["pot", "Meals"], chores: ["check", "Chores"], bins: ["bin", "Bins"], info: ["info", "Info"], settings: ["gear", "Settings"], memo: ["tack", "Pinboard"] };
 window.go = (k, pop) => {
   k = PAGES[k] ? k : "home";
   if (!pop) { const st = history.state || {}; if (k === "home") { if (st.page) { history.back(); return; } } else if (st.page || st.sheet) history.replaceState({ page: k }, ""); else history.pushState({ page: k }, ""); }
@@ -2492,7 +2602,7 @@ function sheet(o) {
   if (o.input && tt) spellWatch(tt);
   requestAnimationFrame(() => { el.classList.add("on"); $("sheetDim").classList.add("on"); });
   if (!(history.state && history.state.sheet)) history.pushState({ sheet: 1, page: (history.state || {}).page }, "");
-  if (o.input && o.focus !== false) setTimeout(() => $("shTitle").focus(), 300);
+  if (o.input && o.focus !== false) setTimeout(() => { const t = $("shTitle"); if (t) t.focus(); }, 300);
   return el;
 }
 window.closeSheet = quick => {
@@ -2588,6 +2698,7 @@ function renderHome() {
     </div>
     ${todayCard()}
     ${giftBanner()}
+    ${pinboardHTML()}
     <div class="qtiles">
       ${qtile("cal", "cal", "Calendar", "msg", todayN || "")}
       ${qtile("shop", "cart", "Shopping", "shop", left || "")}
@@ -2832,6 +2943,7 @@ window.evOpen = (id, onDay) => {
     : { id: "", typeSet: false, repSet: false, d: { t: "", d: onDay || cal.sel || T(), e: "", a: true, m: "", m2: "", y: "event", r: "n", u: "", n: "", ps: [], rm: "" } };
   evShow(!e);
 };
+window.evNewWith = o => { evOpen(); Object.assign(ev.d, o); ev.typeSet = true; evShow(true); };
 /* draws the event pop-up for the current draft; also used to come back from the New category pop-up */
 window.evShow = focus => {
   sheet({ c: "cal", icon: "cal", tag: ev.id ? "Edit event" : "New event", input: true, ph: "What's happening?", title: ev.d.t, sub: " ", body: `<div id="evBody"></div>`, focus });
@@ -2979,7 +3091,7 @@ const INFO_TYPES = {
       { k: "ad", l: "Address", s: "Address", multi: 1, a: ["address"] },
       { k: "pc", l: "Postcode", s: "Postcode", a: ["postcode", "post code"] },
       { k: "tel", l: "Phone number (optional)", s: "Phone", type: "tel", a: ["phone", "tel", "telephone", "mobile"] }] },
-    other: { n: "Other", t: ["Title", "e.g. Bike lock code"], f: [] }
+    other: { n: "Secure note", t: ["Title", "e.g. Alarm code"], f: [] }
   };
 const INFO_GUESS = [
     ["wifi", /wi-?fi|internet|router|broadband|hotspot/i],
@@ -3027,7 +3139,7 @@ const roundBtn = (icon, label, fn) => `<button type="button" class="round" aria-
 const HERO = { cal: ["cal", 0], shop: ["shop", 0], meals: ["meal", 0], chores: ["chore", 0], bins: ["bin", 1], info: ["info", 1], notes: ["msg", 0], settings: ["ink", 0] };
 /* o: tag, title (html), sub (html), right (buttons), ring, acts (pills), can (bin drawing) */
 function pageHero(k, o) {
-  const NAME = { cal: "Calendar", shop: "Shopping", meals: "Meals", chores: "Chores", bins: "Bins", info: "Family Info", notes: "Messages", settings: "Settings", memo: "Notes" };
+  const NAME = { cal: "Calendar", shop: "Shopping", meals: "Meals", chores: "Chores", bins: "Bins", info: "Family Info", notes: "Messages", settings: "Settings", memo: "Pinboard" };
   const head = `<div class="v3h"><button type="button" class="bk" aria-label="Back" onclick="go('home')">${ic("chevL")}</button><h1>${NAME[k]}</h1><div class="acts">${o.right || ""}</div></div>`;
   o.sub = "";
   if (o.card) return head + (o.sub ? `<p class="v3s">${o.sub}</p>` : "") + o.card;
@@ -3712,10 +3824,31 @@ window.shareMenu = () => {
   const row = (icon, t, sub, fn) => `<button type="button" class="row" onclick="${fn}"><span class="ic" style="background:var(--c-msg-bg);color:var(--c-msg)">${icon}</span><span>${t}<small>${sub}</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button>`;
   const prev = shr.img ? `<img class="sendpic" src="${URL.createObjectURL(shr.img)}" alt=""/>` : `<div class="hint" style="margin:0 4px 12px;word-break:break-word">${esc(shr.txt.slice(0, 240))}</div>`;
   setSheet("send", "Shared with Corkboard", "What's this for?", shr.img ? "A photo or screenshot" : shr.url ? "A link" : "Some text", prev + `<div class="rows">` +
+    (shr.img && smartOn() ? row(ic("spark"), "Read a letter or card", "Finds dates, jobs and things to buy", "shareLetter()") : "") +
     row(ic("pot"), "Recipe for a meal", "Pick the ingredients you need", "shareRecipe()") +
     row(ic("chat"), "Send to Messages", "Share it with the family", "shareMsg()") +
     row(ic("check"), shr.img ? "Chores from it" : "Make chores", "Each line becomes a chore", "shareTo('c')") + row(ic("cal"), "Add to calendar", "Picks up days and times", "shareTo('e')") + `</div>`);
 };
+/* A photo of a letter is full sentences broken across lines, so "each line becomes a chore" makes nonsense.
+   Spot that, and pick out only the sentences that ask you to do something. */
+const letterish = t => { const L = String(t || "").split(/\n/).map(x => x.trim()).filter(Boolean); return L.length >= 6 && L.filter(x => x.length > 32).length / L.length > .5; };
+const letterJobs = t => { const out = [];
+  String(t || "").split(/\n/).map(l => l.trim().replace(/\s+(?:[|£€$]|[B-HJ-Zb-z])$/, "")).join(" ").replace(/-\s+/g, "").replace(/\s+/g, " ").split(/(?<=[.!?])\s+/)
+    .forEach(x => { if (/ignore this letter|for more information|automatically produced/i.test(x)) return;
+      const m = x.match(/\b(?:you (?:will )?need to|you must|please|remember to)\s+(.{6,120}?)(?=[,.;:!?]|\s+(?:which|before|so that)\b|$)/i);
+      if (m) out.push(m[1].charAt(0).toUpperCase() + m[1].slice(1)); });
+  return [...new Set(out)].slice(0, 5); };
+window.shareLetterAsk = () => {
+  const jobs = letterJobs(shr.txt), ai = smartOn() && signedIn();
+  const row = (icon, t, sub, fn) => `<button type="button" class="row" onclick="${fn}"><span class="ic">${ic(icon)}</span><span>${t}<small>${sub}</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button>`;
+  setSheet("check", "Shared screenshot", "This looks like a letter", "Each line would become a chore, which won't make sense", `<div class="rows">` +
+    (ai ? row("spark", "Read it with AI", "Finds the dates and jobs in it", "shareLetter()") : "") +
+    (jobs.length ? row("check", jobs.length === 1 ? "Add the 1 job it asks for" : "Pick from the " + jobs.length + " jobs it asks for", "Only the things it asks you to do", "shareJobs()") : "") + `</div>` +
+    (!ai && !jobs.length ? `<div class="hint" style="margin:12px 4px 0;line-height:1.6">Couldn't spot any jobs in it. Add a chore yourself, or turn on AI in Settings → Smart actions to read letters for you.</div>` : "") +
+    backBtn("shareMenu()"));
+};
+window.shareLetter = async () => { lt.pics = []; await asPics([shr.img], lt.pics, 3); if (lt.pics.length) ltGo(); };
+window.shareJobs = () => choreList(letterJobs(shr.txt).join("\n"), "Letter");
 window.shareRecipe = () => {
   const t = T(), days = [...Array(10)].map((_, i) => addD(t, i)).filter(d => ((S.meals || {})[d] || {}).t);
   const pick = (d, l, sub) => `<button type="button" class="row" onclick="shareRecipeGo('${d}')"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("pot")}</span><span>${esc(l)}<small>${esc(sub)}</small></span></button>`;
@@ -3728,6 +3861,7 @@ window.shareMsg = async () => {
 };
 window.shareTo = async k => {
   if (shr.img && !shr.read) { try { shr.txt = (await ocrText(shr.img, k === "c" ? "check" : "cal", "Shared screenshot")).trim(); shr.read = 1; } catch (e) { return setSheet("send", "Shared screenshot", "Couldn't read it", navigator.onLine ? "Something went wrong reading the text" : "The reader needs the internet the first time", backBtn("shareMenu()")); } if (!shr.txt) return setSheet("send", "Shared screenshot", "No words found", "Try a clearer screenshot", backBtn("shareMenu()")); }
+  if (k === "c" && shr.img && letterish(shr.txt)) return shareLetterAsk();
   if (k === "c") return choreList(shr.txt, shr.img ? "Screenshot" : "Shared text");
   const id = uid(); S.notes = S.notes || []; S.notes.push({ id, p: (me() || {}).id || "", t: shr.txt, ts: new Date().toISOString(), replies: [] });
   msgTo(k, id, ""); S.notes = S.notes.filter(x => x.id !== id);
@@ -4077,7 +4211,7 @@ async function smartCall(kind, text) {
   const r = await fetch("/api/smart", { method: "POST", headers: await apiHeaders(tok), body: JSON.stringify({ kind, text, names, list, today: T() }) });
   let j = {}; try { j = await r.json(); } catch (e) {}
   if (r.status === 402) { aiCreditOut(); throw { msg: j.error || "The AI credit has run out. Top up in the Claude Console" }; }
-  if (!r.ok) throw { msg: r.status === 501 ? "Smart actions aren't set up on the server yet" : r.status === 401 ? "Sign in to use smart actions" : r.status === 429 ? "Too many at once. Try again in a minute" : "Couldn't reach the smart reader" };
+  if (!r.ok) throw { msg: j.error || (r.status === 501 ? "Smart actions aren't set up on the server yet" : r.status === 401 ? "Sign in to use smart actions" : r.status === 429 ? "Too many at once. Try again in a minute" : "Couldn't reach the smart reader") };
   const u = S.smartUse = S.smartUse && S.smartUse.m === smartMonth() ? S.smartUse : { m: smartMonth(), n: 0 }; u.n++;
   return j;
 }
@@ -4402,7 +4536,7 @@ window.bnSave = () => {
 window.bnDel = () => { const i = S.bins.findIndex(x => x.id === bn.id); if (i < 0) return; const [b] = S.bins.splice(i, 1); closeSheet(); save(); toast("Deleted " + b.n, () => { S.bins.splice(i, 0, b); save(); }); };
 
 /* ---------- 21. Info (WiFi, contacts, logins, accounts, addresses) ---------- */
-const KN = { wifi: ["WiFi", "wifi", "msg"], contact: ["Contact", "phone", "shop"], login: ["Login", "key", "chore"], account: ["Account", "card", "info"], address: ["Address", "pin", "meal"], other: ["Note", "note", "msg"] };
+const KN = { wifi: ["WiFi", "wifi", "msg"], contact: ["Contact", "phone", "shop"], login: ["Login", "key", "chore"], account: ["Account", "card", "info"], address: ["Address", "pin", "meal"], other: ["Secure note", "lock", "msg"] };
 const infoF = k => INFO_TYPES[k] || INFO_TYPES.other;
 const infoBuild = (k, v) => infoF(k).f.map(f => { const x = String(v[f.k] || "").trim().replace(/\s*\n+\s*/g, ", "); return x ? `${f.s}: ${x}` : ""; }).filter(Boolean).join("\n");
 function infoParse(k, body) {
@@ -4434,7 +4568,7 @@ function infoAlt(sorted, sub) {
   const CL = [["var(--lime)", "var(--ink)"], ["var(--peri)", "#fff"], ["var(--ink)", "var(--lime)"]];
   const ini = (t, n) => { const c = CL[n % 3]; return `<span class="iav" style="background:${c[0]};color:${c[1]}">${esc((noEmoji(t) || "?").trim().charAt(0).toUpperCase())}</span>`; };
   const wf = wifi.length ? `<div class="ish">WiFi</div><div class="ilist">${wifi.map(x => { const p = x.kp[1], id = x.i.id; return `<div class="irow" role="button" tabindex="0" onclick="infoOpen('${id}')"><span class="iav iwf">${ic("wifi")}</span><span class="tx"><b>${esc(p.net || x.i.t)}</b><small>${x.i.x ? `<span class="vb">${ic("lock")}</span>` : ""}<span id="pw_${id}">••••••••••</span></small></span>${p.pw || p._locked ? `<button type="button" class="pill sm2" onclick="event.stopPropagation();infoShow('${id}');this.textContent=this.textContent==='Show'?'Hide':'Show'">Show</button><button type="button" class="icall icopy" aria-label="Copy the WiFi password" onclick="event.stopPropagation();infoCopy('${id}','pw')">${ic("copy")}</button>` : `<span class="go">${ic("chev")}</span>`}</div>`; }).join("")}</div>` : "";
-  const NAMES = { contact: "Contacts", login: "Logins", account: "Accounts", address: "Addresses", other: "Notes" };
+  const NAMES = { contact: "Contacts", login: "Logins", account: "Accounts", address: "Addresses", other: "Secure notes" };
   const kinds = ["contact", "login", "account", "address", "other"].filter(k => rest.some(x => x.kp[0] === k));
   let n = 0;
   const action = x => { const [k, p] = x.kp, id = x.i.id, tel = k === "contact" && telOf(p.tel || "");
@@ -4455,7 +4589,7 @@ function renderInfo() {
   const order = ["wifi", "contact", "login", "account", "address", "other"];
   const sorted = L.sort((a, b) => order.indexOf(a.kp[0]) - order.indexOf(b.kp[0]));
   const sub = ({ i, kp }) => { const [k, p] = kp; if (k === "contact") return (p.tel || p.em || "Contact"); if (k === "login") return p.us || "Tap to view"; if (k === "account") return p.ac || "Account"; if (k === "address") return [p.ad, p.pc].filter(Boolean).join(", ") || "Address"; return infoLocked(i) ? "Locked on this phone" : (String(infoFull(i) || "").split("\n")[0] || "Note"); };
-  $("p-info").innerHTML = pageHero("info", { right: roundBtn("lock", "App lock", "setLock()") }) + ((S.info || []).length > 3 ? `<label class="srch">${ic("search")}<input id="infoQ" placeholder="Search info" value="${esc(info.q)}" oninput="infoSearch(this.value)"/></label>` : "") + infoAlt(sorted, sub);
+  $("p-info").innerHTML = pageHero("info", { right: roundBtn("lock", "App lock", "setLock()") }) + ((S.info || []).length > 3 ? `<label class="srch">${ic("search")}<input id="infoQ" placeholder="Search info" value="${esc(info.q)}" oninput="infoSearch(this.value)"/></label>` : "") + (info.q ? "" : hdatesHTML()) + infoAlt(sorted, sub) + (info.q ? "" : hdatesEmpty());
 }
 
 window.infoSearch = v => { info.q = v; renderInfo(); const e = $("infoQ"); e.focus(); e.setSelectionRange(v.length, v.length); };
@@ -4695,11 +4829,25 @@ function renderSettings() {
   const bday = p => p.dob ? "Birthday " + pd(p.dob).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "Picture, colour, birthday";
   $("p-settings").innerHTML = pageHero("settings", { title: "Settings", sub: (m && mine ? "Signed in as " + esc(m.n) : "Choose who uses this phone") + ", " + (sync.fid ? (navigator.onLine ? "synced" : "offline") : "not syncing") }) +
     `<div class="rows sync-top">${srow("cloud", "shop", "Family sync", !/^https?:$/.test(location.protocol) ? "Preview" : sync.fid ? (navigator.onLine ? "On" : "Offline") : "Off", /^https?:$/.test(location.protocol) ? "setSync()" : "syncWhy()", !/^https?:$/.test(location.protocol) ? "Opened from your files, so it can't sync" : sySub.replace(/&amp;/g, "&"))}</div>` +
-    `<div class="sgh">Family</div><div class="rows fam-rows">${[...(m ? [m] : []), ...others].map(p => `<button type="button" class="row prow" onclick="pfOpen('${p.id}')">${av(p, 40)}<span class="tx"><b>${esc(p.n)}${m && p.id === m.id && mine ? ` <i class="you">You</i>` : ""}</b><small>${esc(bday(p))}</small></span><span class="go">${ic("chev")}</span></button>`).join("")}<button type="button" class="row prow add" onclick="pfAdd()"><span class="pa">${ic("plus")}</span><span class="tx"><b>Add someone</b></span></button></div>` + (sync.fid ? gpRows() : "") +
+    `<div class="sgh">Family</div><div class="rows fam-rows">${[...(m ? [m] : []), ...others].map(p => `<button type="button" class="row prow" onclick="pfOpen('${p.id}')">${av(p, 40)}<span class="tx"><b>${esc(p.n)}${m && p.id === m.id && mine ? ` <i class="you">You</i>` : ""}</b><small>${esc(bday(p))}</small></span><span class="go">${ic("chev")}</span></button>`).join("")}<button type="button" class="row prow add" onclick="pfAdd()"><span class="pa">${ic("plus")}</span><span class="tx"><b>Add someone</b></span></button></div>` + (sync.fid ? gpRows() : "") + `<div class="rows" style="margin-top:12px">${srow("clock", "msg", "Babysitter link", sitLive().length ? sitLive().length + " on" : "", "setSit()", "WiFi, numbers and bedtimes, for a few hours")}</div>` +
     (m && mine ? "" : `<button type="button" class="notme" onclick="setMe()">Choose who uses this phone</button>`) +
-    `<div class="sgh">App settings</div><div class="rows">${srow("moon", "msg", "Appearance", themeName(), "setTheme()")}${srow("bell", "info", "Reminders", remOn() ? "On" : "Off", "setRem()")}${srow("finger", "shop", "App lock", L.on ? "On" : "Off", "setLock()", L.on ? "Fingerprint or face" : "")}${V.has ? srow("lock", "info", "Password protection", V.key ? "On" : "Locked", "setVault()", V.key ? "Encrypted on your phones" : "Tap to unlock this phone") : ""}${srow("star", "meal", "Pictures", pixOn() ? "On" : "Off", "setPix()")}${srow("spark", "msg", "Smart actions", smartOn() ? "AI" : rulesOn() ? "On" : "Off", "setSmart()")}</div>` +
-    `<div class="sgh">Your data</div><div class="rows">${srow("download", "msg", "Backup and restore", "", "setBk()")}${srow("refresh", "msg", "App version", "", "setVer()")}${srow("trash", "red", "Wipe all data", "", "setWipe()")}${srow("user", "red", "Delete my account", "", "setDelAcc()")}</div>`;
+    `<div class="sgh">App settings</div><div class="rows">${srow("moon", "msg", "Appearance", themeName(), "setTheme()")}${srow("bell", "info", "Reminders", remOn() ? "On" : "Off", "setRem()")}${srow("finger", "shop", "App lock", L.on ? "On" : "Off", "setLock()", L.on ? "Fingerprint or face" : "")}${V.has ? srow("lock", "info", "Password protection", V.key ? "On" : "Locked", "setVault()", V.key ? "Encrypted on your phones" : "Tap to unlock this phone") : ""}${srow("star", "meal", "Pictures", pixOn() ? "On" : "Off", "setPix()")}${srow("school", "msg", "School terms", termEvs().length ? "On" : "Off", "setTerms()")}${srow("spark", "msg", "Smart actions", smartOn() ? "AI" : rulesOn() ? "On" : "Off", "setSmart()")}</div>` +
+    `<div class="sgh">Your data</div><div class="rows">${srow("shield", "msg", "Your privacy", "", "setPriv()")}${srow("download", "msg", "Backup and restore", "", "setBk()")}${srow("refresh", "msg", "App version", "", "setVer()")}${srow("trash", "red", "Wipe all data", "", "setWipe()")}${srow("user", "red", "Delete my account", "", "setDelAcc()")}</div>`;
 }
+/* Your privacy: the privacy policy in plain words. Keep it in step with privacy.html */
+const PRIVACY_URL = "";   /* set to "privacy.html" once that page is on the site */
+window.setPriv = () => {
+  const t = (i, a, b) => `<div class="ptip" style="margin-bottom:10px"><span class="pi">${ic(i)}</span><span><b>${a}</b><small>${b}</small></span></div>`;
+  setSheet("shield", "Settings", "Your privacy", "What Corkboard does with your family's info", "");
+  sheetBody(t("lock", "Passwords stay scrambled", "Passwords, account numbers and Info notes are encrypted on your phones before they're saved. Not even Corkboard can read them.") +
+    t("x", "No ads or trackers", "Corkboard has no adverts, and no advertising or analytics trackers.") +
+    t("people", "Only for your family", "Your family's info is only used to run the app, and is never sold. Only people in your family can see it.") +
+    t("spark", "AI only when you tap", "Smart features send what they need to Claude, by Anthropic, only when someone taps one. It isn't used to train AI, and Anthropic deletes it within 30 days.") +
+    t("pin", "No tracking where you are", "Corkboard doesn't collect your location, contacts or browsing history.") +
+    t("clock", "Babysitter links run out", "A sitter only sees what you pick. The link is scrambled and stops working when it expires.") +
+    t("trash", "Delete it, any time", "Settings → Delete my account removes your account, and all your family's data if you're the last one in the family.") +
+    (PRIVACY_URL ? `<div style="height:6px"></div>` + cta("Read the privacy policy", "window.open(PRIVACY_URL,'_blank')") : `<div class="hint" style="margin:6px 4px 0;line-height:1.6">The full privacy policy will be linked here.</div>`));
+};
 window.setPix = () => { setSheet("star", "Settings", "Pictures", "Free photos for meals and Up next", ""); pxDraw(); };
 function pxDraw() { const on = pixOn(); sheetBody(`<div class="rows"><div class="row"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("star")}</span>Show pictures${tog(on, "pixSet(this.checked)")}</div></div><p class="hint">Meal names are looked up on TheMealDB and Wikipedia, and event names on Wikipedia, to find a photo. Nothing else is sent. Pictures are saved on this phone. You can remove any picture from its pop-up.</p>` + (Object.keys(PIX).length ? `<button type="button" class="ghost-btn" onclick="pixClear()">${ic("repeat")}Look up all pictures again</button>` : "")); }
 window.pixSet = v => { ls.set("fh2-pix-off", v ? "" : "1"); pxDraw(); render(); };
@@ -5118,7 +5266,7 @@ window.srGo = (k, d, id) => { closeSheet(true); if (d) { cal.sel = d; cal.month 
 let qa = "shop";
 function qaDraw() {
   const usual = [...new Set([...(S.usual || []), "Milk", "Bread", "Eggs", "Bananas"])].filter(x => !onList(x)).slice(0, 8);
-  sheetBody(`<div class="seg qa-seg">${[["shop", "Food"], ["home", "Home"], ["event", "Event"], ["chore", "Chore"]].map(([k, l]) => `<button type="button" class="${qa === k ? "on" : ""}" onclick="qaKind('${k}')">${l}</button>`).join("")}</div>` +
+  sheetBody(`<div class="seg qa-seg">${[["shop", "Food"], ["home", "House"], ["event", "Event"], ["chore", "Chore"]].map(([k, l]) => `<button type="button" class="${qa === k ? "on" : ""}" onclick="qaKind('${k}')">${l}</button>`).join("")}</div>` +
     (qa === "shop" && usual.length ? `<div class="k">Usual items</div><div class="tiles">${usual.map(u => `<button type="button" class="chip" onclick="qaUsual(${esc(JSON.stringify(u))})">${esc(u)}</button>`).join("")}</div>` : "") +
     (qa === "home" ? `<div class="hint" style="margin:2px 4px 14px;line-height:1.5">For things that aren't the weekly shop, like curtains or school shoes</div>` : "") +
     ((qa === "event" || qa === "chore") && signedIn() ? `<div class="rows" style="margin-bottom:14px"><button type="button" class="row" onclick="ltOpen()"><span class="ic" style="background:var(--c-cal-bg);color:var(--c-cal)">${IC_CAM}</span><span>Scan a letter or card<small>School letters, invites, appointments</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button></div>` : "") +
@@ -5197,42 +5345,101 @@ document.addEventListener("touchend", e => {
   if (m === "m") calMonth(n); else if (m === "s") calStep(7 * n); else if (!meals.edit) mlWk(n);
 });
 
-/* ---------- Notes (v3): coloured cards with lists or text ---------- */
-const NOTE_C = [["#fff3c4", "#d99a00"], ["#ece6ff", "#7c4dff"], ["#dcf5e4", "#2fb45a"], ["#dfe9ff", "#2f56d9"], ["#ffe3e0", "#e5484d"]];
-const noteWhen = ts => { const d = new Date(ts || Date.now()), k = d.toISOString().slice(0, 10) === T() ? "Today" : d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: d.getFullYear() === new Date().getFullYear() ? "short" : "short", year: d.getFullYear() === new Date().getFullYear() ? undefined : "numeric" }); return k; };
-function renderMemo() {
-  const N = (S.memos || []).slice().sort((a, b) => (b.u || 0) - (a.u || 0));
-  $("p-memo").innerHTML = pageHero("memo", {}) + (N.length ? `<div class="notes">${N.map(n => { const c = NOTE_C[n.c || 0] || NOTE_C[0], it = n.it || [];
-    return `<div class="note" role="button" tabindex="0" style="--nb:${c[0]};--nf:${c[1]}" onclick="noteOpen('${n.id}')"><b>${n.ck ? `<span class="ni">${ic("note")}</span>` : ""}${esc(n.t || "Note")}</b>${n.ck ? `<ul class="nck">${it.slice(0, 6).map((x, i) => `<li class="${x.d ? "d" : ""}"><button type="button" aria-label="Tick" onclick="event.stopPropagation();noteTick('${n.id}',${i})">${x.d ? ic("tick") : ""}</button>${esc(x.t)}</li>`).join("")}</ul>` : `<ul class="nbl">${(n.b || "").split("\n").filter(x => x.trim()).slice(0, 6).map(x => `<li>${esc(x.replace(/^[-•*]\s*/, ""))}</li>`).join("")}</ul>`}<small>${esc(noteWhen(n.u))}</small></div>`; }).join("")}</div>` : `<div class="nothing">No notes yet. Jot down reminders, lists and ideas.</div>`);
+/* ---------- Pinboard: lists and reminders for the family. Any note can be shown on Home's pinboard ----------
+   A note: { id, t title, ck tick list?, it [{t, d}], b text, c "l"|"w"|"k" colour, home on Home?, by person, u updated, at made } */
+const NOTE_COLS = [["l", "Lime"], ["w", "White"], ["k", "Dark"]];
+const noteCol = n => ["l", "w", "k"].includes(n.c) ? n.c : "w";
+const noteAgo = ms => { const x = Math.round((Date.now() - ms) / 60000); return x < 1 ? "just now" : x < 60 ? x + "m ago" : x < 1440 ? Math.round(x / 60) + "h ago" : x < 2880 ? "yesterday" : x < 7 * 1440 ? new Date(ms).toLocaleDateString("en-GB", { weekday: "short" }) : new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
+const notesSorted = () => (S.memos || []).slice().sort((a, b) => (b.u || 0) - (a.u || 0));
+const noteDone = n => n.ck ? (n.it || []).filter(x => x.d).length : 0;
+/* the old pinboard kept its own notes: move them into Notes, shown on Home */
+function notesMigrate() {
+  let ch = false;
+  if (Array.isArray(S.pins) && S.pins.length) { S.memos = S.memos || []; S.pins.forEach(p => { if (!S.memos.some(m => m.id === p.id)) S.memos.push({ id: p.id, t: p.t, ck: false, it: [], b: "", c: p.c || "l", home: true, by: p.p || "", u: p.at || Date.now(), at: p.at || Date.now() }); }); ch = true; }
+  if (S.pins) { delete S.pins; ch = true; }
+  (S.memos || []).forEach(n => { if (typeof n.c === "number" || n.c === undefined) { n.c = "w"; ch = true; } });
+  return ch;
 }
+const noteTk = (on, fn) => `<button type="button" class="ntk${on ? " on" : ""}" aria-label="${on ? "Untick" : "Tick"}" onclick="event.stopPropagation();${fn}">${on ? ic("tick") : ""}</button>`;
+function noteCard(n, pin) {
+  const it = n.it || [], w = person(n.by), meta = (w ? esc(w.n) + " · " : "") + noteAgo(n.u || Date.now());
+  const body = n.ck ? it.slice(0, pin ? 3 : 5).map((x, i) => `<div class="nci${x.d ? " d" : ""}">${noteTk(x.d, `noteTick('${n.id}',${i})`)}<span>${esc(x.t)}</span></div>`).join("") + (it.length > (pin ? 3 : 5) ? `<div class="ncm">+${it.length - (pin ? 3 : 5)} more</div>` : "")
+    : n.b ? `<p>${esc(n.b).replace(/\n/g, "<br>")}</p>` : "";
+  const foot = n.ck && it.length ? meta + " · " + noteDone(n) + " of " + it.length + " done" : meta + (!pin && n.home ? " · on Home" : "");
+  return `<div class="nbc c-${noteCol(n)}${pin ? " pin" : ""}" role="button" tabindex="0" onclick="noteOpen('${n.id}')">${!pin && n.home ? `<span class="nhm" aria-label="On Home">${ic("tack")}</span>` : ""}<h4>${esc(n.t || "Note")}</h4>${body}<span class="nft">${foot}</span></div>`;
+}
+/* Home: the pinboard shows the newest notes marked to show on Home */
+function pinboardHTML() {
+  const L = notesSorted().filter(n => n.home), all = (S.memos || []).length;
+  return `<div class="pinb">${kHead("Pinboard", "", `<span class="nlks"><button type="button" class="nadd" aria-label="Pin a note" onclick="pinQuick()">${ic("plus")}</button><button type="button" class="link nlk" onclick="go('memo')">All notes${ic("chev")}</button></span>`)}` +
+    (L.length ? `<div class="pins">${L.slice(0, 4).map((n, i) => noteCard(n, true).replace('class="nbc', `style="--tilt:${["-1.4", "1.1", "0.9", "-0.9"][i]}deg" class="nbc`)).join("")}</div>`
+      : `<button type="button" class="pin-empty" onclick="pinQuick()">${ic("tack")}<span><b>Pin a note for everyone</b><small>“Back at 6”, “Window cleaner Tuesday”</small></span></button>`) + `</div>`;
+}
+let memoF = "all";
+function renderMemo() {
+  const N = notesSorted().filter(n => memoF === "lists" ? n.ck : memoF === "home" ? n.home : true);
+  const chip = (k, l) => `<button type="button" class="chip${memoF === k ? " on" : ""}" ${memoF === k ? "" : `style="background:var(--card)"`} onclick="memoSet('${k}')">${l}</button>`;
+  $("p-memo").innerHTML = pageHero("memo", {}) + `<div class="nb-f">${chip("all", "All")}${chip("lists", "Lists")}${chip("home", "On Home")}</div>` +
+    `<div class="nb-grid">${N.map(n => noteCard(n)).join("")}<button type="button" class="nb-new" onclick="noteOpen('',${memoF === "home"})"><span class="pa">${ic("plus")}</span>New note</button></div>` +
+    (!N.length && memoF !== "all" ? `<p class="hint" style="margin:14px 4px 0">${memoF === "home" ? "No notes on Home yet. Open a note and switch on Show on Home." : "No tick lists yet."}</p>` : "");
+}
+/* quick pin from Home: one line, straight onto everyone's Home */
+window.pinQuick = () => {
+  sheet({ c: "ink", icon: "tack", tag: "Pinboard", input: true, ph: "e.g. Back at 6", title: "", sub: "Pins a note to everyone's Home", body: cta("Pin it", "pinQuickGo()") + `<button type="button" class="del" onclick="pinQuickMore()">More options</button>` });
+  $("shTitle").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); pinQuickGo(); } });
+};
+window.pinQuickGo = () => { const v = ($("shTitle").value || "").trim(); if (!v) { $("shTitle").focus(); return toast("Write the note first"); } const m = me();
+  (S.memos = S.memos || []).push({ id: uid(), t: v.slice(0, 60), ck: false, it: [], b: "", c: "l", home: true, by: m ? m.id : "", u: Date.now(), at: Date.now() }); closeSheet(); save(); toast("Pinned to Home"); };
+window.pinQuickMore = () => { const v = ($("shTitle").value || "").trim(); noteOpen("", true); const t = $("shTitle"); if (t) t.value = v; };
+window.memoSet = k => { memoF = k; renderMemo(); };
+window.noteTick = (id, i) => { const n = (S.memos || []).find(x => x.id === id); if (!n || !n.it[i]) return; n.it[i].d = !n.it[i].d; save(); };
+
+/* the note pop-up */
 let nt = null;
-window.noteOpen = id => {
+const NT_SECRET = /\b(password|passcode|pass code|pin( number| code)?|sort code|account (no|number)|cvv|security code)\b|\b(?:\d[ -]?){13,19}\b/i;
+window.noteOpen = (id, home) => {
   const n = id && (S.memos || []).find(x => x.id === id);
-  nt = n ? JSON.parse(JSON.stringify(n)) : { id: "", t: "", c: (S.memos || []).length % 3, ck: true, it: [], b: "" };
-  sheet({ c: "info", icon: "note", tag: n ? "Edit note" : "New note", input: true, ph: "e.g. Don't forget…", title: nt.t, sub: " ", focus: !n, body: "" });
+  nt = n ? JSON.parse(JSON.stringify(n)) : { id: "", t: "", ck: false, it: [], b: "", c: "l", home: !!home };
+  nt.c = noteCol(nt); nt.warn = false;
+  sheet({ c: "ink", icon: "tack", tag: "Pinboard", input: true, ph: "Name the note", title: nt.t, focus: !n, body: "" });
   ntDraw();
 };
+const ntKeep = () => { const b = $("ntB"), t = $("shTitle"); if (b) nt.b = b.value; if (t) nt.t = t.value; };
 function ntDraw() {
-  sheetSub(nt.ck ? (nt.it.length + (nt.it.length === 1 ? " item" : " items")) : "Text note");
-  if ($("shTitle")) nt.t = $("shTitle").value;
-  sheetBody(`<div class="seg"><button type="button" class="${nt.ck ? "on" : ""}" onclick="ntSet('ck',true)">Checklist</button><button type="button" class="${nt.ck ? "" : "on"}" onclick="ntSet('ck',false)">Text</button></div>` +
-    (nt.ck ? `<div class="rows">${nt.it.map((x, i) => `<div class="row">${ckBtn(x.d, `ntTick(${i})`, "Tick " + x.t)}<span style="flex:1${x.d ? ";text-decoration:line-through;opacity:.6" : ""}">${esc(x.t)}</span><button type="button" class="round" aria-label="Remove" onclick="ntDel(${i})">${ic("x")}</button></div>`).join("")}</div><div class="addbar">${ic("plus")}<input id="ntIn" placeholder="Add an item" enterkeyhint="send" onkeydown="if(event.key==='Enter'){ntAdd();event.preventDefault()}"/><button type="button" class="send" aria-label="Add" onclick="ntAdd()">${ic("arrowU")}</button></div>`
-      : `<textarea class="fld" id="ntB" rows="6" placeholder="Write anything. Each line shows as a bullet.">${esc(nt.b || "")}</textarea>`) +
-    `<div class="k">Colour</div><div class="cdots" style="grid-template-columns:repeat(${NOTE_C.length},1fr)">${NOTE_C.map(([b, f], i) => `<button type="button" class="cdot${(nt.c || 0) === i ? " on" : ""}" style="background:${b};box-shadow:inset 0 0 0 2px ${f}" aria-label="Colour ${i + 1}" onclick="ntSet('c',${i})"></button>`).join("")}</div>` +
-    cta(nt.id ? "Save note" : "Add note", "ntSave()") + (nt.id ? `<button type="button" class="del" onclick="ntRemove()">Delete note</button>` : ""));
+  const kind = (k, icon, l) => `<button type="button" class="chip${nt.ck === k ? " on" : ""}" ${nt.ck === k ? "" : `style="background:var(--card)"`} onclick="ntKind(${k})">${ic(icon)}${l}</button>`;
+  sheetBody((nt.warn ? `<div class="ptip" style="margin-bottom:14px"><span class="pi">${ic("lock")}</span><span><b>This looks like a password or card number</b><small>Notes aren't encrypted. Info keeps things like this scrambled on your phones.</small></span></div><button type="button" class="btn2" style="width:100%;margin:-2px 0 16px" onclick="ntToInfo()">${ic("lock")} Save it in Info instead</button>` : "") +
+    `<div class="tiles" style="background:none;padding:0">${kind(true, "list", "Tick list")}${kind(false, "lines", "Text")}</div>` +
+    (nt.ck ? `<div class="rows nt-list">${nt.it.map((x, i) => `<div class="nt-it${x.d ? " d" : ""}">${noteTk(x.d, `ntTick(${i})`)}<span class="tx">${esc(x.t)}</span><button type="button" class="nt-x" aria-label="Remove" onclick="ntDel(${i})">${ic("x")}</button></div>`).join("")}` +
+      `<label class="nt-it nt-add"><span class="ntk"></span><input id="ntIn" placeholder="Add an item" maxlength="80" enterkeyhint="done" onkeydown="if(event.key==='Enter'){event.preventDefault();ntAdd()}"/><button type="button" class="nt-plus" aria-label="Add" onclick="ntAdd()">${ic("plus")}</button></label></div>`
+      : `<textarea class="fld" id="ntB" rows="5" maxlength="1500" placeholder="Write anything">${esc(nt.b || "")}</textarea>`) +
+    kHead("Colour") + `<div class="pin-cols">${NOTE_COLS.map(([k, l]) => `<button type="button" class="pin-col c-${k}${nt.c === k ? " on" : ""}" aria-pressed="${nt.c === k}" onclick="ntCol('${k}')"><span></span>${l}</button>`).join("")}</div>` +
+    `<div class="rows" style="margin-bottom:16px"><div class="row"><span class="ic">${ic("tack")}</span><span>Show on Home<small>Everyone sees it under Today</small></span><span class="v">${tog(nt.home, "ntHome(this.checked)")}</span></div></div>` +
+    cta(nt.warn ? "Save here anyway" : nt.id ? "Save changes" : "Save note", "ntSave()") + (nt.id ? `<button type="button" class="del" onclick="ntRemove()">Delete</button>` : ""));
 }
-const ntKeep = () => { const b = $("ntB"); if (b) nt.b = b.value; if ($("shTitle")) nt.t = $("shTitle").value; };
-window.ntSet = (k, v) => { ntKeep(); if (k === "ck" && v && !nt.ck && nt.b && !nt.it.length) nt.it = nt.b.split("\n").map(x => x.replace(/^[-•*]\s*/, "").trim()).filter(Boolean).map(t => ({ t, d: false })); if (k === "ck" && !v && nt.ck && nt.it.length && !nt.b) nt.b = nt.it.map(x => x.t).join("\n"); nt[k] = v; ntDraw(); };
-window.ntAdd = () => { ntKeep(); const e = $("ntIn"), v = noEmoji(e && e.value) || (e && e.value.trim()); if (!v) return; nt.it.push({ t: v, d: false }); ntDraw(); setTimeout(() => $("ntIn") && $("ntIn").focus(), 30); };
+window.ntKind = k => { ntKeep(); if (k && !nt.ck && nt.b && !nt.it.length) nt.it = nt.b.split("\n").map(x => x.replace(/^[-•*]\s*/, "").trim()).filter(Boolean).map(t => ({ t, d: false }));
+  if (!k && nt.ck && !String(nt.b || "").trim() && nt.it.length) nt.b = nt.it.map(x => x.t).join("\n"); nt.ck = k; ntDraw(); };
+window.ntAdd = () => { ntKeep(); const e = $("ntIn"), v = (e && e.value || "").trim(); if (!v) return e && e.focus(); nt.it.push({ t: v.slice(0, 80), d: false }); ntDraw(); setTimeout(() => { const i = $("ntIn"); if (i) i.focus(); }, 30); };
 window.ntTick = i => { ntKeep(); nt.it[i].d = !nt.it[i].d; ntDraw(); };
 window.ntDel = i => { ntKeep(); nt.it.splice(i, 1); ntDraw(); };
-window.ntSave = () => { ntKeep(); const e = $("ntIn"); if (e && e.value.trim()) nt.it.push({ t: e.value.trim(), d: false });
-  if (!nt.t.trim() && !nt.it.length && !(nt.b || "").trim()) { $("shTitle").focus(); return toast("Give the note a title"); }
-  const o = { t: nt.t.trim(), c: nt.c || 0, ck: !!nt.ck, it: nt.ck ? nt.it : [], b: nt.ck ? "" : (nt.b || ""), u: Date.now(), by: meId() };
-  const n = nt.id && S.memos.find(x => x.id === nt.id); if (n) Object.assign(n, o); else (S.memos = S.memos || []).push(Object.assign({ id: uid() }, o));
-  closeSheet(); save(); toast(n ? "Saved" : "Note added"); };
-window.ntRemove = () => { const i = S.memos.findIndex(x => x.id === nt.id); if (i < 0) return; const [n] = S.memos.splice(i, 1); closeSheet(); save(); toast("Deleted note", () => { S.memos.splice(i, 0, n); save(); }); };
-window.noteTick = (id, i) => { const n = (S.memos || []).find(x => x.id === id); if (!n || !n.it[i]) return; n.it[i].d = !n.it[i].d; n.u = n.u || Date.now(); save(); };
+window.ntCol = k => { ntKeep(); nt.c = k; ntDraw(); };
+window.ntHome = on => { nt.home = on; };
+window.ntSave = () => {
+  ntKeep(); const e = $("ntIn"); if (e && e.value.trim()) nt.it.push({ t: e.value.trim().slice(0, 80), d: false });
+  const t = nt.t.trim().slice(0, 60), b = String(nt.b || "").trim();
+  if (!t && !(nt.ck ? nt.it.length : b)) { $("shTitle").focus(); return toast("Give the note a name"); }
+  if (!nt.warn && NT_SECRET.test(t + " " + (nt.ck ? nt.it.map(x => x.t).join(" ") : b))) { nt.warn = true; ntDraw(); const s = document.querySelector("#sheet .sh-body"); if (s) s.scrollTop = 0; return; }
+  const m = me(), o = { t: t || (nt.ck ? nt.it[0].t : b.split("\n")[0]).slice(0, 60), ck: !!nt.ck, it: nt.ck ? nt.it : [], b: nt.ck ? "" : b, c: nt.c, home: !!nt.home, u: Date.now() };
+  let n = nt.id && (S.memos || []).find(x => x.id === nt.id);
+  if (n) Object.assign(n, o); else (S.memos = S.memos || []).push(n = Object.assign({ id: uid(), by: m ? m.id : "", at: Date.now() }, o));
+  closeSheet(); save(); toast(nt.id ? "Note saved" : o.home ? "Pinned to Home" : "Note saved");
+};
+window.ntRemove = () => { const i = (S.memos || []).findIndex(x => x.id === nt.id); if (i < 0) return; const [n] = S.memos.splice(i, 1); closeSheet(); save(); toast("Note deleted", () => { S.memos.splice(i, 0, n); save(); }); };
+window.ntToInfo = () => {
+  ntKeep(); const t = nt.t.trim() || "Note", b = nt.ck ? nt.it.map(x => x.t).join("\n") : String(nt.b || "");
+  closeSheet(true); infoOpen(); const T2 = $("shTitle"); if (T2) T2.value = t; inf.k = "other"; inf.picked = true; inf.b = b; infDraw();
+  toast("Check it, then tap Save to Info");
+};
+Object.defineProperty(window, "nt", { get: () => nt, configurable: true });
 /* ---------- Grandparents and guests (family side) ----------
    Guests (usually grandparents) get a limited view. They never see the family's own data.
    Each phone in the family writes a separate, filtered copy for each guest (families/{id}/shared/{gid}),
@@ -6255,6 +6462,212 @@ async function nativePushToken() {
   const p = await FM.requestPermissions(); if (!p || p.receive !== "granted") throw { message: "Notifications are switched off for Corkboard in your phone's settings" };
   const r = await FM.getToken(); return (r && r.token) || "";
 }
+/* ---------- Babysitter link: a short-lived page with just what a sitter needs ----------
+   The details are encrypted on this phone with a new random key. The key only travels in the link
+   (after the #, which browsers never send to a server), so the copy kept in Firebase can't be read
+   without the link. The link stops working at the time you pick, and you can stop it early. */
+const SIT_EXP = [["tonight", "Tonight"], ["tmrw", "Tomorrow 9am"], ["week", "In a week"]];
+const sitExpMs = k => { const d = new Date(); if (k === "tonight") { d.setHours(23, 59, 0, 0); return d.getTime() < Date.now() + 36e5 ? Date.now() + 36e5 : d.getTime(); } if (k === "week") return Date.now() + 7 * 864e5 - 6e4; d.setDate(d.getDate() + 1); d.setHours(9, 0, 0, 0); return d.getTime(); };
+const sitWhen = ms => { const d = new Date(ms), t = new Date(), tm = new Date(); tm.setDate(t.getDate() + 1); const hm = d.toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit", hour12: true }).replace(":00", "").replace(/\s/g, "").toLowerCase();
+  return d.toDateString() === t.toDateString() ? "tonight, " + hm : d.toDateString() === tm.toDateString() ? "tomorrow, " + hm : d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }) + ", " + hm; };
+const b64u = u => btoa(String.fromCharCode(...u)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const ub64u = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), c => c.charCodeAt(0));
+const sitWifi = () => (S.info || []).map(i => ({ i, kp: infoKind(i) })).filter(x => x.kp[0] === "wifi");
+const sitCalls = () => (S.info || []).map(i => ({ i, kp: infoKind(i) })).filter(x => x.kp[0] === "contact" && telOf((x.kp[1] || {}).tel));
+const sitLive = () => (S.sitters || []).filter(x => x.exp > Date.now());
+let sit = null;
+window.setSit = () => {
+  if (!sync.fid) return setSheet("clock", "Settings", "Babysitter link", "Share what a sitter needs, for a few hours", `<div class="ptip"><span class="pi">${ic("cloud")}</span><span><b>Turn on Family sync first</b><small>The sitter's page is kept online until the link runs out, so it needs Family sync.</small></span></div>`);
+  const pr = S.sitterPrefs || {};
+  sit = { n: "", wifi: sitWifi().length ? sitWifi()[0].i.id : "", calls: pr.calls || sitCalls().slice(0, 4).map(x => x.i.id), rout: pr.rout || "", alg: pr.alg || "", dinner: pr.dinner !== false, exp: "tmrw", made: null };
+  sheet({ c: "ink", icon: "clock", tag: "Settings", input: true, ph: "Sitter's name", title: "", focus: !sitLive().length, sub: "Share what a sitter needs, for a few hours", body: "" });
+  sitDraw();
+};
+function sitDraw() {
+  const live = sitLive(), W = sitWifi(), C = sitCalls(), din = (S.meals || {})[T()];
+  const row = (icon, t, s, on, fn) => `<div class="row"><span class="ic">${ic(icon)}</span><span>${esc(t)}<small>${esc(s)}</small></span><span class="v">${tog(on, fn)}</span></div>`;
+  sheetBody((live.length ? kHead("Links working now") + `<div class="rows">${live.map(x => `<div class="row"><span class="ic">${ic("clock")}</span><span>${esc(x.n)}<small>Until ${esc(sitWhen(x.exp))}</small></span><span class="v"><button type="button" class="act" onclick="sitStop('${x.id}')">Stop</button></span></div>`).join("")}</div><div style="height:16px"></div>` : "") +
+    kHead("What they can see") + `<div class="rows">` +
+    (W.length ? row("wifi", "WiFi", (W.find(x => x.i.id === sit.wifi) || W[0]).kp[1].net || W[0].i.t, !!sit.wifi, "sitSet('wifi',this.checked)") : `<div class="row"><span class="ic">${ic("wifi")}</span><span>WiFi<small>Add your WiFi in Info to share it</small></span></div>`) +
+    (C.length ? C.map(x => row("phone", x.i.t, x.kp[1].tel, sit.calls.includes(x.i.id), `sitCall('${x.i.id}',this.checked)`)).join("") : `<div class="row"><span class="ic">${ic("phone")}</span><span>Numbers to call<small>Add your mobiles to Info → Contacts to share them</small></span></div>`) +
+    row("pot", "Tonight's dinner", din && din.t ? din.t : "Nothing planned tonight", sit.dinner && !!(din && din.t), "sitSet('dinner',this.checked)") + `</div>` +
+    `<div class="hint" style="margin:8px 4px 16px">999 and NHS 111 are always on their page.</div>` +
+    kHead("Bedtimes and routines") + `<textarea class="fld" id="sitRout" maxlength="400" placeholder="Bath at 7, one story, light on in the hall" oninput="sit.rout=this.value">${esc(sit.rout)}</textarea>` +
+    kHead("Allergies and medicines") + `<textarea class="fld" id="sitAlg" maxlength="300" placeholder="Leave empty if there are none" oninput="sit.alg=this.value">${esc(sit.alg)}</textarea>` +
+    kHead("Link stops working") + `<div class="sit-exp">${SIT_EXP.map(([k, n]) => `<button type="button" class="chip${sit.exp === k ? " on" : ""}" onclick="sitExp('${k}')">${n}</button>`).join("")}</div>` +
+    `<div class="ptip" style="margin-bottom:16px"><span class="pi">${ic("lock")}</span><span><b>Nothing else is shared</b><small>No calendar, messages, shopping or other passwords. Anyone with the link can see this page until it stops working, so only send it to your sitter.</small></span></div>` +
+    cta("Make the link", "sitMake()"));
+}
+window.sitSet = (k, on) => { if (k === "wifi") sit.wifi = on ? (sitWifi()[0] || { i: {} }).i.id || "" : ""; else sit[k] = on; };
+window.sitCall = (id, on) => { sit.calls = sit.calls.filter(x => x !== id); if (on) sit.calls.push(id); };
+window.sitExp = k => { sit.exp = k; const r = $("sitRout"), a = $("sitAlg"); if (r) sit.rout = r.value; if (a) sit.alg = a.value; sitDraw(); };
+window.sitMake = async () => {
+  const n = noEmoji($("shTitle").value).trim().slice(0, 30); if (!n) { $("shTitle").focus(); return toast("Add the sitter's name first"); }
+  if (sit.wifi && vLockedNow()) { toast("Unlock passwords on this phone first"); return vUnlock(); }
+  const W = sitWifi().find(x => x.i.id === sit.wifi), din = (S.meals || {})[T()], m = me();
+  const calls = sitCalls().filter(x => sit.calls.includes(x.i.id)).map(x => ({ n: x.i.t, ph: telOf(x.kp[1].tel) }));
+  const exp = sitExpMs(sit.exp);
+  const body = { v: 1, n, from: m ? m.n : "", exp, wifi: W ? { net: W.kp[1].net || W.i.t, pw: W.kp[1].pw || "" } : null, calls, rout: sit.rout.trim(), alg: sit.alg.trim(), dinner: sit.dinner && din && din.t ? din.t : "" };
+  try {
+    const key = crypto.getRandomValues(new Uint8Array(32)), iv = crypto.getRandomValues(new Uint8Array(12)), id = b64u(crypto.getRandomValues(new Uint8Array(16)));
+    const k = await crypto.subtle.importKey("raw", key, "AES-GCM", false, ["encrypt"]);
+    const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k, new TextEncoder().encode(JSON.stringify(body))));
+    await sync.f.setDoc(sync.f.doc(sync.db, "sitters", id), { fid: sync.fid, exp: sync.f.Timestamp.fromMillis(exp), iv: b64u(iv), ct: b64u(ct), at: Date.now() });
+    S.sitters = [...sitLive(), { id, n, exp }]; S.sitterPrefs = { calls: sit.calls, rout: body.rout, alg: body.alg, dinner: sit.dinner }; persist();
+    sitShow(location.origin + location.pathname.replace(/[^/]*$/, "") + "?sit=" + id + "#" + b64u(key), n, exp);
+  } catch (e) { toast(/permission/i.test(String(e && e.message)) ? "Couldn't make the link. Check the new Firestore rules are published" : "Couldn't make the link. Check you're online"); }
+};
+function sitShow(url, n, exp) {
+  sit.url = url;
+  setSheet("clock", "Settings", "Link for " + n, "Works until " + sitWhen(exp), "");
+  sheetBody(`<div class="sit-url">${esc(url)}</div>` + cta("Share the link", "sitShare()") + `<button type="button" class="btn2" style="width:100%;margin-top:10px" onclick="copyText(sit.url,'Link copied')">Copy the link</button>` +
+    `<div class="hint" style="margin:14px 4px 0;line-height:1.6">Send it to ${esc(n)} by text or WhatsApp. It opens in their phone's browser, with nothing to install or sign in to. Corkboard doesn't keep the link, so copy it now. You can stop it from Settings → Babysitter link.</div>`);
+}
+window.sitShare = async () => { try { if (navigator.share) return await navigator.share({ title: "Corkboard", text: "Everything you need for tonight", url: sit.url }); } catch (e) { if (e && e.name === "AbortError") return; } copyText(sit.url, "Link copied"); };
+window.sitStop = async id => {
+  try { await sync.f.deleteDoc(sync.f.doc(sync.db, "sitters", id)); } catch (e) { return toast("Couldn't stop it. Check you're online"); }
+  S.sitters = (S.sitters || []).filter(x => x.id !== id); persist(); toast("Link stopped"); sitDraw();
+};
+Object.defineProperty(window, "sit", { get: () => sit, configurable: true });
+
+/* The sitter's page: opened from the link, with no account and none of the family's data */
+function sitBoot() {
+  const id = new URLSearchParams(location.search).get("sit"); if (!id) return false;
+  const key = location.hash.slice(1); try { history.replaceState(null, "", location.pathname + "?sit=" + id); } catch (e) {}
+  document.body.classList.add("sit-mode");
+  const el = document.createElement("div"); el.id = "sit"; document.body.appendChild(el);
+  const msg = (t, s) => { el.innerHTML = `<div class="s-hd"><span class="s-chip">${ic("clock")}Corkboard</span><h1>${esc(t)}</h1><p>${esc(s)}</p></div>`; };
+  msg("Opening…", "Getting tonight's details");
+  if (!/^[A-Za-z0-9_-]{16,40}$/.test(id) || !/^[A-Za-z0-9_-]{40,50}$/.test(key)) { msg("This link isn't complete", "Ask for the link to be sent again, and open the whole thing."); return true; }
+  (async () => {
+    try {
+      await fbBase;
+      const [{ initializeApp }, f] = await Promise.all([import(FBG + "firebase-app.js"), import(FBG + "firebase-firestore.js")]);
+      const app = initializeApp(FB);
+      if (APPCHECK_SITE_KEY) { try { const ac = await import(FBG + "firebase-app-check.js"); ac.initializeAppCheck(app, { provider: new ac.ReCaptchaEnterpriseProvider(APPCHECK_SITE_KEY), isTokenAutoRefreshEnabled: false }); } catch (e) {} }
+      let snap; try { snap = await f.getDoc(f.doc(f.getFirestore(app), "sitters", id)); } catch (e) { snap = null; }
+      if (!snap || !snap.exists()) return msg("This link has stopped working", "It may have run out, or the family stopped it. Ask them for a new one.");
+      const d = snap.data(), k = await crypto.subtle.importKey("raw", ub64u(key), "AES-GCM", false, ["decrypt"]);
+      let b; try { b = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: ub64u(d.iv) }, k, ub64u(d.ct)))); } catch (e) { return msg("This link isn't complete", "Part of it may have been cut off. Ask for the link to be sent again, and open the whole thing."); }
+      sitRender(el, b);
+    } catch (e) { msg("Couldn't open this link", "Check you're online and try again. If it still doesn't work, ask for a new link."); }
+  })();
+  return true;
+}
+function sitRender(el, b) {
+  const row = (pi, t, s, btn) => `<div class="sr"><span class="pi">${pi}</span><span class="tx"><b>${esc(t)}</b>${s ? `<small>${esc(s)}</small>` : ""}</span>${btn || ""}</div>`;
+  const call = ph => `<a class="gb" href="tel:${esc(ph)}" aria-label="Call">${ic("phone")}</a>`;
+  window.sitCopy = () => { const p = b.wifi && b.wifi.pw; if (!p) return; (navigator.clipboard ? navigator.clipboard.writeText(p) : Promise.reject()).then(() => toast("Password copied")).catch(() => toast(p)); };
+  el.innerHTML = `<div class="s-hd"><span class="s-chip">${ic("clock")}Until ${esc(sitWhen(b.exp))}</span><h1>Hi ${esc(b.n)}, thanks for helping out</h1><p>${b.from ? "From " + esc(b.from) + " · " : ""}Corkboard</p></div>` +
+    (b.wifi ? `<div class="k">WiFi</div><div class="sc">${row(ic("wifi"), b.wifi.net, b.wifi.pw ? "Tap copy, then paste the password" : "No password", b.wifi.pw ? `<button type="button" class="gb" aria-label="Copy password" onclick="sitCopy()">${ic("copy")}</button>` : "")}</div>` : "") +
+    `<div class="k">If you need us</div><div class="sc">${(b.calls || []).map(c => row(esc((c.n || "?")[0].toUpperCase()), c.n, c.ph, call(c.ph))).join("")}${row(ic("help"), "Emergency", "999 · NHS 111 for advice", call("999"))}</div>` +
+    (b.dinner || b.rout || b.alg !== undefined ? `<div class="k">Tonight</div><div class="sc">${b.dinner ? row(ic("pot"), "Dinner", b.dinner) : ""}${b.rout ? row(ic("moon"), "Bedtime and routine", b.rout) : ""}${row(ic("info"), "Allergies and medicines", b.alg || "None")}</div>` : "") +
+    `<p class="s-ft">This page stops working ${esc(sitWhen(b.exp))}. It only shows what the family chose to share.</p>`;
+}
+/* ---------- Home dates: MOT, insurance, passports and other renewals (dates only, never amounts) ---------- */
+const HD_PICKS = [["Car MOT", "car"], ["Car tax", "car"], ["Car insurance", "shield"], ["Home insurance", "shield"], ["Passport", "user"], ["TV licence", "tv"], ["Boiler service", "flame"], ["Breakdown cover", "car"]];
+const HD_REM = [["mw", "A month and a week before"], ["w", "A week before"], ["off", "No reminder"]];
+const hdIcon = t => (HD_PICKS.find(([n]) => new RegExp(n.split(" ").pop(), "i").test(t || "")) || [0, /passport|licen[cs]e/i.test(t) ? "user" : "home"])[1];
+const hdLeft = d => dd(T(), d);
+function hdChip(d) {
+  const n = hdLeft(d), dt = pd(d), far = n > 300;
+  const txt = n < 0 ? "Overdue" : n === 0 ? "Today" : n === 1 ? "Tomorrow" : n <= 31 ? "In " + n + " days" : n <= 70 ? "In " + Math.round(n / 7) + " weeks" : dt.toLocaleDateString("en-GB", far ? { month: "short", year: "numeric" } : { day: "numeric", month: "short" });
+  return `<span class="hd-chip${n < 0 ? " late" : n <= 31 ? " soon" : ""}">${txt}</span>`;
+}
+const hdSorted = () => (S.hdates || []).slice().sort((a, b) => a.d < b.d ? -1 : 1);
+function hdatesHTML() {
+  const L = hdSorted(); if (!L.length) return "";
+  return `<div class="ish hd-h"><span>Home dates</span><button type="button" class="link" onclick="hdOpen()">Add</button></div><div class="ilist">${L.map(h => `<div class="irow" role="button" tabindex="0" onclick="hdOpen('${h.id}')"><span class="iav iwf">${ic(h.k || hdIcon(h.t))}</span><span class="tx"><b>${esc(h.t)}</b><small>${esc(pd(h.d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }))}${h.rem === "off" ? " · no reminder" : ""}</small></span>${hdChip(h.d)}</div>`).join("")}</div>`;
+}
+const hdatesEmpty = () => (S.hdates || []).length ? "" : `<button type="button" class="pin-empty hd-empty" onclick="hdOpen()">${ic("plus")}<span><b>Add home dates</b><small>MOT, insurance, passports, boiler service</small></span></button>`;
+let hdD = null;
+window.hdOpen = id => {
+  const h = id && (S.hdates || []).find(x => x.id === id);
+  hdD = { id: h ? h.id : "", d: h ? h.d : "", rem: h ? h.rem || "mw" : "mw" };
+  sheet({ c: "ink", dark: true, icon: "car", tag: "Info · home dates", input: true, ph: "e.g. Car MOT", title: h ? h.t : "", focus: !h, body: "" });
+  hdDraw();
+};
+function hdDraw() {
+  const t = ($("shTitle") || {}).value || "";
+  sheetBody((hdD.id ? "" : `<div class="tiles" style="background:none;padding:0">${HD_PICKS.map(([n, i]) => `<button type="button" class="chip${t === n ? " on" : ""}" style="background:${t === n ? "" : "var(--card)"}" onclick="hdPick('${n}')">${ic(i)}${n}</button>`).join("")}</div>`) +
+    `<div class="rows"><label class="row"><span class="ic">${ic("cal")}</span>Due<input type="date" id="hdDate" value="${esc(hdD.d)}" onchange="hdD.d=this.value"/></label></div>` +
+    kHead("Remind everyone") + `<div class="sit-exp">${HD_REM.map(([k, n]) => `<button type="button" class="chip${hdD.rem === k ? " on" : ""}" onclick="hdRem('${k}')">${n}</button>`).join("")}</div>` +
+    `<div class="hint" style="margin:-4px 4px 16px;line-height:1.6">Only the date is saved. Reminders come in the morning, if alerts are on in Settings → Reminders.</div>` +
+    cta(hdD.id ? "Save changes" : "Add the date", "hdSave()") +
+    (hdD.id ? `<button type="button" class="btn2" style="width:100%;margin-top:10px" onclick="hdNext()">${ic("repeat")} Done, next one in a year</button><button type="button" class="del" onclick="hdDel()">Delete</button>` : ""));
+}
+window.hdPick = n => { $("shTitle").value = n; hdD.d = ($("hdDate") || {}).value || hdD.d; hdDraw(); };
+window.hdRem = k => { hdD.rem = k; hdD.d = ($("hdDate") || {}).value || hdD.d; hdDraw(); };
+window.hdSave = () => {
+  const t = noEmoji($("shTitle").value).trim().slice(0, 40), d = ($("hdDate") || {}).value || hdD.d;
+  if (!t) { $("shTitle").focus(); return toast("Name it first, like Car MOT"); }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return toast("Pick the date it's due");
+  let h = hdD.id && (S.hdates || []).find(x => x.id === hdD.id);
+  if (h) Object.assign(h, { t, d, rem: hdD.rem, k: hdIcon(t) }); else (S.hdates = S.hdates || []).push({ id: uid(), t, d, rem: hdD.rem, k: hdIcon(t) });
+  closeSheet(); save(); toast(hdD.id ? "Date saved" : t + " added");
+};
+window.hdNext = () => { const h = (S.hdates || []).find(x => x.id === hdD.id); if (!h) return; const o = h.d, n = pd(h.d); n.setFullYear(n.getFullYear() + 1); h.d = iso(n); closeSheet(); save(); toast(h.t + " moved to " + n.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }), () => { h.d = o; save(); }); };
+window.hdDel = () => { const at = (S.hdates || []).findIndex(x => x.id === hdD.id); if (at < 0) return; const [h] = S.hdates.splice(at, 1); closeSheet(); save(); toast("Deleted " + h.t, () => { S.hdates.splice(at, 0, h); save(); }); };
+Object.defineProperty(window, "hdD", { get: () => hdD, configurable: true });
+/* ---------- School terms: the council's school holidays, added to the calendar ----------
+   Term dates are set by each council (GOV.UK's "School term and holiday dates" page sends you to yours).
+   Corkboard's AI reads the council's own page, then the family checks the list before anything is added.
+   INSET days are set by each school, so those are added one at a time. */
+const GOV_TERMS = "https://www.gov.uk/school-term-holiday-dates";
+const scTerm = () => S.terms || {};
+const termEvs = () => (S.events || []).filter(e => e.src === "terms");
+let tm = null;
+const tmDay = d => pd(d).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+const tmSpan = h => h.e && h.e !== h.d ? tmDay(h.d) + " – " + tmDay(h.e) : tmDay(h.d);
+window.setTerms = () => { tm = { busy: false, res: null, pick: {} }; setSheet("school", "Calendar", "School terms", "Holidays and half terms, added to the calendar", ""); tmDraw(); };
+function tmDraw() {
+  const A = S.binArea || {}, have = termEvs().filter(e => (e.e || e.d) >= T()).sort((a, b) => a.d < b.d ? -1 : 1), ai = smartOn() && sync.user && !sync.user.isAnonymous;
+  if (tm.res) return tmReview();
+  sheetBody(kHead("Your council") + `<div class="rows" style="margin-bottom:16px">${srow("pin", "msg", A.name || "Add your postcode", "", "tmArea()", A.name ? "Term dates for council-run schools" : "So Corkboard knows which council's dates to use")}</div>` +
+    (have.length ? kHead("In your calendar", "", `<button type="button" class="link" onclick="tmClear()">Remove</button>`) + `<div class="rows">${have.slice(0, 4).map(e => `<div class="row"><span class="ic">${ic("school")}</span><span>${esc(e.t)}<small>${esc(tmSpan(e))}</small></span></div>`).join("")}</div>` +
+      `<div class="hint" style="margin:8px 4px 16px">${have.length > 4 ? "And " + (have.length - 4) + " more. " : ""}From ${esc(scTerm().council || "your council")}${scTerm().at ? ", checked " + esc(tmDay(scTerm().at)) : ""}.</div>` : "") +
+    (tm.busy ? `<div class="ptip" style="margin-bottom:16px"><span class="pi">${ic("spark")}</span><span><b>Reading ${esc(A.name)}'s website…</b><small>This takes about 20 seconds</small></span></div>` :
+      A.name && ai ? cta(have.length ? "Check for new dates" : "Find my term dates", "tmFind()") + `<div style="height:10px"></div>` : A.name ? `<div class="ptip" style="margin-bottom:16px"><span class="pi">${ic("spark")}</span><span><b>${smartOn() ? "Finding dates needs Family sync" : "Finding dates for you uses AI"}</b><small>${smartOn() ? "Sign in with Family sync, or add holidays yourself from the council's page." : "Turn on AI in Settings → Smart actions, or add holidays yourself from the council's page."}</small></span></div>` : "") +
+    `<a class="btn2" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;text-decoration:none" href="${GOV_TERMS}" target="_blank" rel="noopener">${ic("search")} Check on GOV.UK</a>` +
+    `<button type="button" class="btn2" style="width:100%;margin-top:10px" onclick="tmInset()">${ic("plus")} Add an INSET day</button>` +
+    `<div class="hint" style="margin:14px 4px 0;line-height:1.6">Academies, church and private schools can set their own dates, and every school chooses its own INSET days. Check your school's letters and website.</div>`);
+}
+window.tmArea = () => askSheet({ c: "ink", icon: "pin", tag: "School terms", title: "Your postcode", ph: "e.g. NE1 4ST", sub: "Only used to find your council, through GOV.UK", ric: "pin", max: 9, btn: "Find my council", back: setTerms }, async v => {
+  try { S.binArea = await findCouncil(v); persist(); toast("Your council is " + S.binArea.name); setTerms(); } catch (e) { toast(e.message || "Couldn't find that"); setTerms(); }
+});
+window.tmFind = async () => {
+  const A = S.binArea || {}; if (!A.name || tm.busy) return; tm.busy = true; tmDraw();
+  try {
+    let r = await rsApi({ mode: "terms", council: A.name });
+    for (let i = 0; i < 4 && !r.done; i++) r = await rsApi({ mode: "terms", state: r.state });
+    const R = r.result || {}, hols = (R.hols || []).filter(h => /^\d{4}-\d{2}-\d{2}$/.test(h.d) && /^\d{4}-\d{2}-\d{2}$/.test(h.e || h.d) && (h.e || h.d) >= T() && (h.e || h.d) >= h.d && dd(h.d, h.e || h.d) < 60).sort((a, b) => a.d < b.d ? -1 : 1);
+    tm.busy = false;
+    if (!r.done || !R.found || !hols.length) { tmDraw(); return toast("Couldn't find the dates on " + A.name + "'s website. Try GOV.UK"); }
+    const okUrl = /^https:\/\/([a-z0-9-]+\.)*gov\.uk\//i.test(R.url || "");
+    tm.res = { council: R.council || A.name, url: okUrl ? R.url : "", note: R.note || "", hols }; hols.forEach((h, i) => tm.pick[i] = true); tmDraw();
+  } catch (e) { tm.busy = false; tmDraw(); toast((e && e.msg) || "That didn't work this time"); }
+};
+function tmReview() {
+  const R = tm.res;
+  setSheet("school", "Calendar", "Check these dates", R.council, "");
+  sheetBody(`<div class="ptip" style="margin-bottom:16px"><span class="pi">${ic("spark")}</span><span><b>Found by Corkboard's AI</b><small>Check them against the council's page before adding. ${esc(R.note)}</small></span></div>` +
+    kHead("School holidays") + `<div class="rows">${R.hols.map((h, i) => `<div class="row"><span class="ic">${ic("school")}</span><span>${esc(h.t)}<small>${esc(tmSpan(h))}${h.back ? " · back " + esc(tmDay(h.back)) : ""}</small></span><span class="v">${tog(!!tm.pick[i], `tmPick(${i},this.checked)`)}</span></div>`).join("")}</div>` +
+    (R.url ? `<a class="btn2" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:12px 0 0;text-decoration:none" href="${esc(R.url)}" target="_blank" rel="noopener">${ic("search")} Open the council's page</a>` : "") +
+    `<div style="height:16px"></div>` + cta("Add to the calendar", "tmAdd()") + `<button type="button" class="del" onclick="tm.res=null;setTerms()">Cancel</button>`);
+}
+window.tmPick = (i, on) => { tm.pick[i] = on; };
+window.tmAdd = () => {
+  const R = tm.res, add = R.hols.filter((h, i) => tm.pick[i]); if (!add.length) return toast("Pick at least one");
+  const keep = (S.events || []).filter(e => !(e.src === "terms" && (e.e || e.d) >= T()));
+  const key = e => e.d + "|" + (e.e || "");
+  const have = new Set(keep.filter(e => e.src === "terms").map(key));
+  add.forEach(h => { const e = { id: uid(), t: h.t, d: h.d, e: h.e && h.e > h.d ? h.e : "", a: true, m: "", m2: "", y: "school", r: "n", u: "", n: h.back ? "Back to school " + tmDay(h.back) : "", ps: [], p: "", rm: "", gp: false, src: "terms" }; if (!have.has(key(e))) keep.push(e); });
+  S.events = keep; S.terms = { council: R.council, url: R.url, at: T() };
+  tm.res = null; closeSheet(); save(); toast(add.length === 1 ? "1 holiday added" : add.length + " holidays added");
+};
+window.tmClear = () => { const old = S.events; S.events = (S.events || []).filter(e => e.src !== "terms"); save(); setTerms(); toast("School holidays removed", () => { S.events = old; save(); }); };
+window.tmInset = () => { closeSheet(true); evNewWith({ t: "INSET day", y: "school", a: true }); };
+Object.defineProperty(window, "tm", { get: () => tm, configurable: true });
 /* functions that buttons call straight from their onclick, so they must be reachable from the page */
 Object.assign(window, { aiDraw, frDraw, frShow, mpDraw, mpShow, scDraw, guestById });
 /* ---------- Render and start: draws the current page, then starts the app ---------- */
@@ -6266,12 +6679,13 @@ const purgeOld = () => {
   return a !== S.choreArchive.length || b !== S.infoArchive.length;
 };
 function render() {
-  if (syncBirthdays() | purgeOld()) persist();
+  if (syncBirthdays() | purgeOld() | notesMigrate()) persist();
   (RENDER[page] || (() => renderSoon(page)))();
   renderNav();
 }
 window.addEventListener("DOMContentLoaded", () => {
   applyTheme();
+  if (sitBoot()) return;   /* a babysitter link: show only the sitter's page */
   const L = lock.get(); if (L.on && window.isSecureContext) lockShow();
   render();
   syncStart();

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261230151823">
+<meta name="app-build" content="20261230155705">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -4765,9 +4765,10 @@ const SRC = {
 };
 const srcBtn = k => `<button type="button" class="ghost-btn srcb" onclick="srcPick('${k}')">${IC_CAM}${SRC[k].btn}</button>`;
 window.srcPick = k => { const o = SRC[k], col = { s: "shop", e: "cal", c: "chore" }[k], st = `background:var(--c-${col}-bg);color:var(--c-${col})`;
-  setSheet(o.icon, o.tag, o.title, o.sub, `<div class="rows"><button type="button" class="row" onclick="document.getElementById('srcFile').click()"><span class="ic" style="${st}">${IC_CAM}</span><span>Screenshot or photo<small>Read on this phone. Nothing is sent</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button><button type="button" class="row" onclick="srcPaste('${k}')"><span class="ic" style="${st}">${ic("note")}</span><span>Paste text<small>${k === "e" ? "From an email or message" : "One per line"}</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button></div><input type="file" id="srcFile" accept="image/*" hidden onchange="srcImg('${k}',this)"/>`); };
+  setSheet(o.icon, o.tag, o.title, o.sub, `<div class="rows"><button type="button" class="row" onclick="document.getElementById('srcFile').click()"><span class="ic" style="${st}">${IC_CAM}</span><span>Screenshot or photo<small>${k !== "s" && smartCan() ? "Read with AI, then you check it" : "Read on this phone. Nothing is sent"}</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button><button type="button" class="row" onclick="srcPaste('${k}')"><span class="ic" style="${st}">${ic("note")}</span><span>Paste text<small>${k === "e" ? "From an email or message" : "One per line"}</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button></div><input type="file" id="srcFile" accept="image/*" hidden onchange="srcImg('${k}',this)"/>`); };
 window.srcPaste = k => { const o = SRC[k]; setSheet("note", o.tag, "Paste text", o.sub, `<textarea class="fld" id="srcTx" rows="8" placeholder="${o.ph}"></textarea>` + cta(o.go, `srcText('${k}',document.getElementById('srcTx').value)`)); setTimeout(() => { const t = $("srcTx"); if (t) t.focus(); }, 300); };
 window.srcImg = async (k, inp) => { const f = inp.files && inp.files[0]; inp.value = ""; if (!f) return; const o = SRC[k];
+  if (k !== "s" && smartCan()) { lt.pics = []; await asPics([f], lt.pics, 3); if (lt.pics.length) return ltGo(); }
   try { const t = await ocrText(f, o.icon, o.tag); if (!t.trim()) return setSheet(o.icon, o.tag, "No words found", "Try a clearer, closer photo", backBtn(`srcPick('${k}')`)); srcText(k, t); }
   catch (e) { setSheet(o.icon, o.tag, "Couldn't read it", navigator.onLine ? "Something went wrong reading the text" : "The reader needs the internet the first time", backBtn(`srcPick('${k}')`)); } };
 /* where an appointment is, from a letter: "Clinic: Outpatients 3", or a line naming a hospital, surgery or ward */
@@ -6012,7 +6013,7 @@ window.ltFile = async inp => { const f = inp.files; await asPics(f, lt.pics, 3);
 window.ltDel = i => { lt.pics.splice(i, 1); ltDraw(); };
 window.ltGo = async () => {
   asWait("cal", "spark", "Add", "Reading it…", "Finding dates, jobs and things to buy");
-  try { const A = await asApi({ mode: "letter", pics: lt.pics, names: P().map(p => p.n).filter(Boolean) }), L = [];
+  try { const A = await asApi({ mode: "letter", pics: lt.pics, names: P().map(p => p.n).filter(Boolean), have: (S.chores || []).map(c => c.t).slice(0, 40) }), L = [];
     (A.events || []).forEach(x => L.push({ k: "ev", t: x.t, d: /^\d{4}-\d{2}-\d{2}$/.test(x.d || "") ? x.d : T(), m: /^\d{1,2}:\d{2}$/.test(x.m || "") ? x.m.padStart(5, "0") : "", m2: /^\d{1,2}:\d{2}$/.test(x.m2 || "") ? x.m2.padStart(5, "0") : "", who: x.who || [], n: x.n || "", on: true }));
     (A.chores || []).forEach(x => L.push({ k: "ch", t: x.t, who: x.who || [], due: /^\d{4}-\d{2}-\d{2}$/.test(x.due || "") ? x.due : "", on: true }));
     (A.shop || []).forEach(x => L.push({ k: "shop", t: x.t, on: false }));

@@ -13,7 +13,7 @@ const days = n => Timestamp.fromMillis(Date.now() + n * 864e5);
 before(async () => {
   env = await initializeTestEnvironment({
     projectId: "demo-corkboard",
-    firestore: { rules: readFileSync(new URL("../../firestore.rules", import.meta.url), "utf8"), host: "127.0.0.1", port: 8080 }
+    firestore: { rules: readFileSync(new URL("./firestore.rules", import.meta.url), "utf8"), host: "127.0.0.1", port: 8080 }
   });
 });
 after(async () => { await env.cleanup(); });

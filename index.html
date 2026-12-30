@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261230221931">
+<meta name="app-build" content="20261230223502">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -1975,7 +1975,7 @@ body.sit-mode > :not(#sit):not(#toast) { display: none !important;}
 .spm-add svg.i { width: 17px; height: 17px;}
 /* search in the bottom bar, sized to match the others; the avatar's dot only when something needs attention */
 #nav .nb-srch svg.i { transform: scale(1.14);}
-.mebtn:not(.warn):not(.busy) i { display: none;}
+/* synced: the green dot shows again (v119) */
 
 /* flat rota */
 .rt-me { background: var(--ink); border-radius: 26px; padding: 20px 18px 18px; color: #fff; margin-bottom: 22px;}
@@ -2141,6 +2141,7 @@ body.sit-mode > :not(#sit):not(#toast) { display: none !important;}
 .aw-ask { background: var(--card); border-radius: 22px; padding: 14px 16px 10px; box-shadow: var(--shc); margin-bottom: 14px;}
 .aw-ask b { display: block; font-size: 16px; font-weight: 800;} .aw-ask small { display: block; color: var(--mu); font-weight: 600; font-size: 13px; margin: 2px 0 10px;}
 .aw-ch { display: flex; flex-wrap: wrap; gap: 8px;} .aw-ch .chip { margin: 0;}
+.mebtn.off i { display: none;}
 /* "Did you mean ...?" under the name box in pop-ups */
 .sheet .spell { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; padding: 6px 8px 6px 12px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 13.5px; font-weight: 600; box-shadow: 0 6px 14px rgba(0,0,0,.18);}
 .sheet .spell[hidden] { display: none;}
@@ -2895,7 +2896,7 @@ function todayCard() {
     `<div class="rb"><div class="rb-h"><b>Coming up</b></div>${later.slice(0, 3).map(row).join("") || `<p class="rb-e">Nothing planned</p>`}<button type="button" class="link rb-all" onclick="go('cal')">See all ${ic("chev")}</button></div></div>${bin}${awayHome()}${smartStrip()}`;
 }
 /* sync status on Home: shows who is signed in and that changes are saving to the family */
-const syncState = () => !/^https?:$/.test(location.protocol) ? ["Preview copy", "warn"] : !sync.checked && navigator.onLine ? ["Connecting…", "busy"] : !sync.fid ? (sync.user && !sync.user.isAnonymous ? [(isFlat() ? "No flat yet" : isSolo() ? "No home yet" : "No family yet"), "warn"] : ["Sign in to sync", "warn"]) : !navigator.onLine ? ["Offline", "warn"] : sync.saving ? ["Saving…", "busy"] : ["Synced", "ok"];
+const syncState = () => !/^https?:$/.test(location.protocol) ? ["Preview copy", "warn"] : !sync.checked && navigator.onLine ? ["Connecting…", "busy"] : !sync.fid ? (sync.user && !sync.user.isAnonymous ? [(isFlat() ? "No flat yet" : isSolo() ? "No home yet" : "No family yet"), "off"] : ["Sign in to sync", "off"]) : !navigator.onLine ? ["Offline", "warn"] : sync.saving ? ["Saving…", "busy"] : ["Synced", "ok"];
 const syncPill = () => { const m = me(), [l, c] = syncState(); return `<button type="button" class="mebtn ${c}" id="spill" onclick="go('settings')" aria-label="Settings. ${esc(m ? m.n : "You")}: ${l}">${m ? av(m, 38) : `<span class="av0">${ic("user")}</span>`}<i></i><b>${l}</b></button>`; };
 function syncPillUpdate() { const e = $("spill"); if (!e) return; const [l, c] = syncState(); e.className = "mebtn " + c; e.querySelector("b").textContent = l; e.setAttribute("aria-label", (isFlat() ? "Sync: " : isSolo() ? "Sync: " : "Family sync: ") + l); }
 window.syncWhy = () => setSheet("cloud", (isFlat() ? "Sync" : isSolo() ? "Sync" : "Family sync"), "This is a preview copy", "Opened from your phone's files", `<div class="hint" style="line-height:1.6">This copy was opened from your phone's files, so it can't sign in or save to the family. Upload it to GitHub and open it from familyhubfs.netlify.app instead. It then picks up your sign-in and everything syncs as normal.</div>` + cta("OK", "closeSheet()"));

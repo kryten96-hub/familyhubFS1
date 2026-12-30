@@ -66,7 +66,11 @@ service cloud.firestore {
     match /families/{fid} {
       allow create: if signedIn() && request.resource.data.owner == request.auth.uid;
       allow read: if signedIn() && member(fid);
-      allow update: if signedIn() && member(fid) && request.resource.data.owner == resource.data.owner;
+      // the owner can hand the space to another approved member (when they leave); nobody else can change the owner
+      allow update: if signedIn() && member(fid) && (request.resource.data.owner == resource.data.owner ||
+        (resource.data.owner == request.auth.uid &&
+         exists(/databases/$(db)/documents/families/$(fid)/members/$(request.resource.data.owner)) &&
+         get(/databases/$(db)/documents/families/$(fid)/members/$(request.resource.data.owner)).data.get('pending', false) != true));
       allow delete: if signedIn() && resource.data.owner == request.auth.uid;
 
       match /members/{u} {
@@ -100,6 +104,15 @@ service cloud.firestore {
       match /shared/{g} {
         allow read: if signedIn() && (member(fid) || (guest(fid) && guestId(fid) == g));
         allow write: if signedIn() && member(fid);
+      }
+      // a student's term dates, exams and weekly check-in, shared with their family: only they can write theirs
+      match /away/{u} {
+        allow read: if signedIn() && member(fid);
+        allow create, update: if signedIn() && request.auth.uid == u && member(fid) &&
+          request.resource.data.keys().hasOnly(['n', 'c', 'terms', 'items', 'ci', 'at']) &&
+          (!('terms' in request.resource.data) || (request.resource.data.terms is list && request.resource.data.terms.size() <= 20)) &&
+          (!('items' in request.resource.data) || (request.resource.data.items is list && request.resource.data.items.size() <= 80));
+        allow delete: if signedIn() && (request.auth.uid == u || famOwner(fid) == request.auth.uid);
       }
       match /guestbox/{u} {
         allow read: if signedIn() && (member(fid) || request.auth.uid == u);

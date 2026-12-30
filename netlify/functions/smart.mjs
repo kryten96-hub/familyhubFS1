@@ -4,7 +4,7 @@
 // Only the text sent here is used. Nothing is stored, and the API doesn't use it for training.
 
 import { guard } from "../lib/guard.mjs";
-import { aiPost, aiFail as aiFail2 } from "../lib/ai.mjs";
+import { aiTool, aiFail as aiFail2 } from "../lib/ai.mjs";
 const FB_WEB_KEY = process.env.FIREBASE_WEB_KEY || "AIzaSyDS8DRH3ffKUEQZDtJmCuixv_fG7A8FBuQ"; // the public web key the app already uses
 const MODEL = process.env.SMART_MODEL || "claude-haiku-5-5";
 const recent = new Map(); // best-effort limit per user: 20 requests a minute
@@ -60,12 +60,9 @@ Rules: only include what the message asks for or plans; if the writer says they'
     : `You read the text of a letter, email or screenshot (read by a phone camera, so it may have errors) and find the main appointment or event, for a UK family to check. Today is ${wd} ${today}. Family names: ${names.join(", ") || "none given"}. Ignore phone numbers, reference numbers and cancellation instructions. Use empty strings when something isn't in the text. British spelling.`;
   const tool = kind === "msg" ? MSG_TOOL : LETTER_TOOL;
   try {
-    const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", headers: { "content-type": "application/json", "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" },
-      body: JSON.stringify({ model: MODEL, max_tokens: 800, system: sys, tools: [tool], tool_choice: { type: "tool", name: tool.name }, messages: [{ role: "user", content: text }] }) });
-    if (!r.ok) return aiFail(r);
-    const j = await r.json(), out = (j.content || []).find((c) => c.type === "tool_use");
-    if (!out) return Response.json({ error: "No answer" }, { status: 502 });
-    return Response.json(out.input, { headers: { "cache-control": "no-store" } });
+    const A = await aiTool({ model: MODEL, max_tokens: 800, system: sys, tools: [tool], messages: [{ role: "user", content: text }] }, tool.name);
+    if (A.res) return A.res;
+    return Response.json(A.input, { headers: { "cache-control": "no-store" } });
   } catch { return Response.json({ error: "The AI service didn't answer" }, { status: 502 }); }
 };
 export const config = { path: "/api/smart" };

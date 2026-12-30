@@ -3,7 +3,7 @@
 // Needs ANTHROPIC_API_KEY in Netlify (Site configuration → Environment variables), never in the app.
 
 import { guard } from "../lib/guard.mjs";
-import { aiPost, aiFail } from "../lib/ai.mjs";
+import { aiTool } from "../lib/ai.mjs";
 const FB_WEB_KEY = process.env.FIREBASE_WEB_KEY || "AIzaSyDS8DRH3ffKUEQZDtJmCuixv_fG7A8FBuQ";
 const MODEL = process.env.SCAN_MODEL || "claude-sonnet-5-5";
 
@@ -28,9 +28,9 @@ export default async (req) => {
   const content = [...pics.map((m) => ({ type: "image", source: { type: "base64", media_type: m[1], data: m[2] } })),
     { type: "text", text: `${pics.length > 1 ? "These photos are pages of one recipe, in order." : "This photo is a page of a recipe."} Read the recipe exactly as printed, for a UK family. Keep amounts as written. If a page shows more than one recipe, take the main or first full one. Don't invent anything you can't read; list it in unsure instead.` }];
   try {
-    const r = await aiPost({ model: MODEL, max_tokens: 2500, tools: [TOOL], tool_choice: { type: "tool", name: "recipe" }, messages: [{ role: "user", content }] });
-    if (!r.ok) return aiFail(r);
-    const j = await r.json(), u = ((j.content || []).find((c) => c.type === "tool_use") || {}).input || {};
+    const A = await aiTool({ model: MODEL, max_tokens: 2500, tools: [TOOL], messages: [{ role: "user", content }] }, "recipe");
+    if (A.res) return A.res;
+    const u = A.input;
     const L = (a, m) => (Array.isArray(a) ? a : []).map((x) => String(x).trim().slice(0, m)).filter(Boolean);
     const out = { found: !!u.found, name: String(u.name || "").slice(0, 80), serves: String(u.serves || "").replace(/\D/g, "").slice(0, 3), time: String(u.time || "").slice(0, 20), ing: L(u.ing, 160).slice(0, 60), steps: L(u.steps, 900).slice(0, 40), unsure: L(u.unsure, 60).slice(0, 5) };
     if (!out.found || !out.ing.length) return Response.json({ error: "Couldn't find a recipe in that photo. Try again with the whole page in view" }, { status: 422 });

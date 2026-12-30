@@ -6,7 +6,7 @@
 // Each call is kept short (under Netlify's time limit); the app calls again to carry on when needed.
 
 import { guard } from "../lib/guard.mjs";
-import { aiPost, aiFail as aiFail2 } from "../lib/ai.mjs";
+import { aiPost, aiTool, aiFail as aiFail2 } from "../lib/ai.mjs";
 const FB_WEB_KEY = process.env.FIREBASE_WEB_KEY || "AIzaSyDS8DRH3ffKUEQZDtJmCuixv_fG7A8FBuQ";
 const ASK_MODEL = process.env.SMART_MODEL || "claude-haiku-5-5";
 const RUN_MODEL = process.env.RESEARCH_MODEL || "claude-sonnet-5-5";
@@ -104,11 +104,10 @@ export default async (req) => {
     }
     if (!process.env.ANTHROPIC_API_KEY) return Response.json({ error: "Research isn't set up yet" }, { status: 501 });
     if (b.mode === "ask") {
-      const B = b.brief || {}, r = await ai({ model: ASK_MODEL, max_tokens: 700, tools: [ASK_TOOL], tool_choice: { type: "tool", name: "questions" },
+      const B = b.brief || {}, A = await aiTool({ model: ASK_MODEL, max_tokens: 700, tools: [ASK_TOOL],
         system: "A UK family wants to buy something and has asked for research. Suggest up to 3 short multiple-choice questions that most change which product is right (for a bike: where it will be ridden, height, experience; for a sofa: seats, fabric; for a car: mileage, fuel, seats). Don't ask about budget, age, new or used, or when it's needed: those are already asked. British spelling.",
-        messages: [{ role: "user", content: `Item: ${String(B.item || "").slice(0, 80)}\nFor: ${String(B.who || "the home").slice(0, 40)}${B.age ? ", age " + B.age : ""}` }] });
-      if (!r.ok) return aiFail(r);
-      const out = ((await r.json()).content || []).find((c) => c.type === "tool_use"); return Response.json(out ? out.input : { about: "", qs: [], must: [] });
+        messages: [{ role: "user", content: `Item: ${String(B.item || "").slice(0, 80)}\nFor: ${String(B.who || "the home").slice(0, 40)}${B.age ? ", age " + B.age : ""}` }] }, "questions");
+      return A.res ? A.res : Response.json(A.input || { about: "", qs: [], must: [] });
     }
     if (b.mode === "terms") {
       const st = b.state && Array.isArray(b.state.messages) ? b.state : null, council = String(b.council || "").slice(0, 80), today = new Date().toISOString().slice(0, 10);
@@ -120,7 +119,7 @@ export default async (req) => {
         if (Date.now() - t0 > 14000) return Response.json({ done: false, state: { messages: msgs, forced } });
         const r = await ai({ model: RUN_MODEL, max_tokens: 2500, system: sys, messages: msgs,
           tools: forced ? [TERMS_TOOL] : [{ type: "web_search_20250305", name: "web_search", max_uses: 3, allowed_domains: ["gov.uk"], user_location: { type: "approximate", country: "GB", timezone: "Europe/London" } }, TERMS_TOOL],
-          tool_choice: forced ? { type: "tool", name: "terms" } : { type: "auto" } });
+          tool_choice: { type: "auto" } });
         if (!r.ok) return aiFail(r);
         const j = await r.json(), content = j.content || [], out = content.find((c) => c.type === "tool_use" && c.name === "terms");
         if (out) return Response.json({ done: true, result: out.input }, { headers: { "cache-control": "no-store" } });
@@ -139,7 +138,7 @@ export default async (req) => {
         if (Date.now() - t0 > 14000) return Response.json({ done: false, state: { messages: msgs, forced, sources } });
         const r = await ai({ model: RUN_MODEL, max_tokens: 2500, system: sys, messages: msgs,
           tools: forced ? [PICKS_TOOL] : [{ type: "web_search_20250305", name: "web_search", max_uses: 4, user_location: { type: "approximate", country: "GB", timezone: "Europe/London" } }, PICKS_TOOL],
-          tool_choice: forced ? { type: "tool", name: "picks" } : { type: "auto" } });
+          tool_choice: { type: "auto" } });
         if (!r.ok) return aiFail(r);
         const j = await r.json(), content = j.content || [];
         sources += content.filter((c) => c.type === "web_search_tool_result").reduce((s, c) => s + (Array.isArray(c.content) ? c.content.length : 0), 0);

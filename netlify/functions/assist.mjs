@@ -4,7 +4,7 @@
 // Needs ANTHROPIC_API_KEY in Netlify (Site configuration → Environment variables), never in the app.
 
 import { guard } from "../lib/guard.mjs";
-import { aiPost, aiFail } from "../lib/ai.mjs";
+import { aiTool } from "../lib/ai.mjs";
 const FB_WEB_KEY = process.env.FIREBASE_WEB_KEY || "AIzaSyDS8DRH3ffKUEQZDtJmCuixv_fG7A8FBuQ";
 const BIG = process.env.ASSIST_MODEL || "claude-sonnet-5-5";
 const SMALL = process.env.SMART_MODEL || "claude-haiku-5-5";
@@ -74,10 +74,9 @@ export default async (req) => {
   const job = build(b || {}); if (!job) return Response.json({ error: "Nothing to read" }, { status: 400 });
   if (Array.isArray(job.content) && job.content.reduce((a, c) => a + (c.source ? c.source.data.length : 0), 0) > 5.5e6) return Response.json({ error: "Those photos are too big. Try fewer" }, { status: 413 });
   try {
-    const r = await aiPost({ model: job.model, max_tokens: 3000, tools: [TOOLS[b.mode === "letter" ? "letter" : b.mode]], tool_choice: { type: "tool", name: job.tool }, messages: [{ role: "user", content: job.content }] });
-    if (!r.ok) return aiFail(r);
-    const j = await r.json(), u = ((j.content || []).find((c) => c.type === "tool_use") || {}).input || {};
-    return Response.json(u);
+    const A = await aiTool({ model: job.model, max_tokens: 3000, tools: [TOOLS[b.mode === "letter" ? "letter" : b.mode]], messages: [{ role: "user", content: job.content }] }, job.tool);
+    if (A.res) return A.res;
+    return Response.json(A.input);
   } catch { return Response.json({ error: "That didn't work this time" }, { status: 502 }); }
 };
 export const config = { path: "/api/assist" };

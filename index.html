@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261230211658">
+<meta name="app-build" content="20261230221931">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -2497,6 +2497,9 @@ const changedKeys = () => Object.keys(Object.assign({}, S, sync.base || {})).fil
 async function syncEnter(fid) {
   const f = sync.f;
   try { const me = await f.getDoc(f.doc(sync.db, "families", fid, "members", sync.user.uid)); if (me.exists() && me.data().pending === true) return famWait(fid); if (!me.exists() && !(me.metadata && me.metadata.fromCache) && typeof spaceGone === "function") return spaceGone(fid, "That space was deleted, or you were taken out of it"); } catch (e) {}
+  /* this phone's saved copy belongs to one space. If the account moved to another space (on another device), put the copy away
+     and load this space's own copy, so one space's data can never be pushed into another */
+  try { const own = ls.get("fam-fid", ""); if (own && own !== fid) { ls.set("fam@" + own, JSON.stringify(S)); const c = ls.get("fam@" + fid, ""); S = c ? Object.assign(DEF(), JSON.parse(c)) : spaceFresh(); ls.set("fam", JSON.stringify(S)); } ls.set("fam-fid", fid); } catch (e) {}
   sync.fid = fid; sync.rev = 0; setTimeout(() => typeof syncPillUpdate === "function" && syncPillUpdate(), 0);
   sync.fam = (await f.getDoc(f.doc(sync.db, "families", fid))).data();
   try { awayListen(); } catch (e) {}
@@ -2505,7 +2508,7 @@ async function syncEnter(fid) {
   cloud = {
     set: o => { o.rev = Math.max(Date.now(), (sync.rev || 0) + 1); sync.rev = o.rev; return f.setDoc(ref, o).then(() => { sync.base = jc(o); }).catch(() => {}); },
     push: async () => {
-      if (!sync.base) return cloud.set(jc(S));
+      if (!sync.base) { if (window.__fbReady) return cloud.set(jc(S)); return; }   /* not heard from the space yet: wait, never overwrite it */
       const keys = changedKeys(); if (!keys.length) return;
       try {
         const merged = await f.runTransaction(sync.db, async tx => {
@@ -2549,7 +2552,7 @@ async function syncEnter(fid) {
       setTimeout(gpPublish, 800);
     } else {
       window.__fbReady = true;
-      if (S.shop.length || S.bins.length || S.info.length || S.events.length || S.notes.length) cloud.set(jc(S));
+      if (S.shop.length || S.bins.length || S.info.length || S.events.length || S.notes.length || (S.people || []).length) cloud.set(jc(S));
     }
   }, () => {});
   gpListen(); vaultStart(); invListen(); setTimeout(spaceAfterEnter, 1500);
@@ -4819,9 +4822,10 @@ function infoAlt(sorted, sub) {
   const action = x => { const [k, p] = x.kp, id = x.i.id, tel = k === "contact" && telOf(p.tel || "");
     if (tel) return `<a class="icall" href="tel:${esc(tel)}" aria-label="Call ${esc(x.i.t)}" onclick="event.stopPropagation()">${ic("phone")}</a>`;
     if ((k === "login" || k === "account") && (p.pw || (p._locked && k === "login"))) return `<button type="button" class="pill sm2" onclick="event.stopPropagation();infoShow('${id}');this.textContent=this.textContent==='Show'?'Hide':'Show'">Show</button>`;
+    if (k === "other") return `<button type="button" class="pill sm2" onclick="event.stopPropagation();infoShowNote('${id}',this)">Show</button><button type="button" class="icall icopy" aria-label="Copy ${esc(x.i.t)}" onclick="event.stopPropagation();infoCopyNote('${id}')">${ic("copy")}</button>`;
     return `<span class="go">${ic("chev")}</span>`; };
   const lk = x => x.i.x ? `<span class="vb">${ic("lock")}</span>` : "";
-  const val = x => { const [k, p] = x.kp, id = x.i.id; if ((k === "login" || k === "account") && (p.pw || (p._locked && k === "login"))) return `${p.us ? esc(p.us) + ", " : ""}${lk(x)}<span id="pw_${id}">••••••••</span>`; if (k === "other" && !infoLocked(x.i)) return `${lk(x)}•••• · Tap to view`; return lk(x) + esc(sub(x)); };
+  const val = x => { const [k, p] = x.kp, id = x.i.id; if ((k === "login" || k === "account") && (p.pw || (p._locked && k === "login"))) return `${p.us ? esc(p.us) + ", " : ""}${lk(x)}<span id="pw_${id}">••••••••</span>`; if (k === "other") return `${lk(x)}<span id="pw_${id}">••••••••••</span>`; return lk(x) + esc(sub(x)); };
   const itip = !sorted.length ? "" : `<button type="button" class="ptip vlock isafe" onclick="infoTips()"><span class="pi">${ic("lock")}</span><span><b>${vOn() ? "Passwords are encrypted on your phones" : "Keeping your info safe"}</b><small>Tips for keeping logins safe</small></span><span class="go">${ic("chev")}</span></button>`;
   const lockTop = vLockedNow() && sorted.some(x => infoLocked(x.i)) ? `<button type="button" class="ptip vlock" onclick="vUnlock()"><span class="pi">${ic("lock")}</span><span><b>Passwords are locked on this phone</b><small>Tap to unlock with another ${grpWord()} phone or your recovery code</small></span><span class="go">${ic("chev")}</span></button>` : "";
   return lockTop + wf + kinds.map(k => `<div class="ish">${NAMES[k]}</div>${k === "other" && isFlat() ? `<p class="hint" style="margin:-4px 4px 10px">Everyone in the flat can see these. Keep your own PINs in Just me.</p>` : ""}<div class="ilist">${rest.filter(x => x.kp[0] === k).map(x => `<div class="irow" role="button" tabindex="0" onclick="infoOpen('${x.i.id}')">${ini(x.i.t, n++)}<span class="tx"><b>${esc(x.i.t)}</b><small>${val(x)}</small></span>${action(x)}</div>`).join("")}</div>`).join("") + (info.q ? "" : hdatesHTML()) + (sorted.length ? itip : (S.hdates || []).length ? "" : `<div class="nothing">${isFlat() ? "Keep the WiFi, landlord's number, meter readings and dates like the tenancy end here. Tap + to add." : isSolo() ? "Keep the WiFi, logins, your landlord's number and dates like your railcard here. Tap + to add." : "Keep the WiFi, school number, logins and dates like the car MOT here. Tap + to add."}</div>`);
@@ -4839,10 +4843,18 @@ function renderInfo() {
 window.infoTips = () => sheet({ c: "info", dark: true, icon: "lock", tag: "Info · keeping it safe", title: "Keeping your info safe", body: `<div class="ptip"><span class="pi">${ic("lock")}</span><span><b>${vOn() ? "Encrypted on your phones" : "Hidden until you tap Show"}</b><small>${vOn() ? (isFlat() ? "Passwords and codes are scrambled before they leave this phone. Corkboard can't read them, and neither can anyone else outside the flat." : isSolo() ? "Passwords and codes are scrambled before they leave this phone. Corkboard can't read them, and neither can anyone else outside you." : "Passwords and codes are scrambled before they leave this phone. Corkboard can't read them, and neither can anyone else outside your ${grpWord()}.") : "Passwords and codes are covered on screen, so nobody sees them over your shoulder."}</small></span></div><div class="ptip"><span class="pi">${ic("key")}</span><span><b>Bank and email logins</b><small>Keep these in a password manager like Bitwarden or 1Password. They warn you about leaks and fill passwords in for you.</small></span></div><div class="ptip"><span class="pi">${ic("shield")}</span><span><b>App lock</b><small>Turn on App lock in Settings so Info needs your face, fingerprint or code to open.</small></span></div>` + cta("Got it", "closeSheet()") });
 window.infoSearch = v => { info.q = v; renderInfo(); const e = $("infoQ"); e.focus(); e.setSelectionRange(v.length, v.length); };
 window.infoShow = id => { const i = S.info.find(x => x.id === id), p = infoKind(i)[1], el = $("pw_" + id); if (!p || p._locked) return vUnlock(); if (el) el.textContent = el.textContent.startsWith("•") ? p.pw : "••••••••••"; };
+/* secure notes: hidden like a WiFi password, with Show and Copy */
+window.infoShowNote = (id, btn) => { const i = S.info.find(x => x.id === id); if (!i) return; if (infoLocked(i)) return vUnlock(); const el = $("pw_" + id), full = String(infoFull(i) || ""), first = full.split("\n")[0] || "Note";
+  if (!el) return; const hide = !el.textContent.startsWith("•"); el.textContent = hide ? "••••••••••" : first; if (btn) btn.textContent = hide ? "Show" : "Hide"; };
+window.infoCopyNote = id => { const i = S.info.find(x => x.id === id); if (!i) return; if (infoLocked(i)) return vUnlock(); copyText(String(infoFull(i) || ""), "Copied"); };
 window.infoCopy = (id, k) => { const i = S.info.find(x => x.id === id), p = infoKind(i)[1] || {}; if (p._locked) return vUnlock(); copyText(p[k] || "", "Copied"); };
 let inf = null;
+window.infoLockedOpen = i => { inf = { id: i.id };
+  sheet({ c: "info", dark: true, icon: "lock", tag: "Info · locked", title: esc(i.t || "Note"), sub: "Locked on this phone", body:
+    `<p class="hint" style="margin:0 4px 16px;line-height:1.6">This phone can't open it yet. Unlock passwords with another phone or your recovery code. If it doesn't belong here, you can delete it.</p>` +
+    cta("Unlock", "closeSheet(true);vUnlock()") + `<button type="button" class="del" onclick="infDel()">Delete</button>` }); };
 window.infoOpen = id => {
-  const i = id && (S.info || []).find(x => x.id === id); if (infoLocked(i)) return vUnlock(); const kp = i ? infoKind(i) : ["other", {}];
+  const i = id && (S.info || []).find(x => x.id === id); if (infoLocked(i)) return infoLockedOpen(i); const kp = i ? infoKind(i) : ["other", {}];
   inf = { id: i ? i.id : "", k: kp[0], v: Object.assign({}, kp[1] || {}), b: kp[0] === "other" && i ? infoFull(i) || "" : "", picked: !!i, show: {} };
   sheet({ c: "info", dark: true, icon: KN[inf.k][1], tag: "Info · " + KN[inf.k][0].toLowerCase(), input: true, ph: infoF(inf.k).t[1], title: i ? i.t : "", focus: !i, body: "" });
   $("shTitle").addEventListener("input", () => { const w = $("vBank"); if (w) w.style.display = vBankRe.test($("shTitle").value) && (inf.k === "login" || inf.k === "account") ? "" : "none"; if (inf.picked) return; const g = HD_GUESS.test($("shTitle").value) ? "date" : (INFO_GUESS.find(([, r]) => r.test($("shTitle").value)) || ["other"])[0]; if (g !== inf.k) { inf.k = g; infDraw(); } });
@@ -6952,7 +6964,7 @@ function spaceStash() {
   const m = spaceMePerson(); if (m) ls.set("fh-me-person", JSON.stringify(m));
   if (sync.unsub) sync.unsub(); sync.unsub = null; if (sync.awUnsub) { try { sync.awUnsub(); } catch (e) {} sync.awUnsub = null; } sync.away = []; cloud = null; window.__fbReady = false;
   try { vaultStop(); } catch (e) {}
-  sync.prevFid = sync.fid; sync.fid = null; sync.fam = null;
+  sync.prevFid = sync.fid; sync.fid = null; sync.fam = null; ls.set("fam-fid", "");
 }
 const spaceLoadLocal = fid => { const c = ls.get("fam@" + fid, ""); ls.set("fam", c || JSON.stringify(spaceFresh())); };
 window.spaceGo = async fid => {

@@ -30,11 +30,19 @@ const TOOLS = {
   cook: { name: "ideas", description: "Dinner ideas from what they have.", input_schema: { type: "object", properties: { ideas: { type: "array", minItems: 1, maxItems: 3, items: { type: "object", properties: { ...meal.properties, uses: { type: "number", description: "How many of their own items it uses" }, buy: { type: "array", items: { type: "string" }, description: "Anything they'd need to buy, usually nothing" } }, required: [...meal.required, "uses", "buy"] } } }, required: ["ideas"] } },
   gift: { name: "gifts", description: "Gift ideas.", input_schema: { type: "object", properties: { ideas: { type: "array", minItems: 3, maxItems: 5, items: { type: "object", properties: { t: { type: "string", description: "The gift, short" }, why: { type: "string", description: "Under 8 words" }, price: { type: "string", description: "Rough UK price, e.g. About £35" } }, required: ["t", "why", "price"] } } }, required: ["ideas"] } },
 };
+TOOLS.bill = { name: "bill", description: "The bill's details.", input_schema: { type: "object", properties: {
+  t: { type: "string", description: "Short name, e.g. Energy, Rent, WiFi, Water, TV licence" }, amt: { type: "number", description: "Amount to pay this time, in pounds, e.g. 48.20. 0 if not shown" },
+  due: { type: "string", description: "Next due or payment date YYYY-MM-DD, or empty" }, rep: { type: "string", enum: ["m", "q", "y", "n"], description: "m monthly, q every 3 months, y yearly, n one-off" } }, required: ["t", "amt", "due", "rep"] } };
+TOOLS.handbook = { name: "dates", description: "Assessment dates from a module handbook or assignment brief.", input_schema: { type: "object", properties: {
+  module: { type: "string", description: "Module name, short, e.g. Cognitive Psychology" },
+  items: { type: "array", items: { type: "object", properties: { t: { type: "string", description: "Short title, e.g. Essay: memory and sleep" }, k: { type: "string", enum: ["due", "exam"] }, d: { type: "string", description: "YYYY-MM-DD, or empty if not given" }, m: { type: "string", description: "Time HH:MM for exams, or empty" }, n: { type: "string", description: "Short note, e.g. 2,000 words, upload to Moodle, Sports hall" } }, required: ["t", "k", "d", "m", "n"] } } }, required: ["module", "items"] } };
+TOOLS.steps = { name: "steps", description: "Steps for a piece of work.", input_schema: { type: "object", properties: { steps: { type: "array", minItems: 3, maxItems: 6, items: { type: "object", properties: { t: { type: "string", description: "The step, starting with a verb, under 6 words" }, d: { type: "string", description: "YYYY-MM-DD, before the deadline" }, n: { type: "string", description: "A short hint, under 6 words" } }, required: ["t", "d", "n"] } } }, required: ["steps"] } };
 const food = (b) => { const F = b.food || {}, o = [];
   if (L(F.diet, 10, 40).length) o.push("Every dinner must suit: " + L(F.diet, 10, 40).join(", "));
   if (L(F.likes, 15, 40).length) o.push("They like: " + L(F.likes, 15, 40).join(", "));
   if (L(F.avoid, 15, 40).length) o.push("Avoid: " + L(F.avoid, 15, 40).join(", "));
   if (L(F.no, 20, 60).length) o.push("Don't suggest: " + L(F.no, 20, 60).join(", "));
+  if (L(F.goals, 7, 30).length) o.push("This week the family would like: " + L(F.goals, 7, 30).join(", ") + ". Lean towards these, gently. Never mention calories, weight or dieting.");
   return o.join("\n"); };
 
 function build(b) {
@@ -60,6 +68,17 @@ function build(b) {
   }
   if (b.mode === "cook") {
     return { model: BIG, tool: "ideas", content: `Suggest up to 3 family dinners for tonight in the UK, for ${S(b.people, 2) || 3} people, ready in ${S(b.mins, 3) || 40} minutes or less.\nThey have: ${L(b.have, 40, 40).join(", ")}\nThey usually have in the cupboard: ${L(b.usual, 30, 40).join(", ")}\n${food(b)}\nUse what they have. Only list something to buy if it's really needed, and keep it to one or two things.` };
+  }
+  if (b.mode === "bill") {
+    const P = pics(b.pics); if (!P.length) return null;
+    return { model: BIG, tool: "bill", content: [...P.map(img), { type: "text", text: `Today is ${today}. Read this UK household bill or tenancy agreement. Give a short name for the bill, the amount to pay this time in pounds, the next date it's due or will be taken, and how often it repeats. Never include account numbers, sort codes, card numbers, names or addresses.` }] };
+  }
+  if (b.mode === "handbook") {
+    const P = pics(b.pics); const txt = S(b.text, 12000); if (!P.length && !txt) return null;
+    return { model: BIG, tool: "dates", content: [...P.map(img), { type: "text", text: `Today is ${today}. This is from a UK university module handbook or assignment brief.${txt ? "\n\n" + txt : ""}\n\nList every assessment with a deadline (essays, reports, presentations, coursework) as due, and every exam as exam. Use the dates exactly as given; if no year, use the next one. If a date isn't given, leave it empty. Don't invent anything.` }] };
+  }
+  if (b.mode === "steps") {
+    return { model: SMALL, tool: "steps", content: `Today is ${today}. A university student has this piece of work: ${S(b.t, 80)}${S(b.n, 120) ? " (" + S(b.n, 120) + ")" : ""}, due ${S(b.d, 10)}.\nSplit it into 3 to 6 sensible steps with dates, worked back from the deadline, all after today and before the deadline. Leave a day or two spare before it's due.` };
   }
   if (b.mode === "gift") {
     return { model: SMALL, tool: "gifts", content: `Suggest UK birthday gift ideas.\nFor: ${S(b.who, 30)}${b.age ? ", turning " + S(b.age, 3) : ""}\nInto: ${S(b.into, 200) || "not known"}\nBudget: up to £${S(b.budget, 5) || 50}\nFrom: ${S(b.from, 60)}\n${L(b.past, 10, 60).length ? "Given before, don't repeat: " + L(b.past, 10, 60).join(", ") : ""}\nMake them specific and varied, not generic.` };

@@ -188,6 +188,18 @@ test("you can only read your own account record", async () => {
   await assertFails(getDoc(doc(as("stranger"), "users", "amy")));
 });
 
+/* ---------- private Study planner ---------- */
+test("only you can read or write your own study planner", async () => {
+  await assertSucceeds(setDoc(doc(as("amy"), "users", "amy", "private", "study"), { mods: [], items: [], at: 1 }));
+  await assertSucceeds(getDoc(doc(as("amy"), "users", "amy", "private", "study")));
+  await assertFails(getDoc(doc(as("stephen"), "users", "amy", "private", "study")));
+  await assertFails(setDoc(doc(as("stephen"), "users", "amy", "private", "study"), { mods: [], items: [] }));
+  await assertFails(getDoc(doc(nobody(), "users", "amy", "private", "study")));
+});
+test("only the study planner can be stored privately", async () => {
+  await assertFails(setDoc(doc(as("amy"), "users", "amy", "private", "other"), { a: 1 }));
+});
+
 /* ---------- babysitter links ---------- */
 const sitDoc = (exp, extra = {}) => ({ fid: FID, exp, iv: "a", ct: "b", at: 1, ...extra });
 test("anyone with a babysitter link can open it while it lasts, even without signing in", async () => {

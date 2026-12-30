@@ -6,6 +6,7 @@
 // Each call is kept short (under Netlify's time limit); the app calls again to carry on when needed.
 
 import { guard } from "../lib/guard.mjs";
+import { aiPost, aiFail as aiFail2 } from "../lib/ai.mjs";
 const FB_WEB_KEY = process.env.FIREBASE_WEB_KEY || "AIzaSyDS8DRH3ffKUEQZDtJmCuixv_fG7A8FBuQ";
 const ASK_MODEL = process.env.SMART_MODEL || "claude-haiku-5-5";
 const RUN_MODEL = process.env.RESEARCH_MODEL || "claude-sonnet-5-5";
@@ -33,7 +34,7 @@ const PICKS_TOOL = { name: "picks", description: "The researched shortlist for t
   ebay: { type: "string", description: "A short general eBay search for this need, e.g. kids mountain bike 24 inch" },
   ebayNot: { type: "array", maxItems: 6, items: { type: "string" }, description: "Single words that mark eBay listings to leave out, from what's worth avoiding or doesn't fit their answers, e.g. suspension, toy, spares. Empty if none" } }, required: ["summary", "picks", "avoid", "ebay", "ebayNot"] } };
 
-const aiFail = async (r) => { let t = ""; try { t = await r.text(); } catch {} return /credit balance is too low/i.test(t) ? Response.json({ error: "The AI credit has run out. Top up in the Claude Console", code: "credit" }, { status: 402 }) : Response.json({ error: "The AI service didn't answer" }, { status: 502 }); };
+const aiFail = aiFail2;
 const ai = (body) => fetch("https://api.anthropic.com/v1/messages", { method: "POST", headers: { "content-type": "application/json", "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" }, body: JSON.stringify(body) });
 const briefText = (b) => {
   const B = b.brief || {}, L = [`Item: ${B.item || "something"}`];
@@ -62,6 +63,17 @@ async function ebaySearch(q, { max, used, grade, limit = 12 } = {}) {
   if (!r.ok) throw new Error("eBay search failed"); const j = await r.json();
   return { total: j.total || 0, items: (j.itemSummaries || []).map((x) => ({ t: x.title, p: x.price ? "£" + Number(x.price.value).toFixed(0) : "", pv: x.price ? Number(x.price.value) : 0, post: x.shippingOptions && x.shippingOptions[0] && x.shippingOptions[0].shippingCost ? Number(x.shippingOptions[0].shippingCost.value) : null, cond: x.condition || "", img: (x.image && x.image.imageUrl) || (x.thumbnailImages && x.thumbnailImages[0] && x.thumbnailImages[0].imageUrl) || "", imgs: [x.image && x.image.imageUrl, ...(x.additionalImages || []).map((a) => a.imageUrl)].filter(Boolean).slice(0, 4), url: x.itemWebUrl || "", loc: (x.itemLocation && (x.itemLocation.city || x.itemLocation.postalCode)) || "", auction: (x.buyingOptions || []).includes("AUCTION") && !(x.buyingOptions || []).includes("FIXED_PRICE"), seller: x.seller ? x.seller.feedbackPercentage : "" })) };
 }
+
+const TERMS_TOOL = { name: "terms", description: "School holidays for the council's schools, from the council's own website.", input_schema: { type: "object", properties: {
+  found: { type: "boolean", description: "false if the council's own site doesn't give the dates" },
+  council: { type: "string", description: "The council's name, as on its website" },
+  url: { type: "string", description: "The council web page the dates came from" },
+  hols: { type: "array", items: { type: "object", properties: {
+    t: { type: "string", description: "e.g. February half term, Easter holidays, Christmas holidays, Summer holidays" },
+    d: { type: "string", description: "First weekday children are off school, YYYY-MM-DD" },
+    e: { type: "string", description: "Last weekday off before school starts again, YYYY-MM-DD" },
+    back: { type: "string", description: "The day school starts again, YYYY-MM-DD, or empty" } }, required: ["t", "d", "e"] } },
+  note: { type: "string", description: "One short line, e.g. These are for council-run schools. Academies and church schools may differ." } }, required: ["found", "council", "url", "hols", "note"] } };
 
 export default async (req) => {
   if (req.method !== "POST") return Response.json({ error: "POST only" }, { status: 405 });
@@ -97,6 +109,26 @@ export default async (req) => {
         messages: [{ role: "user", content: `Item: ${String(B.item || "").slice(0, 80)}\nFor: ${String(B.who || "the home").slice(0, 40)}${B.age ? ", age " + B.age : ""}` }] });
       if (!r.ok) return aiFail(r);
       const out = ((await r.json()).content || []).find((c) => c.type === "tool_use"); return Response.json(out ? out.input : { about: "", qs: [], must: [] });
+    }
+    if (b.mode === "terms") {
+      const st = b.state && Array.isArray(b.state.messages) ? b.state : null, council = String(b.council || "").slice(0, 80), today = new Date().toISOString().slice(0, 10);
+      if (!council && !st) return Response.json({ error: "Which council?" }, { status: 400 });
+      const msgs = st ? st.messages : [{ role: "user", content: `Council: ${council}\nToday: ${today}\nFind this council's school term and holiday dates.` }];
+      let forced = !!(st && st.forced);
+      const sys = `You find UK school holiday dates. Search only the council's own website (it ends .gov.uk; GOV.UK's "School term and holiday dates" page links to it). Use the dates the council sets for its own (community) schools. List every school holiday from today for the next 12 months: half terms, Christmas, Easter and summer. Give the first and last weekday children are off, and the day they go back. Never guess or fill in dates the council's page doesn't give; if a holiday's end isn't given, leave it out. If the council's site doesn't publish dates, set found to false.`;
+      for (let i = 0; i < 6; i++) {
+        if (Date.now() - t0 > 14000) return Response.json({ done: false, state: { messages: msgs, forced } });
+        const r = await ai({ model: RUN_MODEL, max_tokens: 2500, system: sys, messages: msgs,
+          tools: forced ? [TERMS_TOOL] : [{ type: "web_search_20250305", name: "web_search", max_uses: 3, allowed_domains: ["gov.uk"], user_location: { type: "approximate", country: "GB", timezone: "Europe/London" } }, TERMS_TOOL],
+          tool_choice: forced ? { type: "tool", name: "terms" } : { type: "auto" } });
+        if (!r.ok) return aiFail(r);
+        const j = await r.json(), content = j.content || [], out = content.find((c) => c.type === "tool_use" && c.name === "terms");
+        if (out) return Response.json({ done: true, result: out.input }, { headers: { "cache-control": "no-store" } });
+        msgs.push({ role: "assistant", content });
+        if (j.stop_reason === "pause_turn") continue;
+        msgs.push({ role: "user", content: "Now give the dates with the terms tool." }); forced = true;
+      }
+      return Response.json({ done: false, state: { messages: msgs, forced: true } });
     }
     if (b.mode === "run") {
       const st = b.state && Array.isArray(b.state.messages) ? b.state : null;

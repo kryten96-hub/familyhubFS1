@@ -3,6 +3,7 @@
 // Needs ANTHROPIC_API_KEY in Netlify (Site configuration → Environment variables), never in the app.
 
 import { guard } from "../lib/guard.mjs";
+import { aiPost, aiFail } from "../lib/ai.mjs";
 const FB_WEB_KEY = process.env.FIREBASE_WEB_KEY || "AIzaSyDS8DRH3ffKUEQZDtJmCuixv_fG7A8FBuQ";
 const MODEL = process.env.SCAN_MODEL || "claude-sonnet-5-5";
 
@@ -27,9 +28,8 @@ export default async (req) => {
   const content = [...pics.map((m) => ({ type: "image", source: { type: "base64", media_type: m[1], data: m[2] } })),
     { type: "text", text: `${pics.length > 1 ? "These photos are pages of one recipe, in order." : "This photo is a page of a recipe."} Read the recipe exactly as printed, for a UK family. Keep amounts as written. If a page shows more than one recipe, take the main or first full one. Don't invent anything you can't read; list it in unsure instead.` }];
   try {
-    const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", headers: { "content-type": "application/json", "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" },
-      body: JSON.stringify({ model: MODEL, max_tokens: 2500, tools: [TOOL], tool_choice: { type: "tool", name: "recipe" }, messages: [{ role: "user", content }] }) });
-    if (!r.ok) { let t = ""; try { t = await r.text(); } catch {} return /credit balance is too low/i.test(t) ? Response.json({ error: "The AI credit has run out. Top up in the Claude Console", code: "credit" }, { status: 402 }) : Response.json({ error: "The AI service didn't answer" }, { status: 502 }); }
+    const r = await aiPost({ model: MODEL, max_tokens: 2500, tools: [TOOL], tool_choice: { type: "tool", name: "recipe" }, messages: [{ role: "user", content }] });
+    if (!r.ok) return aiFail(r);
     const j = await r.json(), u = ((j.content || []).find((c) => c.type === "tool_use") || {}).input || {};
     const L = (a, m) => (Array.isArray(a) ? a : []).map((x) => String(x).trim().slice(0, m)).filter(Boolean);
     const out = { found: !!u.found, name: String(u.name || "").slice(0, 80), serves: String(u.serves || "").replace(/\D/g, "").slice(0, 3), time: String(u.time || "").slice(0, 20), ing: L(u.ing, 160).slice(0, 60), steps: L(u.steps, 900).slice(0, 40), unsure: L(u.unsure, 60).slice(0, 5) };

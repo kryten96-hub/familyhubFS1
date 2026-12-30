@@ -4,6 +4,7 @@
 // Only the text sent here is used. Nothing is stored, and the API doesn't use it for training.
 
 import { guard } from "../lib/guard.mjs";
+import { aiPost, aiFail as aiFail2 } from "../lib/ai.mjs";
 const FB_WEB_KEY = process.env.FIREBASE_WEB_KEY || "AIzaSyDS8DRH3ffKUEQZDtJmCuixv_fG7A8FBuQ"; // the public web key the app already uses
 const MODEL = process.env.SMART_MODEL || "claude-haiku-5-5";
 const recent = new Map(); // best-effort limit per user: 20 requests a minute
@@ -41,7 +42,7 @@ const LETTER_TOOL = {
     bring: { type: "string", description: "Anything to bring or do beforehand, briefly. Empty if none" } }, required: ["t", "d", "m", "where", "bring"] }
 };
 
-const aiFail = async (r) => { let t = ""; try { t = await r.text(); } catch {} return /credit balance is too low/i.test(t) ? Response.json({ error: "The AI credit has run out. Top up in the Claude Console", code: "credit" }, { status: 402 }) : Response.json({ error: "The AI service didn't answer" }, { status: 502 }); };
+const aiFail = aiFail2;
 
 export default async (req) => {
   if (req.method !== "POST") return Response.json({ error: "POST only" }, { status: 405 });

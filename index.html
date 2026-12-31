@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261231193531">
+<meta name="app-build" content="20261231223221">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -470,6 +470,7 @@ div.sh-title.vlong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-or
 .ptip b { display: block; font-size: 14.5px; font-weight: 800;}
 .ptip small { display: block; margin-top: 2px; font-size: 13px; font-weight: 500; color: var(--mu); line-height: 1.4;}
 :root[data-theme="dark"] .ptip { background: color-mix(in srgb, var(--peri) 16%, var(--card));}
+:root[data-theme="dark"] .tog input:checked + i { background: var(--acc);}
 /* ---------- 6. Home ---------- */
 .h-top { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 14px;}
 .h-date { font-size: 13px; font-weight: 500; color: var(--mu);}
@@ -1674,6 +1675,10 @@ button.ptip.vlock.isafe { margin: 8px 0 18px;}
 /* Corkboard logo on sign-in and setup */
 :is(#login, #setup) .lg-logo { background: none !important; width: 108px !important; height: 108px !important; border-radius: 24px !important; box-shadow: 0 16px 36px rgba(0,0,0,.35), 0 0 0 1.5px rgba(255,255,255,.12) !important;}
 :is(#login, #setup) .lg-logo .lg2, :is(#login, #setup) .lg-logo .lg2 svg { width: 108px !important; height: 108px !important;}
+#setup .su-lbl { margin: 16px 4px 8px; font-size: 14px; font-weight: 800; color: var(--tx);}
+#setup .su-study { display: flex; gap: 8px; flex-wrap: wrap;}
+#setup .su-study .chip { min-height: 44px;}
+#setup .su-study .chip:not(.on) { background: rgba(108,108,255,.1); color: var(--ink, #14152b);}
 /* ---------- Grandparents and guests ---------- */
 .gp-seg { margin: 4px 0 14px;}
 .gp-tools { display: flex; justify-content: center; margin: 0 0 8px;}
@@ -2199,6 +2204,75 @@ body.sit-mode > :not(#sit):not(#toast) { display: none !important;}
 #p-home .h-top.h-plain .h-date, #p-home .h-top.h-plain .h-hi { text-shadow: none;}
 .h-plain .h-hi .h-nm { color: var(--peri, #6c6cff);}
 
+.ci-home { margin: 0 0 16px;}
+.aw-ask .ci-set { display: block; margin: 10px 0 0; padding: 0; border: 0; background: none; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--mu); cursor: pointer; text-decoration: underline; text-underline-offset: 3px;}
+/* Activities */
+.act-card .tx small + small { margin-top: 2px;}
+.act-card .act-due, #p-acts .act-due { color: var(--c-shop); font-weight: 700;}
+.act-days { margin-top: -4px;}
+.act-due-add { gap: 8px;}
+.act-due-add .rin { flex: 1; min-width: 0;}
+.act-due-add input[type="date"] { flex: none; width: 122px; font: inherit; font-size: 14px; border: 0; background: var(--bg2, rgba(108,108,255,.08)); border-radius: 10px; padding: 6px 8px; color: var(--tx);}
+.act-due-add .go { border: 0; background: var(--lime); color: #14152b; font: inherit; font-weight: 800; font-size: 13px; border-radius: 99px; padding: 6px 12px; cursor: pointer;}
+.act-due-btn { width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0 0 16px;}
+.act-due-btn svg.i { width: 18px; height: 18px;}
+.cal-lks { display: flex; margin: -4px 0 14px;}
+.act-x { margin-left: auto; border: 0; background: none; color: var(--mu); padding: 8px; cursor: pointer;} .act-x svg.i { width: 18px; height: 18px;}
+#sheet .row .ic.binsq { color: #fff !important;} #sheet a.row { text-decoration: none; color: inherit;}
+/* Events and invitations */
+.inv-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px;}
+.inv-th { border: 0; background: var(--card); border-radius: 18px; padding: 8px; box-shadow: var(--shc); font: inherit; color: var(--tx); display: flex; flex-direction: column; gap: 6px; align-items: center; cursor: pointer;}
+.inv-th b { font-size: 12.5px;}
+.inv-th.on { box-shadow: 0 0 0 3px var(--peri);}
+.inv-art { width: 100%; aspect-ratio: 1.1; border-radius: 13px; display: grid; place-items: center; font-size: 26px;}
+.inv-card { border-radius: 24px; overflow: hidden; box-shadow: var(--shc); margin-bottom: 16px;}
+.inv-top { color: #fff; padding: 20px;}
+.inv-top small { display: block; font-weight: 700; opacity: .92; margin: 8px 0 4px;}
+.inv-top h3 { margin: 0 0 6px; font-size: 24px; line-height: 1.15; color: #fff;}
+.inv-top p { margin: 0; font-size: 14px; line-height: 1.5; opacity: .95;}
+.inv-blocks { font-size: 26px; letter-spacing: 2px;}
+.inv-bot { background: #14152b; color: #fff; padding: 12px 20px; font-weight: 700; font-size: 13px;}
+.rsvp { flex: none; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 99px; white-space: nowrap;}
+.rsvp.ok { background: var(--lime); color: #14152b;}
+.rsvp.no { background: var(--c-info-bg); color: var(--mu);}
+.rsvp-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px;}
+.rsvp-sum > div { background: var(--card); border-radius: 18px; padding: 12px 6px; text-align: center; box-shadow: var(--shc);}
+.rsvp-sum b { display: block; font-size: 24px;}
+.rsvp-sum small { color: var(--mu); font-size: 12px; font-weight: 600;}
+/* the page other parents see */
+.pt-guest .pt-hd .inv-card { margin: 0 0 10px;}
+.pt-guest .pt-from { margin: 0 4px 6px; color: var(--mu); font-size: 13px; font-weight: 600;}
+.pt-guest .sit-exp { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;}
+.pt-guest .pt-f .sr input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; font-size: 16px; font-weight: 600; color: var(--tx); outline: none;}
+.pt-guest .pt-send { margin-top: 16px;}
+.pt-guest .pt-chg { width: 100%; margin-top: 12px;}
+.pt-guest .pt-done .pi { background: var(--lime); color: #14152b;}
+.wk-c .irow + .irow, .wk-c .irow + .wk-add, .wk-c .wk-add { border-top: 0 !important;}
+.inv-own { position: relative;}
+.inv-own .plus-tag { position: absolute; top: 12px; right: 12px;}
+.inv-sp { width: 40px; height: 40px; border-radius: 50%; background: var(--card); color: var(--peri); display: grid; place-items: center;}
+.inv-sp svg.i { width: 20px; height: 20px;}
+.pt-own-prev, .pt-likes { margin: 0 0 4px;}
+.inv-mine .inv-top p + p { margin-top: 8px;}
+.inv-pl { display: flex; align-items: center; gap: 6px; font-weight: 700;}
+.inv-pl svg.i { width: 15px; height: 15px; flex: none;}
+.fd-k { margin-bottom: 16px;}
+.fd-hint { margin: -4px 4px 16px; line-height: 1.5;}
+.fd-hint .plus-tag { margin: 0 4px 0 0;}
+.fd-card { cursor: default; align-items: flex-start;}
+.fd-card .tx small { white-space: normal;}
+.fd-pl { display: flex; align-items: center; gap: 4px;}
+.fd-pl svg.i { width: 13px; height: 13px; flex: none;}
+.fd-note { color: var(--peri) !important; font-weight: 600;}
+:root[data-theme="dark"] .fd-note { color: #aab2ff !important;}
+.fd-acts { display: flex; gap: 8px; margin-top: 10px;}
+.fd-acts .btn2 { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0; min-height: 40px;}
+.fd-acts svg.i { width: 15px; height: 15px;}
+.fd-tip { margin: 16px 0;}
+.so-msg textarea { width: 100%; border: 0; background: none; font: inherit; color: var(--tx); resize: vertical; padding: 10px 0; line-height: 1.5;}
+.fd-card .tx small.fd-pl { display: flex !important; align-items: center; gap: 4px;}
+.fd-pl > span { display: inline-flex; flex: none;}
+.fd-back { width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; margin: 12px 0 0;}
 /* "Did you mean ...?" under the name box in pop-ups */
 .sheet .spell { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; padding: 6px 8px 6px 12px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 13.5px; font-weight: 600; box-shadow: 0 6px 14px rgba(0,0,0,.18);}
 .sheet .spell[hidden] { display: none;}
@@ -2248,6 +2322,7 @@ a.ghost-btn, a.ghost-btn:visited, a.pill, a.pill:visited { text-decoration: none
   <section class="page" id="p-settings"></section>
   <section class="page" id="p-memo"></section>
   <section class="page" id="p-study"></section>
+  <section class="page" id="p-acts"></section>
   <section class="page" id="p-bills"></section>
 </main>
 <nav id="nav" aria-label="Main"></nav>
@@ -2361,6 +2436,10 @@ const IP = {
   laundry: '<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M4 7.5h16"/><circle cx="12" cy="14" r="4"/><path d="M7.5 5.2h.01M10 5.2h.01"/>',
   plant: '<path d="M12 21v-8"/><path d="M12 13C12 8.5 8.5 6 5 6c0 4 2.8 7 7 7Z"/><path d="M12 11c0-3.5 2.5-6 6.5-6 0 3.8-2.6 6-6.5 6Z"/><path d="M8 21h8"/>',
   paw: '<circle cx="7" cy="10" r="1.8"/><circle cx="10.5" cy="6.2" r="1.8"/><circle cx="15" cy="6.6" r="1.8"/><circle cx="18" cy="10.6" r="1.8"/><path d="M8.5 17.5c0-2.6 1.6-5 3.8-5s3.9 2.4 3.9 5c0 1.6-1.3 2.6-3.9 2-2.6.6-3.8-.4-3.8-2Z"/>',
+  act: '<circle cx="15" cy="4" r="2.2"/><path d="M8 21l3-6 3 2v4M11 15l1.5-6.5M6 11l3-3 3.5.5 2.5 3 3 .5"/>',
+  ball: '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6a9 9 0 0 1 0 12.8M18.4 5.6a9 9 0 0 0 0 12.8"/>',
+  ext: '<path d="M14 3h7v7M21 3l-9 9"/><path d="M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/>',
+  carb: '<path d="M3 18v-5l2.3-6.3A2 2 0 0 1 7.2 5.4h9.6a2 2 0 0 1 1.9 1.3L21 13v5M3 13h18M3 18h18M5.5 18v3M18.5 18v3"/><circle cx="7.5" cy="15.5" r="1"/><circle cx="16.5" cy="15.5" r="1"/>',
   car: '<path d="M5 16V11l2-5h10l2 5v5M5 16h14M5 16v2M19 16v2"/><circle cx="8" cy="13" r="1"/><circle cx="16" cy="13" r="1"/>',
   school: '<path d="m3 9 9-5 9 5-9 5-9-5Z"/><path d="M7 11v5c0 1.5 2.5 3 5 3s5-1.5 5-3v-5M21 9v6"/>',
   tv: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="m9 3 3 3 3-3"/>',
@@ -2688,8 +2767,9 @@ const LOGO2 = `<span class="lg2" aria-hidden="true"><svg viewBox="0 0 512 512"><
 <circle cx="322" cy="180" r="12" fill="#14152b"/><circle cx="318" cy="176" r="4" fill="#ffffff" opacity=".35"/>
 <circle cx="320" cy="282" r="11" fill="#d4f25a"/>
 </g></svg></span>`;
-const PAGES = { home: ["home", "Home"], cal: ["cal", "Calendar"], notes: ["chat", "Messages"], shop: ["cart", "Shopping"], meals: ["pot", "Meals"], chores: ["check", "Chores"], bins: ["bin", "Bins"], info: ["info", "Info"], settings: ["gear", "Settings"], memo: ["tack", "Pinboard"], study: ["note", "Study"], bills: ["card", "Bills"] };
+const PAGES = { home: ["home", "Home"], cal: ["cal", "Calendar"], notes: ["chat", "Messages"], shop: ["cart", "Shopping"], meals: ["pot", "Meals"], chores: ["check", "Chores"], bins: ["bin", "Bins"], info: ["info", "Info"], settings: ["gear", "Settings"], memo: ["tack", "Pinboard"], study: ["note", "Study"], bills: ["card", "Bills"], acts: ["act", "Activities"] };
 window.go = (k, pop) => {
+  if (k === "bins" && typeof binsSheet === "function") return binsSheet();
   k = PAGES[k] ? k : "home";
   if (!pop) { const st = history.state || {}; if (k === "home") { if (st.page) { history.back(); return; } } else if (st.page || st.sheet) history.replaceState({ page: k }, ""); else history.pushState({ page: k }, ""); }
   page = k;
@@ -2746,9 +2826,9 @@ function setupDraw() {
   const top = (h, p) => `<div class="lg-top"><span class="lg-logo">${LOGO2}</span><h1>${h}</h1><p>${p}</p></div>`, err = `<p class="lg-err">${esc(su.err)}</p>`;
   const f = (id, l, v, ph, on, ex) => `<label class="lg-f"><span>${l}</span><input id="${id}" value="${esc(v)}" placeholder="${ph}" maxlength="40" oninput="${on}" ${ex || ""}/></label>`;
   if (su.step === "start") e.innerHTML = top("Welcome to Corkboard", "Lists, plans, meals and chores for families, flats and students.") +
-    `<div class="lg-card"><h2>Who's it for?</h2><div class="su-kinds">${[["family", "people", "A family", "Shopping, meals, chores, calendar and kids' stuff"], ["flat", "home", "A flat or house share", "Rota, bills split and shared shopping"], ["solo", "user", "Just me", "Study planner, to-do list and my own shopping"]].map(([k, i, n, s]) => `<button type="button" class="su-kind" onclick="suKind('${k}')"><span class="sk-ic sk-${k}">${ic(i)}</span><span><b>${n}</b><small>${s}</small></span><span class="go">${ic("chev")}</span></button>`).join("")}</div>${signedIn() ? `<button type="button" class="btn2 su-b" onclick="suGo('join')">Join a family or flat with a code</button>` : ""}<p class="su-note">${signedIn() ? "Someone already using Corkboard? Ask them for the invite code in Settings, then choose Join." : "You're using Corkboard on this phone only. Sign in from Settings later to share it with others."}</p></div><button type="button" class="lg-skip" onclick="suSkip()">I'll do this later</button>`;
-  else if (su.step === "new" && su.kind === "solo") e.innerHTML = top("Just you", "Study, your own to-do list, shopping and bills, all in one place.") +
-    `<div class="lg-card">${f("suYou", "Your name", su.you, "e.g. Sam", "suSet('you',this.value)", 'autocomplete="given-name"')}<p class="su-note">Living with flatmates too? Start a flat later from the Corkboard logo and invite them.</p>${err}${cta("Get started", "suCreate()")}<button type="button" class="link su-back" onclick="suGo('start')">Back</button></div>`;
+    `<div class="lg-card"><h2>Who's it for?</h2><div class="su-kinds">${[["family", "people", "A family", "Shopping, meals, chores, calendar and kids' stuff"], ["flat", "home", "A flat or house share", "Rota, bills split and shared shopping"], ["solo", "user", "Just me", "My own to-do list, bills and shopping, plus a study planner if I need one"]].map(([k, i, n, s]) => `<button type="button" class="su-kind" onclick="suKind('${k}')"><span class="sk-ic sk-${k}">${ic(i)}</span><span><b>${n}</b><small>${s}</small></span><span class="go">${ic("chev")}</span></button>`).join("")}</div>${signedIn() ? `<button type="button" class="btn2 su-b" onclick="suGo('join')">Join a family or flat with a code</button>` : ""}<p class="su-note">${signedIn() ? "Someone already using Corkboard? Ask them for the invite code in Settings, then choose Join." : "You're using Corkboard on this phone only. Sign in from Settings later to share it with others."}</p></div><button type="button" class="lg-skip" onclick="suSkip()">I'll do this later</button>`;
+  else if (su.step === "new" && su.kind === "solo") e.innerHTML = top("Just you", "Your own to-do list, shopping, bills and plans, all in one place.") +
+    `<div class="lg-card">${f("suYou", "Your name", su.you, "e.g. Sam", "suSet('you',this.value)", 'autocomplete="given-name"')}<div class="su-lbl">Are you studying?</div><div class="sit-exp su-study">${[[1, "Yes, I'm studying"], [0, "No"]].map(([v, l]) => `<button type="button" class="chip${(su.study ? 1 : 0) === v ? " on" : ""}" onclick="suStudy(${v})">${l}</button>`).join("")}</div><p class="su-note" style="margin-top:8px">${su.study ? "You'll get a study planner, timetable and term dates." : "You can add a study planner later in Settings."}</p><p class="su-note">Living with flatmates too? Start a flat later from the Corkboard logo and invite them.</p>${err}${cta("Get started", "suCreate()")}<button type="button" class="link su-back" onclick="suGo('start')">Back</button></div>`;
   else if (su.step === "new") e.innerHTML = top(su.kind === "flat" ? "Your flat" : "Your family", su.kind === "flat" ? "Add everyone you live with. They can join with a code later." : "Add everyone who'll use the calendar, chores and lists.") +
     `<div class="lg-card">${f("suFam", su.kind === "flat" ? "Flat name" : "Family name", su.fam, su.kind === "flat" ? "e.g. Flat 4B" : "e.g. The Smiths", "suSet('fam',this.value)")}${f("suYou", "Your name", su.you, "e.g. Sam", "suSet('you',this.value)", 'autocomplete="given-name"')}
     <div class="lg-f"><span>${su.kind === "flat" ? "Who else lives there?" : "Who else is in the family?"}</span>${su.others.map((o, i) => `<div class="su-row"><input class="su-o" value="${esc(o.n)}" placeholder="${i ? "Another name" : "e.g. Alex"}" maxlength="30" oninput="suOther(${i},this.value)"/>${su.kind === "flat" ? "" : `<button type="button" class="su-kid${o.kid ? " on" : ""}" aria-label="${o.kid ? "Child, tap for adult" : "Adult, tap for child"}" onclick="suKid(${i})">${o.kid ? "Child" : "Adult"}</button>`}${su.others.length > 1 || o.n ? `<button type="button" class="su-x" aria-label="Remove" onclick="suDel(${i})">${ic("x")}</button>` : ""}</div>`).join("")}<button type="button" class="link su-add" onclick="suMore()">${ic("plus")}Add another person</button></div>
@@ -2765,6 +2845,7 @@ function setupDraw() {
 window.suKind = k => { su.kind = k; suGo('new'); };
 window.suGo = st => { su.step = st; su.err = ""; setupDraw(); };
 window.suSet = (k, v) => { su[k] = v; };
+window.suStudy = v => { su.study = v; setupDraw(); };
 window.suOther = (i, v) => { su.others[i].n = v; };
 window.suKid = i => { su.others[i].kid = !su.others[i].kid; setupDraw(); };
 window.suDel = i => { su.others.splice(i, 1); if (!su.others.length) su.others.push({ n: "", kid: false }); setupDraw(); };
@@ -2777,7 +2858,7 @@ window.suCreate = async () => {
   ls.set("fam-me", me0.id); S.setupDone = 1; S.kind = kind; persist();
   if (!signedIn()) return suDone();
   su.step = "busy"; su.busy = kind === "solo" ? "Setting things up" : kind === "flat" ? "Creating your flat" : "Creating your family"; setupDraw();
-  try { su.code = await famCreate(fam, kind, kind === "flat" ? "flat" : ""); if (kind === "solo") return suDone(); su.step = "invite"; setupDraw(); }
+  try { su.code = await famCreate(fam, kind, kind === "flat" ? "flat" : ""); if (kind === "solo") { qLoad().student = !!su.study; qSave(); return suDone(); } su.step = "invite"; setupDraw(); }
   catch (x) { su.step = "new"; su.err = (x && x.message) || "Couldn't create the family. Check you're online."; setupDraw(); }
 };
 window.suJoin = async () => {
@@ -2957,7 +3038,7 @@ function todayCard() {
   /* if the event's own photo fails, fall back to the stock one; if that fails too, plain black */
   const err = own ? `if(!this.dataset.s){this.dataset.s=1;this.src='${stock}'}else{this.parentNode.classList.remove('ph');this.remove()}` : `this.parentNode.classList.remove('ph');this.remove()`;
   return `<div class="tdX"><button type="button" class="lb ph" onclick="go('cal')"><img class="lb-img" src="${esc(pu)}" alt="" onerror="${err}"/><span class="fz">${ic(nx ? "clock" : "cal")}${chip}</span><span class="lb-b"><small>Today</small><b>${esc(title)}</b>${ppl}</span></button>` +
-    `<div class="rb"><div class="rb-h"><b>Coming up</b></div>${later.slice(0, 3).map(row).join("") || `<p class="rb-e">Nothing planned</p>`}<button type="button" class="link rb-all" onclick="go('cal')">See all ${ic("chev")}</button></div></div>${bin}${awayHome()}${smartStrip()}`;
+    `<div class="rb"><div class="rb-h"><b>Coming up</b></div>${later.slice(0, 3).map(row).join("") || `<p class="rb-e">Nothing planned</p>`}<button type="button" class="link rb-all" onclick="go('cal')">See all ${ic("chev")}</button></div></div>${bin}${awayHome()}${ciHome()}${smartStrip()}`;
 }
 /* sync status on Home: shows who is signed in and that changes are saving to the family */
 const syncState = () => !/^https?:$/.test(location.protocol) ? ["Preview copy", "warn"] : !sync.checked && navigator.onLine ? ["Connecting…", "busy"] : !sync.fid ? (sync.user && !sync.user.isAnonymous ? [(isFlat() ? "No flat yet" : isSolo() ? "No home yet" : "No family yet"), "off"] : ["Sign in to sync", "off"]) : !navigator.onLine ? ["Offline", "warn"] : sync.saving ? ["Saving…", "busy"] : ["Synced", "ok"];
@@ -2994,7 +3075,7 @@ function renderHome() {
       ${qtile("shop", "cart", "Shopping", "shop", left || "")}
       ${(u => u ? `<button type="button" class="qt q-meal ph" onclick="go('meals')">${imgTag(u, "px")}<b>${esc(meal)}</b><small>Tonight</small></button>` : (meal ? `<button type="button" class="qt q-meal mt2" onclick="go('meals')"><span class="qi">${ic("pot")}</span><b>Meals</b><small>${esc(meal)}</small></button>` : qtile("meals", "pot", "Meals", "meal", meal ? "" : "!")))(meal ? pix("meal", meal) : "")}
       ${qtile("chores", isFlat() ? "repeat" : "check", isFlat() ? "Rota" : "Chores", "chore", chores || "")}
-      ${isFlat() ? `<button type="button" class="qt q-info" onclick="goBills('flat')"><span class="qi">${ic("card")}</span><b>Bills</b>${(() => { const n = (S.bills || []).filter(b => !blAllPaid(b) && b.due && b.due <= addD(t, 7)).length; return n ? `<i>${n}</i>` : ""; })()}</button>` : qtile("bins", "bin", "Bins", "bin", nb && nbIn <= 1 ? (nbIn ? "Tmrw" : "Today") : "")}
+      ${isFlat() ? `<button type="button" class="qt q-info" onclick="goBills('flat')"><span class="qi">${ic("card")}</span><b>Bills</b>${(() => { const n = (S.bills || []).filter(b => !blAllPaid(b) && b.due && b.due <= addD(t, 7)).length; return n ? `<i>${n}</i>` : ""; })()}</button>` : qtile("acts", "act", "Activities", "meal", actToday() || "")}
       ${qtile("info", "info", "Info", "info", "")}`}
     </div>
     <div class="grid hm">${isSolo() ? todoBar() : `
@@ -3171,7 +3252,7 @@ function renderCal() {
   }
   const today = hols(t).length + calEvs().filter(e => occurs(e, t) && visible(e)).length, cd = countdowns()[0];
   const nxt = (() => { const now = nowHM(); for (let i = 0; i < 30; i++) { const d = addD(t, i), e = calEvs().filter(x => occurs(x, d) && visible(x) && !(i === 0 && !allDay(x) && (x.m2 || x.m) < now)).sort((a, b) => (allDay(b) - allDay(a)) || (a.m || "").localeCompare(b.m || ""))[0]; if (e) return { e, d }; } return null; })();
-  $("p-cal").innerHTML = pageHero("cal", { title: "Calendar", sub: `${wk} ${wk === 1 ? "thing" : "things"} this week`, right: (fp => `<button type="button" class="round${fp ? " rav" : ""}" aria-label="${fp ? "Showing " + esc(fp.n) + "'s events" : "Show events for"}" onclick="calWho()">${fp ? av(fp, 30) : ic("people")}</button>`)(person(cal.fp)) + roundBtn("download", "Export calendar", "exportIcs()") }) +
+  $("p-cal").innerHTML = pageHero("cal", { title: "Calendar", sub: `${wk} ${wk === 1 ? "thing" : "things"} this week`, right: (fp => fp ? `<button type="button" class="round rav" aria-label="Showing ${esc(fp.n)}'s events" onclick="calWho()">${av(fp, 30)}</button>` : "")(person(cal.fp)) + roundBtn("dots", "More", "calMenu()") }) +
     (nxt ? (() => { /* Up next: a photo card like Home's Next box - the place photo, the event's own, or the photo of the day */
       const own = placePic(nxt.e.t, nxt.d) || pix("ev", nxt.e.t), stock = stockPic(t), pu = own || stock, ppl = whos(nxt.e);
       const err = own ? `if(!this.dataset.s){this.dataset.s=1;this.src='${stock}'}else{this.parentNode.classList.remove('ph');this.remove()}` : `this.parentNode.classList.remove('ph');this.remove()`;
@@ -3217,6 +3298,17 @@ window.exportIcs = () => {
   document.body.appendChild(a); a.click(); a.remove(); toast("Calendar file ready");
 };
 
+
+/* the ⋯ menu: bins, whose events to show, school terms, export */
+window.calMenu = () => {
+  const t = T(), L = (S.bins || []).map(b => ({ b, d: nextBin(b) })).filter(x => x.d).sort((p, q) => p.d < q.d ? -1 : 1), n = L[0], fp = person(cal.fp);
+  menuSheet("cal", "cal", "Calendar", "Calendar options", [
+    !isFlat() ? ["bin", "Bins", "go('bins')", n ? esc(n.b.n) + ", " + (n.d === t ? "today" : n.d === addD(t, 1) ? "tomorrow" : esc(shortDay(n.d))) : "Collection days and reminders"] : null,
+    P().length > 1 ? ["people", "Show events for", "calWho()", fp ? esc(fp.n) : "Everyone"] : null,
+    !isFlat() && !isSolo() ? ["school", "School terms", "setTerms()", "Holidays from your council"] : null,
+    ["download", "Export calendar", "exportIcs()", "To Google or Apple Calendar"]
+  ]);
+};
 /* ---------- 14. Event sheet ---------- */
 const PRE_GEN = ["Away", "Holiday", "Appointment", "Birthday", "Anniversary", "School", "Training", "Swimming"];
 const PTYPE = { Training: "school", Swimming: "school", School: "school", Away: "holiday", Holiday: "holiday", Appointment: "appointment", Birthday: "birthday", Anniversary: "birthday" };
@@ -3230,6 +3322,8 @@ const EV_WORDS = [["work", /\b(work|working|shift|shifts|office|meeting|conferen
 let ev = null;   /* the event being edited: { id, on (the date it was opened from), d: draft fields, typeSet, repSet } */
 window.evOpen = (id, onDay) => {
   if (String(id || "").startsWith("aw|")) return awayEvView(id, onDay);
+  if (String(id || "").startsWith("ac|")) return actEvView(id);
+  if (String(id || "").startsWith("pt|")) return ptEvView(id);
   const e = id && (S.events || []).find(x => x.id === id);
   ev = e ? { id, on: onDay, typeSet: true, repSet: true, d: { t: e.t, d: e.d, e: e.e || "", a: allDay(e), m: e.m || "", m2: e.m2 || "", y: e.y || "event", r: e.r || "n", u: e.u || "", n: e.n || "", ps: e.ps && e.ps.length ? [...e.ps] : e.p ? [e.p] : [], rm: e.rm || "", gp: !!e.gp } }
     : { id: "", typeSet: false, repSet: false, d: { t: "", d: onDay || cal.sel || T(), e: "", a: true, m: "", m2: "", y: "event", r: "n", u: "", n: "", ps: [], rm: "" } };
@@ -4884,10 +4978,33 @@ window.bnSave = () => {
   if (!bn.a) return toast("Choose the next collection date");
   const o = { n, c: bn.c, r: +bn.r, a: bn.a };
   const b = bn.id && S.bins.find(x => x.id === bn.id); if (b) Object.assign(b, o); else (S.bins = S.bins || []).push(Object.assign({ id: uid() }, o));
-  closeSheet(); save(); toast(b ? "Saved" : "Bin added");
+  closeSheet(); save(); toast(b ? "Saved" : "Bin added"); binsAgain();
 };
-window.bnDel = () => { const i = S.bins.findIndex(x => x.id === bn.id); if (i < 0) return; const [b] = S.bins.splice(i, 1); closeSheet(); save(); toast("Deleted " + b.n, () => { S.bins.splice(i, 0, b); save(); }); };
+window.bnDel = () => { const i = S.bins.findIndex(x => x.id === bn.id); if (i < 0) return; const [b] = S.bins.splice(i, 1); closeSheet(); save(); toast("Deleted " + b.n, () => { S.bins.splice(i, 0, b); save(); }); binsAgain(); };
 
+
+/* Bins as a pop-up, like the other options: opened from the Calendar's ⋯ menu (and old "bins" links) */
+let binsBack = false;
+const binsAgain = () => { if (binsBack) setTimeout(() => { if (!$("sheet")) binsSheet(); }, 380); };
+window.binsSheet = () => {
+  binsBack = true;
+  const t = T(), out = ls.get("fam-bin-done", ""), B = (S.bins || []).map(b => { const d = nextBin(b); return { b, d: d === out ? nextBin(b, addD(d, 1)) : d }; }).sort((x, y) => x.d.localeCompare(y.d));
+  const top = B[0], n = top ? dd(t, top.d) : 9, on = top ? B.filter(x => x.d === top.d).map(x => x.b) : [];
+  const names = on.map(b => b.n.toLowerCase()), what = names.join(" and ") + (names.length > 1 ? " bins" : " bin");
+  const sub = !top ? "Add each bin and its collection day" : n === 0 ? "Collected today" : n === 1 ? "Put out " + what + " tonight" : "Next: " + what + ", " + dayName(top.d, { weekday: "long" });
+  let hw = ""; if (top && !binFeedOn(top.b)) { const wk = addD(top.d, -((pd(top.d).getDay() + 6) % 7)); for (let i = 0; i < 7 && !hw; i++) { const k = hols(addD(wk, i)).find(h => !/eve$/i.test(h)); if (k) hw = k; } }
+  const row = ({ b, d }) => { const m = dd(t, d); return `<button type="button" class="row" onclick="binOpen('${b.id}')"><span class="ic binsq" style="background:${binCol(b)} !important;color:#fff !important">${ic("bin")}</span><span>${esc(b.n)}<small>${esc(dayName(d, { weekday: "short" }))} ${pd(d).getDate()} ${esc(pd(d).toLocaleDateString("en-GB", { month: "short" }))}, ${m === 0 ? "today" : m === 1 ? "tomorrow" : "in " + m + " days"} · ${esc((({ 1: "weekly", 2: "fortnightly", 4: "every 4 weeks" })[b.r]) || every(b.r).toLowerCase())}</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button>`; };
+  const A = S.binArea;
+  sheet({ c: "bin", dark: true, icon: "bin", tag: "Bins", title: top ? (n === 0 ? "Bin day today" : n === 1 ? "Bins out tonight" : "Next bin day") : "Bins", sub, body:
+    (hw ? `<div class="mk-flag" style="margin-bottom:16px"><span class="pi">${ic("cal")}</span><span><b>${esc(hw)} week</b><small>The collection may move</small></span></div>` : "") +
+    (B.length ? `<div class="rows">${B.map(row).join("")}</div>` : `<p class="hint" style="margin:0 4px 14px;line-height:1.6">Add each bin with its colour and collection day, and Corkboard reminds you the night before.</p>`) +
+    `<button type="button" class="btn2 act-due-btn" onclick="binOpen()">${ic("plus")}Add a bin</button>` +
+    `<div class="rows">${A && A.name ? `<a class="row" href="${esc(binSearch(A))}" target="_blank" rel="noopener"><span class="ic">${ic("search")}</span><span>Check on the council site<small>${S.binFeed && !S.binFeedErr ? "Dates synced, " + esc(A.name) : esc(A.name)}</small></span><span class="v"><span class="chev">${ic("ext")}</span></span></a><button type="button" class="row" onclick="binArea()"><span class="ic">${ic("pin")}</span><span>Change council<small>${esc(A.pc || "Your postcode")}</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button>`
+      : `<button type="button" class="row" onclick="binArea()"><span class="ic">${ic("search")}</span><span>Find your council's bin days<small>Add your postcode to link to your council</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button>`}</div>` +
+    (top && n <= 1 && out !== top.d ? cta(n === 1 ? "Mark as put out" : "Mark as out", "binsDone('" + top.d + "')") : cta("Done", "binsClose()")) });
+};
+window.binsClose = () => { binsBack = false; closeSheet(); };
+window.binsDone = d => { ls.set("fam-bin-done", d); binsBack = false; closeSheet(); render(); toast("Bins done 👍"); };
 /* ---------- 21. Info (WiFi, contacts, logins, accounts, addresses) ---------- */
 const KN = { wifi: ["WiFi", "wifi", "msg"], contact: ["Contact", "phone", "shop"], login: ["Login", "key", "chore"], account: ["Account", "card", "info"], address: ["Address", "pin", "meal"], other: ["Secure note", "lock", "msg"] };
 const infoF = k => INFO_TYPES[k] || INFO_TYPES.other;
@@ -5197,7 +5314,7 @@ function renderSettings() {
     `<div class="rows sync-top">${srow("cloud", "shop", (isFlat() ? "Sync" : isSolo() ? "Sync" : "Family sync"), !/^https?:$/.test(location.protocol) ? "Preview" : sync.fid ? (navigator.onLine ? "On" : "Offline") : "Off", /^https?:$/.test(location.protocol) ? "setSync()" : "syncWhy()", !/^https?:$/.test(location.protocol) ? "Opened from your files, so it can't sync" : sySub.replace(/&amp;/g, "&"))}</div>` +
     `<div class="sgh">${isFlat() ? "Flatmates" : isSolo() ? "You" : (isFlat() ? "Flat" : isSolo() ? "Just me" : "Family")}</div><div class="rows fam-rows">${[...(m ? [m] : []), ...others].map(p => `<button type="button" class="row prow" onclick="pfOpen('${p.id}')">${av(p, 40)}<span class="tx"><b>${esc(p.n)}${m && p.id === m.id && mine ? ` <i class="you">You</i>` : ""}</b><small>${esc(bday(p))}</small></span><span class="go">${ic("chev")}</span></button>`).join("")}<button type="button" class="row prow add" onclick="pfAdd()"><span class="pa">${ic("plus")}</span><span class="tx"><b>Add someone</b></span></button></div>` + (isFlat() || isSolo() ? "" : gpRows()) +
     (m && mine ? "" : `<button type="button" class="notme" onclick="setMe()">Choose who uses this phone</button>`) +
-    `<div class="sgh">App settings</div><div class="rows">${srow("moon", "msg", "Appearance", themeName(), "setTheme()")}${srow("bell", "info", "Reminders", remOn() ? "On" : "Off", "setRem()")}${srow("finger", "shop", "App lock", L.on ? "On" : "Off", "setLock()", L.on ? "Fingerprint or face" : "")}${V.has ? srow("lock", "info", "Password protection", V.key ? "On" : "Locked", "setVault()", V.key ? "Encrypted on your phones" : "Tap to unlock this phone") : ""}${srow("star", "meal", "Pictures", pixOn() ? "On" : "Off", "setPix()")}${isSolo() ? srow("school", "msg", "Term dates", sTerms() ? "On" : "Off", "termsOpen()") : ""}${isFlat() || isSolo() ? "" : srow("school", "msg", "School terms", termEvs().length ? "On" : "Off", "setTerms()")}${srow("spark", "msg", "Smart actions", smartOn() ? "AI" : rulesOn() ? "On" : "Off", "setSmart()")}</div>` +
+    `<div class="sgh">App settings</div><div class="rows">${srow("moon", "msg", "Appearance", themeName(), "setTheme()")}${srow("bell", "info", "Reminders", remOn() ? "On" : "Off", "setRem()")}${srow("finger", "shop", "App lock", L.on ? "On" : "Off", "setLock()", L.on ? "Fingerprint or face" : "")}${V.has ? srow("lock", "info", "Password protection", V.key ? "On" : "Locked", "setVault()", V.key ? "Encrypted on your phones" : "Tap to unlock this phone") : ""}${srow("star", "meal", "Pictures", pixOn() ? "On" : "Off", "setPix()")}${isSolo() ? srow("school", "msg", "Study planner", soloStudy() ? "On" : "Off", "setStudy()", soloStudy() ? "Timetable, deadlines and term dates" : "For students") : ""}${isSolo() && soloStudy() ? srow("school", "msg", "Term dates", sTerms() ? "On" : "Off", "termsOpen()") : ""}${isSolo() && !soloStudy() && awaySpaces().length ? srow("chat", "info", "Check-in", qShare() && qShare().ci ? (qShare().cf === "d" ? "Daily" : "Weekly") : "Off", "awayOpen()", "With " + esc((qShare() || awaySpaces()[0]).name || "your family")) : ""}${isFlat() || isSolo() ? "" : srow("school", "msg", "School terms", termEvs().length ? "On" : "Off", "setTerms()")}${srow("spark", "msg", "Smart actions", smartOn() ? "AI" : rulesOn() ? "On" : "Off", "setSmart()")}</div>` +
     `<div class="sgh">Your data</div><div class="rows">${srow("shield", "msg", "Your privacy", "", "setPriv()")}${srow("download", "msg", "Backup and restore", "", "setBk()")}${srow("refresh", "msg", "App version", "", "setVer()")}${srow("trash", "red", "Wipe all data", "", "setWipe()")}${srow("user", "red", "Delete my account", "", "setDelAcc()")}</div>`;
 }
 /* Your privacy: the privacy policy in plain words. Keep it in step with privacy.html */
@@ -5253,11 +5370,11 @@ window.binAreaGo = async () => {
   const v = ($("pcIn") || {}).value || "", e = $("pcErr");
   if (!pcOk(v)) { if (e) e.textContent = "That doesn't look like a UK postcode."; return; }
   const b = document.querySelector("#sheet .cta"); if (b) b.disabled = true; if (e) e.textContent = "";
-  try { S.binArea = await findCouncil(v); save(); closeSheet(); toast("Linked to " + S.binArea.name); }
+  try { S.binArea = await findCouncil(v); save(); closeSheet(); toast("Linked to " + S.binArea.name); binsAgain(); }
   catch (x) { if (e) e.textContent = x.message; }
   finally { if (b) b.disabled = false; }
 };
-window.binAreaOff = () => { delete S.binArea; save(); closeSheet(); };
+window.binAreaOff = () => { delete S.binArea; save(); closeSheet(); binsAgain(); };
 /* Council bin calendar (.ics link): exact collection dates for each bin, refreshed once a day by whichever phone opens the app */
 function parseIcs(txt) {
   const out = []; String(txt).replace(/\r?\n[ \t]/g, "").split(/BEGIN:VEVENT/).slice(1).forEach(v => {
@@ -5296,14 +5413,14 @@ window.setTheme = () => { setSheet("moon", "Settings", "Appearance", "Light or d
 function thDraw() { const m = ls.get("fam-theme-mode", "auto"); sheetBody(`<div class="seg">${[["light", "Light"], ["dark", "Dark"], ["auto", "Auto"]].map(([k, l]) => `<button type="button" class="${m === k ? "on" : ""}" onclick="thSet('${k}')">${l}</button>`).join("")}</div>` + (typeof bannerPicker === "function" ? bannerPicker() : "") + cta("Done", "closeSheet()")); }
 window.thSet = k => { ls.set("fam-theme-mode", k); applyTheme(); thDraw(); render(); };
 /* Reminders: per-event reminders while the app is open, plus the family's closed-app alerts */
-const pushPrefs = () => { let p = {}; try { p = JSON.parse(ls.get("fh-push-prefs", "{}")) || {}; } catch (e) {} return { bins: p.bins !== false, morning: p.morning !== false, msgs: p.msgs !== false, bills: p.bills !== false, checkin: p.checkin !== false }; };
+const pushPrefs = () => { let p = {}; try { p = JSON.parse(ls.get("fh-push-prefs", "{}")) || {}; } catch (e) {} return { bins: p.bins !== false, morning: p.morning !== false, msgs: p.msgs !== false, bills: p.bills !== false, checkin: p.checkin !== false, acts: p.acts !== false }; };
 window.setRem = () => { setSheet("bell", "Settings", "Reminders", "Choose “Reminder” on any event to use them", ""); remDraw(); };
 function remDraw() {
   const on = remOn(), pr = pushPrefs(), blocked = ("Notification" in window) && Notification.permission === "denied";
   const r = (icon, c, l, sub, k) => `<div class="row"><span class="ic" style="background:var(--c-${c}-bg);color:var(--c-${c})">${ic(icon)}</span><span>${l}<small>${sub}</small></span>${tog(pr[k], `remPref('${k}',this.checked)`)}</div>`;
   sheetBody(`<div class="rows"><div class="row"><span class="ic" style="background:var(--c-info-bg);color:var(--c-info)">${ic("bell")}</span>Reminders on this phone${tog(on, "remSet(this.checked)")}</div></div>` +
     (blocked ? `<p class="err">Notifications are blocked for this site. Allow them in your browser settings.</p>` : !("Notification" in window) ? `<p class="err">This browser can't show reminders.</p>` : "") +
-    (on ? `<div class="k">Remind me about</div><div class="rows">${r("bin", "shop", "Bin night", "7pm the evening before", "bins")}${r("sun", "info", "Morning summary", "7am, today's events", "morning")}${r("chat", "msg", "New messages", "When someone else posts", "msgs")}${isFlat() || isSolo() ? r("card", "info", "Bills", isFlat() ? "Two days before, if you haven't paid your share" : "Two days before one is due", "bills") : ""}${qShare() && qShare().ci ? r("chat", "msg", "Weekly check-in", "Sunday evening, if you haven't checked in", "checkin") : ""}${!isFlat() && !isSolo() ? r("school", "info", "Uni check-ins", "When someone away checks in", "checkin") : ""}</div>` : "") + cta("Done", "closeSheet()"));
+    (on ? `<div class="k">Remind me about</div><div class="rows">${r("bin", "shop", "Bin night", "7pm the evening before", "bins")}${r("sun", "info", "Morning summary", "7am, today's events", "morning")}${r("chat", "msg", "New messages", "When someone else posts", "msgs")}${r("act", "meal", "Activity kit", "7pm the night before, what to bring", "acts")}${isFlat() || isSolo() ? r("card", "info", "Bills", isFlat() ? "Two days before, if you haven't paid your share" : "Two days before one is due", "bills") : ""}${qShare() && qShare().ci ? r("chat", "msg", "Weekly check-in", "Sunday evening, if you haven't checked in", "checkin") : ""}${!isFlat() && !isSolo() ? r("school", "info", "Uni check-ins", "When someone away checks in", "checkin") : ""}</div>` : "") + cta("Done", "closeSheet()"));
 }
 window.remSet = async on => {
   if (on) {
@@ -5627,6 +5744,11 @@ window.wipeGo = () => {
 /* password protection: status, a new recovery code, or unlock this phone */
 window.setVault = () => { if (!V.key) return vUnlock();
   setSheet("lock", "Settings", "Password protection", "Passwords, account numbers and Info notes are encrypted on your phones", `<div class="rows">` + srow("refresh", "info", "Make a new recovery code", "", "vNewCode()", "The old code stops working") + srow("people", "info", (isFlat() ? "Who's in this flat" : isSolo() ? "Who's in this home" : "Who's in this family"), "", "vMembers()", "See and remove accounts") + srow("lock", "info", (isFlat() ? "Change the flat key" : isSolo() ? "Change you key" : "Change the family key"), "", "vRotateAsk()", (isFlat() ? "If someone has left the flat" : isSolo() ? "If someone has left you" : "If someone has left the family")) + `</div><div class="hint" style="line-height:1.6;margin-top:12px">New family phones are unlocked by approving them from this phone, or with the recovery code. Corkboard never sees your family's key.</div>` + backBtn("closeSheet()")); };
+
+/* Just me: switch the study planner on or off (it's kept either way) */
+window.setStudy = () => { const on = soloStudy();
+  setSheet("school", "Settings", "Study planner", on ? "On" : "Off", `<p class="hint" style="margin:0 4px 16px;line-height:1.6">${on ? "Turning it off hides Study, the timetable and term dates from Just me. Anything you've added is kept, so you can turn it back on later." : "Adds Study to Just me: a private planner for modules, deadlines, exams, your timetable and term dates."}</p>` + cta(on ? "Turn off the study planner" : "Turn on the study planner", "studySet(" + (on ? 0 : 1) + ")")); };
+window.studySet = on => { qLoad().student = !!on; qSave(); closeSheet(); if (!on && page === "study") go("home"); render(); toast(on ? "Study planner on" : "Study planner off"); };
 /* ---------- 24. Search and Quick add ---------- */
 window.openSearch = () => { sheet({ c: "ink", icon: "search", tag: "Search", input: true, ph: "Search or ask anything", title: "", body: `<div id="srOut"></div>` }); $("shTitle").addEventListener("input", runSearch); $("shTitle").addEventListener("keydown", e => { if (e.key === "Enter" && signedIn() && $("shTitle").value.trim().length > 3) { e.preventDefault(); askOpen($("shTitle").value); } }); runSearch(); };
 function runSearch() {
@@ -7095,8 +7217,8 @@ window.spaceGo = async fid => {
 };
 
 /* the space's label beside the name: a tilted sticker, one colour per kind of space */
-const SPACE_TAG = { family: ["Family", "st-fam"], flat: ["Flat", "st-flat"], student: ["Student", "st-stu"] };
-const spaceKindNow = () => page === "study" || isSolo() ? "student" : isFlat() ? "flat" : "family";
+const SPACE_TAG = { family: ["Family", "st-fam"], flat: ["Flat", "st-flat"], student: ["Student", "st-stu"], solo: ["Just me", "st-stu"] };
+const spaceKindNow = () => page === "study" ? "student" : isSolo() ? (soloStudy() ? "student" : "solo") : isFlat() ? "flat" : "family";
 const tagHTML = k => `<span class="sp-tag ${SPACE_TAG[k][1]}">${SPACE_TAG[k][0]}</span>`;
 const spaceTag = () => tagHTML(spaceKindNow());
 /* the logo opens a small menu: every space, then Study, then start or join */
@@ -7109,7 +7231,7 @@ window.spaceMenu = btn => {
   const m = document.createElement("div"); m.id = "spMenu"; m.setAttribute("role", "menu");
   m.innerHTML = `<div class="spm-bg" onclick="spaceMenuClose()"></div><div class="spm">` +
     L.filter(s => s.kind !== "solo").map(s => row(s.kind === "flat" ? "flat" : "family", esc(s.name || (s.kind === "flat" ? "Your flat" : "Your family")), here(s) && page !== "study", here(s) ? (page === "study" ? "spaceMenuClose();go('home')" : "spaceMenuClose()") : `spaceMenuClose();spaceGo('${esc(s.fid)}')`)).join("") +
-    (() => { const solo = L.find(s => s.kind === "solo"), on = page === "study" || (solo && solo.fid === sync.fid) || isSolo(); return row("student", (qOpen().length ? esc(studySummary().replace(/ · private$/, "")) : solo ? "Study, to-do and my own lists" : "Study planner") + " · just for you", on, solo && solo.fid !== sync.fid ? `spaceMenuClose();spaceGo('${esc(solo.fid)}')` : isSolo() ? "spaceMenuClose();go('home')" : "spaceMenuClose();go('study')"); })() +
+    (() => { const solo = L.find(s => s.kind === "solo"), on = page === "study" || (solo && solo.fid === sync.fid) || isSolo(); return row(solo && !soloStudy() ? "solo" : "student", (solo && !soloStudy() ? "To-do, bills and my own lists" : qOpen().length ? esc(studySummary().replace(/ · private$/, "")) : solo ? "Study, to-do and my own lists" : "Study planner") + " · just for you", on, solo && solo.fid !== sync.fid ? `spaceMenuClose();spaceGo('${esc(solo.fid)}')` : isSolo() ? "spaceMenuClose();go('home')" : "spaceMenuClose();go('study')"); })() +
     `<div class="spm-sep"></div><button type="button" role="menuitem" class="spm-add" onclick="spaceMenuClose();${can ? "spaceNew()" : "setSync()"}">${ic("plus")}${can ? "Start or join a space" : "Turn on sync to add a flat"}</button></div>`;
   document.body.appendChild(m);
   const r = btn.getBoundingClientRect(); m.querySelector(".spm").style.top = Math.round(r.bottom + 10) + "px"; m.querySelector(".spm").style.left = Math.round(Math.max(12, r.left - 4)) + "px";
@@ -7135,7 +7257,7 @@ function spaceNewDraw() {
     `<div class="hint" style="margin:-4px 4px 16px;line-height:1.6">Flatmates only see the flat. Your family and your study stay separate.</div>` +
     cta("Start the flat", "spaceCreate()") + `<div class="k" style="margin-top:20px">Been sent a code?</div><div class="rows"><label class="row"><span class="ic">${ic("key")}</span><input class="rin" id="spCode" placeholder="Invite code" autocapitalize="characters" autocomplete="off"/></label></div>` +
     `<button type="button" class="btn2" style="width:100%" onclick="spaceJoin()">Join with the code</button>` +
-    (spaceList().some(s => s.kind === "solo") ? "" : `<div class="k" style="margin-top:20px">Or just for you</div><button type="button" class="pin-empty" onclick="spaceSolo()">${ic("user")}<span><b>Just me</b><small>Study, your own to-do list, shopping and bills</small></span></button>`));
+    (spaceList().some(s => s.kind === "solo") ? "" : `<div class="k" style="margin-top:20px">Or just for you</div><button type="button" class="pin-empty" onclick="spaceSolo()">${ic("user")}<span><b>Just me</b><small>Your own to-do list, shopping and bills, plus Study if you need it</small></span></button>`));
 }
 Object.defineProperty(window, "spN", { get: () => spN, configurable: true });
 window.spaceCreate = async () => {
@@ -7184,8 +7306,12 @@ window.uniOpen = id => {
 };
 window.uniSet = (id, on) => { const p = person(id); if (!p) return; p.uni = on ? 1 : 0; save(); };
 window.uniShare = () => { const c = sync.fam.code, t = `Join our family on Corkboard: open ${location.origin}, sign in, choose Join with a code and type ${c}`; if (navigator.share) navigator.share({ text: t }).catch(() => {}); else copyText(t, "Code copied"); };
-window.spaceSolo = async () => {
+window.spaceSolo = () => {
   if (!sync.f || !sync.user || !sync.fid) return toast("Turn on family sync first");
+  setSheet("user", "Just me", "Are you studying?", "We'll add a study planner if you are", `<div class="rows"><button type="button" class="row" onclick="spaceSoloGo(1)"><span class="ic">${ic("school")}</span><span>Yes, I'm studying<small>Study planner, timetable and term dates</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button><button type="button" class="row" onclick="spaceSoloGo(0)"><span class="ic">${ic("home")}</span><span>No, just my own life<small>To-do, bills, bins and the rest</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button></div><p class="hint" style="margin:4px 4px 0;line-height:1.6">You can change this any time in Settings.</p>`);
+};
+window.spaceSoloGo = async study => {
+  qLoad().student = !!study; qSave();
   spaceStash(); S = spaceFresh(); S.kind = "solo"; ls.set("fam", JSON.stringify(S));
   setSheet("user", "Just me", "Setting it up…", "Your own space", `<div class="rcp-wait"><div class="bar"><i style="width:60%"></i></div></div>`);
   try { await famCreate("Just me", "solo"); } catch (e) { toast("Couldn't set it up. Check you're online"); spaceBack(); return; }
@@ -7315,7 +7441,7 @@ function renderRota() {
   const job = c => `<div class="rt-job"><button type="button" class="rt-jt" onclick="chOpen('${c.id}')"><b>${esc(c.t)}</b><small>${esc(when(c) + nx(c))}</small></button><button type="button" class="rt-done" onclick="chTick('${c.id}')">Mark done</button></div>`;
   const card = c => { const n = turnNow(c); return `<button type="button" class="rt-card" onclick="chOpen('${c.id}')">${n ? av(n, 44) : `<span class="ic3">${ic("check")}</span>`}<span class="rt-ct"><b>${esc(c.t)}</b><small>${n ? esc(n.n) + "'s turn" + esc(nx(c)) : esc(choreWho(c).map(p => p.n).join(", "))}</small></span>${chip(c)}</button>`; };
   const any = c => `<button type="button" class="rt-card" onclick="chOpen('${c.id}')"><span class="ic3">${ic("check")}</span><span class="rt-ct"><b>${esc(c.t)}</b><small>${c.r === "n" ? "Whoever gets to it" : esc(FREQ[c.r] || "") + " · anyone"}</small></span>${chip(c)}</button>`;
-  $("p-chores").innerHTML = pageHero("chores", { right: roundBtn("home", "Away", "awayOpen()") }).replace(">Chores<", ">Flat rota<") +
+  $("p-chores").innerHTML = pageHero("chores", { right: roundBtn("home", "Away", "flAwayOpen()") }).replace(">Chores<", ">Flat rota<") +
     `<div class="rt-me"><small>${mine.length ? "Your turn this week" : "Your turn"}</small><h3>${mine.length ? mine.length + (mine.length === 1 ? " job" : " jobs") + (m ? ", " + esc(m.n) : "") : "Nothing for you right now"}</h3>${mine.map(job).join("")}${mine.length ? "" : `<p class="rt-none">${m && awayOn(m.id, t) ? "You're away, so your turns have moved on." : others.length ? "Everyone else is on it this week." : "Add the flat's jobs and switch on Take turns."}</p>`}</div>` + rotaFair() +
     (others.length ? `<div class="ish rt-h">Everyone else</div><div class="rt-cards">${others.map(card).join("")}</div>` : "") +
     (anyone.length ? `<div class="ish rt-h">Anyone</div><div class="rt-cards">${anyone.map(any).join("")}</div>` : "") +
@@ -7495,21 +7621,21 @@ function blFlags() {
 
 /* --- Away mode: your turns skip to the next person while you're away --- */
 const awayOn = (id, d) => { const a = (S.away || {})[id]; return !!(a && a.from && a.to && d >= a.from && d <= a.to); };
-window.awayOpen = () => {
+window.flAwayOpen = () => {
   const m = me(); if (!m) return setMe();
   const a = (S.away || {})[m.id] || {};
   sheet({ c: "ink", dark: true, icon: "home", tag: "Flat rota", title: "Away for a bit?", sub: "Your turns skip to the next person", body: "" });
-  awayDraw(a.from || "", a.to || "", 1);
+  flAwayDraw(a.from || "", a.to || "", 1);
 };
-window.awayDraw = (from, to, tell) => {
+window.flAwayDraw = (from, to, tell) => {
   const m = me(), moving = from && to ? (S.chores || []).filter(c => c.turn && choreWho(c).some(p => p.id === m.id) && (!c.due || (c.due >= from && c.due <= to)) && turnNow(c, true) && turnNow(c, true).id === m.id).length : 0;
   const has = !!((S.away || {})[m.id]);
-  sheetBody(`<div class="rows"><label class="row"><span class="ic">${ic("cal")}</span>From<input type="date" id="awF" value="${esc(from)}" onchange="awayDraw(this.value,document.getElementById('awT').value,document.getElementById('awS').checked)"/></label><label class="row"><span class="ic">${ic("cal")}</span>Back<input type="date" id="awT" value="${esc(to)}" onchange="awayDraw(document.getElementById('awF').value,this.value,document.getElementById('awS').checked)"/></label></div>` +
+  sheetBody(`<div class="rows"><label class="row"><span class="ic">${ic("cal")}</span>From<input type="date" id="awF" value="${esc(from)}" onchange="flAwayDraw(this.value,document.getElementById('awT').value,document.getElementById('awS').checked)"/></label><label class="row"><span class="ic">${ic("cal")}</span>Back<input type="date" id="awT" value="${esc(to)}" onchange="flAwayDraw(document.getElementById('awF').value,this.value,document.getElementById('awS').checked)"/></label></div>` +
     (from && to ? `<div class="rs-note">${ic("repeat")}<span><b>${moving ? moving + (moving === 1 ? " turn moves" : " turns move") : "Your turns skip while you're away"}</b><br>They go to the next person. You pick up again the week you're back.</span></div>` : "") +
     `<div class="rows"><div class="row"><span class="ic">${ic("chat")}</span><span>Tell the flat<small>Posts your away dates in the chat</small></span><span class="tog"><input type="checkbox" id="awS" ${tell ? "checked" : ""}/><i></i></span></div></div>` +
-    cta("Set away dates", "awaySave()") + (has ? `<button type="button" class="del" onclick="awayClear()">I'm back, clear it</button>` : ""));
+    cta("Set away dates", "flAwaySave()") + (has ? `<button type="button" class="del" onclick="awayClear()">I'm back, clear it</button>` : ""));
 }
-window.awaySave = () => {
+window.flAwaySave = () => {
   const f = ($("awF") || {}).value, t = ($("awT") || {}).value, m = me(); if (!m) return;
   if (!f || !t || t < f) return toast("Pick when you go and when you're back");
   (S.away = S.away || {})[m.id] = { from: f, to: t }; if ($("awS") && $("awS").checked) chatPost(`I'm away ${fmtDay(f, { day: "numeric", month: "short" })} to ${fmtDay(t, { day: "numeric", month: "short" })}, so my turns on the rota skip to the next person 👋`);
@@ -7618,11 +7744,14 @@ const jobIcon = c => { const t = String((c && c.t) || ""); const m = JOB_IC.find
 /* ---------- Just me: a space for one person (often a student) ----------
    Home shows Study, Shopping, Meals, My bills, Calendar and Info, with a To-do bar where Messages would be.
    To-do reuses chores (repeating or one-off) without people or turns. */
+/* Just me is for students or for anyone living on their own: Study only shows for students */
+const soloStudy = () => qLoad().student !== false;
 function soloTiles(left, meal) {
   const t = T(), qn = typeof qOpen === "function" ? qOpen().filter(x => x.d && x.d <= addD(t, 7)).length : 0;
   const bn = (qLoad().bills || []).filter(b => b.due && b.due <= addD(t, 7) && !(b.paid && b.paid.me)).length;
   const tile = (i, l, fn, badge, cls) => `<button type="button" class="qt q-${cls || "info"}" onclick="${fn}"><span class="qi">${ic(i)}</span><b>${l}</b>${badge ? `<i>${badgeN(badge)}</i>` : ""}</button>`;
-  return tile("note", "Study", "go('study')", qn) + tile("cart", "Shopping", "go('shop')", left || "", "shop") + tile("pot", meal ? esc(meal) : "Meals", "go('meals')", "", "meal") +
+  const first = soloStudy() ? tile("note", "Study", "go('study')", qn) : qtile("acts", "act", "Activities", "meal", actToday() || "");
+  return first + tile("cart", "Shopping", "go('shop')", left || "", "shop") + tile("pot", meal ? esc(meal) : "Meals", "go('meals')", "", "meal") +
     tile("card", "My bills", "goBills('me')", bn) + tile("cal", "Calendar", "go('cal')", "", "msg") + tile("info", "Info", "go('info')", "");
 }
 /* a one-off job ticked today: put it back on the list */
@@ -7779,6 +7908,11 @@ new MutationObserver(() => { if (!dtRaf) dtRaf = requestAnimationFrame(() => { d
    The student picks what to share. It goes to families/{family}/away/{account}, which only they can write.
    The family calendar shows it alongside its own events without copying it in, so stopping sharing removes it. */
 const CI = { good: ["Good week", "😊"], busy: ["Busy week", "😅"], tough: ["Tough week", "😕"] };
+const CI_DAY = { good: "Good day", busy: "Busy day", tough: "Not a great day" };
+/* weekly unless they chose daily; labels follow */
+const ciDaily = () => ((qShare() || {}).cf === "d");
+const ciLab = (m, f) => f === "d" ? CI_DAY[m] || "" : (CI[m] || [""])[0];
+const ciFresh = q => { if (!q.ci || !q.ci.at) return false; return ciDaily() ? new Date(q.ci.at).toDateString() === new Date().toDateString() : Date.now() - q.ci.at < 6 * 864e5; };
 function qShare() { const q = qLoad(); return q.share && q.share.fid ? q.share : null; }
 function awaySpaces() { return spaceList().filter(s => (s.kind || "family") === "family"); }
 let awT = 0;
@@ -7790,7 +7924,7 @@ async function awayPush() {
   const items = sh.items ? q.items.filter(x => !x.done && x.d && x.d >= addD(t, -1) && (x.k === "exam" || x.k === "due"))
     .sort((a, b) => a.d < b.d ? -1 : 1).slice(0, 80)
     .map(x => ({ id: String(x.id), t: String(x.t || "").slice(0, 80), k: x.k, d: x.d, m: x.k === "exam" ? x.m || "" : "", mod: ((qMod(x.mod) || {}).n || "").slice(0, 40) })) : [];
-  const ci = sh.ci && q.ci ? { at: q.ci.at, m: q.ci.m, t: String(q.ci.t || "").slice(0, 140) } : null;
+  const ci = sh.ci && q.ci ? { at: q.ci.at, m: q.ci.m, t: String(q.ci.t || "").slice(0, 140), f: sh.cf === "d" ? "d" : "w" } : null;
   try { await sync.f.setDoc(sync.f.doc(sync.db, "families", sh.fid, "away", sync.user.uid), { n: sh.n || "", c: sh.c || "", terms, items, ci, at: Date.now() }); } catch (e) {}
 }
 async function awayStop(fid) {
@@ -7824,7 +7958,7 @@ function awayEvs() {
   });
   return out;
 }
-function calEvs() { return (S.events || []).concat(awayEvs()); }
+function calEvs() { return (S.events || []).concat(awayEvs(), typeof actEvs === "function" ? actEvs() : [], typeof ptEvs === "function" ? ptEvs() : []); }
 window.awayEvView = (id, d) => {
   const e = awayEvs().find(x => x.id === id); if (!e) return;
   const a = (sync.away || []).find(x => x.uid === e.aw) || {};
@@ -7838,7 +7972,7 @@ function awayHome() {
   const wk = Date.now() - 8 * 864e5;
   return (sync.away || []).filter(a => a.ci && a.ci.at > wk && CI[a.ci.m] && (!sync.user || a.uid !== sync.user.uid)).map(a => {
     const [l, em] = CI[a.ci.m], day = new Date(a.ci.at).toLocaleDateString("en-GB", { weekday: "long" });
-    return `<div class="mk-flag aw-ci"><span class="pi aw-em">${em}</span><span><b>${esc(a.n || "Uni")}: ${esc(l)}</b><small>${a.ci.t ? "“" + esc(a.ci.t) + "” · " : ""}${esc(day)}</small></span></div>`;
+    return `<div class="mk-flag aw-ci"><span class="pi aw-em">${em}</span><span><b>${esc(a.n || "Check-in")}: ${esc(ciLab(a.ci.m, a.ci.f) || l)}</b><small>${a.ci.t ? "“" + esc(a.ci.t) + "” · " : ""}${esc(day)}</small></span></div>`;
   }).join("");
 }
 
@@ -7856,38 +7990,54 @@ let aw = null;
 window.awayOpen = () => {
   const L = awaySpaces(), sh = qShare(), m = me();
   if (!L.length) return sheet({ c: "ink", dark: true, icon: "people", tag: "Study", title: "Share with your family", sub: "Join their Corkboard first", body: `<p class="hint" style="margin:0 4px 16px;line-height:1.6">Ask someone at home for the family code, then tap the Corkboard name on Home and choose <b>Start or join a space</b>. After that you can share term dates and exams with them.</p>` + cta("Done", "closeSheet()") });
-  aw = sh ? Object.assign({}, sh) : { fid: L[0].fid, name: L[0].name || "Your family", terms: true, items: true, ci: true, n: (m && m.n) || "", c: (m && m.c) || "" };
-  sheet({ c: "ink", dark: true, icon: "people", tag: "Study", title: "Share with your family", sub: "Only what you tick goes to their calendar", body: "" }); awayDraw();
+  const stu = !isSolo() || soloStudy();
+  aw = sh ? Object.assign({ cf: "w", nu: false }, sh) : { fid: L[0].fid, name: L[0].name || "Your family", terms: stu, items: stu, ci: true, cf: "w", nu: false, n: (m && m.n) || "", c: (m && m.c) || "" };
+  if (!stu) { aw.terms = false; aw.items = false; aw.ci = true; }
+  sheet({ c: "ink", dark: true, icon: "people", tag: stu ? "Study" : "Just me", title: stu ? "Share with your family" : "Check in with your family", sub: stu ? "Only what you tick goes to their calendar" : "A quick “how are you”, when you want", body: "" }); awayDraw();
 };
 window.awayDraw = () => {
   const L = awaySpaces(), q = qLoad(), nT = q.terms ? (q.terms.parts || []).filter(p => p.k === "term").length : 0, nI = q.items.filter(x => !x.done && x.d && (x.k === "exam" || x.k === "due")).length;
   const r = (k, icon, l, sub) => `<div class="row"><span class="ic">${ic(icon)}</span><span>${l}<small>${sub}</small></span>${tog(aw[k], `aw.${k}=this.checked`)}</div>`;
   sheetBody((L.length > 1 ? kHead("Share with") + `<div class="sit-exp">${L.map(s => `<button type="button" class="chip${aw.fid === s.fid ? " on" : ""}" onclick="aw.fid='${esc(s.fid)}';aw.name=${esc(JSON.stringify(s.name || "Your family"))};awayDraw()">${esc(s.name || "Family")}</button>`).join("")}</div>` : "") +
-    `<div class="rows">${r("terms", "school", "Term dates", nT ? "When each term starts and ends" : "Add your term dates first")}${r("items", "note", "Exams and deadlines", nI ? nI + (nI === 1 ? " coming up" : " coming up") : "Just the date and name")}${r("ci", "chat", "Weekly check-in", "A quick “how's the week”, if you want to")}</div>` +
-    `<p class="hint" style="margin:-4px 4px 16px;line-height:1.6">Your modules, tasks, notes and timetable stay private. Change this any time.</p>` +
-    cta(qShare() ? "Save" : "Share with " + esc(aw.name), "awaySave()") + (qShare() ? `<button type="button" class="del" onclick="awayOff()">Stop sharing</button>` : ""));
+    (!isSolo() || soloStudy() ? `<div class="rows">${r("terms", "school", "Term dates", nT ? "When each term starts and ends" : "Add your term dates first")}${r("items", "note", "Exams and deadlines", nI ? nI + (nI === 1 ? " coming up" : " coming up") : "Just the date and name")}${r("ci", "chat", "Check-in", "A quick “how's it going”, if you want to")}</div>` : "") +
+    (aw.ci ? kHead("How often") + `<div class="sit-exp">${[["w", "Weekly"], ["d", "Daily"]].map(([k, l]) => `<button type="button" class="chip${aw.cf === k ? " on" : ""}" onclick="aw.cf='${k}';awayDraw()">${l}</button>`).join("")}</div>` +
+      `<div class="rows"><div class="row"><span class="ic">${ic("bell")}</span><span>Let them know if I don't check in<small>${aw.cf === "d" ? "A gentle note to " + esc(aw.name) + " if you haven't by 2pm" : "A gentle note to " + esc(aw.name) + " if you haven't by Monday evening"}</small></span>${tog(aw.nu, "aw.nu=this.checked")}</div></div>` : "") +
+    `<p class="hint" style="margin:-4px 4px 16px;line-height:1.6">${!isSolo() || soloStudy() ? "Your modules, tasks, notes and timetable stay private. " : "Only your check-in is shared, nothing else in Just me. "}Change this any time.</p>` +
+    cta(qShare() ? "Save" : isSolo() && !soloStudy() ? "Start check-ins" : "Share with " + esc(aw.name), "awaySave()") + (qShare() ? `<button type="button" class="del" onclick="awayOff()">Stop sharing</button>` : ""));
 };
 window.awaySave = async () => {
   const prev = qShare(); if (!aw.terms && !aw.items && !aw.ci) return awayOff();
   if (prev && prev.fid !== aw.fid) await awayStop(prev.fid);
-  qLoad().share = { fid: aw.fid, name: aw.name, terms: !!aw.terms, items: !!aw.items, ci: !!aw.ci, n: aw.n, c: aw.c };
-  qSave(); await awayPush(); closeSheet(); render(); toast("Shared with " + aw.name);
+  qLoad().share = { fid: aw.fid, name: aw.name, terms: !!aw.terms, items: !!aw.items, ci: !!aw.ci, cf: aw.cf === "d" ? "d" : "w", nu: !!(aw.ci && aw.nu), n: aw.n, c: aw.c };
+  qSave(); await awayPush(); closeSheet(); render(); toast(isSolo() && !soloStudy() ? "Check-ins set up with " + aw.name : "Shared with " + aw.name);
 };
 window.awayOff = async () => { const sh = qShare(); if (sh) await awayStop(sh.fid); delete qLoad().share; qSave(); closeSheet(); render(); toast("Stopped sharing"); };
 let ciPick = "";
 window.ciOpen = k => {
   const q = qLoad(); ciPick = k || (q.ci && q.ci.m) || "good";
-  sheet({ c: "ink", dark: true, icon: "chat", tag: "Weekly check-in", title: "How's your week?", sub: "Goes to " + esc((qShare() || {}).name || "your family"), body: "" }); ciDraw();
+  sheet({ c: "ink", dark: true, icon: "chat", tag: ciDaily() ? "Daily check-in" : "Weekly check-in", title: ciDaily() ? "How's your day?" : "How's your week?", sub: "Goes to " + esc((qShare() || {}).name || "your family"), body: "" }); ciDraw();
 };
 window.ciDraw = () => {
   const q = qLoad(), keep = ($("ciT") || {}).value;
-  sheetBody(`<div class="sit-exp">${Object.entries(CI).map(([k, [l, em]]) => `<button type="button" class="chip${ciPick === k ? " on" : ""}" onclick="ciPick='${k}';ciDraw()">${em} ${esc(l)}</button>`).join("")}</div>` +
+  sheetBody(`<div class="sit-exp">${Object.entries(CI).map(([k, [, em]]) => `<button type="button" class="chip${ciPick === k ? " on" : ""}" onclick="ciPick='${k}';ciDraw()">${em} ${esc(ciLab(k, ciDaily() ? "d" : "w"))}</button>`).join("")}</div>` +
     `<div class="rows"><label class="row"><span class="ic">${ic("chat")}</span><input class="rin" id="ciT" maxlength="140" placeholder="Anything to add? (optional)" value="${esc(keep != null ? keep : (q.ci && q.ci.t) || "")}"/></label></div>` +
     cta("Send check-in", "ciSend()"));
 };
 Object.defineProperty(window, "aw", { get: () => aw });
 Object.defineProperty(window, "ciPick", { get: () => ciPick, set: v => { ciPick = v; } });
 window.ciSend = () => { const t = noEmoji((($("ciT") || {}).value || "")).trim().slice(0, 140); qLoad().ci = { at: Date.now(), m: ciPick, t }; qSave(); awayPush(); closeSheet(); render(); toast("Check-in sent"); };
+
+/* Just me Home, for people who aren't students: the check-in, or an offer to set it up */
+function ciHome() {
+  if (!isSolo() || soloStudy() || !awaySpaces().length) return "";
+  const sh = qShare(), q = qLoad();
+  if (!sh) return q.ciNo ? "" : `<div class="aw-ask ci-home"><b>Check in with your family?</b><small>A quick “how are you” for ${esc(awaySpaces()[0].name || "your family")}, weekly or daily. Only if you want to.</small><div class="aw-ch"><button type="button" class="chip on" onclick="awayOpen()">Set it up</button><button type="button" class="chip" onclick="ciNoThanks()">Not now</button></div></div>`;
+  if (!sh.ci) return "";
+  const d = sh.cf === "d", who = esc(sh.name || "your family");
+  if (ciFresh(q)) return `<div class="mk-flag aw-ci ci-home"><span class="pi aw-em">${CI[q.ci.m] ? CI[q.ci.m][1] : "✓"}</span><span><b>Checked in: ${esc(ciLab(q.ci.m, d ? "d" : "w") || "sent")}</b><small>${who} can see it</small></span><button type="button" class="go" onclick="ciOpen()">Change</button></div>`;
+  return `<div class="aw-ask ci-home"><b>${d ? "How are you today?" : "How's your week?"}</b><small>A quick check-in for ${who}</small><div class="aw-ch">${Object.entries(CI).map(([k, [, em]]) => `<button type="button" class="chip" onclick="ciOpen('${k}')">${em} ${esc(ciLab(k, d ? "d" : "w"))}</button>`).join("")}</div><button type="button" class="ci-set" onclick="awayOpen()">Check-in settings</button></div>`;
+}
+window.ciNoThanks = () => { qLoad().ciNo = 1; qSave(); render(); toast("You can set it up later in Settings"); };
 
 /* ---------- Leave or delete a space ---------- */
 const spName = () => (sync.fam && sync.fam.name) || (isFlat() ? "the flat" : isSolo() ? "Just me" : "the family");
@@ -7990,15 +8140,15 @@ function bannerStyle() {
 function bannerPicker() {
   const c = bnChoice(), set = BANNER_SETS[bnKind()] || BANNER_SETS.family;
   const nm = esc((sync.fam && sync.fam.name) || (isFlat() ? "the flat" : isSolo() ? "Just me" : "the family"));
-  const tile = k => { const b = BANNERS[k]; return `<button type="button" class="bp-t${c === k ? " on" : ""}" style="background:url('${PX(b.id, 400)}') ${b.pos} / cover" onclick="bnSet('${k}')"><span>${esc(b.n)}</span>${c === k ? `<i class="tk">${ic("tick")}</i>` : ""}</button>`; };
+  const tile = k => { const b = BANNERS[k]; return `<button type="button" class="bp-t${c === k ? " on" : ""}" style="background:url('${PX(b.id, 400)}') ${b.pos} / cover" onclick="bannerSet('${k}')"><span>${esc(b.n)}</span>${c === k ? `<i class="tk">${ic("tick")}</i>` : ""}</button>`; };
   return `<div class="bp-h"><b>Banner photo</b><small>Just for ${nm}</small></div><div class="bp-g">${set.map(tile).join("")}` +
     `<button type="button" class="bp-t own${c === "own" ? " on" : ""}" ${S.bannerImg ? `style="background:url('${S.bannerImg}') center / cover"` : ""} onclick="bnOwn()">${S.bannerImg ? "" : IC_CAM}<span>${S.bannerImg ? "My photo" : "My own photo"}</span>${c === "own" ? `<i class="tk">${ic("tick")}</i>` : ""}</button>` +
-    `<button type="button" class="bp-t none${c === "none" ? " on" : ""}" onclick="bnSet('none')"><span>No photo</span>${c === "none" ? `<i class="tk">${ic("tick")}</i>` : ""}</button></div>`;
+    `<button type="button" class="bp-t none${c === "none" ? " on" : ""}" onclick="bannerSet('none')"><span>No photo</span>${c === "none" ? `<i class="tk">${ic("tick")}</i>` : ""}</button></div>`;
 }
-window.bnSet = k => { S.banner = k; save(); render(); thDraw(); };
+window.bannerSet = k => { S.banner = k; save(); render(); thDraw(); };
 /* your own photo: shrunk on the phone to a banner-sized picture before it's saved to the space */
 window.bnOwn = () => {
-  if (S.bannerImg && S.banner !== "own") return bnSet("own");
+  if (S.bannerImg && S.banner !== "own") return bannerSet("own");
   const f = document.createElement("input"); f.type = "file"; f.accept = "image/*";
   f.onchange = () => { const file = f.files && f.files[0]; if (!file) return; const im = new Image(), url = URL.createObjectURL(file);
     im.onload = () => { const W = 1000, H = 420, r = Math.max(W / im.width, H / im.height), cv = document.createElement("canvas"); cv.width = W; cv.height = H;
@@ -8008,10 +8158,506 @@ window.bnOwn = () => {
     im.onerror = () => toast("Couldn't open that photo"); im.src = url; };
   f.click();
 };
+/* ---------- Activities: clubs, classes and hobbies, with kit reminders ----------
+   An activity: { id, t name, k kind, ps [people], r "w"|"f"|"n", day 0-6 (Mon=0), d first date (YYYY-MM-DD), m start, m2 end,
+   place, kit [..], due [{ t, d }], link, note, term skip school holidays?, rk kit reminder?, by, at }
+   They show in the calendar as read-only repeats (like shared Study dates), so editing the activity changes every week. */
+const ACT_KINDS = [
+  ["football", "⚽", "Football", "Boots, shin pads, water"], ["swimming", "🏊", "Swimming", "Costume, goggles, towel"], ["dance", "💃", "Dance", "Shoes, water"],
+  ["gymnastics", "🤸", "Gymnastics", "Leotard, water"], ["martial", "🥋", "Martial arts", "Kit, belt, water"], ["music", "🎵", "Music lesson", "Instrument, music book"],
+  ["scouts", "⛺", "Scouts or Brownies", "Uniform"], ["drama", "🎭", "Drama", "Script, water"], ["art", "🎨", "Art or crafts", "Apron"],
+  ["golf", "⛳", "Golf", "Clubs, shoes, waterproofs"], ["tennis", "🎾", "Tennis", "Racket, balls, water"], ["badminton", "🏸", "Badminton", "Racket, shuttles, water"],
+  ["running", "🏃", "Running", "Trainers, water"], ["gym", "💪", "Gym or fitness", "Trainers, towel, water"], ["yoga", "🧘", "Yoga or pilates", "Mat, water"],
+  ["rugby", "🏉", "Rugby", "Boots, gum shield"], ["cricket", "🏏", "Cricket", "Whites, pads"], ["climbing", "🧗", "Climbing", "Shoes, chalk"],
+  ["cycling", "🚴", "Cycling", "Helmet, lights"], ["other", "⭐", "Something else", ""]];
+const actKind = k => ACT_KINDS.find(x => x[0] === k) || ACT_KINDS[ACT_KINDS.length - 1];
+const ACT_DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const ACT_TINT = { football: "shop", rugby: "shop", cricket: "shop", golf: "meal", swimming: "info", music: "msg", yoga: "msg", dance: "msg" };
+const actList = () => S.acts || (S.acts = []);
+const actWho = a => (a.ps || []).map(id => person(id)).filter(Boolean);
+const actWeekday = d => (new Date(d + "T12:00:00").getDay() + 6) % 7;   /* Mon = 0 */
+/* school holidays from the calendar (added from Settings → School terms) */
+const actHol = d => (S.events || []).some(e => e.src === "terms" && d >= e.d && d <= (e.e || e.d));
+/* does it happen on day d? */
+function actOn(a, d) {
+  if (!a.d || d < a.d) return false;
+  if (a.r === "n") return d === a.d;
+  if (actWeekday(d) !== actWeekday(a.d)) return false;
+  if (a.r === "f" && dd(a.d, d) % 14 !== 0) return false;
+  if (a.term && actHol(d)) return false;
+  return !(a.skip || []).includes(d);
+}
+const actNext = (a, from) => { for (let i = 0; i < 400; i++) { const d = addD(from, i); if (actOn(a, d)) return d; } return ""; };
+const actName = a => a.t || actKind(a.k)[2];
+const actWhoTxt = a => { const w = actWho(a); return w.length && w.length === P().length && P().length > 1 ? "Everyone" : w.map(p => p.n).join(", "); };
+/* the calendar shows them as read-only events; school holidays become skipped dates */
+function actEvs() {
+  const t = T(), out = [];
+  actList().forEach(a => { if (!a.d) return;
+    const x = (a.skip || []).slice(); if (a.term && a.r !== "n") for (let i = -30; i < 400; i += 1) { const d = addD(t, i); if (actWeekday(d) === actWeekday(a.d) && actHol(d)) x.push(d); }
+    out.push({ id: "ac|" + a.id, t: actName(a) + (actWhoTxt(a) ? " · " + actWhoTxt(a) : ""), d: a.d, r: a.r === "f" ? "f" : a.r === "n" ? "n" : "w", x, m: a.m || "", m2: a.m2 || "", a: !a.m, n: a.place || "", y: "act", ps: a.ps || [], ro: 1, ac: a.id }); });
+  return out;
+}
+const actWhen = a => { const n = actNext(a, T()); const w = a.r === "n" ? (n ? fmtDay(n, { weekday: "short", day: "numeric", month: "short" }) : "Done") : (a.r === "f" ? "Every other " : "") + ACT_DAYS[actWeekday(a.d)]; return w + (a.m ? " " + fmt12(a.m).replace(":00", "").replace(" ", "").toLowerCase() : ""); };
+const actDueSoon = a => (a.due || []).filter(x => x.d && x.d >= T() && x.d <= addD(T(), 30)).sort((p, q) => p.d < q.d ? -1 : 1)[0];
+/* Home: how many on today */
+const actToday = () => actList().filter(a => actOn(a, T())).length;
+
+let actF = "";
+function renderActs() {
+  const t = T(), L = actList(), kidsAny = P().some(p => p.kid);
+  const show = L.filter(a => !actF || (actF === "kids" ? actWho(a).some(p => p.kid) : actWho(a).some(p => !p.kid)));
+  const withNext = show.map(a => ({ a, n: actNext(a, t) })).sort((p, q) => (p.n || "9") < (q.n || "9") ? -1 : 1);
+  const week = withNext.filter(x => x.n && x.n <= addD(t, 6)), later = withNext.filter(x => !x.n || x.n > addD(t, 6));
+  const card = ({ a, n }) => { const k = actKind(a.k), due = actDueSoon(a), hol = a.term && a.r !== "n" && actHol(t) && n;
+    const sub = [actWhen(a), a.place].filter(Boolean).join(" · ");
+    return `<button type="button" class="li mcard act-card" onclick="actOpen('${a.id}')"><span class="thumb" style="background:var(--c-${ACT_TINT[a.k] || "info"}-bg)">${k[1]}</span><span class="tx"><b>${esc(actName(a))}${actWhoTxt(a) ? ` · ${esc(actWhoTxt(a))}` : ""}</b><small>${esc(sub)}</small>${(a.kit || []).length ? `<small>Bring: ${esc(a.kit.join(", "))}</small>` : ""}${due ? `<small class="act-due">${esc(due.t || "Payment")} due ${esc(fmtDay(due.d, { day: "numeric", month: "short" }))}</small>` : ""}${hol ? `<small>School holidays, back ${esc(fmtDay(n, { weekday: "short", day: "numeric", month: "short" }))}</small>` : ""}</span><span class="go">${ic("chev")}</span></button>`; };
+  $("p-acts").innerHTML = `<div class="v3h"><button type="button" class="bk" aria-label="Back" onclick="go('home')">${ic("chevL")}</button><h1>Activities</h1><div class="acts">${L.length ? `<button type="button" class="round" aria-label="Add an activity" onclick="actOpen()">${ic("plus")}</button>` : ""}</div></div>` +
+    (kidsAny && L.length && !isSolo() && !isFlat() ? `<div class="seg">${[["", "Everyone"], ["kids", "Kids"], ["adults", "Adults"]].map(([k, l]) => `<button type="button" class="${actF === k ? "on" : ""}" onclick="actFilter('${k}')">${l}</button>`).join("")}</div>` : "") +
+    (!L.length ? `<button type="button" class="pin-empty" onclick="actOpen()">${ic("act")}<span><b>Add an activity</b><small>${isSolo() ? "Your clubs, classes and hobbies, with kit reminders" : "Clubs, classes and hobbies, with kit reminders the night before"}</small></span></button>` :
+      (week.length ? kHead("This week", week.length + (week.length === 1 ? " activity" : " activities")) + `<div class="list">${week.map(card).join("")}</div>` : "") +
+      (later.length ? kHead(week.length ? "Later" : "Activities") + `<div class="list">${later.map(card).join("")}</div>` : "") +
+      (!show.length ? `<div class="nothing">Nothing here yet</div>` : "")) +
+    ptSection() +
+    `<div class="rows" style="margin-top:16px"><button type="button" class="row" onclick="findOpen()"><span class="ic">${ic("search")}</span><span>Find something new${PLUS_TAG}<small>${isSolo() || isFlat() ? "Clubs, classes and groups near you" : "Clubs and classes near you, for kids and adults"}</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button><button type="button" class="row" onclick="ptOpen()"><span class="ic">${ic("spark")}</span><span>Plan an event<small>Parties and get-togethers, with an invitation link</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button><button type="button" class="row" onclick="intOpen()"><span class="ic">${ic("star")}</span><span>Your interests<small>${esc(intSummary())}</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button></div>`;
+}
+window.actFilter = k => { actF = k; renderActs(); };
+
+/* ---- add or change an activity ---- */
+let ac = null;
+window.actOpen = id => {
+  const a = id ? actList().find(x => x.id === id) : null, m = me();
+  ac = a ? JSON.parse(JSON.stringify(a)) : { k: "", t: "", ps: m ? [m.id] : [], r: "w", d: "", m: "", m2: "", place: "", kit: [], due: [], link: "", note: "", term: false, rk: true };
+  ac._id = a ? a.id : ""; ac._kit = (ac.kit || []).join(", ");
+  sheet({ c: "meal", icon: "act", tag: a ? "Activity" : "New activity", input: true, ph: "Name, e.g. Football", title: a ? actName(a) : "", sub: a ? actWhen(a) : "Pick a type or type a name", body: `<div id="acBody"></div>` });
+  const ti = $("shTitle"); ti.addEventListener("input", () => { ac.t = noEmoji(ti.value).trim(); });
+  actDraw();
+};
+function actDraw() {
+  const x = ac, b = $("acBody"); if (!b) return;
+  const keep = document.querySelector("#sheet .sh-body") ? document.querySelector("#sheet .sh-body").scrollTop : 0;
+  const row = (icon, label, ctl) => `<label class="row"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic(icon)}</span>${label}${ctl}</label>`;
+  const kinds = `<div class="scrollx">${ACT_KINDS.map(([k, e, l]) => `<button type="button" class="chip${x.k === k ? " on" : ""}" onclick="actKindSet('${k}')">${e} ${esc(l)}</button>`).join("")}</div>`;
+  const ppl = P(), who = ppl.length > 1 ? kHead("Who") + `<div class="who">${ppl.map(p => `<button type="button" class="${x.ps.includes(p.id) ? "on" : ""}" onclick="actWhoSet('${p.id}')">${av(p, 50)}${esc(p.n)}</button>`).join("")}</div>` : "";
+  const day = x.d ? actWeekday(x.d) : -1;
+  b.innerHTML = kinds + who +
+    kHead("When") + `<div class="sit-exp">${[["w", "Every week"], ["f", "Every other week"], ["n", "Just once"]].map(([k, l]) => `<button type="button" class="chip${x.r === k ? " on" : ""}" onclick="actSet('r','${k}')">${l}</button>`).join("")}</div>` +
+    (x.r !== "n" ? `<div class="sit-exp act-days">${ACT_DAYS.map((l, i) => `<button type="button" class="chip${day === i ? " on" : ""}" onclick="actDay(${i})">${l}</button>`).join("")}</div>` : "") +
+    `<div class="rows">` + (x.r === "n" ? row("cal", "Date", `<input type="date" value="${x.d}" onchange="actSet('d',this.value)"/>`) : x.d ? row("cal", "Starting", `<input type="date" value="${x.d}" onchange="actStart(this.value)"/>`) : "") +
+    row("clock", "Starts at", `<input type="time" value="${x.m}" onchange="actSet('m',this.value)"/>`) + row("clock", "Ends at", `<input type="time" value="${x.m2}" onchange="actSet('m2',this.value)"/>`) +
+    (x.r !== "n" && !isFlat() && !isSolo() ? row("school", "Not in school holidays", `<span class="tog"><input type="checkbox" ${x.term ? "checked" : ""} onchange="actSet('term',this.checked,1)"/><i></i></span>`) : "") + `</div>` +
+    (x.term && !(S.events || []).some(e => e.src === "terms") ? `<p class="hint" style="margin:-4px 4px 14px;line-height:1.5">Add your school's holidays in Settings → School terms, and Corkboard will skip them.</p>` : "") +
+    `<div class="rows">` + row("pin", "Where", `<input type="text" value="${esc(x.place)}" placeholder="e.g. Leisure centre" oninput="ac.place=this.value"/>`) +
+    row("bag", "Bring", `<input type="text" value="${esc(x._kit)}" placeholder="e.g. Boots, water" oninput="ac._kit=this.value"/>`) +
+    row("bell", "Kit reminder the night before", `<span class="tog"><input type="checkbox" ${x.rk ? "checked" : ""} onchange="actSet('rk',this.checked,1)"/><i></i></span>`) +
+    row("ext", "Link", `<input type="url" value="${esc(x.link)}" placeholder="Club website or group chat" oninput="ac.link=this.value"/>`) + `</div>` +
+    kHead("Payments") + `<div class="rows">${(x.due || []).map((p, i) => `<div class="row"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("card")}</span><span>${esc(p.t || "Payment")}<small>Due ${esc(fmtDay(p.d, { weekday: "short", day: "numeric", month: "short" }))}</small></span><button type="button" class="go act-x" aria-label="Remove" onclick="actDueDel(${i})">${ic("x")}</button></div>`).join("")}` +
+      row("card", "Payment", `<input type="text" id="acDueT" placeholder="e.g. Term fee £42"/>`) + row("cal", "Due", `<input type="date" id="acDueD"/>`) + `</div>` +
+    `<button type="button" class="btn2 act-due-btn" onclick="actDueAdd()">${ic("plus")}Add payment</button>` +
+    `<p class="hint" style="margin:-4px 4px 16px;line-height:1.5">A reminder only. Corkboard never takes or stores payments.</p>` +
+    (x._id ? `<div class="rows"><button type="button" class="row" onclick="actSortIt('${x._id}')"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("spark")}</span><span>Sort it${PLUS_TAG}<small>Find a free time and message the group</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button></div>` : "") +
+    cta(x._id ? "Save" : "Add activity", "actSave()") + (x._id ? `<button type="button" class="del" onclick="actDel()">Delete activity</button>` : "");
+  const sb = document.querySelector("#sheet .sh-body"); if (sb) sb.scrollTop = keep;
+}
+Object.defineProperty(window, "ac", { get: () => ac, configurable: true });
+window.actKindSet = k => { const was = actKind(ac.k); ac.k = k; const kd = actKind(k), ti = $("shTitle");
+  if (ti && (!ti.value.trim() || ti.value.trim() === was[2])) { ti.value = k === "other" ? "" : kd[2]; ac.t = ti.value; }
+  if (!ac._kit.trim() || ac._kit === was[3]) ac._kit = kd[3];
+  if (!ac._id && P().filter(p => p.kid).length && ["football", "swimming", "dance", "gymnastics", "martial", "scouts", "drama", "music"].includes(k)) ac.term = true;
+  actDraw(); };
+window.actWhoSet = id => { ac.ps = ac.ps.includes(id) ? ac.ps.filter(x => x !== id) : [...ac.ps, id]; actDraw(); };
+window.actSet = (k, v, quiet) => { ac[k] = v; if (k === "r" && v === "n" && !ac.d) ac.d = T(); if (!quiet) actDraw(); else if (k === "term") actDraw(); };
+/* pick a weekday: starts on the next one from today */
+window.actDay = i => { let d = T(); for (let k = 0; k < 7; k++) { const c = addD(T(), k); if (actWeekday(c) === i) { d = c; break; } } ac.d = d; actDraw(); };
+window.actStart = v => { if (v) ac.d = v; actDraw(); };
+window.actDueAdd = () => { const t = noEmoji(($("acDueT") || {}).value || "").trim(), d = ($("acDueD") || {}).value; if (!d) return toast("Pick the date it's due"); (ac.due = ac.due || []).push({ t: t || "Payment", d }); actDraw(); };
+window.actDueDel = i => { ac.due.splice(i, 1); actDraw(); };
+window.actSave = () => {
+  const ti = $("shTitle"), name = noEmoji((ti && ti.value) || "").trim() || (ac.k ? actKind(ac.k)[2] : "");
+  if (!name) { ti && ti.focus(); return toast("Give it a name"); }
+  if (!ac.d) return toast(ac.r === "n" ? "Pick a date" : "Pick a day");
+  if (!ac.ps.length && P().length) return toast("Pick who it's for");
+  const o = { id: ac._id || uid(), t: name, k: ac.k || "other", ps: ac.ps, r: ac.r, d: ac.d, m: ac.m || "", m2: ac.m2 || "", place: String(ac.place || "").trim().slice(0, 80),
+    kit: String(ac._kit || "").split(",").map(s => s.trim()).filter(Boolean).slice(0, 12), due: (ac.due || []).slice(0, 12), link: String(ac.link || "").trim().slice(0, 300), term: !!ac.term, rk: !!ac.rk, skip: ac.skip || [], by: ac.by || meId(), at: ac.at || Date.now() };
+  const L = actList(), i = L.findIndex(x => x.id === o.id); if (i >= 0) L[i] = o; else L.push(o);
+  closeSheet(); save(); toast(i >= 0 ? "Activity saved" : name + " added"); render();
+};
+window.actDel = () => { const id = ac._id, L = actList(), i = L.findIndex(x => x.id === id); if (i < 0) return; const was = L[i]; L.splice(i, 1); closeSheet(); save(); render(); toast("Activity deleted", () => { actList().push(was); save(); render(); }); };
+/* a calendar tap on one of its weeks opens the activity */
+window.actEvView = id => { const a = actList().find(x => "ac|" + x.id === id); if (a) actOpen(a.id); };
+
+/* ---- interests: each person picks what they enjoy, for suggestions later ---- */
+const INT_SPORT = ["Golf", "Badminton", "Tennis", "Running", "Football", "Swimming", "Cycling", "Gym", "Yoga", "Climbing", "Walking"];
+const INT_OTHER = ["Live music", "Cooking", "Theatre", "Board games", "Reading", "Art", "Gardening", "Gaming", "Days out"];
+const intMine = () => { const m = me(); return (m && m.likes) || []; };
+const intSummary = () => { const L = intMine(); return L.length ? L.slice(0, 3).join(", ") + (L.length > 3 ? " and " + (L.length - 3) + " more" : "") : "What you enjoy, for suggestions"; };
+let intPick = [];
+window.intOpen = () => { const m = me(); if (!m) return setMe(); intPick = (m.likes || []).slice();
+  sheet({ c: "ink", dark: true, icon: "star", tag: esc(m.n), title: "Your interests", sub: "Helps Corkboard suggest things you'll enjoy", body: `<div id="intBody"></div>` }); intDraw(); };
+function intDraw() {
+  const c = t => `<button type="button" class="chip${intPick.includes(t) ? " on" : ""}" onclick='intTog(${JSON.stringify(t)})'>${intPick.includes(t) ? ic("tick") : ""}${esc(t)}</button>`;
+  const own = intPick.filter(t => !INT_SPORT.includes(t) && !INT_OTHER.includes(t));
+  $("intBody").innerHTML = kHead("Sports") + `<div class="sit-exp">${INT_SPORT.map(c).join("")}</div>` + kHead("Other things") + `<div class="sit-exp">${INT_OTHER.concat(own).map(c).join("")}</div>` +
+    `<div class="rows" style="margin-top:14px"><label class="row"><span class="ic">${ic("plus")}</span><input class="rin" id="intNew" maxlength="30" placeholder="Add your own"/></label></div>` +
+    `<p class="hint" style="margin:4px 4px 16px;line-height:1.6">Only used for suggestions in Activities. Change them any time.</p>` + cta("Save", "intSave()");
+  const n = $("intNew"); n.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); intAdd(); } });
+}
+window.intTog = t => { intPick = intPick.includes(t) ? intPick.filter(x => x !== t) : [...intPick, t]; intDraw(); };
+window.intAdd = () => { const v = noEmoji(($("intNew") || {}).value || "").trim().slice(0, 30); if (v && !intPick.some(x => x.toLowerCase() === v.toLowerCase())) intPick.push(v); intDraw(); };
+window.intSave = () => { const v = noEmoji(($("intNew") || {}).value || "").trim(); if (v) intAdd(); const m = me(); if (!m) return; m.likes = intPick.slice(0, 30); closeSheet(); save(); render(); toast("Interests saved"); };
+/* ---------- Events and invitations: a party with a link other parents open in their browser ----------
+   A party: { id, t, who person, d, m, m2, place, note, theme, by reply-by, diet ask about food?, inv how many invited,
+   due [{ t, d }], rid link id, key, at }. The invitation is encrypted on this phone with a key that only travels in the link.
+   Replies come back encrypted with the same key, only the family can read them, and they're deleted the day after. */
+const PT_THEMES = [["dino", "Dinosaurs", "linear-gradient(135deg,#9be15d,#00a087)", "🦖🌋"], ["football", "Football", "linear-gradient(135deg,#43e97b,#0b7d3a)", "⚽🥅"],
+  ["space", "Space", "linear-gradient(135deg,#3a1c71,#5b6cff)", "🚀🪐"], ["unicorn", "Unicorns", "linear-gradient(135deg,#f9a8d4,#a78bfa)", "🦄🌈"],
+  ["hero", "Superheroes", "linear-gradient(135deg,#ff512f,#f09819)", "🦸💥"], ["sea", "Under the sea", "linear-gradient(135deg,#4facfe,#0096c7)", "🐠🐙"],
+  ["plain", "Simple", "linear-gradient(135deg,#14152b,#3a3c7a)", "🎉🎈"]];
+const ptTheme = k => PT_THEMES.find(x => x[0] === k) || PT_THEMES[PT_THEMES.length - 1];
+const ptHex = (c, d) => /^#[0-9a-f]{6}$/i.test(String(c || "")) ? c : d;
+const ptOwn = o => o && o.h ? { h: String(o.h).slice(0, 60), p: String(o.p || "").slice(0, 280), foot: String(o.foot || "").slice(0, 60), c1: ptHex(o.c1, "#6c6cff"), c2: ptHex(o.c2, "#14152b"), em: String(o.em || "").replace(/[\w\s<>"'&]/g, "").slice(0, 12) } : null;
+const ptList = () => S.parties || (S.parties = []);
+const ptLink = p => location.origin + location.pathname.replace(/[^/]*$/, "") + "?party=" + p.rid + "#" + p.key;
+const ptWhen = p => fmtDay(p.d, { weekday: "long", day: "numeric", month: "long" }) + (p.m ? ", " + fmt12(p.m).replace(":00", "").replace(" ", "").toLowerCase() + (p.m2 ? " to " + fmt12(p.m2).replace(":00", "").replace(" ", "").toLowerCase() : "") : "");
+/* the calendar shows each party */
+const ptEvs = () => ptList().filter(p => p.d).map(p => ({ id: "pt|" + p.id, t: p.t, d: p.d, r: "n", m: p.m || "", m2: p.m2 || "", a: !p.m, n: p.place || "", y: "event", ps: p.who ? [p.who] : [], ro: 1, pt: p.id }));
+/* the day after a party: delete the link and every reply, so other children's details aren't kept */
+async function ptTidy() {
+  if (!sync.f || !sync.fid) return;
+  for (const p of ptList()) { if (!p.rid || !p.d || p.d >= addD(T(), -1)) continue;
+    try { const rs = await sync.f.getDocs(sync.f.collection(sync.db, "rsvp", p.rid, "r")); for (const d of rs.docs) await sync.f.deleteDoc(d.ref); await sync.f.deleteDoc(sync.f.doc(sync.db, "rsvp", p.rid)); } catch (e) { continue; }
+    delete p.rid; delete p.key; p.done = 1; save(); }
+}
+setTimeout(() => { try { ptTidy(); } catch (e) {} }, 8000);
+
+/* Activities page: upcoming events, and the way to plan one */
+function ptSection() {
+  const t = T(), L = ptList().filter(p => p.d >= t).sort((a, b) => a.d < b.d ? -1 : 1);
+  return (L.length ? kHead("Coming up") + `<div class="list">${L.map(p => { const th = ptTheme(p.theme), n = (p.cnt || {});
+    return `<button type="button" class="li mcard act-card" onclick="ptView('${p.id}')"><span class="thumb" style="background:${th[2]}">${th[3].slice(0, 2)}</span><span class="tx"><b>${esc(p.t)}</b><small>${esc(fmtDay(p.d, { weekday: "short", day: "numeric", month: "short" }))}${p.place ? " · " + esc(p.place) : ""}</small>${n.y !== undefined ? `<small>${n.y} coming${n.n ? ", " + n.n + " can't" : ""}${p.inv && p.inv > (n.y || 0) + (n.n || 0) ? ", " + (p.inv - (n.y || 0) - (n.n || 0)) + " not replied yet" : ""}</small>` : ""}</span><span class="go">${ic("chev")}</span></button>`; }).join("")}</div>` : "");
+}
+
+/* ---- plan an event ---- */
+let pt = null;
+window.ptOpen = id => {
+  if (!sync.fid || !sync.f) return setSheet("spark", "Activities", "Plan an event", "Invitations need sync", `<div class="ptip"><span class="pi">${ic("cloud")}</span><span><b>Turn on sync first</b><small>The invitation page is kept online until the party, so it needs sync. Settings → ${isFlat() || isSolo() ? "Sync" : "Family sync"}.</small></span></div>`);
+  const p = id ? ptList().find(x => x.id === id) : null, kid = P().find(x => x.kid);
+  pt = p ? JSON.parse(JSON.stringify(p)) : { t: "", who: kid ? kid.id : "", d: "", m: "", m2: "", place: "", note: "", theme: "", by: "", diet: true, inv: "", due: [] };
+  pt._id = p ? p.id : "";
+  ptSheet(p, kid);
+};
+window.ptFindVenue = () => { const k = ptKid(pt), age = k ? ptTurns(k, pt.d) || rsAge(k) : ""; findOpen("venue", k && k.kid ? "children's party venue" + (age ? " for a " + age + " year old" : "") + (pt.inv ? ", about " + pt.inv + " children" : "") : "party venue" + (pt.inv ? " for about " + pt.inv + " people" : "")); };
+window.ptResume = () => { if (!pt) return; const p = pt._id ? ptList().find(x => x.id === pt._id) : null, kid = P().find(x => x.kid); ptSheet(p, kid, pt.t); };
+function ptSheet(p, kid, t) {
+  sheet({ c: "meal", icon: "spark", tag: p ? "Event" : "Plan an event", input: true, ph: kid ? "e.g. " + kid.n + "'s birthday party" : "e.g. Birthday party", title: t != null ? t : p ? p.t : "", sub: p ? ptWhen(p) : "We'll make an invitation link to share", body: `<div id="ptBody"></div>` });
+  const ti = $("shTitle"); ti.addEventListener("input", () => { pt.t = noEmoji(ti.value).trim(); });
+  ptDraw();
+};
+function ptDraw() {
+  const x = pt, b = $("ptBody"); if (!b) return;
+  const sb = document.querySelector("#sheet .sh-body"), keep = sb ? sb.scrollTop : 0;
+  const row = (icon, label, ctl) => `<label class="row"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic(icon)}</span>${label}${ctl}</label>`;
+  const kids = P().filter(p => p.kid), ppl = kids.length ? kids : P();
+  b.innerHTML = (ppl.length > 1 || kids.length ? kHead("Whose party") + `<div class="who">${ppl.map(p => `<button type="button" class="${x.who === p.id ? "on" : ""}" onclick="ptSet('who','${x.who === p.id ? "" : p.id}')">${av(p, 50)}${esc(p.n)}</button>`).join("")}</div>` : "") +
+    `<div class="rows">` + row("cal", "Date", `<input type="date" value="${x.d}" min="${T()}" onchange="ptSet('d',this.value)"/>`) + row("clock", "Starts at", `<input type="time" value="${x.m}" onchange="ptSet('m',this.value,1)"/>`) + row("clock", "Ends at", `<input type="time" value="${x.m2}" onchange="ptSet('m2',this.value,1)"/>`) + `</div>` +
+    `<div class="rows">` + row("pin", "Where", `<input type="text" value="${esc(x.place)}" placeholder="e.g. Jump Inc, Gosforth" oninput="pt.place=this.value"/>`) + row("note", "Note", `<input type="text" value="${esc(x.note)}" placeholder="e.g. Wear socks for the trampolines" oninput="pt.note=this.value"/>`) + `<button type="button" class="row" onclick="ptFindVenue()"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("search")}</span><span>Find a venue${PLUS_TAG}<small>Corkboard searches for places near you</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button></div>` +
+    kHead("Pick a look") + `<div class="inv-grid">${ptOwnTile(x)}${PT_THEMES.map(([k, n, bg, em]) => `<button type="button" class="inv-th${x.theme === k ? " on" : ""}" onclick="ptSet('theme','${k}')"><span class="inv-art" style="background:${bg}">${em}</span><b>${esc(n)}</b></button>`).join("")}</div>` +
+    `<div id="ptBes">${ptBesBody(x)}</div>` +
+    kHead("Replies") + `<div class="rows">` + row("cal", "Reply by", `<input type="date" value="${x.by}" ${x.d ? `max="${x.d}"` : ""} onchange="ptSet('by',this.value,1)"/>`) +
+    row("people", "How many invited", `<input type="number" inputmode="numeric" min="1" max="60" value="${esc(String(x.inv || ""))}" placeholder="Optional" oninput="pt.inv=this.value"/>`) +
+    row("fruit", "Ask about food needs", `<span class="tog"><input type="checkbox" ${x.diet ? "checked" : ""} onchange="pt.diet=this.checked"/><i></i></span>`) + `</div>` +
+    `<p class="hint" style="margin:-4px 4px 14px;line-height:1.5">Parents add their child's name and any allergies. Only your family sees the answers, and Corkboard deletes them the day after the party.</p>` +
+    kHead("Payments") + `<div class="rows">${(x.due || []).map((p, i) => `<div class="row"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("card")}</span><span>${esc(p.t || "Payment")}<small>Due ${esc(fmtDay(p.d, { weekday: "short", day: "numeric", month: "short" }))}</small></span><button type="button" class="go act-x" aria-label="Remove" onclick="ptDueDel(${i})">${ic("x")}</button></div>`).join("")}` +
+      row("card", "Payment", `<input type="text" id="ptDueT" placeholder="e.g. Venue deposit £50"/>`) + row("cal", "Due", `<input type="date" id="ptDueD"/>`) + `</div>` +
+    `<button type="button" class="btn2 act-due-btn" onclick="ptDueAdd()">${ic("plus")}Add payment</button>` +
+    cta(x._id ? "Save" : "Make the invitation", "ptSave()") + (x._id ? `<button type="button" class="del" onclick="ptDel()">Delete event</button>` : "");
+  const s2 = document.querySelector("#sheet .sh-body"); if (s2) s2.scrollTop = keep;
+}
+Object.defineProperty(window, "pt", { get: () => pt, configurable: true });
+window.ptSet = (k, v, quiet) => { pt[k] = v; if (k === "who" && v && !pt.t) { const p = person(v), ti = $("shTitle"); if (p && ti && !ti.value.trim()) { ti.value = p.n + "'s birthday party"; pt.t = ti.value; } } if (!quiet) ptDraw(); };
+window.ptDueAdd = () => { const t = noEmoji(($("ptDueT") || {}).value || "").trim(), d = ($("ptDueD") || {}).value; if (!d) return toast("Pick the date it's due"); (pt.due = pt.due || []).push({ t: t || "Payment", d }); ptDraw(); };
+window.ptDueDel = i => { pt.due.splice(i, 1); ptDraw(); };
+/* ---- a one-off design from what the child likes (PLUS) ---- */
+const ptTurns = (k, d) => { if (!k || !k.dob || !d) return ""; let a = +d.slice(0, 4) - +k.dob.slice(0, 4); if (d.slice(5) < k.dob.slice(5)) a--; return a > 0 && a < 19 ? String(a) : ""; };
+const ptKid = x => person(x.who) || (P().find(p => p.kid) || null);
+function ptOwnTile(x) { const o = ptOwn(x.own), k = ptKid(x);
+  return `<button type="button" class="inv-th inv-own${x.theme === "own" ? " on" : ""}" onclick="${o ? "ptSet('theme','own')" : "ptBespoke()"}"><span class="inv-art" style="background:${o ? `linear-gradient(135deg,${o.c1},${o.c2})` : "var(--c-info-bg)"}">${o ? o.em : `<span class="inv-sp">${ic("spark")}</span>`}</span><b>${k ? "Made for " + esc(k.n) : "Made for you"}</b>${PLUS_TAG}</button>`; }
+function ptBesBody(x) { const o = ptOwn(x.own);
+  if (x.theme !== "own" || !o) return "";
+  return `<div class="pt-own-prev">${ptCard(Object.assign({}, x, { t: ($("shTitle") || {}).value || x.t || "" }))}<button type="button" class="btn2 act-due-btn" onclick="ptBespoke(1)">${ic("spark")}Try another design</button></div>`; }
+window.ptBespoke = async () => {
+  const x = pt, k = ptKid(x), el = $("ptBes"); if (!el) return;
+  if (!signedIn() || !/^https?:$/.test(location.protocol)) return toast("Sign in with your family account to use this");
+  if (navigator.onLine === false) return toast("This needs the internet");
+  if (!k) return toast("Pick whose party it is first");
+  const typed = noEmoji((($("ptLikes") || {}).value) || "").trim();
+  if (typed) { k.likes = [...new Set((k.likes || []).concat(typed.split(/,|\band\b/).map(w => w.trim()).filter(Boolean)))].slice(0, 12); save(); }
+  const likes = (k.likes || []).join(", ");
+  if (!likes) { pt.theme = "own"; el.innerHTML = `<div class="pt-likes">${kHead("What's " + esc(k.n) + " into?")}<div class="rows"><label class="row"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("star")}</span><input type="text" id="ptLikes" placeholder="e.g. dinosaurs, Lego, swimming"/></label></div><button type="button" class="btn2 act-due-btn" onclick="ptBespoke()">${ic("spark")}Design the invitation</button></div>`; setTimeout(() => { const i = $("ptLikes"); i && i.focus(); }, 50); return; }
+  el.innerHTML = `<div class="rs-wait ml-wait"><span class="rs-spin"></span><b>Corkboard is designing ${esc(k.n)}'s invitation…</b><small>This takes about 10 seconds</small></div>`;
+  const when = x.d ? fmtDay(x.d, { weekday: "long", day: "numeric", month: "long" }) + (x.m ? " " + fmt12(x.m) : "") : "";
+  try { const j = await asApi({ mode: "bespoke", kid: k.n, age: ptTurns(k, x.d), likes, t: ($("shTitle") || {}).value || x.t || "", when, place: x.place || "" });
+    const o = ptOwn(j); if (!o) throw { msg: "No design came back. Try again" };
+    if (!$("ptBes")) return; pt.own = o; pt.theme = "own"; ptDraw();
+  } catch (e) { const m = $("ptBes"); if (m) m.innerHTML = `<div class="hint ml-ai-note">${esc((e && e.msg) || "That didn't work this time")}. <button type="button" class="lnk" onclick="ptBespoke()">Try again</button></div>`; }
+};
+/* encrypt what other parents see and put it online */
+async function ptPublish(p) {
+  if (!p.key) p.key = b64u(crypto.getRandomValues(new Uint8Array(32)));
+  if (!p.rid) p.rid = b64u(crypto.getRandomValues(new Uint8Array(16)));
+  const m = me(), kid = person(p.who);
+  const body = { v: 1, t: p.t, kid: kid ? kid.n : "", from: m ? m.n : "", d: p.d, m: p.m, m2: p.m2, place: p.place, note: p.note, theme: p.theme || "plain", own: p.theme === "own" ? ptOwn(p.own) : null, by: p.by, diet: !!p.diet };
+  const iv = crypto.getRandomValues(new Uint8Array(12)), k = await crypto.subtle.importKey("raw", ub64u(p.key), "AES-GCM", false, ["encrypt"]);
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k, new TextEncoder().encode(JSON.stringify(body))));
+  const exp = new Date(p.d + "T23:59:00").getTime() + 864e5;
+  await sync.f.setDoc(sync.f.doc(sync.db, "rsvp", p.rid), { fid: sync.fid, exp: sync.f.Timestamp.fromMillis(exp), iv: b64u(iv), ct: b64u(ct), at: Date.now() });
+}
+window.ptSave = async () => {
+  const ti = $("shTitle"), name = noEmoji((ti && ti.value) || "").trim();
+  if (!name) { ti && ti.focus(); return toast("Give it a name"); }
+  if (!pt.d) return toast("Pick the date");
+  const o = { id: pt._id || uid(), t: name.slice(0, 80), who: pt.who || "", d: pt.d, m: pt.m || "", m2: pt.m2 || "", place: String(pt.place || "").trim().slice(0, 80), note: String(pt.note || "").trim().slice(0, 140),
+    theme: pt.theme === "own" && !ptOwn(pt.own) ? "plain" : pt.theme || "plain", own: ptOwn(pt.own), by: pt.by || "", diet: !!pt.diet, inv: Math.max(0, Math.min(60, parseInt(pt.inv, 10) || 0)) || "", due: (pt.due || []).slice(0, 8), rid: pt.rid, key: pt.key, cnt: pt.cnt, at: pt.at || Date.now() };
+  const btn = document.querySelector("#sheet .cta"); if (btn) btn.disabled = true;
+  try { await ptPublish(o); } catch (e) { if (btn) btn.disabled = false; return toast(/permission/i.test(String(e && e.message)) ? "Couldn't make the link. Check the new Firestore rules are published" : "Couldn't make the link. Check you're online"); }
+  const L = ptList(), i = L.findIndex(x => x.id === o.id); if (i >= 0) L[i] = o; else L.push(o);
+  save(); if (i >= 0) { closeSheet(); toast("Saved. The invitation link shows the changes"); render(); } else ptShareSheet(o.id, true);
+};
+window.ptDel = async () => {
+  const p = ptList().find(x => x.id === pt._id); if (!p) return;
+  if (p.rid) try { const rs = await sync.f.getDocs(sync.f.collection(sync.db, "rsvp", p.rid, "r")); for (const d of rs.docs) await sync.f.deleteDoc(d.ref); await sync.f.deleteDoc(sync.f.doc(sync.db, "rsvp", p.rid)); } catch (e) { return toast("Couldn't delete it. Check you're online"); }
+  S.parties = ptList().filter(x => x.id !== p.id); closeSheet(); save(); render(); toast("Event and its replies deleted");
+};
+
+/* ---- share the link ---- */
+let ptUrl = "";
+window.ptShareSheet = (id, fresh) => {
+  const p = ptList().find(x => x.id === id); if (!p || !p.rid) return;
+  ptUrl = ptLink(p);
+  setSheet("spark", "Event", fresh ? "Your invitation is ready" : "Invitation link", p.t, "");
+  sheetBody(ptCard(p) + cta("Share the invitation", "ptShare('" + p.id + "')") + `<button type="button" class="btn2" style="width:100%;margin-top:10px" onclick="copyText(window.ptUrlNow,'Link copied')">Copy the link</button>` +
+    `<p class="hint" style="margin:14px 4px 0;line-height:1.6">Drop it in the class WhatsApp group or send it by text. It opens in their browser, with no app or account needed. Replies show up here as they come in.</p>`);
+};
+Object.defineProperty(window, "ptUrlNow", { get: () => ptUrl, configurable: true });
+window.ptShare = async id => { const p = ptList().find(x => x.id === id); if (!p) return; const txt = `You're invited to ${p.t}! Tap to reply:`;
+  try { if (navigator.share) return await navigator.share({ title: p.t, text: txt, url: ptLink(p) }); } catch (e) { if (e && e.name === "AbortError") return; } copyText(txt + " " + ptLink(p), "Invitation copied"); };
+/* the invitation card, as other parents see it (also used on their page) */
+const ptCard = (b, kid) => { const th = ptTheme(b.theme), o = b.theme === "own" ? ptOwn(b.own) : null, when = b.d ? fmtDay(b.d, { weekday: "long", day: "numeric", month: "long" }) + (b.m ? " · " + fmt12(b.m).replace(":00", "").replace(" ", "").toLowerCase() + (b.m2 ? "–" + fmt12(b.m2).replace(":00", "").replace(" ", "").toLowerCase() : "") : "") : "";
+  if (o) return `<div class="inv-card pt-card inv-mine"><div class="inv-top" style="background:linear-gradient(135deg,${o.c1},${o.c2})"><span class="inv-blocks">${esc(o.em)}</span><small>${esc(when)}</small><h3>${esc(o.h)}</h3><p>${esc(o.p)}</p>${b.place ? `<p class="inv-pl">${ic("pin")}${esc(b.place)}</p>` : ""}</div><div class="inv-bot"><span>${esc(b.note || o.foot)}</span></div></div>`;
+  return `<div class="inv-card pt-card"><div class="inv-top" style="background:${th[2]}"><span class="inv-blocks">${th[3]}</span><small>${esc(when)}</small><h3>${esc(b.t)}</h3>${b.place ? `<p>${esc(b.place)}</p>` : ""}</div>${b.note ? `<div class="inv-bot"><span>${esc(b.note)}</span></div>` : ""}</div>`; };
+
+/* ---- see the replies ---- */
+async function ptReplies(p) {
+  const rs = await sync.f.getDocs(sync.f.collection(sync.db, "rsvp", p.rid, "r")), k = await crypto.subtle.importKey("raw", ub64u(p.key), "AES-GCM", false, ["decrypt"]), out = [];
+  for (const d of rs.docs) { const x = d.data(); try { out.push(Object.assign({ id: d.id, at: x.at }, JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: ub64u(x.iv) }, k, ub64u(x.ct)))))); } catch (e) {} }
+  return out.sort((a, b) => (b.y ? 1 : 0) - (a.y ? 1 : 0) || String(a.c || "").localeCompare(String(b.c || "")));
+}
+window.ptView = async id => {
+  const p = ptList().find(x => x.id === id); if (!p) return;
+  sheet({ c: "meal", icon: "spark", tag: "Event", title: p.t, sub: ptWhen(p) + (p.place ? " · " + p.place : ""), body: `<div class="rcp-wait"><div class="bar"><i style="width:60%"></i></div></div>` });
+  let R = []; if (p.rid) { try { R = await ptReplies(p); } catch (e) { R = null; } }
+  if (!$("sheet")) return;
+  const y = (R || []).filter(r => r.y), n = (R || []).filter(r => !r.y), wait = p.inv ? Math.max(0, p.inv - (R || []).length) : null;
+  p.cnt = { y: y.length, n: n.length }; persist();
+  const row = r => `<div class="li"><span class="tx"><b>${esc(r.c || "Someone")}</b><small>${[r.p ? "From " + esc(r.p) : "", r.f ? `<span class="${/nut|allerg|egg|dairy|gluten|celiac|coeliac|sesame|shellfish/i.test(r.f) ? "rf-warn" : ""}">${esc(r.f)}</span>` : ""].filter(Boolean).join(" · ")}${r.x ? (r.f || r.p ? "<br>" : "") + "“" + esc(r.x) + "”" : ""}</small></span><span class="rsvp ${r.y ? "ok" : "no"}">${r.y ? "Coming" : "Can't come"}</span></div>`;
+  sheetBody((R === null ? `<div class="mk-flag" style="margin-bottom:16px"><span class="pi">${ic("cloud")}</span><span><b>Couldn't load the replies</b><small>Check you're online and open it again</small></span></div>` : "") +
+    `<div class="rsvp-sum"><div><b>${y.length}</b><small>Coming</small></div><div><b>${n.length}</b><small>Can't come</small></div><div><b>${wait === null ? "–" : wait}</b><small>${wait === null ? "Invited: not set" : "Not replied"}</small></div></div>` +
+    (R && R.length ? kHead("Replies", p.diet ? "food needs only your family sees" : "") + `<div class="list">${y.concat(n).map(row).join("")}</div>` : `<p class="hint" style="margin:0 4px 16px;line-height:1.6">No replies yet. Share the link and answers show up here as they come in.</p>`) +
+    ((p.due || []).length ? `<div class="rows" style="margin-top:14px">${p.due.map(d => `<div class="row"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("card")}</span><span>${esc(d.t || "Payment")}<small>Due ${esc(fmtDay(d.d, { weekday: "short", day: "numeric", month: "short" }))}</small></span></div>`).join("")}</div>` : "") +
+    (p.rid ? cta("Share the invitation link", "ptShareSheet('" + p.id + "')") + (wait ? `<button type="button" class="btn2" style="width:100%;margin-top:10px" onclick="ptNudge('${p.id}')">Send a reminder to the group</button>` : "") : "") +
+    `<button type="button" class="del" onclick="ptOpen('${p.id}')">Edit event</button>`);
+};
+window.ptNudge = async id => { const p = ptList().find(x => x.id === id); if (!p) return; const txt = `Just a reminder about ${p.t} on ${fmtDay(p.d, { weekday: "long", day: "numeric", month: "long" })}.${p.by ? " Please reply by " + fmtDay(p.by, { weekday: "long", day: "numeric", month: "long" }) + "." : ""} Tap to reply:`;
+  try { if (navigator.share) return await navigator.share({ title: p.t, text: txt, url: ptLink(p) }); } catch (e) { if (e && e.name === "AbortError") return; } copyText(txt + " " + ptLink(p), "Reminder copied"); };
+window.ptEvView = id => { const p = ptList().find(x => "pt|" + x.id === id); if (p) ptView(p.id); };
+
+/* ---- the page other parents see: opened from the link, no account, none of the family's data ---- */
+function ptBoot() {
+  const id = new URLSearchParams(location.search).get("party"); if (!id) return false;
+  const key = location.hash.slice(1); try { history.replaceState(null, "", location.pathname + "?party=" + id + (key ? "#" + key : "")); } catch (e) {}
+  document.body.classList.add("sit-mode");
+  const el = document.createElement("div"); el.id = "sit"; el.className = "pt-guest"; document.body.appendChild(el);
+  const msg = (t, s) => { el.innerHTML = `<div class="s-hd"><span class="s-chip">${ic("spark")}Corkboard</span><h1>${esc(t)}</h1><p>${esc(s)}</p></div>`; };
+  msg("Opening…", "Getting the invitation");
+  if (!/^[A-Za-z0-9_-]{16,40}$/.test(id) || !/^[A-Za-z0-9_-]{40,50}$/.test(key)) { msg("This link isn't complete", "Ask for the invitation to be sent again, and open the whole link."); return true; }
+  (async () => {
+    try {
+      await fbBase;
+      const [{ initializeApp }, f] = await Promise.all([import(FBG + "firebase-app.js"), import(FBG + "firebase-firestore.js")]);
+      const app = initializeApp(FB);
+      if (APPCHECK_SITE_KEY) { try { const ac = await import(FBG + "firebase-app-check.js"); ac.initializeAppCheck(app, { provider: new ac.ReCaptchaEnterpriseProvider(APPCHECK_SITE_KEY), isTokenAutoRefreshEnabled: false }); } catch (e) {} }
+      const db = f.getFirestore(app);
+      let snap; try { snap = await f.getDoc(f.doc(db, "rsvp", id)); } catch (e) { snap = null; }
+      if (!snap || !snap.exists()) return msg("This invitation has finished", "The party may have been and gone, or the family cancelled the link.");
+      const d = snap.data(), k = await crypto.subtle.importKey("raw", ub64u(key), "AES-GCM", false, ["decrypt", "encrypt"]);
+      let b; try { b = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: ub64u(d.iv) }, k, ub64u(d.ct)))); } catch (e) { return msg("This link isn't complete", "Part of it may have been cut off. Ask for the invitation to be sent again."); }
+      ptGuest(el, b, async r => {
+        const mine = JSON.parse(localStorage.getItem("cb-rsvp-" + id) || "null") || { rid: b64u(crypto.getRandomValues(new Uint8Array(12))), tok: b64u(crypto.getRandomValues(new Uint8Array(18))) };
+        const iv = crypto.getRandomValues(new Uint8Array(12)), ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k, new TextEncoder().encode(JSON.stringify(r))));
+        await f.setDoc(f.doc(db, "rsvp", id, "r", mine.rid), { iv: b64u(iv), ct: b64u(ct), tok: mine.tok, at: Date.now() });
+        try { localStorage.setItem("cb-rsvp-" + id, JSON.stringify(Object.assign(mine, { last: r }))); } catch (e) {}
+      }, (() => { try { return (JSON.parse(localStorage.getItem("cb-rsvp-" + id) || "null") || {}).last; } catch (e) { return null; } })());
+    } catch (e) { msg("Couldn't open this invitation", "Check you're online and try again."); }
+  })();
+  return true;
+}
+function ptGuest(el, b, send, last) {
+  let g = last ? Object.assign({}, last) : { y: true, c: "", p: "", f: "", x: "" }, done = !!last;
+  const by = b.by ? fmtDay(b.by, { weekday: "long", day: "numeric", month: "long" }) : "";
+  const draw = () => {
+    el.innerHTML = `<div class="pt-hd">${ptCard(b)}</div>` +
+      (b.from ? `<p class="pt-from">From ${esc(b.from)}${b.kid ? " (" + esc(b.kid) + "'s family)" : ""} via Corkboard</p>` : "") +
+      (done ? `<div class="sc pt-done"><div class="sr"><span class="pi">${ic("tick")}</span><span class="tx"><b>${g.y ? "Thanks, see you there!" : "Thanks for letting them know"}</b><small>${esc(g.c || "Your reply")} · ${g.y ? "Coming" : "Can't come"}${g.f ? " · " + esc(g.f) : ""}</small></span></div></div><button type="button" class="btn2 pt-chg" onclick="ptgChange()">Change my reply</button>` :
+      `<div class="k">Can they come?${by ? ` <span class="k-sub">· please reply by ${esc(by)}</span>` : ""}</div><div class="sit-exp"><button type="button" class="chip${g.y ? " on" : ""}" onclick="ptgSet('y',true)">${g.y ? ic("tick") : ""}Coming</button><button type="button" class="chip${!g.y ? " on" : ""}" onclick="ptgSet('y',false)">${!g.y ? ic("tick") : ""}Can't make it</button></div>` +
+      `<div class="sc pt-f"><label class="sr"><span class="pi">${ic("user")}</span><input id="pgC" maxlength="40" placeholder="Child's name" value="${esc(g.c)}"/></label><label class="sr"><span class="pi">${ic("people")}</span><input id="pgP" maxlength="40" placeholder="Your name (optional)" value="${esc(g.p)}"/></label>` +
+      (b.diet && g.y ? `<label class="sr"><span class="pi">${ic("fruit")}</span><input id="pgF" maxlength="120" placeholder="Any allergies or food needs?" value="${esc(g.f)}"/></label>` : "") +
+      `<label class="sr"><span class="pi">${ic("chat")}</span><input id="pgX" maxlength="140" placeholder="A message (optional)" value="${esc(g.x)}"/></label></div>` +
+      `<button type="button" class="cta pt-send" onclick="ptgSend()">Send reply<i>${ic("tick")}</i></button>` +
+      `<p class="s-ft">Only ${esc(b.kid ? b.kid + "'s" : "the")} family sees your reply. Corkboard deletes it the day after the party. No app or account needed.</p>`);
+  };
+  const grab = () => { const v = i => (document.getElementById(i) || {}).value; ["c", "p", "f", "x"].forEach(k => { const x = v("pg" + k.toUpperCase()); if (x !== undefined) g[k] = String(x).trim(); }); };
+  window.ptgSet = (k, v) => { grab(); g[k] = v; draw(); };
+  window.ptgChange = () => { done = false; draw(); };
+  window.ptgSend = async () => { grab(); if (!g.c) { const c = document.getElementById("pgC"); if (c) c.focus(); return toast("Add your child's name"); }
+    const btn = el.querySelector(".pt-send"); if (btn) btn.disabled = true;
+    try { await send({ y: !!g.y, c: g.c.slice(0, 40), p: g.p.slice(0, 40), f: g.y && b.diet ? g.f.slice(0, 120) : "", x: g.x.slice(0, 140) }); done = true; draw(); }
+    catch (e) { if (btn) btn.disabled = false; toast("Couldn't send it. Check you're online and try again"); } };
+  draw();
+}
+/* ---- Find something new (PLUS): Corkboard searches the web for local clubs, classes and venues ---- */
+let fd = null;
+const FD_WHEN = [["", "Any time"], ["weekday evenings", "Weekday evenings"], ["Saturday", "Saturdays"], ["Sunday", "Sundays"], ["weekday daytime", "Weekday daytime"]];
+window.findOpen = (kind, q) => {
+  const m = me(), kid = P().find(p => p.kid);
+  fd = { kind: kind || "club", q: q || "", who: kind === "venue" ? "" : (actF === "kids" && kid ? kid.id : m ? m.id : ""), when: "", area: S.actArea || "", res: null, busy: false };
+  sheet({ c: "meal", icon: "spark", tag: fd.kind === "venue" ? "Find a venue" : "Find something new", title: fd.kind === "venue" ? "Where to hold it" : "What are you looking for?", sub: "Corkboard searches the web for real places near you", body: `<div id="fdBody"></div>` });
+  findDraw();
+};
+function findDraw() {
+  const x = fd, b = $("fdBody"); if (!b) return;
+  const row = (icon, label, ctl) => `<label class="row"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic(icon)}</span>${label}${ctl}</label>`;
+  if (x.busy) { b.innerHTML = `<div class="rs-wait"><span class="rs-spin"></span><b>Corkboard is searching near ${esc(x.area)}…</b><small>This can take up to a minute</small></div>`; return; }
+  if (x.res) return findRes();
+  const venue = x.kind === "venue", ppl = P();
+  b.innerHTML = (venue ? "" : `<div class="scrollx fd-k">${ACT_KINDS.filter(k => k[0] !== "other").map(([k, e, l]) => `<button type="button" class="chip${x.q === l ? " on" : ""}" onclick="findSet('q','${esc(l)}')">${e} ${esc(l)}</button>`).join("")}</div>`) +
+    `<div class="rows">` + row("search", "What", `<input type="text" id="fdQ" value="${esc(x.q)}" placeholder="${venue ? "e.g. soft play party for 15 kids" : "e.g. tennis lessons for beginners"}" oninput="fd.q=this.value"/>`) +
+    row("pin", "Area", `<input type="text" id="fdA" value="${esc(x.area)}" placeholder="e.g. Gosforth" oninput="fd.area=this.value"/>`) + `</div>` +
+    (!venue && ppl.length > 1 ? kHead("Who's it for") + `<div class="who">${ppl.map(p => `<button type="button" class="${x.who === p.id ? "on" : ""}" onclick="findSet('who','${x.who === p.id ? "" : p.id}')">${av(p, 50)}${esc(p.n)}</button>`).join("")}</div>` : "") +
+    (!venue ? kHead("When suits") + `<div class="scrollx">${FD_WHEN.map(([k, l]) => `<button type="button" class="chip${x.when === k ? " on" : ""}" onclick="findSet('when','${k}')">${esc(l)}</button>`).join("")}</div>` : "") +
+    `<p class="hint fd-hint">${PLUS_TAG} Only type a town or area, not your address. Corkboard sends what you've picked here to search the web.</p>` +
+    cta("Search", "findGo()") + (venue && pt ? `<button type="button" class="btn2 fd-back" onclick="ptResume()">${ic("chevL")}Back to the event</button>` : "");
+}
+window.findSet = (k, v) => { const q = $("fdQ"), a = $("fdA"); if (q) fd.q = q.value; if (a) fd.area = a.value; fd[k] = v; findDraw(); };
+window.findGo = async () => {
+  const x = fd, q = noEmoji(x.q || "").trim().slice(0, 80), area = noEmoji(x.area || "").trim().slice(0, 60);
+  if (!q) return toast(x.kind === "venue" ? "Say what kind of place" : "Pick or type what you're looking for");
+  if (!area) { const a = $("fdA"); a && a.focus(); return toast("Add your town or area"); }
+  if (/\b[a-z]{1,2}\d[a-z\d]?\s*\d[a-z]{2}\b/i.test(area) || /^\d+\s/.test(area)) return toast("Just the town or area, please. No postcode or house number");
+  if (!signedIn() || !/^https?:$/.test(location.protocol)) return toast("Sign in with your family account to use this");
+  if (navigator.onLine === false) return toast("Searching needs the internet");
+  if (S.actArea !== area) { S.actArea = area; save(); }
+  const p = person(x.who), age = p && p.kid ? rsAge(p) : "";
+  const who = p ? (p.kid ? (age ? "a " + age + " year old" : "a child") : "an adult") : "";
+  const likes = p && (p.likes || []).length ? "They enjoy " + p.likes.slice(0, 6).join(", ") : "";
+  x.busy = true; x.area = area; x.q = q; findDraw();
+  try { let r = await rsApi({ mode: "find", kind: x.kind, q, area, who, when: x.when, extra: likes });
+    for (let i = 0; i < 5 && !r.done; i++) { if (!$("fdBody")) return; r = await rsApi({ mode: "find", state: r.state }); }
+    if (!r.done) throw { msg: "The search took too long" };
+    x.res = r.result || { items: [] };
+  } catch (e) { x.busy = false; if (!$("fdBody")) return; findDraw(); return toast((e && e.msg) || "That didn't work this time"); }
+  x.busy = false; findDraw();
+};
+function findRes() {
+  const x = fd, b = $("fdBody"), L = (x.res.items || []), venue = x.kind === "venue";
+  const it = (r, i) => `<div class="li mcard fd-card"><span class="tx"><b>${esc(r.name)}</b><small>${esc([r.what, r.when, r.price].filter(Boolean).join(" · "))}</small>${r.where ? `<small class="fd-pl"><span>${ic("pin")}</span>${esc(r.where)}</small>` : ""}${r.note ? `<small class="fd-note">${esc(r.note)}</small>` : ""}
+    <span class="fd-acts"><button type="button" class="btn2" onclick="findWeb(${i})">${ic("ext")}Website</button><button type="button" class="btn2 fd-add" onclick="findAdd(${i})">${ic(venue ? "tick" : "plus")}${venue ? "Use this" : "Add"}</button></span></span></div>`;
+  b.innerHTML = (L.length ? kHead(x.res.summary || "What Corkboard found") + `<div class="list">${L.map(it).join("")}</div>` : `<div class="nothing">Nothing came back for that. Try a wider area or different words</div>`) +
+    `<div class="ptip fd-tip"><span class="pi">${ic("shield")}</span><span><b>Check before you sign up</b><small>${venue ? "Prices and dates change, so check with the venue before you book." : "Check prices and times on their site. For children's clubs, ask if coaches are DBS checked and if the club is affiliated with its sport's national body."}</small></span></div>` +
+    `<button type="button" class="btn2 act-due-btn" onclick="fd.res=null;findDraw()">${ic("search")}Search again</button>` + (venue && pt ? `<button type="button" class="btn2 act-due-btn" onclick="ptResume()">${ic("chevL")}Back to the event</button>` : "");
+}
+window.findWeb = i => { const r = ((fd && fd.res && fd.res.items) || [])[i]; if (r && /^https:\/\//.test(r.url)) window.open(r.url, "_blank", "noopener"); };
+window.findAdd = i => {
+  const r = ((fd && fd.res && fd.res.items) || [])[i]; if (!r) return;
+  if (fd.kind === "venue") { if (pt) { pt.place = (r.name + (r.where ? ", " + r.where : "")).slice(0, 80); ptResume(); } return; }
+  const kd = ACT_KINDS.find(k => k[2] === fd.q), who = fd.who;
+  actOpen();
+  Object.assign(ac, { k: kd ? kd[0] : "other", t: r.name.slice(0, 60), place: (r.where || "").slice(0, 80), link: /^https:\/\//.test(r.url) ? r.url.slice(0, 300) : "", note: [r.when, r.price].filter(Boolean).join(" · ").slice(0, 140) });
+  if (kd) { ac._kit = kd[3]; ac.kit = kd[3].split(/,\s*/); }
+  if (who) ac.ps = [who];
+  const p = person(who); if (p && p.kid && ac.r !== "n") ac.term = true;
+  const ti = $("shTitle"); if (ti) ti.value = ac.t; actDraw();
+};
+
+/* ---- Sort it: find a free time, draft the message, hold it in the calendar ---- */
+let so = null;
+const SO_SLOTS = [["morning", "Morning", "09:00", "12:00"], ["afternoon", "Afternoon", "13:00", "17:00"], ["evening", "Evening", "18:00", "21:00"]];
+function soFree(ps, days) {
+  const out = [], t = T(), mins = s => { const [h, m] = String(s || "").split(":").map(Number); return h * 60 + (m || 0); };
+  for (let i = 1; i <= days && out.length < 12; i++) { const d = addD(t, i), wkd = pd(d).getDay() % 6 !== 0;
+    const busy = dayItems(d).filter(x => x.e && !allDay(x.e) && x.e.m && (!(x.e.ps || x.e.people || []).length || whos(x.e).some(p => ps.includes(p.id))));
+    const away = dayItems(d).some(x => x.e && allDay(x.e) && whos(x.e).some(p => ps.includes(p.id)) && /away|holiday|caravan/i.test(x.t));
+    if (away) continue;
+    SO_SLOTS.forEach(([k, l, a, z]) => { if (wkd && k !== "evening") return;
+      const A = mins(a), Z = mins(z), clash = busy.some(x => { const s = mins(x.e.m), e = x.e.m2 ? mins(x.e.m2) : s + 60; return s < Z && e > A; });
+      if (!clash) out.push({ d, k, l, a, z, txt: fmtDay(d, { weekday: "short", day: "numeric", month: "short" }) + " " + l.toLowerCase() }); });
+  }
+  return out.slice(0, 12);
+}
+window.actSortIt = id => {
+  const a = actList().find(x => x.id === id); if (!a) return;
+  const ps = actWho(a).map(p => p.id), slots = soFree(ps.length ? ps : (me() ? [me().id] : []), 14);
+  so = { id, slots, with: "", busy: false, plan: null };
+  sheet({ c: "meal", icon: "spark", tag: "Sort it", title: actName(a), sub: "Corkboard finds a free time and writes the message", body: `<div id="soBody"></div>` });
+  soDraw();
+};
+function soDraw() {
+  const x = so, b = $("soBody"), a = actList().find(y => y.id === x.id); if (!b || !a) return;
+  const row = (icon, label, ctl) => `<label class="row"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic(icon)}</span>${label}${ctl}</label>`;
+  if (x.busy) { b.innerHTML = `<div class="rs-wait"><span class="rs-spin"></span><b>Corkboard is sorting it…</b><small>This takes about 10 seconds</small></div>`; return; }
+  if (!x.plan) {
+    b.innerHTML = kHead("Free in your calendar", x.slots.length ? "Next 2 weeks" : "") + (x.slots.length ? `<div class="scrollx">${x.slots.slice(0, 8).map(s => `<span class="chip">${esc(s.txt)}</span>`).join("")}</div>` : `<div class="nothing">No free times in the next 2 weeks</div>`) +
+      `<div class="rows">` + row("people", "With", `<input type="text" id="soW" value="${esc(x.with)}" placeholder="e.g. Mike and Phil" oninput="so.with=this.value"/>`) + `</div>` +
+      `<p class="hint fd-hint">${PLUS_TAG} Corkboard sends the free times, the activity and the names you type to write the message. It can't book or pay for anything.</p>` +
+      (x.slots.length ? cta("Sort it", "soGo()") : "");
+    return;
+  }
+  const p = x.plan, s = x.slots[p.best] || x.slots[0];
+  b.innerHTML = kHead("Best time") + `<div class="rows"><div class="row"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("cal")}</span><span>${esc(s ? s.txt : "")}<small>${esc(p.why || "")}</small></span></div></div>` +
+    kHead("Message for the group") + `<div class="rows"><label class="row so-msg"><textarea id="soM" rows="5" oninput="so.plan.msg=this.value">${esc(p.msg || "")}</textarea></label></div>` +
+    `<button type="button" class="btn2 act-due-btn" onclick="soShare()">${ic("send")}Send the message</button>` +
+    ((p.kit || []).length ? kHead("Bring") + `<div class="rows"><div class="row"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("bag")}</span><span>${esc(p.kit.join(", "))}<small>You'll get a reminder the night before</small></span></div></div>` : "") +
+    `<div class="rows">${a.link ? `<button type="button" class="row" onclick="window.open('${esc(a.link)}','_blank','noopener')"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("ext")}</span><span>Book on their site<small>Opens their page. Corkboard can't book or pay</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button>` :
+      p.book ? `<button type="button" class="row" onclick="soBook()"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("search")}</span><span>Find where to book<small>${esc(p.book)}</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button>` : ""}` +
+    `<button type="button" class="row" onclick="so.plan=null;soDraw()"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("spark")}</span><span>Try again</span><span class="v"><span class="chev">${ic("chev")}</span></span></button></div>` +
+    cta("Hold it in the calendar", "soHold()");
+}
+window.soGo = async () => {
+  const x = so, a = actList().find(y => y.id === x.id); if (!a) return;
+  if (!signedIn() || !/^https?:$/.test(location.protocol)) return toast("Sign in with your family account to use this");
+  if (navigator.onLine === false) return toast("This needs the internet");
+  const w = $("soW"); if (w) x.with = noEmoji(w.value).trim().slice(0, 120);
+  x.busy = true; soDraw();
+  try { const j = await asApi({ mode: "sortit", act: actName(a), place: a.place || "", with: x.with, slots: x.slots.map(s => s.txt), note: (a.kit || []).length ? "Usual kit: " + a.kit.join(", ") : "" });
+    if (!j || !j.msg) throw { msg: "No plan came back. Try again" };
+    x.plan = { best: Math.max(0, Math.min(x.slots.length - 1, parseInt(j.best, 10) || 0)), why: String(j.why || "").slice(0, 80), msg: String(j.msg).slice(0, 600), kit: (Array.isArray(j.kit) ? j.kit : []).map(k => String(k).slice(0, 30)).slice(0, 5), book: String(j.book || "").slice(0, 80) };
+  } catch (e) { x.busy = false; soDraw(); return toast((e && e.msg) || "That didn't work this time"); }
+  x.busy = false; soDraw();
+};
+window.soShare = async () => { const m = (($("soM") || {}).value || "").trim(); if (!m) return;
+  try { if (navigator.share) return await navigator.share({ text: m }); } catch (e) { return; }
+  try { await navigator.clipboard.writeText(m); toast("Message copied. Paste it into your group chat"); } catch (e) { toast("Couldn't copy it"); } };
+window.soBook = () => { const q = so && so.plan && so.plan.book; if (q) window.open("https://www.google.com/search?q=" + encodeURIComponent(q), "_blank", "noopener"); };
+window.soHold = () => {
+  const x = so, a = actList().find(y => y.id === x.id), s = x.plan && (x.slots[x.plan.best] || x.slots[0]); if (!a || !s) return;
+  const ps = actWho(a).map(p => p.id), e = { id: uid(), t: (actName(a) + (x.with ? " with " + x.with : "") + " (to confirm)").slice(0, 100), d: s.d, e: "", a: false, m: s.a, m2: s.z, y: "event", r: "n", u: "", n: (x.plan.kit || []).length ? "Bring: " + x.plan.kit.join(", ") : "", ps, p: ps[0] || "", rm: "" };
+  (S.events = S.events || []).push(e); save(); closeSheet(); render(); toast("Held in the calendar for " + s.txt);
+};
+Object.defineProperty(window, "fd", { get: () => fd, configurable: true });
+Object.defineProperty(window, "so", { get: () => so, configurable: true });
 /* functions that buttons call straight from their onclick, so they must be reachable from the page */
 Object.assign(window, { aiDraw, frDraw, frShow, mpDraw, mpShow, scDraw, guestById });
 /* ---------- Render and start: draws the current page, then starts the app ---------- */
-const RENDER = { home: renderHome, cal: renderCal, shop: renderShop, meals: renderMeals, chores: renderChores, bins: renderBins, info: renderInfo, notes: renderNotes, settings: renderSettings, memo: renderMemo, study: renderStudy, bills: renderBills };
+const RENDER = { home: renderHome, cal: renderCal, shop: renderShop, meals: renderMeals, chores: renderChores, bins: renderBins, info: renderInfo, notes: renderNotes, settings: renderSettings, memo: renderMemo, study: renderStudy, bills: renderBills, acts: renderActs };
 const purgeOld = () => {
   const cut = Date.now() - 30 * 864e5, keep = (x, k) => { const t = new Date(x[k] || 0).getTime(); return !t || t > cut; };
   const a = (S.choreArchive || []).length, b = (S.infoArchive || []).length;
@@ -8026,6 +8672,7 @@ function render() {
 window.addEventListener("DOMContentLoaded", () => {
   applyTheme();
   if (sitBoot()) return;   /* a babysitter link: show only the sitter's page */
+  if (ptBoot()) return;    /* a party invitation: show only the invitation */
   const L = lock.get(); if (L.on && window.isSecureContext) lockShow();
   render();
   syncStart();

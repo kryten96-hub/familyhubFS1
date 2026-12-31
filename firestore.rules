@@ -54,6 +54,30 @@ service cloud.firestore {
       allow delete: if signedIn() && member(resource.data.fid);
     }
 
+    // Party invitations: the details are encrypted on the family's phone and the key only travels in the link.
+    // Anyone with the link can read the invitation until it runs out, and send one reply (also encrypted).
+    // Only the family can read the replies, and they delete them after the event.
+    match /rsvp/{id} {
+      allow get: if resource.data.exp > request.time;
+      allow create, update: if signedIn() && member(request.resource.data.fid) &&
+        request.resource.data.keys().hasOnly(['fid', 'exp', 'iv', 'ct', 'at']) &&
+        request.resource.data.exp is timestamp && request.resource.data.exp > request.time && request.resource.data.exp < request.time + duration.value(200, 'd') &&
+        request.resource.data.ct is string && request.resource.data.ct.size() < 20000 &&
+        (resource == null || resource.data.fid == request.resource.data.fid);
+      allow delete: if signedIn() && member(resource.data.fid);
+      match /r/{rid} {
+        allow create: if get(/databases/$(db)/documents/rsvp/$(id)).data.exp > request.time &&
+          request.resource.data.keys().hasOnly(['iv', 'ct', 'tok', 'at']) &&
+          request.resource.data.ct is string && request.resource.data.ct.size() < 4000 &&
+          request.resource.data.tok is string && request.resource.data.tok.size() >= 16 && request.resource.data.tok.size() <= 64;
+        // the person who replied can change their answer (they keep a secret token on their phone)
+        allow update: if get(/databases/$(db)/documents/rsvp/$(id)).data.exp > request.time &&
+          request.resource.data.keys().hasOnly(['iv', 'ct', 'tok', 'at']) && request.resource.data.ct.size() < 4000 &&
+          resource.data.tok == request.resource.data.tok;
+        allow read, delete: if signedIn() && member(get(/databases/$(db)/documents/rsvp/$(id)).data.fid);
+      }
+    }
+
     // AI use per account per day: the server counts with the account's own sign-in, and it can only go up by one
     match /usage/{d} {
       allow read: if signedIn() && d.matches(request.auth.uid + '_[0-9-]+');

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261231085929">
+<meta name="app-build" content="20261231091448">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -5148,18 +5148,22 @@ function renderSettings() {
     `<div class="sgh">Your data</div><div class="rows">${srow("shield", "msg", "Your privacy", "", "setPriv()")}${srow("download", "msg", "Backup and restore", "", "setBk()")}${srow("refresh", "msg", "App version", "", "setVer()")}${srow("trash", "red", "Wipe all data", "", "setWipe()")}${srow("user", "red", "Delete my account", "", "setDelAcc()")}</div>`;
 }
 /* Your privacy: the privacy policy in plain words. Keep it in step with privacy.html */
-const PRIVACY_URL = "";   /* set to "privacy.html" once that page is on the site */
+const PRIVACY_URL = "privacy.html";
 window.setPriv = () => {
   const t = (i, a, b) => `<div class="ptip" style="margin-bottom:10px"><span class="pi">${ic(i)}</span><span><b>${a}</b><small>${b}</small></span></div>`;
-  setSheet("shield", "Settings", "Your privacy", (isFlat() ? "What Corkboard does with the flat's info" : isSolo() ? "What Corkboard does with your info" : "What Corkboard does with your family's info"), "");
-  sheetBody(t("lock", "Passwords stay scrambled", "Passwords, account numbers and Info notes are encrypted on your phones before they're saved. Not even Corkboard can read them.") +
+  const who = isFlat() ? "the flat" : isSolo() ? "you" : "your family", whose = isFlat() ? "The flat's" : isSolo() ? "Your" : "Your family's";
+  setSheet("shield", "Settings", "Your privacy", "What Corkboard does with " + (isFlat() ? "the flat's info" : isSolo() ? "your info" : "your family's info"), "");
+  sheetBody(t("lock", "Passwords stay scrambled", "Passwords, codes and secure notes in Info are encrypted on your phones before they're saved. Not even Corkboard can read them.") +
+    t("people", isSolo() ? "Only for you" : "Only for " + who, whose + " info is only used to run the app, and is never sold. " + (isSolo() ? "Only you can see it." : "Only people in " + who + " can see it.")) +
+    t("school", "Study is private", "Your Study planner belongs to your account, not a space. Nobody else can see it. If you share term dates, exams or a weekly check-in with your family, only the things you tick go to them, and you can stop at any time.") +
+    t("card", "No bank details", "Bills only keep what you type in. Pay-me links just open Monzo or PayPal. Corkboard never sees bank details or takes payments.") +
     t("x", "No ads or trackers", "Corkboard has no adverts, and no advertising or analytics trackers.") +
-    t("people", (isFlat() ? "Only for the flat" : isSolo() ? "Only for you" : "Only for your family"), (isFlat() ? "The flat's info is only used to run the app, and is never sold. Only people in the flat can see it." : isSolo() ? "Your info is only used to run the app, and is never sold. Only people in you can see it." : "Your family's info is only used to run the app, and is never sold. Only people in your family can see it.")) +
     t("spark", "AI only when you tap", "Smart features send what they need to Claude, by Anthropic, only when someone taps one. It isn't used to train AI, and Anthropic deletes it within 30 days.") +
+    t("star", "Photos", "Banner and meal pictures come from free photo sites (Pexels, TheMealDB, Wikipedia), which only see a normal web request. Your own banner photo is saved in " + (isSolo() ? "Just me" : who) + " and shrunk first.") +
     t("pin", "No tracking where you are", "Corkboard doesn't collect your location, contacts or browsing history.") +
     t("clock", "Babysitter links run out", "A sitter only sees what you pick. The link is scrambled and stops working when it expires.") +
-    t("trash", "Delete it, any time", (isFlat() ? "Settings → Delete my account removes your account, and all the flat's data if you're the last one in the flat." : isSolo() ? "Settings → Delete my account removes your account, and all your data if you're the last one in you." : "Settings → Delete my account removes your account, and all your family's data if you're the last one in the family.")) +
-    (PRIVACY_URL ? `<div style="height:6px"></div>` + cta("Read the privacy policy", "window.open(PRIVACY_URL,'_blank')") : `<div class="hint" style="margin:6px 4px 0;line-height:1.6">The full privacy policy will be linked here.</div>`));
+    t("trash", "Delete it, any time", "Settings → Delete my account removes your sign-in, your Study planner and anything you shared, and takes you out of every space. You can delete a whole space from the Corkboard menu if you started it.") +
+    (PRIVACY_URL ? `<div style="height:6px"></div>` + cta("Read the full privacy policy", "window.open(PRIVACY_URL,'_blank')") : ""));
 };
 window.setPix = () => { setSheet("star", "Settings", "Pictures", "Free photos for meals and Up next", ""); pxDraw(); };
 function pxDraw() { const on = pixOn(); sheetBody(`<div class="rows"><div class="row"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("star")}</span>Show pictures${tog(on, "pixSet(this.checked)")}</div></div><p class="hint">Meal names are looked up on TheMealDB and Wikipedia, and event names on Wikipedia, to find a photo. Nothing else is sent. Pictures are saved on this phone. You can remove any picture from its pop-up.</p>` + (Object.keys(PIX).length ? `<button type="button" class="ghost-btn" onclick="pixClear()">${ic("repeat")}Look up all pictures again</button>` : "")); }
@@ -5516,8 +5520,8 @@ window.verCheck = async () => {
 window.setDelAcc = () => {
   const owner = sync.fid && sync.fam && sync.user && sync.fam.owner === sync.user.uid;
   setSheet("trash", "Settings", "Delete my account", signedIn() ? "Signed in as " + (sync.user.email || "") : "Corkboard on this phone",
-    `<div class="hint" style="line-height:1.6;margin:0 4px 12px">${signedIn() ? (isFlat() ? "This removes your sign-in, takes you out of the flat and clears Corkboard from this phone." : isSolo() ? "This removes your sign-in, takes you out of you and clears Corkboard from this phone." : "This removes your sign-in, takes you out of the family and clears Corkboard from this phone.") : "You're not signed in, so this clears everything Corkboard has saved on this phone."} It can't be undone.</div>` +
-    (owner ? `<div class="rows"><div class="row"><span>Also delete the family's shared data<small>Lists, calendar, chores, messages and photos, for everyone in the family</small></span>${tog(false, "")}</div></div>` : "") +
+    `<div class="hint" style="line-height:1.6;margin:0 4px 12px">${signedIn() ? (isFlat() ? "This removes your sign-in, your Study planner and anything you shared, takes you out of the flat and any other spaces, and clears Corkboard from this phone." : isSolo() ? "This removes your sign-in, deletes Just me and your Study planner, takes you out of any other spaces and clears Corkboard from this phone." : "This removes your sign-in, your Study planner and anything you shared, takes you out of the family and any other spaces, and clears Corkboard from this phone.") : "You're not signed in, so this clears everything Corkboard has saved on this phone."} It can't be undone.</div>` +
+    (owner ? `<div class="rows"><div class="row"><span>Also delete ${isFlat() ? "the flat's" : isSolo() ? "Just me's" : "the family's"} shared data<small>Lists, calendar, ${isFlat() ? "rota, bills" : "chores"}, messages and photos${isSolo() ? "" : isFlat() ? ", for everyone in the flat" : ", for everyone in the family"}</small></span>${tog(false, "")}</div></div>` : "") +
     `<button type="button" class="btn2" style="width:100%;margin:12px 0 16px" onclick="bkExport(1)">Save a backup first</button><div class="k">Type DELETE to confirm</div><input class="fld" id="daIn" placeholder="DELETE" autocomplete="off" autocapitalize="characters"/><button type="button" class="cta red" onclick="delAccGo()">Delete my account</button>`);
 };
 window.delAccGo = async () => {
@@ -5535,7 +5539,17 @@ window.delAccGo = async () => {
         await f.deleteDoc(f.doc(db, "families", fid, "members", u.uid));
         await f.deleteDoc(f.doc(db, "families", fid));
       } else if (fid) await f.deleteDoc(f.doc(db, "families", fid, "members", u.uid)).catch(() => {});
+      /* everything else tied to this account: the private Study planner, dates shared with a family, this phone's alerts and the other spaces */
+      await f.deleteDoc(f.doc(db, "users", u.uid, "private", "study")).catch(() => {});
+      for (const sp of (typeof spaceList === "function" ? spaceList() : [])) {
+        if (!sp.fid || sp.fid === fid) continue;
+        await f.deleteDoc(f.doc(db, "families", sp.fid, "away", u.uid)).catch(() => {});
+        try { const ts = await f.getDocs(f.query(f.collection(db, "families", sp.fid, "tokens"), f.where("uid", "==", u.uid))); for (const d of ts.docs) await f.deleteDoc(d.ref).catch(() => {}); } catch (e) {}
+        await f.deleteDoc(f.doc(db, "families", sp.fid, "members", u.uid)).catch(() => {});
+      }
+      if (fid) await f.deleteDoc(f.doc(db, "families", fid, "away", u.uid)).catch(() => {});
       await f.deleteDoc(f.doc(db, "users", u.uid)).catch(() => {});
+      try { Object.keys(localStorage).filter(k => k.startsWith("fam@")).forEach(k => localStorage.removeItem(k)); } catch (e) {}
       await sync.a.deleteUser(u);
     }
   } catch (x) {

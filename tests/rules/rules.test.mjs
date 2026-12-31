@@ -274,7 +274,7 @@ test("a family member can make an invitation; strangers and other families can't
   await assertFails(setDoc(doc(as("amy"), "rsvp", "PARTY000000000005"), rsvpDoc(days(30), { names: "x" })));
 });
 test("anyone with the link can read a live invitation and reply once, but not read replies", async () => {
-  await env.withSecurityRulesDisabled(async c => { await setDoc(doc(c.firestore(), "rsvp", "LIVEPARTY00000001"), rsvpDoc(days(10))); await setDoc(doc(c.firestore(), "rsvp", "OLDPARTY000000001"), rsvpDoc(days(-1))); });
+  await env.withSecurityRulesDisabled(async c => { const db = c.firestore(); await setDoc(doc(db, "rsvp", "LIVEPARTY00000001"), rsvpDoc(days(10))); await setDoc(doc(db, "rsvp", "OLDPARTY000000001"), rsvpDoc(days(-1))); });
   await assertSucceeds(getDoc(doc(nobody(), "rsvp", "LIVEPARTY00000001")));
   await assertFails(getDoc(doc(nobody(), "rsvp", "OLDPARTY000000001")));
   await assertSucceeds(setDoc(doc(nobody(), "rsvp", "LIVEPARTY00000001", "r", "reply1"), reply()));

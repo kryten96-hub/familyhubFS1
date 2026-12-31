@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261231085036">
+<meta name="app-build" content="20261231085929">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -7562,16 +7562,14 @@ window.wkUndo = id => { const A = S.choreArchive || [], i = A.findIndex(x => x.i
 function todoBar() {
   const t = T(), we = addD(wkStart(t), 6), byDue = (a, b) => (a.due || "9999") < (b.due || "9999") ? -1 : 1;
   const open = (S.chores || []).filter(c => !choreDone(c) && ((c.due && c.due <= we) || !c.due)).sort(byDue);
-  const done = (S.chores || []).filter(c => c.last === t && choreDone(c)).concat((S.choreArchive || []).filter(c => c.doneAt === t).map(c => Object.assign({}, c, { last: t, _arch: 1 })));
-  const total = open.length + done.length;
   const all = `<span class="nlks"><button type="button" class="hm-all" onclick="go('chores')">See all${ic("chev")}</button></span>`;
-  if (!total) return `<div class="wk-c">${kHead("This week's jobs", "", all)}<button type="button" class="pin-empty" onclick="chOpen('')">${ic("plus")}<span><b>Add a job</b><small>Washing, food shop, top-ups</small></span></button></div>`;
-  const sub = c => c.last === t && choreDone(c) ? "Done today" : c.due && c.due < t ? "Overdue" : c.r && c.r !== "n" ? FREQ[c.r] || "" : "";
-  const chip = c => c.last === t || !c.due || c.due < t ? "" : hdChip(c.due);
-  const row = c => { const dn = !!c._arch || (c.last === t && choreDone(c)), s = dn ? "Done today" : sub(c);
-    return `<div class="irow wk-r${dn ? " dn" : ""}" role="button" tabindex="0" onclick="${c._arch ? "" : `chOpen('${c.id}')`}"><span class="iav iwf">${ic(jobIcon(c))}</span><span class="tx"><b>${esc(c.t)}</b>${s ? `<small${s === "Overdue" ? ' class="late"' : ""}>${esc(s)}</small>` : ""}</span>${chip(c)}<button type="button" class="q-tk${dn ? " on" : ""}" aria-label="${dn ? "Not done" : "Done"}: ${esc(c.t)}" onclick="event.stopPropagation();${c._arch ? `wkUndo('${c.id}')` : `chTick('${c.id}')`}">${ic("tick")}</button></div>`; };
-  const L = open.slice(0, 3).concat(done.slice(0, Math.max(1, 4 - Math.min(open.length, 3))));
-  return `<div class="wk-c">${kHead("This week's jobs", done.length + " of " + total + " done", all)}<div class="ilist">${L.map(row).join("")}<button type="button" class="wk-add" onclick="chOpen('')">${ic("plus")}Add a job</button></div></div>`;
+  if (!open.length) { const any = (S.chores || []).length || (S.choreArchive || []).some(c => c.doneAt === t);
+    return `<div class="wk-c">${kHead("This week's jobs", "", all)}<button type="button" class="pin-empty" onclick="chOpen('')">${ic("plus")}<span><b>${any ? "All done for this week" : "Add a job"}</b><small>${any ? "Add another if something comes up" : "Washing, food shop, top-ups"}</small></span></button></div>`; }
+  const sub = c => c.due && c.due < t ? "Overdue" : c.r && c.r !== "n" ? FREQ[c.r] || "" : "";
+  const chip = c => !c.due || c.due < t ? "" : hdChip(c.due);
+  const row = c => { const s = sub(c);
+    return `<div class="irow wk-r" role="button" tabindex="0" onclick="chOpen('${c.id}')"><span class="iav iwf">${ic(jobIcon(c))}</span><span class="tx"><b>${esc(c.t)}</b>${s ? `<small${s === "Overdue" ? ' class="late"' : ""}>${esc(s)}</small>` : ""}</span>${chip(c)}<button type="button" class="q-tk" aria-label="Done: ${esc(c.t)}" onclick="event.stopPropagation();chTick('${c.id}')">${ic("tick")}</button></div>`; };
+  return `<div class="wk-c">${kHead("This week's jobs", "", all)}<div class="ilist">${open.slice(0, 4).map(row).join("")}<button type="button" class="wk-add" onclick="chOpen('')">${ic("plus")}Add a job</button></div></div>`;
 }
 
 function renderTodo() {

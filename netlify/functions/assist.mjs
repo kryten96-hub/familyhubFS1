@@ -30,6 +30,7 @@ const TOOLS = {
   cook: { name: "ideas", description: "Dinner ideas from what they have.", input_schema: { type: "object", properties: { ideas: { type: "array", minItems: 1, maxItems: 3, items: { type: "object", properties: { ...meal.properties, uses: { type: "number", description: "How many of their own items it uses" }, buy: { type: "array", items: { type: "string" }, description: "Anything they'd need to buy, usually nothing" } }, required: [...meal.required, "uses", "buy"] } } }, required: ["ideas"] } },
   gift: { name: "gifts", description: "Gift ideas.", input_schema: { type: "object", properties: { ideas: { type: "array", minItems: 3, maxItems: 5, items: { type: "object", properties: { t: { type: "string", description: "The gift, short" }, why: { type: "string", description: "Under 8 words" }, price: { type: "string", description: "Rough UK price, e.g. About £35" } }, required: ["t", "why", "price"] } } }, required: ["ideas"] } },
 };
+TOOLS.idea = { name: "ideas", description: "Dinner ideas for one night.", input_schema: { type: "object", properties: { ideas: { type: "array", minItems: 3, maxItems: 4, items: meal } }, required: ["ideas"] } };
 TOOLS.bill = { name: "bill", description: "The bill's details.", input_schema: { type: "object", properties: {
   t: { type: "string", description: "Short name, e.g. Energy, Rent, WiFi, Water, TV licence" }, amt: { type: "number", description: "Amount to pay this time, in pounds, e.g. 48.20. 0 if not shown" },
   due: { type: "string", description: "Next due or payment date YYYY-MM-DD, or empty" }, rep: { type: "string", enum: ["m", "q", "y", "n"], description: "m monthly, q every 3 months, y yearly, n one-off" } }, required: ["t", "amt", "due", "rep"] } };
@@ -54,6 +55,12 @@ function build(b) {
       `${L(b.recent, 20, 60).length ? "Had recently, don't repeat: " + L(b.recent, 20, 60).join(", ") + "\n" : ""}${L(b.recipes, 40, 60).length ? "Their recipe book: " + L(b.recipes, 40, 60).join(", ") + "\n" : ""}` +
       `Where from: ${b.mix === "book" ? "mostly from their recipe book" : b.mix === "new" ? "all new ideas" : "a mix of their recipes and new ideas"}\n${S(b.useUp, 120) ? "Use up: " + S(b.useUp, 120) + "\n" : ""}${food(b)}\n` +
       `Vary the meals across the week. Pick dinners that share fresh ingredients, so less goes to waste. Keep it everyday family cooking.` };
+  }
+  if (b.mode === "idea") {
+    const q = S(b.q, 60);
+    return { model: BIG, tool: "ideas", content: `Suggest 4 different family dinners in the UK for ${S(b.people, 2) || 3} people${q ? `, matching what they typed: "${q}"` : ", for a night when they're not sure what to have"}.\n` +
+      `${L(b.recipes, 40, 60).length ? "Already in their recipe book, so don't suggest these: " + L(b.recipes, 40, 60).join(", ") + "\n" : ""}${L(b.recent, 30, 60).length ? "Had recently or already shown, don't repeat: " + L(b.recent, 30, 60).join(", ") + "\n" : ""}${food(b)}\n` +
+      `Make them varied (different styles and cooking times), everyday home cooking with ingredients from a UK supermarket. UK names and measurements.` };
   }
   if (b.mode === "letter") {
     const P = pics(b.pics); if (!P.length) return null;

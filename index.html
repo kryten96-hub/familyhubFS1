@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261231182416">
+<meta name="app-build" content="20261231193531">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -2198,6 +2198,7 @@ body.sit-mode > :not(#sit):not(#toast) { display: none !important;}
 .bp-t.own svg.i { width: 20px; height: 20px;}
 #p-home .h-top.h-plain .h-date, #p-home .h-top.h-plain .h-hi { text-shadow: none;}
 .h-plain .h-hi .h-nm { color: var(--peri, #6c6cff);}
+
 /* "Did you mean ...?" under the name box in pop-ups */
 .sheet .spell { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; padding: 6px 8px 6px 12px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 13.5px; font-weight: 600; box-shadow: 0 6px 14px rgba(0,0,0,.18);}
 .sheet .spell[hidden] { display: none;}
@@ -3919,7 +3920,7 @@ window.mlSugWeb = async v => { const q = String(v || "").trim().toLowerCase(); i
 let mlAiL = [], mlAiSeen = [];
 const minsTxt = m => { m = Math.round(+m || 0); if (!m) return ""; if (m < 60) return m + " mins"; const h = Math.floor(m / 60), r = m % 60; return h + (h === 1 ? " hr" : " hrs") + (r ? " " + r + " mins" : ""); };
 const PLUS_TAG = `<span class="plus-tag">PLUS</span>`;
-const mlMoreBtn = v => { const q = String(v || "").trim(); return `<div class="rows ml-more"><button type="button" class="row" onclick="mlIdeas()"><span class="ic ml-spark">${ic("spark")}</span><span>${q.length >= 3 ? "More ideas" : "Not sure? Get ideas"}${PLUS_TAG}<small>Picked for your family by Corkboard</small></span><span class="go">${ic("chev")}</span></button></div>`; };
+const mlMoreBtn = v => { const q = String(v || "").trim(); return `<div class="rows ml-more"><button type="button" class="row" onclick="mlIdeas()"><span class="ic ml-spark">${ic("spark")}</span><span>${q.length >= 3 ? "More ideas" : "Not sure? Get ideas"}${PLUS_TAG}<small>Picked for your family by Corkboard</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button></div>`; };
 window.mlIdeas = async again => { const b = $("mlMore"); if (!b) return; const q = noEmoji(($("shTitle") || {}).value || "").trim();
   if (!signedIn() || !/^https?:$/.test(location.protocol)) return toast("Sign in with your family account to use this");
   if (navigator.onLine === false) return toast("Ideas need the internet");
@@ -6304,7 +6305,7 @@ function mpDraw() {
     kHead("Which nights", mp.nights.length + (mp.nights.length === 1 ? " night" : " nights")) + `<div class="tiles rs-q">${days.filter(d => d >= T()).map(d => (M[d] || {}).t ? `<span class="chip" style="opacity:.45" title="${esc(M[d].t)}">${dl(d)}</span>` : asChip(dl(d), mp.nights.includes(d), `mpNight('${d}')`)).join("")}</div>` +
     (mp.nights.length ? kHead("Busy nights", "quick meals, under 30 mins") + `<div class="tiles rs-q">${mp.nights.map(d => asChip(dl(d), mp.busy.includes(d), `mpBusy('${d}')`)).join("")}</div>` : "") +
     kHead("Where from") + `<div class="tiles rs-q">${[["book", "Mostly our recipes"], ["mix", "Mix in new ideas"], ["new", "All new"]].map(([k, l]) => asChip(l, mp.mix === k, `mpMix('${k}')`)).join("")}</div>` +
-    `<div class="rows th-rows" style="margin-top:16px"><label class="row"><span class="ic">${ic("fruit")}</span><input class="rin" placeholder="Anything to use up? (optional)" value="${esc(mp.useUp)}" oninput="mpSet(this.value)"/></label>` +
+    `<div class="rows th-rows" style="margin-top:16px"><label class="row"><span class="ic">${ic("fruit")}</span><input class="rin" placeholder="Anything to use up?" value="${esc(mp.useUp)}" oninput="mpSet(this.value)"/></label>` +
     `<div class="row"><span class="ic">${ic("people")}</span>Cooking for<span class="step2" style="margin-left:auto"><button type="button" aria-label="Fewer"${mp.n <= 1 ? " disabled" : ""} onclick="mpN(-1)">${ic("minus")}</button><b>${mp.n}</b><button type="button" aria-label="More" onclick="mpN(1)">${ic("plus")}</button></span></div></div>` +
     `<div class="rs-note">${IC_SPARK}<span>Uses your family's likes, dislikes and food needs from Meal preferences. Picks dinners that share ingredients, so less goes to waste.</span></div>` +
     (mp.nights.length ? cta("Plan my week", "mpGo()") : "") + backBtn("closeSheet()") });

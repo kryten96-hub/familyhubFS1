@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261231170022">
+<meta name="app-build" content="20261231182416">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -1196,6 +1196,12 @@ div.sh-title.vlong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-or
 #sheet .rc-steps + .ghost-btn, #sheet .rc-steps + .nothing + .ghost-btn, #sheet .nothing + .ghost-btn, #sheet .ghost-btn + .ghost-btn, #sheet .rc-steps ~ .ghost-btn + .duo.fit, #sheet .rc-steps ~ .ghost-btn + .cta { margin-top: 14px !important;}
 .rc-ing .li .tx { display: flex; flex-direction: column;}
 .rc-ing .li .tx small { font-size: 12px; font-weight: 600; color: var(--peri); margin-top: 1px;}
+.plus-tag { display: inline-flex; align-items: center; justify-content: center; height: 18px; vertical-align: 3px; margin-left: 6px; padding: 3px 8px 0; font-size: 10.5px; font-weight: 800; letter-spacing: .02em; line-height: 1; background: var(--lime); color: #14152b; border-radius: 99px; box-sizing: border-box;}
+.ml-more { margin: 0 0 14px;}
+.ml-more .ml-spark { background: var(--peri) !important; color: #fff !important;}
+.ml-ai-note { margin: 10px 6px 16px; line-height: 1.5;}
+.ml-ai-note .lnk { border: 0; background: none; padding: 0; font: inherit; font-weight: 800; color: var(--peri); cursor: pointer; text-decoration: underline; text-underline-offset: 3px;}
+.ml-wait { margin-bottom: 16px;}
 /* ---------- Home and other ---------- */
 .sh-seg { margin: 14px 0 14px;}
 .th-h { display: flex; align-items: baseline; justify-content: space-between; margin: 18px 4px 8px; font-size: 14px;}
@@ -1929,6 +1935,10 @@ body.sit-mode > :not(#sit):not(#toast) { display: none !important;}
 .nadd { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 50%; background: var(--card); color: var(--peri) !important; box-shadow: 0 1px 2px rgba(20, 21, 43, .06), 0 6px 14px -8px rgba(20, 21, 43, .25);}
 :root[data-theme="dark"] .nadd { color: #aab2ff !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);}
 .nadd svg.i { width: 18px; height: 18px; stroke-width: 2.6;}
+.nbc .nhm { border: 0; padding: 0; cursor: pointer; transition: background .15s, color .15s, opacity .15s;}
+.nbc .nhm::after { content: ""; position: absolute; inset: -9px;}
+.nbc .nhm.off { background: transparent; color: currentColor; box-shadow: inset 0 0 0 1.5px currentColor; opacity: .45;}
+.nbc .nhm:focus-visible { outline: 2px solid var(--peri); outline-offset: 2px;}
 /* spaces switcher and study */
 .sp-brand { border: 0; background: none; padding: 0; font-family: inherit; color: inherit; cursor: pointer;}
 .sp-brand .sp-dn { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-left: -2px; color: var(--mu); transform: rotate(90deg);}
@@ -3880,13 +3890,53 @@ window.mlWeekAdd = () => { const add = weekNeed(), before = S.shop.slice(); add.
 let mlDay = null;
 window.mlNew = d => {
   mlDay = d; const favs = S.recipes || [];
-  sheet({ c: "meal", icon: "pot", tag: "Dinner · " + shortDay(d), input: true, ph: "Type a dinner", title: "", sub: "Or pick one from your recipe book", body: `<datalist id="mlIdeas">${IDEAS.map(x => `<option value="${esc(x)}">`).join("")}</datalist>` +
+  sheet({ c: "meal", icon: "pot", tag: "Dinner · " + shortDay(d), input: true, ph: "Type a dinner", title: "", sub: "Or pick one from your recipe book", body: `<div id="mlSug"></div><div id="mlMore">${mlMoreBtn("")}</div>` +
     (favs.length ? `<div class="k">Recipe book</div><div class="tiles">${favs.map(f => `<button type="button" class="chip" onclick="mlFromFav('${f.id}')"><span class="star">★</span>${esc(f.name)}</button>`).join("")}</div>` : "") + `<div class="rows" style="margin-bottom:14px"><button type="button" class="row" onclick="rcpOpen()"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${IC_CAM}</span><span>From a recipe<small>Scan, paste or use a link</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button>${signedIn() ? `<button type="button" class="row" onclick="frOpen('${d}')"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${IC_SPARK}</span><span>What can I make?<small>From a photo of the fridge</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button>` : ""}</div>` + cta("Plan for " + dayName(d, { weekday: "short", day: "numeric" }), "mlNewSave()") });
-  $("shTitle").setAttribute("list", "mlIdeas");
-  $("shTitle").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); mlNewSave(); } });
+  const t = $("shTitle"); t.setAttribute("autocomplete", "off"); let tm = 0;
+  t.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); mlNewSave(); } });
+  t.addEventListener("input", () => { clearTimeout(tm); mlAiL = []; mlSugLocal(t.value); const mo = $("mlMore"); if (mo) mo.innerHTML = mlMoreBtn(t.value); tm = setTimeout(() => mlSugWeb(t.value), 450); });
 };
 const mlStart = (d, t, items) => { S.meals = S.meals || {}; S.meals[d] = { t, i: items.join(", ") }; save(); mlOpen(d); };
 window.mlNewSave = () => { const v = noEmoji($("shTitle").value); if (!v) { $("shTitle").focus(); return toast("Type a dinner first"); } mlStart(mlDay, v, []); };
+/* suggestions as you type a dinner: the recipe book first, then ideas from the recipe site */
+let mlSugWebL = [], mlSugSeq = 0, mlSugBook = [];
+const mlSugRow = (pic, i, name, sub, click) => `<button type="button" class="li" onclick="${click}"><span class="thumb ph" style="background:${MEAL_TINT[i % 5]}">${mealEmoji(name)}${pic ? imgTag(pic, "px") : ""}</span><span class="tx"><b>${esc(name)}</b><small>${esc(sub)}</small></span><span class="go">${ic("chev")}</span></button>`;
+function mlSugDraw(q, web, busy) {
+  const b = $("mlSug"); if (!b) return; if (q.length < 2) return (b.innerHTML = "");
+  const rows = mlSugBook.map((f, i) => mlSugRow(f.pic || "", i, f.name, "★ In your recipe book", `mlFromFav('${f.id}')`))
+    .concat(web.map((r, i) => mlSugRow(r.pic ? r.pic.replace("/medium", "/small") : "", i + 2, r.name, [r.area, r.ing.length + " ingredients"].filter(Boolean).join(" · "), `mlFromWeb(${i})`)));
+  b.innerHTML = rows.length || busy ? `<div class="k">Suggestions</div><div class="list rb-list ml-sug">${rows.join("")}${busy && !web.length ? `<div class="nothing" style="padding:12px">Looking for ideas…</div>` : ""}</div>` : "";
+}
+window.mlSugLocal = v => { const q = String(v || "").trim().toLowerCase(); ++mlSugSeq; mlSugWebL = [];
+  mlSugBook = q.length < 2 ? [] : (S.recipes || []).filter(f => (f.name || "").toLowerCase().includes(q)).slice(0, 3);
+  mlSugDraw(q, [], q.length >= 3 && navigator.onLine); };
+window.mlSugWeb = async v => { const q = String(v || "").trim().toLowerCase(); if (q.length < 3) return; const my = ++mlSugSeq;
+  const tries = [q]; SPELL_ALT.forEach(([r, w]) => { if (r.test(q)) tries.push(q.replace(r, w)); }); const ws = q.split(/\s+/); if (ws.length > 1) tries.push(ws[ws.length - 1]);
+  let out = []; try { for (const t of tries) { const L = await mdbGet("search.php?s=" + encodeURIComponent(t)); L.forEach(m => { if (!out.some(o => o.idMeal === m.idMeal)) out.push(m); }); if (out.length >= 5) break; } } catch (e) { out = []; }
+  if (my !== mlSugSeq) return; const have = new Set(mlSugBook.map(f => f.name.toLowerCase()));
+  mlSugWebL = out.map(mdbMeal).filter(r => !have.has(r.name.toLowerCase())).slice(0, 5); mlSugDraw(q, mlSugWebL, false); };
+/* More ideas from Corkboard: the assistant (AI) suggests dinners that aren't in the recipe book or on the recipe site */
+let mlAiL = [], mlAiSeen = [];
+const minsTxt = m => { m = Math.round(+m || 0); if (!m) return ""; if (m < 60) return m + " mins"; const h = Math.floor(m / 60), r = m % 60; return h + (h === 1 ? " hr" : " hrs") + (r ? " " + r + " mins" : ""); };
+const PLUS_TAG = `<span class="plus-tag">PLUS</span>`;
+const mlMoreBtn = v => { const q = String(v || "").trim(); return `<div class="rows ml-more"><button type="button" class="row" onclick="mlIdeas()"><span class="ic ml-spark">${ic("spark")}</span><span>${q.length >= 3 ? "More ideas" : "Not sure? Get ideas"}${PLUS_TAG}<small>Picked for your family by Corkboard</small></span><span class="go">${ic("chev")}</span></button></div>`; };
+window.mlIdeas = async again => { const b = $("mlMore"); if (!b) return; const q = noEmoji(($("shTitle") || {}).value || "").trim();
+  if (!signedIn() || !/^https?:$/.test(location.protocol)) return toast("Sign in with your family account to use this");
+  if (navigator.onLine === false) return toast("Ideas need the internet");
+  if (!again) mlAiSeen = [];
+  b.innerHTML = `<div class="rs-wait ml-wait"><span class="rs-spin"></span><b>Corkboard is thinking of dinners…</b><small>This takes about 10 seconds</small></div>`;
+  const M = S.meals || {}, recent = []; for (let i = -21; i < 14; i++) { const m = M[addD(T(), i)]; if (m && m.t) recent.push(m.t); }
+  try { const j = await asApi({ mode: "idea", q, people: P().filter(p => p.n).length || 3, recipes: (S.recipes || []).map(r => r.name), recent: [...new Set(recent.concat(mlAiSeen))], food: asFood() });
+    if (!$("mlMore")) return; mlAiL = (j.ideas || []).filter(x => x && x.t).slice(0, 4); if (!mlAiL.length) throw { msg: "No ideas came back. Try again" };
+    mlAiSeen = mlAiSeen.concat(mlAiL.map(x => x.t)); mlIdeasDraw();
+  } catch (e) { const m = $("mlMore"); if (m) m.innerHTML = `<div class="hint ml-ai-note">${esc((e && e.msg) || "That didn't work this time")}. <button type="button" class="lnk" onclick="mlIdeas(1)">Try again</button></div>` + mlMoreBtn(q); }
+};
+function mlIdeasDraw() { const b = $("mlMore"); if (!b) return;
+  b.innerHTML = `<div class="k">More ideas from Corkboard</div><div class="list rb-list ml-sug">${mlAiL.map((r, i) => `<button type="button" class="li" onclick="mlFromAi(${i})"><span class="thumb ph" style="background:${MEAL_TINT[i % 5]}">${mealEmoji(r.t)}</span><span class="tx"><b>${esc(r.t)}</b><small>${esc([minsTxt(r.mins), (r.ing || []).length + " ingredients"].filter(Boolean).join(" · "))}</small></span><span class="go">${ic("chev")}</span></button>`).join("")}</div>` +
+    `<div class="hint ml-ai-note">Corkboard's assistant uses AI to suggest dinners, picked for your family's likes and food needs. Tap one for the full recipe and method. <button type="button" class="lnk" onclick="mlIdeas(1)">Show different ideas</button></div>`; }
+window.mlFromAi = i => { const r = mlAiL[i]; if (!r) return; recFor = mlDay;
+  recCur = { name: r.t, ing: r.ing || [], steps: r.steps || [], time: minsTxt(r.mins), why: "Picked by Corkboard" }; recDraw(); };
+window.mlFromWeb = i => { const r = mlSugWebL[i]; if (!r) return; const o = recByName(r.name) || recFromIdea(r); mlStart(mlDay, r.name, recItems(o)); };
 window.mlFromFav = id => { const f = (S.recipes || []).find(x => x.id === id); if (f) mlStart(mlDay, f.name, recItems(f)); };
 /* A planned dinner: its ingredients go on and off the shopping list with a tap */
 window.mlOpen = d => {
@@ -4152,7 +4202,7 @@ window.shareTo = async k => {
 setTimeout(shareIn, 900);
 window.picView = id => picGet(id).then(d => { if (!d) return toast("Photo not available"); const v = document.createElement("div"); v.className = "picv"; v.innerHTML = `<img src="${d}" alt=""/><button type="button" aria-label="Close">${ic("x")}</button>`; v.onclick = () => v.remove(); document.body.appendChild(v); });
 window.mlTile = k => { const m = S.meals[mlDay], x = mealList(m).list[k]; if (!x) return; mlCommit(m); if (onList(x)) offList(x); else shopAdd(x, 1); save(); mlDraw(); };
-window.mlAll = () => { const m = S.meals[mlDay]; mlCommit(m); const add = mealItems(m).filter(x => !onList(x)), before = S.shop.slice(); add.forEach(a => shopAdd(a, 1)); save(); mlDraw(); toast((add.length === 1 ? add[0] : add.length + " items") + " added to shopping", () => { S.shop = before; save(); mlDraw(); }); };
+window.mlAll = () => { const m = S.meals[mlDay]; mlCommit(m); const add = mealItems(m).filter(x => !onList(x)), before = S.shop.slice(); add.forEach(a => shopAdd(a, 1)); save(); closeSheet(); toast((add.length === 1 ? add[0] : add.length + " items") + " added to shopping", () => { S.shop = before; save(); }); };
 window.mlIng = () => { const raw = ($("mlIn") || {}).value || "", add = raw.split(",").map(noEmoji).filter(Boolean); if (!add.length) return; const m = S.meals[mlDay]; mlCommit(m); const arr = mealItems(m); add.forEach(a => { if (!arr.some(x => x.toLowerCase() === a.toLowerCase())) arr.push(a); if (!onList(a)) shopAdd(a, 1); }); m.i = arr.join(", "); delete m.ns; save(); mlDraw(); setTimeout(() => $("mlIn") && $("mlIn").focus(), 30); };
 window.mlEditIng = () => { const m = S.meals[mlDay]; sheetBody(`<div class="k">One ingredient per line</div><textarea class="fld" id="mlTa" rows="8">${esc(mealList(m).list.join("\n"))}</textarea><div class="duo"><button type="button" class="btn2" onclick="mlDraw2()">Cancel</button>${cta("Save", "mlEditSave()")}</div>`); };
 window.mlDraw2 = () => mlDraw();
@@ -5695,7 +5745,7 @@ function noteCard(n, pin) {
   const body = n.ck ? it.slice(0, pin ? 3 : 5).map((x, i) => `<div class="nci${x.d ? " d" : ""}">${noteTk(x.d, `noteTick('${n.id}',${i})`)}<span>${esc(x.t)}</span></div>`).join("") + (it.length > (pin ? 3 : 5) ? `<div class="ncm">+${it.length - (pin ? 3 : 5)} more</div>` : "")
     : n.b ? `<p>${esc(n.b).replace(/\n/g, "<br>")}</p>` : "";
   const foot = n.ck && it.length ? meta + " · " + noteDone(n) + " of " + it.length + " done" : meta + (!pin && n.home ? " · on Home" : "");
-  return `<div class="nbc c-${noteCol(n)}${pin ? " pin" : ""}" role="button" tabindex="0" onclick="noteOpen('${n.id}')">${!pin && n.home ? `<span class="nhm" aria-label="On Home">${ic("tack")}</span>` : ""}<h4>${esc(n.t || "Note")}</h4>${body}<span class="nft">${foot}</span></div>`;
+  return `<div class="nbc c-${noteCol(n)}${pin ? " pin" : ""}" role="button" tabindex="0" onclick="noteOpen('${n.id}')">${!pin ? `<button type="button" class="nhm${n.home ? "" : " off"}" aria-pressed="${!!n.home}" aria-label="${n.home ? "Take off Home" : "Pin to Home"}" onclick="event.stopPropagation();notePin('${n.id}')">${ic("tack")}</button>` : ""}<h4>${esc(n.t || "Note")}</h4>${body}<span class="nft">${foot}</span></div>`;
 }
 /* Home: the pinboard shows the newest notes marked to show on Home */
 function pinboardHTML() {
@@ -5720,6 +5770,7 @@ window.pinQuickGo = () => { const v = ($("shTitle").value || "").trim(); if (!v)
   (S.memos = S.memos || []).push({ id: uid(), t: v.slice(0, 60), ck: false, it: [], b: "", c: "l", home: true, by: m ? m.id : "", u: Date.now(), at: Date.now() }); closeSheet(); save(); toast("Pinned to Home"); };
 window.pinQuickMore = () => { const v = ($("shTitle").value || "").trim(); noteOpen("", true); const t = $("shTitle"); if (t) t.value = v; };
 window.memoSet = k => { memoF = k; renderMemo(); };
+window.notePin = id => { const n = (S.memos || []).find(x => x.id === id); if (!n) return; n.home = !n.home; save(); toast(n.home ? "Pinned to Home" : "Taken off Home", () => { n.home = !n.home; save(); }); };
 window.noteTick = (id, i) => { const n = (S.memos || []).find(x => x.id === id); if (!n || !n.it[i]) return; n.it[i].d = !n.it[i].d; save(); };
 
 /* the note pop-up */

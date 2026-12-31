@@ -1,4 +1,4 @@
-const V='fh-v136',SHELL=['./','./index.html','./manifest.webmanifest','./icons/icon-192-v4.png','./icons/icon-512-v4.png'];
+const V='fh-v141',SHELL=['./','./index.html','./manifest.webmanifest','./icons/icon-192-v4.png','./icons/icon-512-v4.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x!=='fh-share').map(x=>caches.delete(x)))));self.clients.claim()});
 // Android Share menu: keep what was shared for a moment, then open the app to ask what it's for

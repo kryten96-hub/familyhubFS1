@@ -262,3 +262,32 @@ test("the owner can hand the space to an approved member, but not to someone wai
 test("a member who isn't the owner can't take the space over", async () => {
   await assertFails(updateDoc(fam(as("amy")), { owner: "amy" }));
 });
+
+// ---- Party invitations and replies ----
+const rsvpDoc = (exp, more) => Object.assign({ fid: FID, exp, iv: "a", ct: "b", at: 1 }, more || {});
+const reply = more => Object.assign({ iv: "a", ct: "b", tok: "secrettoken12345678", at: 1 }, more || {});
+test("a family member can make an invitation; strangers and other families can't", async () => {
+  await assertSucceeds(setDoc(doc(as("amy"), "rsvp", "PARTY000000000001"), rsvpDoc(days(30))));
+  await assertFails(setDoc(doc(as("stranger"), "rsvp", "PARTY000000000002"), rsvpDoc(days(30))));
+  await assertFails(setDoc(doc(as("pat"), "rsvp", "PARTY000000000003"), rsvpDoc(days(30))));
+  await assertFails(setDoc(doc(as("amy"), "rsvp", "PARTY000000000004"), rsvpDoc(days(300))));
+  await assertFails(setDoc(doc(as("amy"), "rsvp", "PARTY000000000005"), rsvpDoc(days(30), { names: "x" })));
+});
+test("anyone with the link can read a live invitation and reply once, but not read replies", async () => {
+  await env.withSecurityRulesDisabled(async c => { await setDoc(doc(c.firestore(), "rsvp", "LIVEPARTY00000001"), rsvpDoc(days(10))); await setDoc(doc(c.firestore(), "rsvp", "OLDPARTY000000001"), rsvpDoc(days(-1))); });
+  await assertSucceeds(getDoc(doc(nobody(), "rsvp", "LIVEPARTY00000001")));
+  await assertFails(getDoc(doc(nobody(), "rsvp", "OLDPARTY000000001")));
+  await assertSucceeds(setDoc(doc(nobody(), "rsvp", "LIVEPARTY00000001", "r", "reply1"), reply()));
+  await assertFails(setDoc(doc(nobody(), "rsvp", "OLDPARTY000000001", "r", "reply2"), reply()));
+  await assertFails(setDoc(doc(nobody(), "rsvp", "LIVEPARTY00000001", "r", "reply3"), reply({ name: "plain text" })));
+  await assertFails(getDoc(doc(nobody(), "rsvp", "LIVEPARTY00000001", "r", "reply1")));
+  await assertFails(getDoc(doc(as("stranger"), "rsvp", "LIVEPARTY00000001", "r", "reply1")));
+  await assertSucceeds(getDoc(doc(as("amy"), "rsvp", "LIVEPARTY00000001", "r", "reply1")));
+});
+test("only the person who replied can change their reply, and the family can delete replies", async () => {
+  await env.withSecurityRulesDisabled(async c => { const db = c.firestore(); await setDoc(doc(db, "rsvp", "LIVEPARTY00000001"), rsvpDoc(days(10))); await setDoc(doc(db, "rsvp", "LIVEPARTY00000001", "r", "reply1"), reply()); });
+  await assertSucceeds(setDoc(doc(nobody(), "rsvp", "LIVEPARTY00000001", "r", "reply1"), reply({ ct: "changed" })));
+  await assertFails(setDoc(doc(nobody(), "rsvp", "LIVEPARTY00000001", "r", "reply1"), reply({ tok: "someoneelsetoken1234" })));
+  await assertSucceeds(deleteDoc(doc(as("stephen"), "rsvp", "LIVEPARTY00000001", "r", "reply1")));
+  await assertSucceeds(deleteDoc(doc(as("stephen"), "rsvp", "LIVEPARTY00000001")));
+});

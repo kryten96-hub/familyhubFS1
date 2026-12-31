@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261231003441">
+<meta name="app-build" content="20261231010057">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -2153,8 +2153,16 @@ body.sit-mode > :not(#sit):not(#toast) { display: none !important;}
 .wk-add svg.i { width: 17px; height: 17px; stroke-width: 2.6;}
 :root[data-theme="dark"] .wk-add { color: #aab2ff;}
 /* Home section headings (Pinboard, This week's jobs): more room above, close to their card below; the round + doesn't add height */
-.wk-c .rc-k, .pinb .rc-k { min-height: 0; padding-top: 12px; margin-bottom: 10px;}
-.pinb .rc-k .nadd { margin: -7px 0;}
+.wk-c .rc-k, .pinb .rc-k { min-height: 0; padding: 0 2px; margin: 6px 0 10px; align-items: center;}
+.pinb .rc-k { margin-bottom: 14px;}                       /* room for the pins on the notes */
+.pinb .pins { row-gap: 22px;}                             /* the lower pins don't run into the notes above */
+.wk-c .rc-k > span:first-child, .pinb .rc-k > span:first-child { font-size: 17px; font-weight: 800; letter-spacing: -.01em; color: var(--tx); text-transform: none;}
+.rc-k .nlks { display: inline-flex; align-items: center; gap: 14px;}
+.hm-add { width: 26px; height: 26px; border-radius: 50%; border: 0; padding: 0; display: grid; place-items: center; background: var(--card); color: var(--peri); box-shadow: 0 1px 2px rgba(20, 21, 43, .06), 0 4px 10px rgba(20, 21, 43, .06); cursor: pointer;}
+.hm-add svg.i { width: 15px; height: 15px; stroke-width: 2.8;}
+:root[data-theme="dark"] .hm-add { color: #aab2ff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);}
+.hm-all { display: inline-flex; align-items: center; gap: 2px; border: 0; background: none; font: inherit; font-size: 13.5px; font-weight: 800; color: var(--tx); padding: 0 0 3px; border-bottom: 3px solid var(--lime); cursor: pointer;}
+.hm-all svg.i { width: 15px; height: 15px;}
 /* "Did you mean ...?" under the name box in pop-ups */
 .sheet .spell { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; padding: 6px 8px 6px 12px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 13.5px; font-weight: 600; box-shadow: 0 6px 14px rgba(0,0,0,.18);}
 .sheet .spell[hidden] { display: none;}
@@ -5653,7 +5661,7 @@ function noteCard(n, pin) {
 /* Home: the pinboard shows the newest notes marked to show on Home */
 function pinboardHTML() {
   const L = notesSorted().filter(n => n.home), all = (S.memos || []).length;
-  return `<div class="pinb">${kHead("Pinboard", "", `<span class="nlks"><button type="button" class="nadd" aria-label="Pin a note" onclick="pinQuick()">${ic("plus")}</button><button type="button" class="link nlk" onclick="go('memo')">All notes${ic("chev")}</button></span>`)}` +
+  return `<div class="pinb">${kHead("Pinboard", "", `<span class="nlks"><button type="button" class="hm-add" aria-label="Pin a note" onclick="pinQuick()">${ic("plus")}</button><button type="button" class="hm-all" onclick="go('memo')">See all${ic("chev")}</button></span>`)}` +
     (L.length ? `<div class="pins">${L.slice(0, 4).map((n, i) => noteCard(n, true).replace('class="nbc', `style="--tilt:${["-1.4", "1.1", "0.9", "-0.9"][i]}deg" class="nbc`)).join("")}</div>`
       : `<button type="button" class="pin-empty" onclick="pinQuick()">${ic("tack")}<span><b>${isSolo() ? "Pin a note to Home" : "Pin a note for everyone"}</b><small>“Back at 6”, “Window cleaner Tuesday”</small></span></button>`) + `</div>`;
 }
@@ -7533,7 +7541,7 @@ function todoBar() {
   const open = (S.chores || []).filter(c => !choreDone(c) && ((c.due && c.due <= we) || !c.due)).sort(byDue);
   const done = (S.chores || []).filter(c => c.last === t && choreDone(c)).concat((S.choreArchive || []).filter(c => c.doneAt === t).map(c => Object.assign({}, c, { last: t, _arch: 1 })));
   const total = open.length + done.length;
-  const all = `<span class="nlks"><button type="button" class="link nlk" onclick="go('chores')">All${ic("chev")}</button></span>`;
+  const all = `<span class="nlks"><button type="button" class="hm-all" onclick="go('chores')">See all${ic("chev")}</button></span>`;
   if (!total) return `<div class="wk-c">${kHead("This week's jobs", "", all)}<button type="button" class="pin-empty" onclick="chOpen('')">${ic("plus")}<span><b>Add a job</b><small>Washing, food shop, top-ups</small></span></button></div>`;
   const sub = c => c.last === t && choreDone(c) ? "Done today" : c.due && c.due < t ? "Overdue" : c.r && c.r !== "n" ? FREQ[c.r] || "" : "";
   const chip = c => c.last === t || !c.due || c.due < t ? "" : hdChip(c.due);

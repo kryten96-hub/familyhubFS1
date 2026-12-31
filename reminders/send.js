@@ -124,6 +124,23 @@ async function runFamily(fam) {
     }
   }
 
+  // 2b. Activities: what to bring, the evening before (7pm, like bin night)
+  if (now >= at(today, BIN_TIME) && now <= at(today, BIN_UNTIL)) {
+    const wd = d => (pd(d).getDay() + 6) % 7;
+    const hol = d => (S.events || []).some(e => e.src === "terms" && d >= e.d && d <= (e.e || e.d));
+    const on = (a, d) => { if (!a.d || d < a.d) return false; if (a.r === "n") return d === a.d; if (wd(d) !== wd(a.d)) return false;
+      if (a.r === "f" && dd(a.d, d) % 14 !== 0) return false; if (a.term && hol(d)) return false; return !(a.skip || []).includes(d); };
+    const kids = new Set((S.people || []).filter(p => p.kid).map(p => p.id));
+    for (const a of S.acts || []) {
+      if (!a.rk || !(a.kit || []).length || !on(a, tomorrow)) continue;
+      const ps = a.ps || [], forKid = ps.some(id => kids.has(id)) || !ps.length;
+      const who = ps.map(id => ((S.people || []).find(p => p.id === id) || {}).n).filter(Boolean).join(" and ");
+      const when = a.m ? " at " + fmt12(a.m) : "";
+      queue("act|" + a.id + "|" + tomorrow, ph => wants(ph, "acts") && (forKid || ps.includes(ph.p)),
+        `${a.t || "Activity"} tomorrow${when}`, `${forKid && who ? who + " needs" : "Bring"}: ${a.kit.join(", ")}.`, "acts");
+    }
+  }
+
   // 3. Morning summary of today's events
   if (now >= at(today, MORNING_TIME) && now <= at(today, MORNING_UNTIL)) {
     const todays = events.filter(e => onDay(e, today))
@@ -177,18 +194,33 @@ async function runFamily(fam) {
   // 3d. Away at uni: tell the family when someone checks in, and remind the student on Sunday evening
   const fdata = (typeof fam.data === "function" ? fam.data() : fam) || {};
   const CI = { good: "Good week", busy: "Busy week", tough: "Tough week" };
+  const CI_DAY = { good: "Good day", busy: "Busy day", tough: "Not a great day" };
   if ((fdata.kind || "family") === "family") {
     try {
       const aw = await db.collection(`families/${fid}/away`).get();
       for (const d of aw.docs) {
         const a = d.data() || {}, ci = a.ci;
-        if (!ci || !CI[ci.m] || !ci.at || now - ci.at > 6 * 3600000) continue;   // only fresh check-ins
-        queue("awci|" + d.id + "|" + ci.at, ph => wants(ph, "checkin") && ph.uid !== d.id,
-          `${a.n || "Uni"} checked in`, CI[ci.m] + (ci.t ? `: ${String(ci.t).slice(0, 120)}` : ""), "home");
+        if (ci && CI[ci.m] && ci.at && now - ci.at <= 6 * 3600000)   // only fresh check-ins
+          queue("awci|" + d.id + "|" + ci.at, ph => wants(ph, "checkin") && ph.uid !== d.id,
+            `${a.n || "Someone"} checked in`, (ci.f === "d" ? CI_DAY[ci.m] : CI[ci.m]) + (ci.t ? `: ${String(ci.t).slice(0, 120)}` : ""), "home");
+        // only if they turned it on themselves: a gentle note when no check-in has come
+        try {
+          const q = (await db.doc(`users/${d.id}/private/study`).get()).data() || {}, sh = q.share || {};
+          if (!sh.nu || !sh.ci || sh.fid !== fid) continue;
+          const last = (q.ci && q.ci.at) || 0, who = a.n || "Someone";
+          if (sh.cf === "d") {
+            if (now < at(today, [14, 0]) || now > at(today, [17, 0]) || last >= at(today, [0, 0]).getTime()) continue;
+            queue("cinudge|" + d.id + "|" + today, ph => wants(ph, "checkin") && ph.uid !== d.id, `${who} hasn't checked in today`, "Just a gentle nudge. Maybe give them a call.", "home");
+          } else {
+            if (now.getDay() !== 1 || now < at(today, [18, 0]) || now > at(today, [21, 0]) || now - last < 8 * 864e5) continue;
+            queue("cinudge|" + d.id + "|" + today, ph => wants(ph, "checkin") && ph.uid !== d.id, `${who} hasn't checked in this week`, "Just a gentle nudge. Maybe give them a call.", "home");
+          }
+        } catch (x) { continue; }
       }
     } catch (x) { console.error(`Family ${fid}: check-ins`, x.message); }
   }
-  if (now.getDay() === 0 && now >= at(today, [18, 0]) && now <= at(today, [21, 0])) {
+  const eve = now >= at(today, [18, 0]) && now <= at(today, [21, 0]), noon = now >= at(today, [11, 0]) && now <= at(today, [13, 0]);
+  if (eve || noon) {
     const seen = new Set();
     for (const ph of phones) {
       if (!ph.uid || seen.has(ph.uid) || !wants(ph, "checkin")) continue; seen.add(ph.uid);
@@ -197,10 +229,12 @@ async function runFamily(fam) {
         if (u.fid !== fid) continue;                                   // remind from the space they're using, once
         const q = (await db.doc(`users/${ph.uid}/private/study`).get()).data() || {};
         const sh = q.share; if (!sh || !sh.fid || !sh.ci) continue;
-        if (q.ci && q.ci.at && now - q.ci.at < 5 * 864e5) continue;    // already checked in this week
+        const daily = sh.cf === "d", stu = q.student !== false;
+        if (daily ? !noon : (!eve || now.getDay() !== 0)) continue;    // daily: late morning, before any nudge at 2pm; weekly: Sunday evening
+        if (q.ci && q.ci.at && (daily ? q.ci.at >= at(today, [0, 0]).getTime() : now - q.ci.at < 5 * 864e5)) continue;   // already checked in
         const uid = ph.uid;
-        queue("cirem|" + uid + "|" + today, p => p.uid === uid && wants(p, "checkin"), "How's your week?",
-          `Send ${sh.name || "your family"} a quick check-in from Study.`, "study");
+        queue("cirem|" + uid + "|" + today, p => p.uid === uid && wants(p, "checkin"), daily ? "How's your day?" : "How's your week?",
+          `Send ${sh.name || "your family"} a quick check-in${stu ? " from Study" : ""}.`, stu ? "study" : "home");
       } catch (x) { continue; }
     }
   }

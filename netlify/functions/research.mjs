@@ -64,6 +64,16 @@ async function ebaySearch(q, { max, used, grade, limit = 12 } = {}) {
   return { total: j.total || 0, items: (j.itemSummaries || []).map((x) => ({ t: x.title, p: x.price ? "£" + Number(x.price.value).toFixed(0) : "", pv: x.price ? Number(x.price.value) : 0, post: x.shippingOptions && x.shippingOptions[0] && x.shippingOptions[0].shippingCost ? Number(x.shippingOptions[0].shippingCost.value) : null, cond: x.condition || "", img: (x.image && x.image.imageUrl) || (x.thumbnailImages && x.thumbnailImages[0] && x.thumbnailImages[0].imageUrl) || "", imgs: [x.image && x.image.imageUrl, ...(x.additionalImages || []).map((a) => a.imageUrl)].filter(Boolean).slice(0, 4), url: x.itemWebUrl || "", loc: (x.itemLocation && (x.itemLocation.city || x.itemLocation.postalCode)) || "", auction: (x.buyingOptions || []).includes("AUCTION") && !(x.buyingOptions || []).includes("FIXED_PRICE"), seller: x.seller ? x.seller.feedbackPercentage : "" })) };
 }
 
+const FIND_TOOL = { name: "found", description: "Real local options found on the web for the family.", input_schema: { type: "object", properties: {
+  summary: { type: "string", description: "One short sentence, e.g. 3 football clubs near Gosforth on Saturday mornings" },
+  items: { type: "array", minItems: 0, maxItems: 5, items: { type: "object", properties: {
+    name: { type: "string", description: "The club, class or venue's own name" },
+    what: { type: "string", description: "What it is, under 10 words, e.g. Under 9s football, all abilities" },
+    when: { type: "string", description: "Day and time if known, e.g. Sat 9:30am, or empty" },
+    price: { type: "string", description: "Price as published, e.g. £4 a session, or empty if not shown" },
+    where: { type: "string", description: "Area or address, short" },
+    url: { type: "string", description: "Its own website or booking page, https" },
+    note: { type: "string", description: "One useful detail, under 12 words, e.g. Free first session" } }, required: ["name", "what", "when", "price", "where", "url", "note"] } } }, required: ["summary", "items"] } };
 const STERMS_TOOL = { name: "sterms", description: "Term dates for a UK college or university, from its own website.", input_schema: { type: "object", properties: {
   found: { type: "boolean", description: "false if its own website doesn't give the dates" },
   name: { type: "string", description: "The college or university's name, as on its website" },
@@ -118,6 +128,29 @@ export default async (req) => {
         system: "A UK family wants to buy something and has asked for research. Suggest up to 3 short multiple-choice questions that most change which product is right (for a bike: where it will be ridden, height, experience; for a sofa: seats, fabric; for a car: mileage, fuel, seats). Don't ask about budget, age, new or used, or when it's needed: those are already asked. British spelling.",
         messages: [{ role: "user", content: `Item: ${String(B.item || "").slice(0, 80)}\nFor: ${String(B.who || "the home").slice(0, 40)}${B.age ? ", age " + B.age : ""}` }] }, "questions");
       return A.res ? A.res : Response.json(A.input || { about: "", qs: [], must: [] });
+    }
+    if (b.mode === "find") {
+      const st = b.state && Array.isArray(b.state.messages) ? b.state : null, venue = b.kind === "venue";
+      const q = String(b.q || "").slice(0, 80), area = String(b.area || "").slice(0, 60), who = String(b.who || "").slice(0, 60), when = String(b.when || "").slice(0, 40), extra = String(b.extra || "").slice(0, 120);
+      if (!st && (!q || !area)) return Response.json({ error: "Say what you're looking for and roughly where" }, { status: 400 });
+      const msgs = st ? st.messages : [{ role: "user", content: venue
+        ? `Find places in or near ${area}, UK to hold: ${q}${who ? " for " + who : ""}${extra ? ". " + extra : ""}.`
+        : `Find ${q} near ${area}, UK${who ? " for " + who : ""}${when ? ", ideally " + when : ""}${extra ? ". " + extra : ""}.` }];
+      let forced = !!(st && st.forced);
+      const sys = `You help a UK family find real, current local ${venue ? "party and event venues" : "clubs, classes and activities"}. Search the web. Only list places that really exist, using their own website or booking page, a council or national body listing (for example the FA, Swim England, British Gymnastics or a council leisure centre), never made-up details. Prefer places close to the area given. Give up to 5. If a price or time isn't published, leave it empty rather than guessing. Use British English.`;
+      for (let i = 0; i < 6; i++) {
+        if (Date.now() - t0 > 14000) return Response.json({ done: false, state: { messages: msgs, forced } });
+        const r = await ai({ model: RUN_MODEL, max_tokens: 2500, system: sys, messages: msgs,
+          tools: forced ? [FIND_TOOL] : [{ type: "web_search_20250305", name: "web_search", max_uses: 4, user_location: { type: "approximate", country: "GB", timezone: "Europe/London" } }, FIND_TOOL],
+          tool_choice: { type: "auto" } });
+        if (!r.ok) return aiFail(r);
+        const j = await r.json(), content = j.content || [], out = content.find((c) => c.type === "tool_use" && c.name === "found");
+        if (out) { const it = (out.input.items || []).filter((x) => x && x.name && /^https:\/\//.test(String(x.url || ""))); return Response.json({ done: true, result: { summary: out.input.summary || "", items: it } }, { headers: { "cache-control": "no-store" } }); }
+        msgs.push({ role: "assistant", content });
+        if (j.stop_reason === "pause_turn") continue;
+        msgs.push({ role: "user", content: "Now give what you found with the found tool." }); forced = true;
+      }
+      return Response.json({ done: false, state: { messages: msgs, forced: true } });
     }
     if (b.mode === "sterms") {
       const st = b.state && Array.isArray(b.state.messages) ? b.state : null, inst = String(b.inst || "").slice(0, 80), kind = b.kind === "college" ? "college" : "university", today = new Date().toISOString().slice(0, 10);

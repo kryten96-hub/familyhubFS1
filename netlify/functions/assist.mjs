@@ -31,6 +31,18 @@ const TOOLS = {
   gift: { name: "gifts", description: "Gift ideas.", input_schema: { type: "object", properties: { ideas: { type: "array", minItems: 3, maxItems: 5, items: { type: "object", properties: { t: { type: "string", description: "The gift, short" }, why: { type: "string", description: "Under 8 words" }, price: { type: "string", description: "Rough UK price, e.g. About £35" } }, required: ["t", "why", "price"] } } }, required: ["ideas"] } },
 };
 TOOLS.idea = { name: "ideas", description: "Dinner ideas for one night.", input_schema: { type: "object", properties: { ideas: { type: "array", minItems: 3, maxItems: 4, items: meal } }, required: ["ideas"] } };
+TOOLS.bespoke = { name: "invite", description: "A bespoke party invitation design.", input_schema: { type: "object", properties: {
+  h: { type: "string", description: "Headline, under 7 words, playful, e.g. Leo is levelling up to 9!" },
+  p: { type: "string", description: "Two short sentences inviting guests, mentioning the place and what's happening, in a voice that fits the child's interests" },
+  foot: { type: "string", description: "A short fun line for the bottom, under 8 words, e.g. Black and white kit welcome" },
+  c1: { type: "string", description: "Main background colour, hex like #2e6b1a, matching the interests" }, c2: { type: "string", description: "Second colour for a gradient, hex" },
+  em: { type: "string", description: "2 or 3 emoji that fit the interests, nothing else" } }, required: ["h", "p", "foot", "c1", "c2", "em"] } };
+TOOLS.sortit = { name: "plan", description: "A plan for meeting up.", input_schema: { type: "object", properties: {
+  best: { type: "number", description: "Index of the best free slot in the list given" },
+  why: { type: "string", description: "Why that slot, under 10 words" },
+  msg: { type: "string", description: "A friendly WhatsApp message to the group, first person, under 50 words, offering the best slot and one other, and asking them to reply" },
+  kit: { type: "array", items: { type: "string" }, description: "Up to 5 things to bring, short" },
+  book: { type: "string", description: "What to search for to book it, e.g. Gosforth Park golf tee times, or empty if no booking is needed" } }, required: ["best", "why", "msg", "kit", "book"] } };
 TOOLS.bill = { name: "bill", description: "The bill's details.", input_schema: { type: "object", properties: {
   t: { type: "string", description: "Short name, e.g. Energy, Rent, WiFi, Water, TV licence" }, amt: { type: "number", description: "Amount to pay this time, in pounds, e.g. 48.20. 0 if not shown" },
   due: { type: "string", description: "Next due or payment date YYYY-MM-DD, or empty" }, rep: { type: "string", enum: ["m", "q", "y", "n"], description: "m monthly, q every 3 months, y yearly, n one-off" } }, required: ["t", "amt", "due", "rep"] } };
@@ -61,6 +73,15 @@ function build(b) {
     return { model: BIG, tool: "ideas", content: `Suggest 4 different family dinners in the UK for ${S(b.people, 2) || 3} people${q ? `, matching what they typed: "${q}"` : ", for a night when they're not sure what to have"}.\n` +
       `${L(b.recipes, 40, 60).length ? "Already in their recipe book, so don't suggest these: " + L(b.recipes, 40, 60).join(", ") + "\n" : ""}${L(b.recent, 30, 60).length ? "Had recently or already shown, don't repeat: " + L(b.recent, 30, 60).join(", ") + "\n" : ""}${food(b)}\n` +
       `Make them varied (different styles and cooking times), everyday home cooking with ingredients from a UK supermarket. UK names and measurements.` };
+  }
+  if (b.mode === "bespoke") {
+    return { model: BIG, tool: "invite", content: `Design a children's party invitation.\nChild: ${S(b.kid, 30) || "the birthday child"}${S(b.age, 3) ? ", turning " + S(b.age, 3) : ""}\nThey're into: ${S(b.likes, 160)}\nEvent: ${S(b.t, 80)}\nWhen: ${S(b.when, 60)}\nWhere: ${S(b.place, 80)}\n` +
+      `Write warm, fun wording in British English that a parent would happily send. You can mention the child's interests by name in the words, but never describe or recreate logos, mascots or characters, and never suggest the event is official or endorsed by any brand, club or company. Keep it kind and suitable for young children. Pick bright colours with white text readable on them.` };
+  }
+  if (b.mode === "sortit") {
+    const slots = (Array.isArray(b.slots) ? b.slots : []).slice(0, 12).map((x, i) => `${i}: ${S(x, 60)}`);
+    return { model: SMALL, tool: "plan", content: `Help arrange: ${S(b.act, 60)}${S(b.place, 60) ? " at " + S(b.place, 60) : ""}\nWith: ${S(b.with, 120) || "friends"}\nFree slots in my calendar:\n${slots.join("\n") || "none listed"}\n${S(b.note, 120) ? "Also: " + S(b.note, 120) + "\n" : ""}` +
+      `Pick the best slot for this activity (for example daylight for golf or tennis, evenings for a class). Write the message in British English, casual and friendly, no emoji overload.` };
   }
   if (b.mode === "letter") {
     const P = pics(b.pics); if (!P.length) return null;

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261231010057">
+<meta name="app-build" content="20261231085036">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -423,7 +423,7 @@ div.today { padding: 14px 16px 10px; border-radius: 24px; background: var(--card
 #nav .badge { background: var(--lime); color: var(--ink); box-shadow: 0 0 0 2px var(--ink);}
 /* progress */
 /* add buttons, reactions and lime pills in the accent colour */
-.addbar .send { background: var(--acc) !important; color: var(--acc-on) !important;}
+.addbar .send { background: var(--lime) !important; color: var(--ink) !important;}   /* add buttons are lime, like the other actions */
 .addbar > svg.i { color: var(--mu) ;}
 .rxs button.on, .rxbar button.on { box-shadow: inset 0 0 0 2px var(--acc) !important;}
 .pill.lime { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 12%, transparent);}
@@ -1453,7 +1453,7 @@ button.ptip.vlock.isafe { margin: 8px 0 18px;}
 :root[data-theme="dark"] .mine .bub, :root[data-theme="dark"] .msgs .mine .bub { background: var(--lime) !important; color: var(--ink) !important;}
 :root[data-theme="dark"] .mine .bub.rep { background: color-mix(in srgb, var(--lime) 80%, var(--page)) !important;}
 .mine .bub a { color: inherit;}
-:root #p-notes .send { background: var(--peri) !important; color: #fff !important;}
+:root #p-notes .send { background: var(--lime) !important; color: var(--ink) !important;}
 :focus-visible { outline: 3px solid var(--lime); outline-offset: 2px;}
 .mgrid button.today.on span { color: var(--acc-on) !important; box-shadow: none !important;}
 
@@ -2163,6 +2163,29 @@ body.sit-mode > :not(#sit):not(#toast) { display: none !important;}
 :root[data-theme="dark"] .hm-add { color: #aab2ff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);}
 .hm-all { display: inline-flex; align-items: center; gap: 2px; border: 0; background: none; font: inherit; font-size: 13.5px; font-weight: 800; color: var(--tx); padding: 0 0 3px; border-bottom: 3px solid var(--lime); cursor: pointer;}
 .hm-all svg.i { width: 15px; height: 15px;}
+.pinb .nbc.pin { min-height: 92px;}   /* two shorter notes on Home */
+/* v130: banner photo for each space; a shallower banner */
+/* the banner keeps its original 212px height (set in 10-home.css) */
+#p-home .h-top.h-plain { height: auto; margin: 2px 0 12px;}
+#p-home .h-top.h-plain .hph { display: none;}
+#p-home .h-top.h-plain > div { position: static; padding: 0 4px;}
+#p-home .h-top.h-plain .h-date { color: var(--mu);}
+#p-home .h-top.h-plain .h-hi { color: var(--tx); font-size: 30px;}
+.bp-h { display: flex; align-items: baseline; justify-content: space-between; margin: 18px 4px 10px;}
+.bp-h b { font-size: 15px; font-weight: 800;} .bp-h small { color: var(--mu); font-weight: 600; font-size: 12.5px;}
+.bp-g { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 9px; margin: 0 0 16px;}
+.bp-t { position: relative; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; border: 0; padding: 0; cursor: pointer; display: flex; align-items: flex-end; color: #fff; font: inherit; text-align: left; background-color: var(--soft); box-shadow: var(--shc);}
+.bp-t::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,21,43,0) 35%, rgba(20,21,43,.7));}
+.bp-t span { position: relative; z-index: 1; font-weight: 800; font-size: 11.5px; line-height: 1.2; padding: 0 8px 7px; text-shadow: 0 1px 4px rgba(0,0,0,.4);}
+.bp-t.on { box-shadow: 0 0 0 3px var(--lime), var(--shc);}
+.bp-t .tk { position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 50%; background: var(--lime); color: var(--ink); display: grid; place-items: center; z-index: 2;}
+.bp-t .tk svg.i { width: 12px; height: 12px; stroke-width: 3.2;}
+.bp-t.own:not([style]) { background: var(--card); border: 2px dashed rgba(108,108,255,.4); box-shadow: none; flex-direction: column; justify-content: center; align-items: center; gap: 4px; color: var(--peri);}
+.bp-t.own:not([style])::before, .bp-t.none::before { display: none;}
+.bp-t.own:not([style]) span, .bp-t.none span { color: var(--tx); text-shadow: none; padding: 0 8px 7px;}
+.bp-t.own:not([style]) span { padding: 0;}
+.bp-t.own svg.i { width: 20px; height: 20px;}
+#p-home .h-top.h-plain .h-date, #p-home .h-top.h-plain .h-hi { text-shadow: none;}
 /* "Did you mean ...?" under the name box in pop-ups */
 .sheet .spell { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; padding: 6px 8px 6px 12px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 13.5px; font-weight: 600; box-shadow: 0 6px 14px rgba(0,0,0,.18);}
 .sheet .spell[hidden] { display: none;}
@@ -2945,8 +2968,8 @@ function renderHome() {
   const ago = ts => { const x = Math.round((Date.now() - Date.parse(ts)) / 60000); return x < 1 ? "now" : x < 60 ? x + "m ago" : x < 1440 ? Math.round(x / 60) + "h ago" : Math.round(x / 1440) + "d ago"; };
   $("p-home").innerHTML = `
     ${`<div class="hb-head"><div class="v3logo"><button type="button" class="sp-logo" aria-label="Switch space" aria-haspopup="menu" onclick="spaceMenu(this)">${LOGO2}</button><span class="lgt">Corkboard</span>${spaceTag()}</div><div class="h-acts">${syncPill()}</div></div>`}
-    <div class="h-top">
-      <span class="hph" aria-hidden="true"></span>
+    <div class="h-top${bannerStyle() ? "" : " h-plain"}">
+      <span class="hph" aria-hidden="true" style='${bannerStyle()}'></span>
       <div><div class="h-date">${esc(dayName(t, { weekday: "long", day: "numeric", month: "short" }))}</div><div class="h-hi">${m ? greet + ", " + esc(m.n) : greet}</div>${""}</div>
       ${""}
     </div>
@@ -5212,8 +5235,8 @@ window.binFeedSet = async () => {
 window.binFeedOff = () => { delete S.binFeed; delete S.binFeedAt; delete S.binFeedErr; (S.bins || []).forEach(b => delete b.ds); save(); closeSheet(); };
 setTimeout(() => { if (S.binFeed && (!S.binFeedAt || Date.now() - Date.parse(S.binFeedAt) > 864e5)) binFeedSync(true).then(ok => ok && render()); }, 4000);
 /* Appearance */
-window.setTheme = () => { setSheet("moon", "Settings", "Appearance", "Auto follows your phone", ""); thDraw(); };
-function thDraw() { const m = ls.get("fam-theme-mode", "auto"); sheetBody(`<div class="seg">${[["light", "Light"], ["dark", "Dark"], ["auto", "Auto"]].map(([k, l]) => `<button type="button" class="${m === k ? "on" : ""}" onclick="thSet('${k}')">${l}</button>`).join("")}</div>` + cta("Done", "closeSheet()")); }
+window.setTheme = () => { setSheet("moon", "Settings", "Appearance", "Light or dark, and the photo on Home", ""); thDraw(); };
+function thDraw() { const m = ls.get("fam-theme-mode", "auto"); sheetBody(`<div class="seg">${[["light", "Light"], ["dark", "Dark"], ["auto", "Auto"]].map(([k, l]) => `<button type="button" class="${m === k ? "on" : ""}" onclick="thSet('${k}')">${l}</button>`).join("")}</div>` + (typeof bannerPicker === "function" ? bannerPicker() : "") + cta("Done", "closeSheet()")); }
 window.thSet = k => { ls.set("fam-theme-mode", k); applyTheme(); thDraw(); render(); };
 /* Reminders: per-event reminders while the app is open, plus the family's closed-app alerts */
 const pushPrefs = () => { let p = {}; try { p = JSON.parse(ls.get("fh-push-prefs", "{}")) || {}; } catch (e) {} return { bins: p.bins !== false, morning: p.morning !== false, msgs: p.msgs !== false, bills: p.bills !== false, checkin: p.checkin !== false }; };
@@ -5640,7 +5663,7 @@ document.addEventListener("touchend", e => {
 const NOTE_COLS = [["l", "Lime"], ["w", "White"], ["k", "Dark"]];
 const noteCol = n => ["l", "w", "k"].includes(n.c) ? n.c : "w";
 const noteAgo = ms => { const x = Math.round((Date.now() - ms) / 60000); return x < 1 ? "just now" : x < 60 ? x + "m ago" : x < 1440 ? Math.round(x / 60) + "h ago" : x < 2880 ? "yesterday" : x < 7 * 1440 ? new Date(ms).toLocaleDateString("en-GB", { weekday: "short" }) : new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
-const notesSorted = () => (S.memos || []).slice().sort((a, b) => (b.u || 0) - (a.u || 0));
+const notesSorted = () => (S.memos || []).slice().sort((a, b) => (b.at || b.u || 0) - (a.at || a.u || 0));   /* by when it was made, so changing a colour or text doesn't move it */
 const noteDone = n => n.ck ? (n.it || []).filter(x => x.d).length : 0;
 /* the old pinboard kept its own notes: move them into Notes, shown on Home */
 function notesMigrate() {
@@ -5662,7 +5685,7 @@ function noteCard(n, pin) {
 function pinboardHTML() {
   const L = notesSorted().filter(n => n.home), all = (S.memos || []).length;
   return `<div class="pinb">${kHead("Pinboard", "", `<span class="nlks"><button type="button" class="hm-add" aria-label="Pin a note" onclick="pinQuick()">${ic("plus")}</button><button type="button" class="hm-all" onclick="go('memo')">See all${ic("chev")}</button></span>`)}` +
-    (L.length ? `<div class="pins">${L.slice(0, 4).map((n, i) => noteCard(n, true).replace('class="nbc', `style="--tilt:${["-1.4", "1.1", "0.9", "-0.9"][i]}deg" class="nbc`)).join("")}</div>`
+    (L.length ? `<div class="pins">${L.slice(0, 2).map((n, i) => noteCard(n, true).replace('class="nbc', `style="--tilt:${["-1.4", "1.1", "0.9", "-0.9"][i]}deg" class="nbc`)).join("")}</div>`
       : `<button type="button" class="pin-empty" onclick="pinQuick()">${ic("tack")}<span><b>${isSolo() ? "Pin a note to Home" : "Pin a note for everyone"}</b><small>“Back at 6”, “Window cleaner Tuesday”</small></span></button>`) + `</div>`;
 }
 let memoF = "all";
@@ -7874,6 +7897,51 @@ async function spaceGone(fid, note) {
   ls.set("fh-gone-note", note || ""); location.reload();
 }
 setTimeout(() => { try { const n = ls.get("fh-gone-note", ""); if (n) { ls.set("fh-gone-note", ""); toast(n); } } catch (e) {} }, 1500);
+/* ---------- Banner photo on Home: chosen for each space, in Settings → Appearance ---------- */
+const PX = (id, w) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
+/* each photo has a focus point, so the shallow banner crops around what matters */
+const BANNERS = {
+  sunset: { n: "Sunset walk", id: 7927998, pos: "center 55%" },
+  lounge: { n: "Cosy lounge", id: 26546549, pos: "center 60%" },
+  sunny: { n: "Sunny room", id: 27383726, pos: "center 55%" },
+  door: { n: "Front door", id: 7641991, pos: "center 45%" },
+  sofa: { n: "Evening lamp", id: 5998483, pos: "center 55%" },
+  desk: { n: "Study desk", id: 30457088, pos: "center 55%" },
+  white: { n: "White desk", id: 36123565, pos: "center 60%" },
+  library: { n: "Library", id: 8199659, pos: "center 40%" } };
+const BANNER_SETS = { family: ["sunset", "lounge", "sunny", "sofa"], flat: ["lounge", "sunny", "door", "sofa"], student: ["desk", "library", "white", "sunny"], solo: ["sunny", "white", "lounge", "desk"] };
+const bnKind = () => { if (isFlat()) return sync.fam && sync.fam.sub === "halls" ? "student" : "flat"; if (isSolo()) { const q = qLoad(); return (q.tt && q.tt.length) || q.terms || (q.mods && q.mods.length) ? "student" : "solo"; } return "family"; };
+const bnDefault = () => ({ family: "sunset", flat: "lounge", student: "desk", solo: "sunny" })[bnKind()];
+function bnChoice() { const c = S.banner || bnDefault(); return c === "own" && !S.bannerImg ? bnDefault() : c; }
+/* the background for Home's banner, or "" for no photo */
+function bannerStyle() {
+  const c = bnChoice(), fade = "linear-gradient(180deg, rgba(20,21,43,0) 35%, rgba(20,21,43,.66) 100%)";
+  if (c === "none") return "";
+  if (c === "own") return `background:${fade}, url("${S.bannerImg}") ${S.bannerPos || "center 50%"} / cover`;
+  const b = BANNERS[c] || BANNERS[bnDefault()];
+  return `background:${fade}, url("${PX(b.id, 1200)}") ${b.pos} / cover`;
+}
+function bannerPicker() {
+  const c = bnChoice(), set = BANNER_SETS[bnKind()] || BANNER_SETS.family;
+  const nm = esc((sync.fam && sync.fam.name) || (isFlat() ? "the flat" : isSolo() ? "Just me" : "the family"));
+  const tile = k => { const b = BANNERS[k]; return `<button type="button" class="bp-t${c === k ? " on" : ""}" style="background:url('${PX(b.id, 400)}') ${b.pos} / cover" onclick="bnSet('${k}')"><span>${esc(b.n)}</span>${c === k ? `<i class="tk">${ic("tick")}</i>` : ""}</button>`; };
+  return `<div class="bp-h"><b>Banner photo</b><small>Just for ${nm}</small></div><div class="bp-g">${set.map(tile).join("")}` +
+    `<button type="button" class="bp-t own${c === "own" ? " on" : ""}" ${S.bannerImg ? `style="background:url('${S.bannerImg}') center / cover"` : ""} onclick="bnOwn()">${S.bannerImg ? "" : IC_CAM}<span>${S.bannerImg ? "My photo" : "My own photo"}</span>${c === "own" ? `<i class="tk">${ic("tick")}</i>` : ""}</button>` +
+    `<button type="button" class="bp-t none${c === "none" ? " on" : ""}" onclick="bnSet('none')"><span>No photo</span>${c === "none" ? `<i class="tk">${ic("tick")}</i>` : ""}</button></div>`;
+}
+window.bnSet = k => { S.banner = k; save(); render(); thDraw(); };
+/* your own photo: shrunk on the phone to a banner-sized picture before it's saved to the space */
+window.bnOwn = () => {
+  if (S.bannerImg && S.banner !== "own") return bnSet("own");
+  const f = document.createElement("input"); f.type = "file"; f.accept = "image/*";
+  f.onchange = () => { const file = f.files && f.files[0]; if (!file) return; const im = new Image(), url = URL.createObjectURL(file);
+    im.onload = () => { const W = 1000, H = 420, r = Math.max(W / im.width, H / im.height), cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+      const x = cv.getContext("2d"), w = im.width * r, h = im.height * r; x.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); URL.revokeObjectURL(url);
+      let d = cv.toDataURL("image/jpeg", .7); if (d.length > 160000) d = cv.toDataURL("image/jpeg", .5);
+      S.bannerImg = d; S.banner = "own"; save(); render(); thDraw(); toast("Banner photo set"); };
+    im.onerror = () => toast("Couldn't open that photo"); im.src = url; };
+  f.click();
+};
 /* functions that buttons call straight from their onclick, so they must be reachable from the page */
 Object.assign(window, { aiDraw, frDraw, frShow, mpDraw, mpShow, scDraw, guestById });
 /* ---------- Render and start: draws the current page, then starts the app ---------- */

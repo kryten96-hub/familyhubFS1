@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261231104558">
+<meta name="app-build" content="20261231170022">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -1303,6 +1303,7 @@ div.sh-title.vlong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-or
 .ag.chc .ctk.go, :root[data-theme="dark"] .ag.chc .ctk.go { background: var(--lime); border-color: var(--lime); color: var(--ink); animation: tkpop .3s ease;}
 .ag.chc.going { transition: opacity .25s ease .3s, transform .25s ease .3s; opacity: 0; transform: translateX(12px);}
 @keyframes tkpop { 0% { transform: scale(.85); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+.qt.mt2 { gap: 4px !important; padding: 0 !important;} .qt.mt2 small { margin-top: -2px;}
 /* ---------- 12. Chores, Bins and Info ---------- */
 .binsq { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; color: #fff; flex: none;}
 .binsq svg.i { width: 20px; height: 20px;}
@@ -2186,6 +2187,7 @@ body.sit-mode > :not(#sit):not(#toast) { display: none !important;}
 .bp-t.own:not([style]) span { padding: 0;}
 .bp-t.own svg.i { width: 20px; height: 20px;}
 #p-home .h-top.h-plain .h-date, #p-home .h-top.h-plain .h-hi { text-shadow: none;}
+.h-plain .h-hi .h-nm { color: var(--peri, #6c6cff);}
 /* "Did you mean ...?" under the name box in pop-ups */
 .sheet .spell { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; padding: 6px 8px 6px 12px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 13.5px; font-weight: 600; box-shadow: 0 6px 14px rgba(0,0,0,.18);}
 .sheet .spell[hidden] { display: none;}
@@ -2970,7 +2972,7 @@ function renderHome() {
     ${`<div class="hb-head"><div class="v3logo"><button type="button" class="sp-logo" aria-label="Switch space" aria-haspopup="menu" onclick="spaceMenu(this)">${LOGO2}</button><span class="lgt">Corkboard</span>${spaceTag()}</div><div class="h-acts">${syncPill()}</div></div>`}
     <div class="h-top${bannerStyle() ? "" : " h-plain"}">
       <span class="hph" aria-hidden="true" style='${bannerStyle()}'></span>
-      <div><div class="h-date">${esc(dayName(t, { weekday: "long", day: "numeric", month: "short" }))}</div><div class="h-hi">${m ? greet + ", " + esc(m.n) : greet}</div>${""}</div>
+      <div><div class="h-date">${esc(dayName(t, { weekday: "long", day: "numeric", month: "short" }))}</div><div class="h-hi">${m ? greet + ", <span class=\"h-nm\">" + esc(m.n) + "</span>" : greet}</div>${""}</div>
       ${""}
     </div>
     ${todayCard()}

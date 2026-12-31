@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20261231091448">
+<meta name="app-build" content="20261231104558">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -5163,7 +5163,7 @@ window.setPriv = () => {
     t("pin", "No tracking where you are", "Corkboard doesn't collect your location, contacts or browsing history.") +
     t("clock", "Babysitter links run out", "A sitter only sees what you pick. The link is scrambled and stops working when it expires.") +
     t("trash", "Delete it, any time", "Settings → Delete my account removes your sign-in, your Study planner and anything you shared, and takes you out of every space. You can delete a whole space from the Corkboard menu if you started it.") +
-    (PRIVACY_URL ? `<div style="height:6px"></div>` + cta("Read the full privacy policy", "window.open(PRIVACY_URL,'_blank')") : ""));
+    (PRIVACY_URL ? `<div style="height:6px"></div>` + cta("Read the full privacy policy", "window.open('" + PRIVACY_URL + "','_blank')") : ""));
 };
 window.setPix = () => { setSheet("star", "Settings", "Pictures", "Free photos for meals and Up next", ""); pxDraw(); };
 function pxDraw() { const on = pixOn(); sheetBody(`<div class="rows"><div class="row"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("star")}</span>Show pictures${tog(on, "pixSet(this.checked)")}</div></div><p class="hint">Meal names are looked up on TheMealDB and Wikipedia, and event names on Wikipedia, to find a photo. Nothing else is sent. Pictures are saved on this phone. You can remove any picture from its pop-up.</p>` + (Object.keys(PIX).length ? `<button type="button" class="ghost-btn" onclick="pixClear()">${ic("repeat")}Look up all pictures again</button>` : "")); }

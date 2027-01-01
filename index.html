@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20270101135032">
+<meta name="app-build" content="20270101155138">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -3104,9 +3104,11 @@ function sheet(o) {
 window.closeSheet = quick => {
   const el = $("sheet"); if (!el) return;
   el.id = ""; el.querySelectorAll("[id]").forEach(x => x.removeAttribute("id")); $("sheetDim").classList.remove("on");
-  if (quick === true) el.remove(); else { el.classList.remove("on"); setTimeout(() => el.remove(), 300); if (history.state && history.state.sheet) history.back(); }
+  if (quick === true) el.remove(); else { el.classList.remove("on"); setTimeout(() => el.remove(), 300); if (history.state && history.state.sheet) history.back(); shBack(el); }
 };
-window.addEventListener("popstate", e => { const el = $("sheet"); if (el) { el.id = ""; $("sheetDim").classList.remove("on"); el.classList.remove("on"); setTimeout(() => el.remove(), 300); return; } const k = (e.state && e.state.page) || "home"; if (k !== page) go(k, true); });
+/* a sheet opened from another one (like Find a venue from an event) goes back to it when closed with the X or a swipe */
+const shBack = el => { const f = el && el._back; if (typeof f === "function") { el._back = null; setTimeout(() => { try { f(); } catch (e) {} }, 340); } };
+window.addEventListener("popstate", e => { const el = $("sheet"); if (el) { el.id = ""; $("sheetDim").classList.remove("on"); el.classList.remove("on"); setTimeout(() => el.remove(), 300); shBack(el); return; } const k = (e.state && e.state.page) || "home"; if (k !== page) go(k, true); });
 const ctaIc = l => { l = String(l); return /^copy/i.test(l) ? "copy" : /^export/i.test(l) ? "download" : /^(restore|check for updates)/i.test(l) ? "refresh" : /^(save|add|done|finish|create|update|set|keep|confirm|send|ok$)/i.test(l) ? "tick" : "arrow"; };
 const backBtn = fn => `<button type="button" class="del" onclick="${fn}">Back</button>`;
 const IC_NEXT = `<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
@@ -8606,6 +8608,7 @@ window.ptSave = async () => {
   const ti = $("shTitle"), name = noEmoji((ti && ti.value) || "").trim();
   if (!name) { ti && ti.focus(); return toast("Give it a name"); }
   if (!pt.d) return toast("Pick the date");
+  if (pd(pt.d).getTime() - Date.now() > 395 * 864e5) return toast("Invitations can be made up to a year ahead. Add it to the calendar for now");
   if (!pt.kind) return toast("Pick what kind of event");
   const o = { id: pt._id || uid(), t: name.slice(0, 80), kind: ptKindOf(pt), kids: !!pt.kids, who: pt.kind === "bday" ? pt.who || "" : "", d: pt.d, m: pt.m || "", m2: pt.m2 || "", place: String(pt.place || "").trim().slice(0, 80), note: String(pt.note || "").trim().slice(0, 140),
     theme: pt.theme === "own" && !ptOwn(pt.own) ? "plain" : pt.theme || "plain", own: ptOwn(pt.own), by: pt.by || "", diet: !!pt.diet, inv: Math.max(0, Math.min(60, parseInt(pt.inv, 10) || 0)) || "", due: (pt.due || []).slice(0, 8), rid: pt.rid, key: pt.key, cnt: pt.cnt, at: pt.at || Date.now() };
@@ -8724,7 +8727,8 @@ window.findOpen = (kind, q, whoId) => {
   const one = !venue && isK ? ACT_KINDS.find(k => k[2] === q) : null;
   fd = { kind: kind || "club", one: one ? one[0] : "", look: [], lvl: "", q: isK ? "" : q || "", who: venue ? "" : whoId || (actF === "kids" && kid ? kid.id : m ? m.id : ""), when: "", area: S.actArea || "", res: null, busy: false,
     kinds: isK ? [q] : [], count: venue && pt && pt.inv ? String(pt.inv) : "", age: k ? ptTurns(k, pt.d) || rsAge(k) : "", budget: "", food: "", travel: "", extra: "" };
-  sheet({ c: "meal", icon: "globe", tag: venue ? "Find a venue" : one ? "Find nearby" : "Find something new", title: venue ? "Where to hold it" : one ? one[2] : "Clubs and classes", sub: one ? (FD_SUB[one[0]] || "Clubs and classes") + " near you" : "Corkboard finds real places near you", body: `<div id="fdBody"></div>` });
+  const shEl = sheet({ c: "meal", icon: "globe", tag: venue ? "Find a venue" : one ? "Find nearby" : "Find something new", title: venue ? "Where to hold it" : one ? one[2] : "Clubs and classes", sub: one ? (FD_SUB[one[0]] || "Clubs and classes") + " near you" : "Corkboard finds real places near you", body: `<div id="fdBody"></div>` });
+  if (venue && pt && shEl) shEl._back = () => ptResume();
   findDraw();
 };
 /* One activity: its own title, photo and questions */
@@ -8763,7 +8767,8 @@ function findDraw() {
   if (x.busy) { b.innerHTML = `<div class="rs-wait"><span class="rs-spin"></span><b>Corkboard is searching the web near ${esc(x.area)}…</b><small>This can take up to a minute</small></div>`; return; }
   if (x.res) return findRes();
   const venue = x.kind === "venue", ppl = P();
-  if (venue) { b.innerHTML = findVenueForm(row) + `<p class="hint fd-hint">${PLUS_TAG} Only type a town or area, not your address. Corkboard sends what you've picked here to search the web.</p>` + cta("Search the web", "findGo()") + (pt ? `<button type="button" class="btn2 fd-back" onclick="ptResume()">${ic("chevL")}Back to the event</button>` : ""); return; }
+  if (venue) { b.innerHTML = findVenueForm(row) + `<p class="hint fd-hint">${PLUS_TAG} Only type a town or area, not your address. Corkboard sends what you've picked here to search the web.</p>` + cta("Search the web", "findGo()");
+    return; }
   const one = x.one && ACT_KINDS.find(k => k[0] === x.one);
   b.innerHTML = (one ? `<div class="fd-ph" style="background-image:url('${actImg(one[0])}')"><span>${one[1]}</span></div>` + (FD_LOOK[one[0]] ? kHead("Looking for", "Pick any") + `<div class="fd-chips fd-k fd-c">${FD_LOOK[one[0]].map(l => `<button type="button" class="chip${x.look.includes(l) ? " on" : ""}" onclick="findPick('look','${esc(l)}',1)"><span class="fkt">${esc(l)}</span></button>`).join("")}</div>` : "") +
     kHead("Level") + `<div class="fd-chips fd-k fd-c">${FD_LVL.map(([k, l]) => `<button type="button" class="chip${x.lvl === k ? " on" : ""}" onclick="findSet('lvl','${k}')"><span class="fkt">${esc(l)}</span></button>`).join("")}</div>` :
@@ -8773,7 +8778,7 @@ function findDraw() {
     (!venue && ppl.length > 1 ? kHead("Who's it for") + `<div class="who">${ppl.map(p => `<button type="button" class="${x.who === p.id ? "on" : ""}" onclick="findSet('who','${x.who === p.id ? "" : p.id}')">${av(p, 50)}${esc(p.n)}</button>`).join("")}</div>` : "") +
     (!venue ? kHead("When suits") + `<div class="fd-chips fd-k fd-c">${FD_WHEN.map(([k, l]) => `<button type="button" class="chip${x.when === k ? " on" : ""}" onclick="findSet('when','${k}')"><span class="fkt">${esc(l)}</span></button>`).join("")}</div>` : "") +
     `<p class="hint fd-hint">${PLUS_TAG} Only type a town or area, not your address. Corkboard sends what you've picked here to search the web.</p>` +
-    cta("Search the web", "findGo()") + (one ? `<button type="button" class="del" onclick="findAny()">Look for something else</button>` : "") + (venue && pt ? `<button type="button" class="btn2 fd-back" onclick="ptResume()">${ic("chevL")}Back to the event</button>` : "");
+    cta("Search the web", "findGo()") + (one ? `<button type="button" class="del" onclick="findAny()">Look for something else</button>` : "");
 }
 window.findSet = (k, v) => { fdKeep(); fd[k] = v; findDraw(); };
 window.findGo = async () => {
@@ -8816,7 +8821,7 @@ function findRes() {
     <div class="fd-acts"><button type="button" class="btn2" onclick="findWeb(${i})">${ic("ext")}Website</button><button type="button" class="fd-use" onclick="findAdd(${i})">${ic(venue ? "tick" : "plus")}${venue ? "Use this" : "Add"}</button></div></div>`; };
   b.innerHTML = (L.length ? kHead(L.length + (venue ? (L.length === 1 ? " venue" : " venues") : (L.length === 1 ? " place" : " places")) + " near " + esc(x.area), venue ? "Best match first" : "") + L.map(it).join("") : `<div class="nothing">Nothing came back for that. Try a wider area or fewer choices</div>`) +
     `<div class="ptip fd-tip"><span class="pi">${ic("shield")}</span><span><b>Check before you ${venue ? "book" : "sign up"}</b><small>${venue ? "Prices, dates and what's included change, so check with the venue before you book." : "Check prices and times on their site. For children's clubs, ask if coaches are DBS checked and if the club is affiliated with its sport's national body."}</small></span></div>` +
-    `<button type="button" class="btn2 act-due-btn" onclick="fd.res=null;findDraw()">${ic("globe")}Change the search</button>` + (venue && pt ? `<button type="button" class="btn2 act-due-btn" onclick="ptResume()">${ic("chevL")}Back to the event</button>` : "");
+    `<button type="button" class="btn2 act-due-btn" onclick="fd.res=null;findDraw()">${ic("globe")}Change the search</button>`;
 }
 window.findWeb = i => { const r = ((fd && fd.res && fd.res.items) || [])[i]; if (r && /^https:\/\//.test(r.url)) window.open(r.url, "_blank", "noopener"); };
 window.findAdd = i => {

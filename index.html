@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20270101204248">
+<meta name="app-build" content="20270101210327">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -2436,6 +2436,11 @@ label.inv-th { cursor: pointer;}
 :root[data-theme="dark"] .sit-exp.act-days .chip.on { background: var(--lime) !important; color: var(--ink) !important;}
 /* pills with an emoji or icon keep it on the left, so the icons line up down each column; word-only pills stay centred */
 .fd-chips.fd-e .chip, .fd-chips.fd-k .chip:has(> svg.i) { justify-content: flex-start; text-align: left;}
+/* activity cards: separate cards with a gap, so nothing gets clipped when text is bigger */
+#p-acts .list:has(> .act-card) { background: none; box-shadow: none; overflow: visible; border-radius: 0; display: grid; gap: 10px;}
+#p-acts .list > .act-card + .act-card { border-top: 0;}
+.act-card { align-items: center;}
+.act-card .thumb.act-ph { align-self: center; flex: none;}
 /* "Did you mean ...?" under the name box in pop-ups */
 .sheet .spell { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; padding: 6px 8px 6px 12px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 13.5px; font-weight: 600; box-shadow: 0 6px 14px rgba(0,0,0,.18);}
 .sheet .spell[hidden] { display: none;}
@@ -9019,7 +9024,7 @@ function actSugs() {
 const actSugImg = l => { const w = String(l).toLowerCase(), k = ACT_KINDS.find(k => k[0] !== "other" && (w.includes(k[0]) || k[2].toLowerCase().split(/ or |, /).some(n => w.includes(n.toLowerCase()) || n.toLowerCase().includes(w)))); return actImg(k ? k[0] : "other"); };
 function actSugSection() {
   const L = actSugs(); if (!L.length) return "";
-  return kHead("You might like", "From your interests") + `<div class="scrollx act-sugs">${L.map((x, i) => `<button type="button" class="act-sug" aria-label="Find ${esc(x.l)} near you" onclick="actSugGo(${i})"><span class="as-ph" style="background-image:url('${actSugImg(x.l)}')"><span class="as-find">${ic("globe")}Find nearby</span></span><b>${esc(x.l)}</b><small>${P().length > 1 ? "For " + esc(x.p.n) : "Find nearby"}</small></button>`).join("")}</div>`;
+  return kHead("You might like", "Tap to find one nearby") + `<div class="scrollx act-sugs">${L.map((x, i) => `<button type="button" class="act-sug" aria-label="Find ${esc(x.l)} near you" onclick="actSugGo(${i})"><span class="as-ph" style="background-image:url('${actSugImg(x.l)}')"></span><b>${esc(x.l)}</b><small>${P().length > 1 ? "For " + esc(x.p.n) : "Find nearby"}</small></button>`).join("")}</div>`;
 }
 window.actSugGo = i => { const x = actSugs()[i]; if (!x) return; const k = ACT_KINDS.find(k => k[2].toLowerCase() === x.l.toLowerCase()); findOpen("club", k ? k[2] : x.l, x.p.id); };
 /* functions that buttons call straight from their onclick, so they must be reachable from the page */

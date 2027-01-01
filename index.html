@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20270101164417">
+<meta name="app-build" content="20270101204248">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -2419,6 +2419,23 @@ label.inv-th { cursor: pointer;}
 .pt-swb .i { width: 18px; height: 18px;}
 .pt-swb.on { outline: 2.5px solid var(--ink); outline-offset: 3px;}
 :root[data-theme="dark"] .pt-swb.on { outline-color: var(--lime);}
+/* the same pills, in a row that scrolls sideways (quick picks) */
+.scrollx.fd-row { gap: 8px; padding: 4px 16px 10px; margin: -4px -16px 6px;}
+.scrollx.fd-row .chip { height: 42px; border-radius: 99px; border: 0; background: var(--card); box-shadow: var(--shc); color: var(--tx); font-size: 14.5px; font-weight: 700; padding: 2px 16px 0; line-height: 1; flex: none;}
+.scrollx.fd-row .chip.on { background: var(--ink) !important; color: var(--lime) !important;}
+:root[data-theme="dark"] .scrollx.fd-row .chip.on { background: var(--lime) !important; color: var(--ink) !important;}
+.fd-chips .chip.addq, .fd-chips .chip.ced { justify-content: center;}
+/* segmented controls: equal widths so the dark pill sits evenly */
+.seg button { flex: 1 1 0; padding: 0 4px;}
+/* every pill in the app has its contents centred */
+.fd-chips.fd-k .chip, .fd-chips.fd-kv .chip { justify-content: center; text-align: center;}
+/* days of the week: one row of seven round buttons */
+.sit-exp.act-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;}
+.sit-exp.act-days .chip { width: 100%; aspect-ratio: 1; height: auto; max-height: 44px; padding: 0; margin: 0; border-radius: 50%; justify-content: center; font-weight: 700; font-size: 15px; border: 0; background: var(--card); box-shadow: var(--shc); color: var(--tx);}
+.sit-exp.act-days .chip.on { background: var(--ink) !important; color: var(--lime) !important;}
+:root[data-theme="dark"] .sit-exp.act-days .chip.on { background: var(--lime) !important; color: var(--ink) !important;}
+/* pills with an emoji or icon keep it on the left, so the icons line up down each column; word-only pills stay centred */
+.fd-chips.fd-e .chip, .fd-chips.fd-k .chip:has(> svg.i) { justify-content: flex-start; text-align: left;}
 /* "Did you mean ...?" under the name box in pop-ups */
 .sheet .spell { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; padding: 6px 8px 6px 12px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 13.5px; font-weight: 600; box-shadow: 0 6px 14px rgba(0,0,0,.18);}
 .sheet .spell[hidden] { display: none;}
@@ -2487,11 +2504,11 @@ a.ghost-btn, a.ghost-btn:visited, a.pill, a.pill:visited { text-decoration: none
 </div>
 <script>
 /* =====================================================================
-   Corkboard 2 · app
-   1 Helpers · 2 Icons · 3 Store · 4 People · 5 Calendar data · 6 Bins, meals, chores
-   7 Sync · 8 App lock · 9 Theme · 10 Shell (pages, nav, toast, sheets) · 11 Home
-   13 Calendar · 14 Event sheet · 15 Data · 16 Shared helpers · 17 Shopping · 18 Meals
-   19 Chores · 20 Bins · 21 Info · 22 Messages · 23 Settings · 24 Search and quick add · 12 Render and start
+   Corkboard 2 – app
+   1 Helpers – 2 Icons – 3 Store – 4 People – 5 Calendar data – 6 Bins, meals, chores
+   7 Sync – 8 App lock – 9 Theme – 10 Shell (pages, nav, toast, sheets) – 11 Home
+   13 Calendar – 14 Event sheet – 15 Data – 16 Shared helpers – 17 Shopping – 18 Meals
+   19 Chores – 20 Bins – 21 Info – 22 Messages – 23 Settings – 24 Search and quick add – 12 Render and start
    Uses the same saved data and Firebase family as Corkboard 1, so nothing needs moving.
    ===================================================================== */
 (() => {
@@ -2981,7 +2998,7 @@ function setupDraw() {
     `<div class="lg-card">${f("suYou", "Your name", su.you, "e.g. Sam", "suSet('you',this.value)", 'autocomplete="given-name"')}<div class="su-lbl">Are you studying?</div><div class="sit-exp su-study">${[[1, "Yes, I'm studying"], [0, "No"]].map(([v, l]) => `<button type="button" class="chip${(su.study ? 1 : 0) === v ? " on" : ""}" onclick="suStudy(${v})">${l}</button>`).join("")}</div><p class="su-note" style="margin-top:8px">${su.study ? "You'll get a study planner, timetable and term dates." : "You can add a study planner later in Settings."}</p><p class="su-note">Living with flatmates too? Start a flat later from the Corkboard logo and invite them.</p>${err}${cta("Get started", "suCreate()")}<button type="button" class="link su-back" onclick="suGo('start')">Back</button></div>`;
   else if (su.step === "new") e.innerHTML = top(su.kind === "flat" ? "Your flat" : "Your family", su.kind === "flat" ? "Add everyone you live with. They can join with a code later." : "Add everyone who'll use the calendar, chores and lists.") +
     `<div class="lg-card">${f("suFam", su.kind === "flat" ? "Flat name" : "Family name", su.fam, su.kind === "flat" ? "e.g. Flat 4B" : "e.g. The Smiths", "suSet('fam',this.value)")}${f("suYou", "Your name", su.you, "e.g. Sam", "suSet('you',this.value)", 'autocomplete="given-name"')}
-    <div class="lg-f"><span>${su.kind === "flat" ? "Who else lives there?" : "Who else is in the family?"}</span>${su.others.map((o, i) => `<div class="su-row"><input class="su-o" value="${esc(o.n)}" placeholder="${i ? "Another name" : "e.g. Alex"}" maxlength="30" oninput="suOther(${i},this.value)"/>${su.kind === "flat" ? "" : `<button type="button" class="su-kid${o.kid ? " on" : ""}" aria-label="${o.kid ? "Child, tap for adult" : "Adult, tap for child"}" onclick="suKid(${i})">${o.kid ? "Child" : "Adult"}</button>`}${su.others.length > 1 || o.n ? `<button type="button" class="su-x" aria-label="Remove" onclick="suDel(${i})">${ic("x")}</button>` : ""}</div>`).join("")}<button type="button" class="link su-add" onclick="suMore()">${ic("plus")}Add another person</button></div>
+    <div class="lg-f"><span>${su.kind === "flat" ? "Who else lives there?" : "Who else is in the family?"}</span>${su.others.map((o, i) => `<div class="su-row"><input class="su-o" value="${esc(o.n)}" placeholder="${i ? "Another name" : "e.g. Alex"}" maxlength="30" oninput="suOther(${i},this.value)"/>${su.kind === "flat" ? "" : `<button type="button" class="su-kid${o.kid ? " on" : ""}" aria-label="${o.kid ? "Child, tap for adult" : "Adult, tap for child"}" onclick="suKid(${i})">${o.kid ? "Child" : "Adult"}</button>`}${su.others.length > 1 || o.n ? `<button type="button" class="su-x" aria-label="Remove" onclick="suDel(${i})">${ic("x")}</button>` : ""}</div>`).join("")}<button type="button" class="link su-add" onclick="suMore()">Add another person</button></div>
     <p class="su-note">${su.kind === "flat" ? "Bills and the rota are set up from Home once you're in." : "You can add birthdays, colours and pictures later in Settings. Children don't need their own phone to be on chores and the calendar."}</p>${err}${cta(signedIn() ? (su.kind === "flat" ? "Create flat" : "Create family") : "Done", "suCreate()")}<button type="button" class="link su-back" onclick="suGo('start')">Back</button></div>`;
   else if (su.step === "join") e.innerHTML = top("Join with a code", "Use the invite code from someone already in the family or flat.") +
     `<div class="lg-card">${f("suCode", "Invite code", su.code || "", "e.g. FG98RT", "suSet('code',this.value)", 'autocapitalize="characters" autocomplete="off" style="letter-spacing:.12em;font-weight:800;text-transform:uppercase"')}<p class="su-note">They'll find it in Settings → Family sync.</p>${err}${cta("Join", "suJoin()")}<button type="button" class="link su-back" onclick="suGo('start')">Back</button></div>`;
@@ -3184,11 +3201,11 @@ function todayCard() {
   const row = x => `<div class="rt">${tile(x.d)}<span class="rt-x"><b>${esc(x.r.t)}</b><small>${esc(when(x.r))}</small></span></div>`;
   let bin = "";
   const binNight = hr >= 15 && binsOn(t1).length && done !== t1, binMorn = hr < 10 && binsOn(t).length && done !== t;
-  if (binNight || binMorn) { const bd = binNight ? t1 : t, bl = binsOn(bd); bin = `<div class="tdbin"><i class="dt" style="background:${bl[0].c || "#2f7de1"}"></i><span class="tm">${binNight ? "Tonight" : "Now"}</span><span class="tt">Bins out · ${esc(bl.map(b => b.n).join(" and "))}</span><button type="button" class="pill ink sm" onclick="binDone('${bd}')">${ic("tick")}Done</button></div>`; }
+  if (binNight || binMorn) { const bd = binNight ? t1 : t, bl = binsOn(bd); bin = `<div class="tdbin"><i class="dt" style="background:${bl[0].c || "#2f7de1"}"></i><span class="tm">${binNight ? "Tonight" : "Now"}</span><span class="tt">Bins out – ${esc(bl.map(b => b.n).join(" and "))}</span><button type="button" class="pill ink sm" onclick="binDone('${bd}')">${ic("tick")}Done</button></div>`; }
   let chip, title, ppl = "";
   if (nx) {
     const started = /^\d\d:\d\d$/.test(nx.r.time) && nx.r.time <= now;
-    chip = nx.r.time === "All day" ? "All day" : started ? "On now" : "Next · " + when(nx.r);
+    chip = nx.r.time === "All day" ? "All day" : started ? "On now" : "Next – " + when(nx.r);
     title = nx.r.t; ppl = nx.r.people && nx.r.people.length ? stack(nx.r.people, 26) : "";
   } else { chip = "Free day"; title = "Nothing on today"; }
   const own = nx && nx.r.e ? placePic(nx.r.t, t) || pix("ev", nx.r.t) : "", stock = stockPic(t), pu = own || stock;
@@ -3378,7 +3395,7 @@ function dayCards(d, seen) {   /* seen: List view only, so a trip shows once, on
   });
   if (seen && !rows.length) return "";
   return rows.length ? `<div class="agenda v2">${rows.join("")}</div>`
-    : `<div class="agenda v2"><div class="ag none"><span class="tx"><b>Nothing planned</b><small>${d === t ? "A free day" : "Nothing on " + esc(short(d))}</small></span><button type="button" class="pill ink sm" onclick="evOpen('','${d}')">${ic("plus")}Add</button></div></div>`;
+    : `<div class="agenda v2"><div class="ag none"><span class="tx"><b>Nothing planned</b><small>${d === t ? "A free day" : "Nothing on " + esc(short(d))}</small></span><button type="button" class="pill ink sm" onclick="evOpen('','${d}')">Add</button></div></div>`;
 }
 const dots = d => { const c = calEvs().filter(e => occurs(e, d) && visible(e)).slice(0, 3).map(evCol); if (hols(d).length) c.unshift("#e0a100"); return c.slice(0, 3); };
 function renderCal() {
@@ -3396,7 +3413,7 @@ function renderCal() {
     for (let i = 0; i < 42; i++) { const d = addD(gs, i); if (i >= 35 && d.slice(0, 7) !== m.slice(0, 7)) break; cells.push(d); }
     body = `<div class="month"><div class="strip-nav"><b>${esc(first.toLocaleDateString(undefined, { month: "long", year: "numeric" }))}</b><div><button type="button" aria-label="Previous month" onclick="calMonth(-1)">${ic("chevL")}</button><button type="button" aria-label="Next month" onclick="calMonth(1)">${ic("chev")}</button></div></div>` +
       `<div class="mgrid">${(["M", "T", "W", "T", "F", "S", "S"]).map(x => `<div class="h">${x}</div>`).join("")}${cells.map((d, ci) => { const sp = calEvs().filter(visible).map(e => ({ e, o: occurs(e, d) })).find(x => x.o && x.o.end !== x.o.start), rc = sp ? ` rng${d === sp.o.start || ci % 7 === 0 ? " rs" : ""}${d === sp.o.end || ci % 7 === 6 ? " re" : ""}" style="--rc:${evCol(sp.e)}` : ""; return `<button type="button" class="${d.slice(0, 7) !== m.slice(0, 7) ? "out" : ""}${d === t ? " today" : ""}${d === cal.sel ? " on" : ""}${rc}" onclick="calPick('${d}')"><span>${pd(d).getDate()}</span><i>${dots(d).map(c => `<u style="background:${c}"></u>`).join("")}</i></button>`; }).join("")}</div></div>` +
-      (`<div class="dayhead"><b>${cal.sel === t ? "Today · " : cal.sel === addD(t, 1) ? "Tomorrow · " : ""}${esc(fmtDay(cal.sel, { weekday: "short", day: "numeric", month: "short" }))}</b></div>${dayCards(cal.sel)}`);
+      (`<div class="dayhead"><b>${cal.sel === t ? "Today – " : cal.sel === addD(t, 1) ? "Tomorrow – " : ""}${esc(fmtDay(cal.sel, { weekday: "short", day: "numeric", month: "short" }))}</b></div>${dayCards(cal.sel)}`);
   } else if (cal.view === "list") {
     const seen = new Set();
     for (let i = 0; i < 60; i++) {
@@ -3416,7 +3433,7 @@ function renderCal() {
     (nxt ? (() => { /* Up next: a photo card like Home's Next box - the place photo, the event's own, or the photo of the day */
       const own = placePic(nxt.e.t, nxt.d) || pix("ev", nxt.e.t), stock = stockPic(t), pu = own || stock, ppl = whos(nxt.e);
       const err = own ? `if(!this.dataset.s){this.dataset.s=1;this.src='${stock}'}else{this.parentNode.classList.remove('ph');this.remove()}` : `this.parentNode.classList.remove('ph');this.remove()`;
-      const when = (nxt.d === t ? "Today" : nxt.d === addD(t, 1) ? "Tomorrow" : shortDay(nxt.d)) + " · " + timeText(nxt.e);
+      const when = (nxt.d === t ? "Today" : nxt.d === addD(t, 1) ? "Tomorrow" : shortDay(nxt.d)) + " – " + timeText(nxt.e);
       return `<button type="button" class="upn2 ph" onclick="evOpen('${nxt.e.id}','${nxt.d}')"><img class="lb-img" src="${esc(pu)}" alt="" onerror="${err}"/><span class="fz">${ic("clock")}Up next</span><span class="u-b"><b>${esc(nxt.e.t)}</b><small>${esc(when)}</small><span class="u-r">${cd ? `<em>${ic("star")}${cd.days} ${cd.days === 1 ? "day" : "days"} to ${esc(cd.t)}</em>` : ""}${ppl.length ? stack(ppl, 26) : ""}</span></span></button>`; })() : "") +
     `<div class="seg">${views}</div>${body}`;
 }
@@ -3517,8 +3534,8 @@ function evDraw(keepFocus) {
   const x = ev.d, isNew = !ev.id, ppl = P(), allOn = ppl.length && ppl.every(p => x.ps.includes(p.id));
   document.querySelector("#sheet .sh-sub").textContent = evSub();
   const own = quickPicks(), tt = (x.t || "").trim(), canSave = tt && !quickPicks().some(p => p.toLowerCase() === tt.toLowerCase());
-  const qp = isNew ? `<div class="scrollx">${quickPicks().map((p, i) => ev.qpEdit && own.includes(p) ? `<button type="button" class="chip rm" onclick="evQpDel(${i})">${ic("x")}${esc(p)}</button>` : `<button type="button" class="chip${p === x.t ? " on" : ""}" onclick="evQuick(${i})">${esc(p)}</button>`).join("")}${canSave ? `<button type="button" class="chip addq" onclick="evQpSave()">${ic("plus")}Save “${esc(tt.length > 18 ? tt.slice(0, 18) + "…" : tt)}”</button>` : ""}${own.length ? `<button type="button" class="chip addq" onclick="evQpEdit()">${ev.qpEdit ? "Done" : "Edit"}</button>` : ""}</div>` : "";
-  const types = `<div class="scrollx">${allTypes().map(([k, e, l, c]) => c && ev.catEdit ? `<button type="button" class="chip ced" onclick="evCatEdit('${k}')">${ic("edit")}${esc(l)}</button>` : `<button type="button" class="chip${x.y === k ? " on" : ""}" onclick="evType('${k}')">${e ? e + " " : ""}${esc(l)}</button>`).join("")}${ev.catEdit ? "" : `<button type="button" class="chip addq" onclick="evCatNew()">${ic("plus")}New</button>`}${(S.cats || []).length ? `<button type="button" class="chip addq" onclick="evCatEdits()">${ev.catEdit ? "Done" : "Edit"}</button>` : ""}</div>`;
+  const qp = isNew ? `<div class="scrollx fd-row">${quickPicks().map((p, i) => ev.qpEdit && own.includes(p) ? `<button type="button" class="chip rm" onclick="evQpDel(${i})">${ic("x")}${esc(p)}</button>` : `<button type="button" class="chip${p === x.t ? " on" : ""}" onclick="evQuick(${i})">${esc(p)}</button>`).join("")}${canSave ? `<button type="button" class="chip addq" onclick="evQpSave()">Save “${esc(tt.length > 18 ? tt.slice(0, 18) + "…" : tt)}”</button>` : ""}${own.length ? `<button type="button" class="chip addq" onclick="evQpEdit()">${ev.qpEdit ? "Done" : "Edit"}</button>` : ""}</div>` : "";
+  const types = `<div class="fd-chips fd-k fd-e">${allTypes().map(([k, e, l, c]) => c && ev.catEdit ? `<button type="button" class="chip ced" onclick="evCatEdit('${k}')">${ic("edit")}${esc(l)}</button>` : `<button type="button" class="chip${x.y === k ? " on" : ""}" onclick="evType('${k}')">${e || ""}<span class="fkt">${esc(l)}</span></button>`).join("")}${ev.catEdit ? "" : `<button type="button" class="chip addq" onclick="evCatNew()">New</button>`}${(S.cats || []).length ? `<button type="button" class="chip addq" onclick="evCatEdits()">${ev.catEdit ? "Done" : "Edit"}</button>` : ""}</div>`;
   const who = `<div class="who"><button type="button" class="${allOn ? "on" : ""}" onclick="evWho('*')"><span class="all">${ic("people")}</span>Everyone</button>${ppl.map(p => `<button type="button" class="${x.ps.includes(p.id) && !allOn ? "on" : ""}" onclick="evWho('${p.id}')">${av(p, 50)}${esc(p.n)}</button>`).join("")}</div>`;
   const row = (icon, label, ctl) => `<label class="row"><span class="ic" style="background:var(--c-msg-bg);color:var(--c-msg)">${ic(icon)}</span>${label}${ctl}</label>`;
   const rows = `<div class="rows">` +
@@ -3675,7 +3692,7 @@ window.askBack = () => { const b = askBk; askCb = null; askBk = null; closeSheet
 /* an ingredient row with the round tick; faded with a note when it's already on the shopping list */
 const tickRow = (label, name, on, click) => `<div class="li${on ? " inl" : ""}"><span class="tx"><b>${esc(label)}</b>${on ? `<small>On the shopping list</small>` : ""}</span><button type="button" class="ctk${on ? " on" : ""}" aria-label="${on ? "Take " + esc(name) + " off the shopping list" : "Add " + esc(name) + " to shopping"}" onclick="${click}">${ic("tick")}</button></div>`;
 /* a section heading with a grey note after it, and an optional link on the right (like Tick all) */
-const kHead = (title, sub, link) => link === undefined ? `<div class="k">${title}${sub ? ` <span class="k-sub">· ${sub}</span>` : ""}</div>` : `<div class="k rc-k"><span>${title}${sub ? ` <span class="k-sub">· ${sub}</span>` : ""}</span>${link}</div>`;
+const kHead = (title, sub, link) => link === undefined ? `<div class="k">${title}${sub ? ` <span class="k-sub">– ${sub}</span>` : ""}</div>` : `<div class="k rc-k"><span>${title}${sub ? ` <span class="k-sub">– ${sub}</span>` : ""}</span>${link}</div>`;
 const sheetBody = h => { const b = document.querySelector("#sheet .sh-body"); if (b) b.innerHTML = h; };
 const sheetSub = t => { const s = document.querySelector("#sheet .sh-sub"); if (s) s.textContent = t; };
 const ckBtn = (on, fn, label) => `<button type="button" class="ck${on ? " on" : ""}" aria-pressed="${!!on}" aria-label="${esc(label)}" onclick="${fn}">${ic("tick")}</button>`;
@@ -3773,7 +3790,7 @@ function qsRemember(v, k) {
 }
 const shop = { f: "", qs: CK[0], qsEdit: false, add: null, mode: ls.get("fh2-shmode", "g") };
 const usualIsOn = () => !!(S.usualOn && Object.keys(S.usualOn).some(t => (S.shop || []).some(x => !x.d && x.t.toLowerCase() === t)));
-const shSeg = () => { const g = qtyOf((S.shop || []).filter(x => !x.d)), h = qtyOf((S.things || []).filter(x => !x.d)); return `<div class="seg sh-seg"><button type="button" class="${shop.mode !== "h" ? "on" : ""}" onclick="shMode('g')">Groceries${g ? " · " + g : ""}</button><button type="button" class="${shop.mode === "h" ? "on" : ""}" onclick="shMode('h')">Home and other${h ? " · " + h : ""}</button></div>`; };
+const shSeg = () => { const g = qtyOf((S.shop || []).filter(x => !x.d)), h = qtyOf((S.things || []).filter(x => !x.d)); return `<div class="seg sh-seg"><button type="button" class="${shop.mode !== "h" ? "on" : ""}" onclick="shMode('g')">Groceries${g ? " – " + g : ""}</button><button type="button" class="${shop.mode === "h" ? "on" : ""}" onclick="shMode('h')">Home and other${h ? " – " + h : ""}</button></div>`; };
 function renderShop() {
   if (shop.mode === "h") return renderThings(shSeg());
   (S.shop || []).forEach(packFix);
@@ -3805,7 +3822,7 @@ function renderShop() {
     (shAgainList.length ? `<div class="hb-h"><b>Buy again</b><button type="button" class="link" onclick="shPast()">Past shops</button></div><div class="hb-row sb-again">${shAgainList.map((t, i) => { const k = shopCatOf({ t }); return `<button type="button" class="hb-dish" onclick="shAgain(${i})"><span class="ph" style="${tintVars(k)};background:var(--tb)">${(u => u ? `<img class="px ing" src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()"/>` : catEmoji(k))(itemPic(t, "medium"))}<i class="add">${ic("plus")}</i></span><b>${esc(t)}</b><small>${esc(catLabel(k).split(" and ")[0])}</small></button>`; }).join("")}</div>` : "") +
     (secs || empty) +
     (open ? `<button type="button" class="${done ? "ghost-btn" : "ghost-btn onb"}" onclick="shOnline()">${IC_BAG}Shop online${S.shopAt && SHOPS.find(x => x.k === S.shopAt) ? " at " + esc(SHOPS.find(x => x.k === S.shopAt).n) : ""}</button>` : "") +
-    (done ? `<button type="button" class="cta still" onclick="shFinish()">Finish shop · ${done} ticked<i>${ic("tick")}</i></button>` : "");
+    (done ? `<button type="button" class="cta still" onclick="shFinish()">Finish shop – ${done} ticked<i>${ic("tick")}</i></button>` : "");
 }
 /* ---------- 17b. Home and other: things to buy that aren't the weekly shop (curtains, shoes, a hose reel) ---------- */
 /* S.things: { id, t, q (how many), note, rooms (one or more; older items have room), for (person it's for), when: s|m|n, price, who (who's buying), link, d, doneAt, by, ts }   S.rooms: extra places the family has added */
@@ -3855,7 +3872,7 @@ function renderThings(seg) {
     `<div class="addbar top">${IC_BAG}<input id="thIn" placeholder="Add something to buy…" enterkeyhint="send" autocomplete="off" onkeydown="if(event.key==='Enter'){thQuick();event.preventDefault()}"/><button type="button" class="send" aria-label="Add" onclick="thQuick()">${ic("tick")}</button></div>` +
     (secs || `<div class="nothing">Things that aren't the weekly shop go here, like curtains, shoes or a new kettle. Add one above.</div>`) +
     (open.length ? `<button type="button" class="ghost-btn" onclick="hoOnline()">${IC_BAG}${S.homeAt && homeShop(S.homeAt) ? (homeShop(S.homeAt).cmp ? "Compare prices on " : "Shop online at ") + esc(homeShop(S.homeAt).n) : "Shop online"}</button>` : "") +
-    (done.length ? `<button type="button" class="ghost-btn" onclick="thDone()">${ic(thing.done ? "chevL" : "clock")}${thing.done ? "Hide what's been bought" : "Show what's been bought · " + done.length}</button>` : "") +
+    (done.length ? `<button type="button" class="ghost-btn" onclick="thDone()">${ic(thing.done ? "chevL" : "clock")}${thing.done ? "Hide what's been bought" : "Show what's been bought – " + done.length}</button>` : "") +
     (thing.done && done.length ? `<div class="th-h"><b>Bought</b></div><div class="aisle th-list">${done.sort((a, b) => (b.doneAt || "") < (a.doneAt || "") ? -1 : 1).slice(0, 40).map(row).join("")}</div>` : "");
 }
 window.thDone = () => { thing.done = !thing.done; render(); };
@@ -4041,7 +4058,7 @@ window.shSave = () => {
   if (prev) prev.q += a.q; else a.added.unshift({ t: got.t, q: a.q, k: got.c });
   if (merged) toast("Already on your list: " + got.t + " ×" + got.q);
   $("shTitle").value = ""; a.q = 1; a.k = ""; a.manual = false;
-  document.querySelector("#sheet .sh-tag").lastChild.textContent = "Shopping · " + a.added.length + " added";
+  document.querySelector("#sheet .sh-tag").lastChild.textContent = "Shopping – " + a.added.length + " added";
   shDraw(); $("shTitle").focus();
 };
 window.shStep = (i, d) => { const z = shop.add.added[i], f = S.shop.find(x => !x.d && x.t.toLowerCase() === z.t.toLowerCase()); if (f) f.q = Math.max(1, (f.q || 1) + d); z.q += d; persist(); render(); shDraw(); };
@@ -4066,7 +4083,7 @@ function shQSDraw() {
       : `<button type="button" class="qp" onclick="shQSInc(${ci},${pi})">${ic("plus")}<span class="qpt">${esc(p)}</span></button>`; };
   const body = grid + `<div class="qpl">${QV(k).map(tile).join("") || `<span class="muted">Nothing in this aisle yet</span>`}</div>` +
     `<div class="addbar">${ic("plus")}<input id="qsIn" placeholder="Add a new ${esc(catLabel(k).toLowerCase())} item" enterkeyhint="done" onkeydown="if(event.key==='Enter'){shQSNew();event.preventDefault()}"/><button type="button" class="send" aria-label="Add" onclick="shQSNew()">${ic("tick")}</button></div>` +
-    cta(n ? "Done · " + n + " on your list" : "Done", "closeSheet()") + `<button type="button" class="del" style="color:var(--mu)" onclick="shQSEdit()">${shop.qsEdit ? "Stop removing" : "Remove items"}</button>`;
+    cta(n ? "Done – " + n + " on your list" : "Done", "closeSheet()") + `<button type="button" class="del" style="color:var(--mu)" onclick="shQSEdit()">${shop.qsEdit ? "Stop removing" : "Remove items"}</button>`;
   const sc = document.getElementById("sheet"), y = sc ? sc.scrollTop : 0;
   sheetBody(body); if (sc) sc.scrollTop = y;
 }
@@ -4117,9 +4134,9 @@ function renderMeals() {
   const tl = "";
   let rows = "";
   for (let i = 0; i < 7; i++) {
-    const d = addD(w, i), m = M[d] || {}, box = m.t ? (u => `<span class="thumb${u ? " ph" : ""}" style="background:${MEAL_TINT[i % 5]}">${mealEmoji(m.t)}${u ? imgTag(u, "px") : ""}</span>`)(pix("meal", m.t)) : `<span class="thumb empty">${ic("pot")}</span>`, dl = `<small class="v3d${d === t ? " now" : ""}">${esc(dayName(d))} ${pd(d).getDate()}${d === t ? " · Tonight" : ""}</small>`;
+    const d = addD(w, i), m = M[d] || {}, box = m.t ? (u => `<span class="thumb${u ? " ph" : ""}" style="background:${MEAL_TINT[i % 5]}">${mealEmoji(m.t)}${u ? imgTag(u, "px") : ""}</span>`)(pix("meal", m.t)) : `<span class="thumb empty">${ic("pot")}</span>`, dl = `<small class="v3d${d === t ? " now" : ""}">${esc(dayName(d))} ${pd(d).getDate()}${d === t ? " – Tonight" : ""}</small>`;
     if (meals.edit) { rows += `<div class="li">${box}<span class="tx">${dl}<b>${m.t ? esc(m.t) : `<span class="muted">Nothing</span>`}</b></span>${m.t ? `<button type="button" class="mv up" aria-label="Move up a day" ${i ? "" : "disabled"} onclick="mlSwap(${i},-1)">${ic("chevL")}</button><button type="button" class="mv dn" aria-label="Move down a day" ${i < 6 ? "" : "disabled"} onclick="mlSwap(${i},1)">${ic("chevL")}</button><button type="button" class="mv" aria-label="Remove" onclick="mlDel('${d}')">${ic("x")}</button>` : ""}</div>`; continue; }
-    rows += `<div class="mday${d === t ? " now" : ""}">${esc(dayName(d, { weekday: "short", day: "numeric", month: "short" }))}${d === t ? " · Tonight" : ""}</div>` + (m.t ? `<button type="button" class="li mcard" data-swipe="meal|${d}" onclick="mlOpen('${d}')">${box}<span class="tx"><b>${esc(m.t)}${isFav(m.t) ? ` <span class="star">★</span>` : ""}</b><small>${esc(mealSub(m))}</small></span><span class="go">${ic("chev")}</span></button>`
+    rows += `<div class="mday${d === t ? " now" : ""}">${esc(dayName(d, { weekday: "short", day: "numeric", month: "short" }))}${d === t ? " – Tonight" : ""}</div>` + (m.t ? `<button type="button" class="li mcard" data-swipe="meal|${d}" onclick="mlOpen('${d}')">${box}<span class="tx"><b>${esc(m.t)}${isFav(m.t) ? ` <span class="star">★</span>` : ""}</b><small>${esc(mealSub(m))}</small></span><span class="go">${ic("chev")}</span></button>`
       : `<button type="button" class="li mcard empty" onclick="mlNew('${d}')">${box}<span class="tx"><b>Nothing planned</b></span><span class="plan">Plan</span></button>`);
   }
   $("p-meals").innerHTML = hero +
@@ -4145,7 +4162,7 @@ window.mlWeekAdd = () => { const add = weekNeed(), before = S.shop.slice(); add.
 let mlDay = null;
 window.mlNew = d => {
   mlDay = d; const favs = S.recipes || [];
-  sheet({ c: "meal", icon: "pot", tag: "Dinner · " + shortDay(d), input: true, ph: "Type a dinner", title: "", sub: "Or pick one from your recipe book", body: `<div id="mlSug"></div><div id="mlMore">${mlMoreBtn("")}</div>` +
+  sheet({ c: "meal", icon: "pot", tag: "Dinner – " + shortDay(d), input: true, ph: "Type a dinner", title: "", sub: "Or pick one from your recipe book", body: `<div id="mlSug"></div><div id="mlMore">${mlMoreBtn("")}</div>` +
     (favs.length ? `<div class="k">Recipe book</div><div class="tiles">${favs.map(f => `<button type="button" class="chip" onclick="mlFromFav('${f.id}')"><span class="star">★</span>${esc(f.name)}</button>`).join("")}</div>` : "") + `<div class="rows" style="margin-bottom:14px"><button type="button" class="row" onclick="rcpOpen()"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${IC_CAM}</span><span>From a recipe<small>Scan, paste or use a link</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button>${signedIn() ? `<button type="button" class="row" onclick="frOpen('${d}')"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${IC_SPARK}</span><span>What can I make?<small>From a photo of the fridge</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button>` : ""}</div>` + cta("Plan for " + dayName(d, { weekday: "short", day: "numeric" }), "mlNewSave()") });
   const t = $("shTitle"); t.setAttribute("autocomplete", "off"); let tm = 0;
   t.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); mlNewSave(); } });
@@ -4159,7 +4176,7 @@ const mlSugRow = (pic, i, name, sub, click) => `<button type="button" class="li"
 function mlSugDraw(q, web, busy) {
   const b = $("mlSug"); if (!b) return; if (q.length < 2) return (b.innerHTML = "");
   const rows = mlSugBook.map((f, i) => mlSugRow(f.pic || "", i, f.name, "★ In your recipe book", `mlFromFav('${f.id}')`))
-    .concat(web.map((r, i) => mlSugRow(r.pic ? r.pic.replace("/medium", "/small") : "", i + 2, r.name, [r.area, r.ing.length + " ingredients"].filter(Boolean).join(" · "), `mlFromWeb(${i})`)));
+    .concat(web.map((r, i) => mlSugRow(r.pic ? r.pic.replace("/medium", "/small") : "", i + 2, r.name, [r.area, r.ing.length + " ingredients"].filter(Boolean).join(" – "), `mlFromWeb(${i})`)));
   b.innerHTML = rows.length || busy ? `<div class="k">Suggestions</div><div class="list rb-list ml-sug">${rows.join("")}${busy && !web.length ? `<div class="nothing" style="padding:12px">Looking for ideas…</div>` : ""}</div>` : "";
 }
 window.mlSugLocal = v => { const q = String(v || "").trim().toLowerCase(); ++mlSugSeq; mlSugWebL = [];
@@ -4187,7 +4204,7 @@ window.mlIdeas = async again => { const b = $("mlMore"); if (!b) return; const q
   } catch (e) { const m = $("mlMore"); if (m) m.innerHTML = `<div class="hint ml-ai-note">${esc((e && e.msg) || "That didn't work this time")}. <button type="button" class="lnk" onclick="mlIdeas(1)">Try again</button></div>` + mlMoreBtn(q); }
 };
 function mlIdeasDraw() { const b = $("mlMore"); if (!b) return;
-  b.innerHTML = `<div class="k">More ideas from Corkboard</div><div class="list rb-list ml-sug">${mlAiL.map((r, i) => `<button type="button" class="li" onclick="mlFromAi(${i})"><span class="thumb ph" style="background:${MEAL_TINT[i % 5]}">${mealEmoji(r.t)}</span><span class="tx"><b>${esc(r.t)}</b><small>${esc([minsTxt(r.mins), (r.ing || []).length + " ingredients"].filter(Boolean).join(" · "))}</small></span><span class="go">${ic("chev")}</span></button>`).join("")}</div>` +
+  b.innerHTML = `<div class="k">More ideas from Corkboard</div><div class="list rb-list ml-sug">${mlAiL.map((r, i) => `<button type="button" class="li" onclick="mlFromAi(${i})"><span class="thumb ph" style="background:${MEAL_TINT[i % 5]}">${mealEmoji(r.t)}</span><span class="tx"><b>${esc(r.t)}</b><small>${esc([minsTxt(r.mins), (r.ing || []).length + " ingredients"].filter(Boolean).join(" – "))}</small></span><span class="go">${ic("chev")}</span></button>`).join("")}</div>` +
     `<div class="hint ml-ai-note">Corkboard's assistant uses AI to suggest dinners, picked for your family's likes and food needs. Tap one for the full recipe and method. <button type="button" class="lnk" onclick="mlIdeas(1)">Show different ideas</button></div>`; }
 window.mlFromAi = i => { const r = mlAiL[i]; if (!r) return; recFor = mlDay;
   recCur = { name: r.t, ing: r.ing || [], steps: r.steps || [], time: minsTxt(r.mins), why: "Picked by Corkboard" }; recDraw(); };
@@ -4196,7 +4213,7 @@ window.mlFromFav = id => { const f = (S.recipes || []).find(x => x.id === id); i
 /* A planned dinner: its ingredients go on and off the shopping list with a tap */
 window.mlOpen = d => {
   mlDay = d; const m = (S.meals || {})[d]; if (!m || !m.t) return mlNew(d);
-  sheet({ c: "meal", icon: "pot", tag: (d === T() ? "Tonight · " : "") + shortDay(d), input: true, title: m.t, sub: " ", focus: false, body: "" });
+  sheet({ c: "meal", icon: "pot", tag: (d === T() ? "Tonight – " : "") + shortDay(d), input: true, title: m.t, sub: " ", focus: false, body: "" });
   $("shTitle").addEventListener("change", () => { const v = noEmoji($("shTitle").value); if (v && S.meals[mlDay]) { S.meals[mlDay].t = v; save(); mlDraw(); } });
   mlDraw();
 };
@@ -4280,7 +4297,7 @@ const rcpTitle = t => { const L = String(t || "").split("\n").map(x => x.trim())
 const freeDay = () => { for (let i = 0; i < 14; i++) { const d = addD(T(), i); if (!((S.meals || {})[d] || {}).t) return d; } return T(); };
 window.rcpOpen = () => {
   bookMode = false;
-  const m = (S.meals || {})[mlDay] || { t: mlDay ? "Dinner · " + shortDay(mlDay) : "Recipes" };
+  const m = (S.meals || {})[mlDay] || { t: mlDay ? "Dinner – " + shortDay(mlDay) : "Recipes" };
   const row = (icon, t, sub, fn) => `<button type="button" class="row" onclick="${fn}"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${icon}</span><span>${t}<small>${sub}</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button>`;
   setSheet("pot", m.t, "Add from a recipe", "Pick the ingredients you need", `<div class="rows">` +
     row(IC_CAM, "Scan a cookbook page", "Even when it runs over two pages", "recScanAI(1)") + row(ic("note"), "Paste text", "From Google Lens, a message or email", "rcpPaste()") + row(IC_LINK, "Recipe link", "BBC Good Food and most recipe sites", "rcpLink()") +
@@ -4347,7 +4364,7 @@ function rcpShow(L, how, x) {
 function rcpDraw() {
   const row = (x, i) => `<div class="li si2 rci${x.on ? " inl" : x.pick ? "" : " off"}"><span class="ithck">${itemThumb(x.n, catOf(x.n))}</span><span class="tx"><b>${esc(x.n)}</b>${x.on ? `<small>Already on the shopping list</small>` : ""}</span>${x.q ? `<span class="qc">${esc(x.q)}</span>` : ""}<button type="button" class="ctk${x.pick || x.on ? " pk" : ""}" aria-label="${x.on ? esc(x.n) + " is already on the list" : (x.pick ? "Untick " : "Tick ") + esc(x.n)}" onclick="rcpTick(${i})">${ic("tick")}</button></div>`;
   const A = rcp.L.map((x, i) => [x, i]), buy = A, n = rcp.L.filter(x => x.pick).length;
-  const days = [...Array(14)].map((_, i) => addD(T(), i)), dl = d => (d === T() ? "Tonight" : shortDay(d)) + (((S.meals || {})[d] || {}).t ? " · " + S.meals[d].t : "");
+  const days = [...Array(14)].map((_, i) => addD(T(), i)), dl = d => (d === T() ? "Tonight" : shortDay(d)) + (((S.meals || {})[d] || {}).t ? " – " + S.meals[d].t : "");
   const ask = rcp.ask ? `<div class="k">Meal</div><input class="fld" id="rcpNmIn" maxlength="60" placeholder="Name the meal, e.g. Chicken curry" value="${esc(rcp.nm)}" oninput="rcpSet('nm',this.value)"/><div class="rows" style="margin-top:10px"><label class="row"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("cal")}</span>For<select onchange="rcpSet('day',this.value)">${days.map(d => `<option value="${d}"${d === rcp.day ? " selected" : ""}>${esc(dl(d))}</option>`).join("")}<option value=""${rcp.day ? "" : " selected"}>Not for a meal</option></select></label></div>` : "";
   $("rcpBody").innerHTML = ask + (buy.length ? `<div class="k">Ingredients</div><div class="list rcl">${buy.map(([x, i]) => row(x, i)).join("")}</div>` : "") +
     (how2 => how2 ? `<div class="rows" style="margin-top:12px"><div class="row"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("star")}</span><span>Save to the recipe book<small>${(rcp.x.steps || []).length ? "With the " + rcp.x.steps.length + "-step method" : "With these ingredients"}</small></span>${tog(rcp.book, "rcpSet('book',this.checked)")}</div></div>` : "")(rcp.how !== "Message" && rcp.how !== "List") +
@@ -4771,10 +4788,10 @@ function fpDraw() {
   const ppl = P().filter(p => p.n), nm = (person(d.who) || {}).n || "", dl = id => (d.per[id] || []).map(k => (DIETS.find(x => x[0] === k) || [k, k])[1]).join(", ");
   /* one row per person; the open row shows their diet choices */
   const ppl2 = `<div class="list fp-ppl">${ppl.map(p => { const on = d.who === p.id; return `<div class="fp-p${on ? " on" : ""}"><button type="button" class="li" aria-expanded="${on}" onclick="fpWho('${on ? "" : p.id}')">${av(p, 40)}<span class="tx"><b>${esc(p.n)}</b><small>${esc(dl(p.id) || "Eats anything")}</small></span><span class="cv">${ic("chev")}</span></button>${on ? `<div class="tiles fp-d">${DIETS.map(([k, t]) => chip(cur, k, t)).join("")}</div>` : ""}</div>`; }).join("")}</div>`;
-  const body = `<div class="k">Diet · for each person</div><div class="hint fp-h">${ppl.length ? (isFlat() ? "Tap someone to set their diet. Flat dinners will suit everyone" : isSolo() ? "Tap someone to set their diet. Just me dinners will suit everyone" : "Tap someone to set their diet. Family dinners will suit everyone") : "Ideas will only suggest meals that fit"}</div>${ppl.length ? ppl2 : `<div class="tiles">${DIETS.map(([k, t]) => chip(cur, k, t)).join("")}</div>`}` +
-    `<div class="k">Likes · ${isSolo() ? "for you" : isFlat() ? "for the whole flat" : "for the whole family"}</div><div class="hint fp-h">We'll suggest more of these</div><div class="tiles">${LIKES.map(([k, t]) => chip(d.likes, k, t)).join("")}</div>` +
-    `<div class="k">Not keen on · ${isSolo() ? "for you" : isFlat() ? "for the whole flat" : "for the whole family"}</div><div class="hint fp-h">We'll leave these out</div><div class="tiles">${AVOIDS.map(([k, t]) => chip(d.avoid, k, t)).join("")}</div>` +
-    `<div class="k">Goals for the week · optional</div><div class="hint fp-h">Meal plans lean towards these. No counting, no tracking</div><div class="tiles">${GOALS.map(([k, t]) => chip(d.goals, k, t)).join("")}</div>` +
+  const body = `<div class="k">Diet – for each person</div><div class="hint fp-h">${ppl.length ? (isFlat() ? "Tap someone to set their diet. Flat dinners will suit everyone" : isSolo() ? "Tap someone to set their diet. Just me dinners will suit everyone" : "Tap someone to set their diet. Family dinners will suit everyone") : "Ideas will only suggest meals that fit"}</div>${ppl.length ? ppl2 : `<div class="tiles">${DIETS.map(([k, t]) => chip(cur, k, t)).join("")}</div>`}` +
+    `<div class="k">Likes – ${isSolo() ? "for you" : isFlat() ? "for the whole flat" : "for the whole family"}</div><div class="hint fp-h">We'll suggest more of these</div><div class="fd-chips fd-k fd-c">${LIKES.map(([k, t]) => chip(d.likes, k, t)).join("")}</div>` +
+    `<div class="k">Not keen on – ${isSolo() ? "for you" : isFlat() ? "for the whole flat" : "for the whole family"}</div><div class="hint fp-h">We'll leave these out</div><div class="fd-chips fd-k fd-c">${AVOIDS.map(([k, t]) => chip(d.avoid, k, t)).join("")}</div>` +
+    `<div class="k">Goals for the week – optional</div><div class="hint fp-h">Meal plans lean towards these. No counting, no tracking</div><div class="fd-chips fd-k fd-c">${GOALS.map(([k, t]) => chip(d.goals, k, t)).join("")}</div>` +
     `<div class="hint fp-note">Gluten, dairy and nut free are checked from each recipe's ingredients. That's a good guide, not a guarantee, so always check labels for allergies.</div>` + cta("Save", "fpSave()");
   if (document.querySelector("#sheet .fp")) { sheetBody(`<div class="fp">${body}</div>`); return; }
   sheet({ c: "meal", icon: "pot", tag: "Meals", title: (isFlat() ? "What does the flat eat?" : isSolo() ? "What do you eat?" : "What does your family eat?"), sub: "Ideas will only suggest meals that fit", body: `<div class="fp">${body}</div>` });
@@ -4832,14 +4849,14 @@ const aiCard = n => {
   const shop = (A.shop || []).filter(x => !onList(x.t));
   if (shop.length && !got.includes("shop")) B.push(["shop", "cart", "Add to shopping", shop.map(x => x.t).join(", ")]);
   if ((A.home || []).length && !got.includes("home")) B.push(["home", "bag", "Add to Home and other", A.home.map(x => x.t).join(", ")]);
-  (A.events || []).forEach((e, i) => { if (!got.includes("ev" + i)) B.push(["ev" + i, "cal", "Add to calendar · " + (/^\d{4}-\d{2}-\d{2}$/.test(e.d || "") ? (e.d === T() ? "Today" : fmtDay(e.d, { weekday: "short", day: "numeric", month: "short" })) : "") + (e.m ? " " + e.m : ""), e.t]); });
+  (A.events || []).forEach((e, i) => { if (!got.includes("ev" + i)) B.push(["ev" + i, "cal", "Add to calendar – " + (/^\d{4}-\d{2}-\d{2}$/.test(e.d || "") ? (e.d === T() ? "Today" : fmtDay(e.d, { weekday: "short", day: "numeric", month: "short" })) : "") + (e.m ? " " + e.m : ""), e.t]); });
   (A.chores || []).forEach((c, i) => { if (!c.maybe && !got.includes("ch" + i)) B.push(["ch" + i, "check", "Create a task", c.t]); });
   const D = a.auto && !a.auto.undone ? a.auto : null, notes = D ? [["cart", "On the shopping list", D.shop], ["bag", "In Home and other", D.home], ["check", "Task created", D.ch]].filter(x => (x[2] || []).length) : [];
   const noteH = notes.length ? `<div class="ai-notes">${notes.map(([icon, l, L]) => `<div class="ai-note"><span class="ai-ni">${ic("tick")}</span><span class="ai-pt"><small>${l}</small><b>${esc(L.map(x => x.t).join(", "))}</b></span></div>`).join("")}<button type="button" class="ai-undo" onclick="aiUndoAuto('${n.id}')">Undo</button></div>` : "";
   if (!B.length && !noteH) return "";
   const ask = B.some(b => !/^ev/.test(b[0])) && !(S.smart && "auto" in S.smart) ? `<label class="ai-auto"><input type="checkbox" onchange="aiAutoSet('${n.id}',this.checked)"/><span></span>Add shopping and tasks automatically from now on</label>` : "";
   if (!B.length) return `<div class="ai-sug${n.p === mine ? " mine" : ""}">${noteH}</div>`;
-  return `<div class="ai-sug${n.p === mine ? " mine" : ""}">${noteH}<div class="ai-box">${B.map(([k, icon, l, t]) => `<button type="button" class="ai-pill" onclick="aiOne('${n.id}','${k}')"><span class="ai-pi">${ic(icon)}</span><span class="ai-pt"><small>${l}</small><b>${esc(t)}</b></span><span class="ai-pp">${ic("plus")}</span></button>`).join("")}</div>${ask}<button type="button" class="ai-dis" onclick="aiHide('${n.id}')">${IC_SPARK}Suggested by Corkboard · Dismiss</button></div>`;
+  return `<div class="ai-sug${n.p === mine ? " mine" : ""}">${noteH}<div class="ai-box">${B.map(([k, icon, l, t]) => `<button type="button" class="ai-pill" onclick="aiOne('${n.id}','${k}')"><span class="ai-pi">${ic(icon)}</span><span class="ai-pt"><small>${l}</small><b>${esc(t)}</b></span><span class="ai-pp">${ic("plus")}</span></button>`).join("")}</div>${ask}<button type="button" class="ai-dis" onclick="aiHide('${n.id}')">${IC_SPARK}Suggested by Corkboard – Dismiss</button></div>`;
 };
 /* "add automatically": shopping, Home and other and tasks go straight in; events still ask */
 const smartAuto = () => !!(S.smart && S.smart.auto === 1);
@@ -4900,7 +4917,7 @@ function aiDraw(fresh) {
   const body = (n ? `<div class="ai-quote">“${esc(String(n.t).slice(0, 220))}”</div>` : `<div class="rs-note">${IC_SPARK}<span><b>Read from your photo</b><br>Check the details. Tap a name, date or time to change it.</span></div>`) +
     grp("shop", "Shopping", (x, i) => row(x, i, "cart", "background:var(--c-shop-bg);color:var(--c-shop)", onList(x.t) ? "Already on the list" : esc(catLabel(shopCatOf({ t: x.t }))))) +
     grp("home", "Home and other", (x, i) => row(x, i, "bag", "background:var(--c-shop-bg);color:var(--c-shop)", "Not the weekly shop")) +
-    grp("ev", "Calendar", (x, i) => row(x, i, "cal", "background:color-mix(in srgb,var(--peri) 14%,var(--card));color:var(--peri)", `${x.dup ? esc(x.dup) + " · " : ""}<span class="ai-chips"><label class="ai-chip">${esc(fmtDay(x.d, { weekday: "short", day: "numeric", month: "short" }))}<input type="date" value="${x.d}" onchange="aiSet(${i},'d',this.value);aiDraw()"/></label><label class="ai-chip">${x.m ? esc(x.m) : "All day"}<input type="time" value="${x.m}" onchange="aiSet(${i},'m',this.value);aiDraw()"/></label>${x.who.length ? `<span class="ai-who">${esc(x.who.join(", "))}</span>` : ""}</span>`)) +
+    grp("ev", "Calendar", (x, i) => row(x, i, "cal", "background:color-mix(in srgb,var(--peri) 14%,var(--card));color:var(--peri)", `${x.dup ? esc(x.dup) + " – " : ""}<span class="ai-chips"><label class="ai-chip">${esc(fmtDay(x.d, { weekday: "short", day: "numeric", month: "short" }))}<input type="date" value="${x.d}" onchange="aiSet(${i},'d',this.value);aiDraw()"/></label><label class="ai-chip">${x.m ? esc(x.m) : "All day"}<input type="time" value="${x.m}" onchange="aiSet(${i},'m',this.value);aiDraw()"/></label>${x.who.length ? `<span class="ai-who">${esc(x.who.join(", "))}</span>` : ""}</span>`)) +
     grp("ch", "Chores", (x, i) => row(x, i, "check", "background:var(--c-chore-bg);color:var(--c-chore)", x.dup ? esc(x.dup) : (x.who.length ? esc(x.who.join(", ")) : "Anyone, once") + (x.due ? ", by " + esc(fmtDay(x.due, { weekday: "short", day: "numeric", month: "short" })) : ""))) +
     `<div class="hint ai-tip">Tap a name, date or time to change it</div>`;
   const k = aiR.L.filter(x => x.on).length;
@@ -5062,13 +5079,13 @@ window.chOpen = id => {
   const c = id && (S.chores || []).find(x => x.id === id);
   const fl = !c && isFlat() && P().length > 1;
   ch = { pic: c ? c.pic || "" : "", from: "", id: c ? c.id : "", ps: c ? choreWho(c).map(p => p.id) : fl ? P().map(p => p.id) : [], r: c ? (FREQ[c.r] ? c.r : "w") : fl ? "w" : "n", due: c ? c.due || "" : "", turn: c ? !!c.turn : fl, note: c ? c.note || "" : "", ti: c ? c.ti || 0 : 0 };
-  sheet({ c: "chore", icon: "check", tag: c ? "Chores · " + (FREQ[ch.r] || "").toLowerCase() : "New chore", input: true, ph: "e.g. Hoover upstairs", title: c ? c.t : "", sub: " ", focus: !c, body: "" });
+  sheet({ c: "chore", icon: "check", tag: c ? "Chores – " + (FREQ[ch.r] || "").toLowerCase() : "New chore", input: true, ph: "e.g. Hoover upstairs", title: c ? c.t : "", sub: " ", focus: !c, body: "" });
   chDraw();
 };
 function chDraw() {
   const all = P().length && P().every(p => ch.ps.includes(p.id)), w = ch.ps.map(person).filter(Boolean);
   sheetSub((all && w.length > 1 ? "Everyone" : w.map(p => p.n).join(", ") || "Anyone") + ", " + FREQ[ch.r].toLowerCase());
-  sheetBody((ch.id ? chHelpHtml({ id: ch.id, t: ((S.chores || []).find(z => z.id === ch.id) || {}).t || "", ps: ch.ps }) : "") + (ch.pic ? `<div class="k">Photo${ch.from ? " · from " + esc(ch.from) + "’s message" : ""}</div><div class="chpic"><img data-pic="${ch.pic}" alt="Photo" onclick="picView('${ch.pic}')"/><button type="button" aria-label="Remove photo" onclick="chSet('pic','')">${ic("x")}</button></div>` : "") + `<div class="k">Who</div><div class="who"><button type="button" class="${all ? "on" : ""}" onclick="chWho('*')"><span class="all">${ic("people")}</span>Everyone</button>${P().map(p => `<button type="button" class="${ch.ps.includes(p.id) && !all ? "on" : ""}" onclick="chWho('${p.id}')">${av(p, 50)}${esc(p.n)}</button>`).join("")}</div>` +
+  sheetBody((ch.id ? chHelpHtml({ id: ch.id, t: ((S.chores || []).find(z => z.id === ch.id) || {}).t || "", ps: ch.ps }) : "") + (ch.pic ? `<div class="k">Photo${ch.from ? " – from " + esc(ch.from) + "’s message" : ""}</div><div class="chpic"><img data-pic="${ch.pic}" alt="Photo" onclick="picView('${ch.pic}')"/><button type="button" aria-label="Remove photo" onclick="chSet('pic','')">${ic("x")}</button></div>` : "") + `<div class="k">Who</div><div class="who"><button type="button" class="${all ? "on" : ""}" onclick="chWho('*')"><span class="all">${ic("people")}</span>Everyone</button>${P().map(p => `<button type="button" class="${ch.ps.includes(p.id) && !all ? "on" : ""}" onclick="chWho('${p.id}')">${av(p, 50)}${esc(p.n)}</button>`).join("")}</div>` +
     `<div class="k">How often</div><div class="seg">${[["n", "Once"], ["d", "Daily"], ["w", "Weekly"], ["f", "2 weeks"], ["m", "Monthly"]].map(([k, l]) => `<button type="button" class="${ch.r === k ? "on" : ""}" onclick="chR('${k}')">${l}</button>`).join("")}</div>` +
     (`<div class="rows"><label class="row"><span class="ic">${ic("cal")}</span>Due${ch.due ? `<button type="button" class="act" onclick="event.preventDefault();chSet('due','')">Clear</button>` : ""}<input type="date" value="${ch.due}" onchange="chSet('due',this.value)"/></label>${ch.ps.length > 1 ? `<div class="row"><span class="ic">${ic("repeat")}</span><span>Take turns<small>${ch.turn ? "Next up: " + esc((person(ch.ps[ch.ti % ch.ps.length]) || {}).n || "") : "One person at a time, in order"}</small></span>${tog(ch.turn, "chSet('turn',this.checked)")}</div>` : ""}<label class="row"><span class="ic">${ic("note")}</span><input type="text" class="rin" placeholder="Add a note (optional)" value="${esc(ch.note)}" oninput="chNote(this.value)"/></label></div>`) +
     cta(ch.id ? "Save changes" : "Add chore", "chSave()") + (ch.id ? `<button type="button" class="del" onclick="chDel()">Delete chore</button>` : ch.pic ? "" : srcBtn("c")));
@@ -5153,12 +5170,12 @@ window.binsSheet = () => {
   const names = on.map(b => b.n.toLowerCase()), what = names.join(" and ") + (names.length > 1 ? " bins" : " bin");
   const sub = !top ? "Add each bin and its collection day" : n === 0 ? "Collected today" : n === 1 ? "Put out " + what + " tonight" : "Next: " + what + ", " + dayName(top.d, { weekday: "long" });
   let hw = ""; if (top && !binFeedOn(top.b)) { const wk = addD(top.d, -((pd(top.d).getDay() + 6) % 7)); for (let i = 0; i < 7 && !hw; i++) { const k = hols(addD(wk, i)).find(h => !/eve$/i.test(h)); if (k) hw = k; } }
-  const row = ({ b, d }) => { const m = dd(t, d); return `<button type="button" class="row" onclick="binOpen('${b.id}')"><span class="ic binsq" style="background:${binCol(b)} !important;color:#fff !important">${ic("bin")}</span><span>${esc(b.n)}<small>${esc(dayName(d, { weekday: "short" }))} ${pd(d).getDate()} ${esc(pd(d).toLocaleDateString("en-GB", { month: "short" }))}, ${m === 0 ? "today" : m === 1 ? "tomorrow" : "in " + m + " days"} · ${esc((({ 1: "weekly", 2: "fortnightly", 4: "every 4 weeks" })[b.r]) || every(b.r).toLowerCase())}</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button>`; };
+  const row = ({ b, d }) => { const m = dd(t, d); return `<button type="button" class="row" onclick="binOpen('${b.id}')"><span class="ic binsq" style="background:${binCol(b)} !important;color:#fff !important">${ic("bin")}</span><span>${esc(b.n)}<small>${esc(dayName(d, { weekday: "short" }))} ${pd(d).getDate()} ${esc(pd(d).toLocaleDateString("en-GB", { month: "short" }))}, ${m === 0 ? "today" : m === 1 ? "tomorrow" : "in " + m + " days"} – ${esc((({ 1: "weekly", 2: "fortnightly", 4: "every 4 weeks" })[b.r]) || every(b.r).toLowerCase())}</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button>`; };
   const A = S.binArea;
   sheet({ c: "bin", dark: true, icon: "bin", tag: "Bins", title: top ? (n === 0 ? "Bin day today" : n === 1 ? "Bins out tonight" : "Next bin day") : "Bins", sub, body:
     (hw ? `<div class="mk-flag" style="margin-bottom:16px"><span class="pi">${ic("cal")}</span><span><b>${esc(hw)} week</b><small>The collection may move</small></span></div>` : "") +
     (B.length ? `<div class="rows">${B.map(row).join("")}</div>` : `<p class="hint" style="margin:0 4px 14px;line-height:1.6">Add each bin with its colour and collection day, and Corkboard reminds you the night before.</p>`) +
-    `<button type="button" class="btn2 act-due-btn" onclick="binOpen()">${ic("plus")}Add a bin</button>` +
+    `<button type="button" class="btn2 act-due-btn" onclick="binOpen()">Add a bin</button>` +
     `<div class="rows">${A && A.name ? `<a class="row" href="${esc(binSearch(A))}" target="_blank" rel="noopener"><span class="ic">${ic("search")}</span><span>Check on the council site<small>${S.binFeed && !S.binFeedErr ? "Dates synced, " + esc(A.name) : esc(A.name)}</small></span><span class="v"><span class="chev">${ic("ext")}</span></span></a><button type="button" class="row" onclick="binArea()"><span class="ic">${ic("pin")}</span><span>Change council<small>${esc(A.pc || "Your postcode")}</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button>`
       : `<button type="button" class="row" onclick="binArea()"><span class="ic">${ic("search")}</span><span>Find your council's bin days<small>Add your postcode to link to your council</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button>`}</div>` +
     (top && n <= 1 && out !== top.d ? cta(n === 1 ? "Mark as put out" : "Mark as out", "binsDone('" + top.d + "')") : cta("Done", "binsClose()")) });
@@ -5228,7 +5245,7 @@ function infoInner() {
   return ((S.info || []).length > 3 ? `<label class="srch">${ic("search")}<input id="infoQ" placeholder="Search info" value="${esc(info.q)}" oninput="infoSearch(this.value)"/></label>` : "") + infoAlt(sorted, sub);
 }
 
-window.infoTips = () => sheet({ c: "info", dark: true, icon: "lock", tag: "Info · keeping it safe", title: "Keeping your info safe", body: `<div class="ptip"><span class="pi">${ic("lock")}</span><span><b>${vOn() ? "Encrypted on your phones" : "Hidden until you tap Show"}</b><small>${vOn() ? (isFlat() ? "Passwords and codes are scrambled before they leave this phone. Corkboard can't read them, and neither can anyone else outside the flat." : isSolo() ? "Passwords and codes are scrambled before they leave this phone. Corkboard can't read them, and neither can anyone else outside you." : "Passwords and codes are scrambled before they leave this phone. Corkboard can't read them, and neither can anyone else outside your ${grpWord()}.") : "Passwords and codes are covered on screen, so nobody sees them over your shoulder."}</small></span></div><div class="ptip"><span class="pi">${ic("key")}</span><span><b>Bank and email logins</b><small>Keep these in a password manager like Bitwarden or 1Password. They warn you about leaks and fill passwords in for you.</small></span></div><div class="ptip"><span class="pi">${ic("shield")}</span><span><b>App lock</b><small>Turn on App lock in Settings so Info needs your face, fingerprint or code to open.</small></span></div>` + cta("Got it", "closeSheet()") });
+window.infoTips = () => sheet({ c: "info", dark: true, icon: "lock", tag: "Info – keeping it safe", title: "Keeping your info safe", body: `<div class="ptip"><span class="pi">${ic("lock")}</span><span><b>${vOn() ? "Encrypted on your phones" : "Hidden until you tap Show"}</b><small>${vOn() ? (isFlat() ? "Passwords and codes are scrambled before they leave this phone. Corkboard can't read them, and neither can anyone else outside the flat." : isSolo() ? "Passwords and codes are scrambled before they leave this phone. Corkboard can't read them, and neither can anyone else outside you." : "Passwords and codes are scrambled before they leave this phone. Corkboard can't read them, and neither can anyone else outside your ${grpWord()}.") : "Passwords and codes are covered on screen, so nobody sees them over your shoulder."}</small></span></div><div class="ptip"><span class="pi">${ic("key")}</span><span><b>Bank and email logins</b><small>Keep these in a password manager like Bitwarden or 1Password. They warn you about leaks and fill passwords in for you.</small></span></div><div class="ptip"><span class="pi">${ic("shield")}</span><span><b>App lock</b><small>Turn on App lock in Settings so Info needs your face, fingerprint or code to open.</small></span></div>` + cta("Got it", "closeSheet()") });
 window.infoSearch = v => { info.q = v; if (page === "memo") renderMemo(); else renderInfo(); const e = $("infoQ"); e.focus(); e.setSelectionRange(v.length, v.length); };
 window.infoShow = id => { const i = S.info.find(x => x.id === id), p = infoKind(i)[1], el = $("pw_" + id); if (!p || p._locked) return vUnlock(); if (el) el.textContent = el.textContent.startsWith("•") ? p.pw : "••••••••••"; };
 /* secure notes: hidden like a WiFi password, with Show and Copy */
@@ -5238,29 +5255,29 @@ window.infoCopyNote = id => { const i = S.info.find(x => x.id === id); if (!i) r
 window.infoCopy = (id, k) => { const i = S.info.find(x => x.id === id), p = infoKind(i)[1] || {}; if (p._locked) return vUnlock(); copyText(p[k] || "", "Copied"); };
 let inf = null;
 window.infoLockedOpen = i => { inf = { id: i.id };
-  sheet({ c: "info", dark: true, icon: "lock", tag: "Info · locked", title: esc(i.t || "Note"), sub: "Locked on this phone", body:
+  sheet({ c: "info", dark: true, icon: "lock", tag: "Info – locked", title: esc(i.t || "Note"), sub: "Locked on this phone", body:
     `<p class="hint" style="margin:0 4px 16px;line-height:1.6">This phone can't open it yet. Unlock passwords with another phone or your recovery code. If it doesn't belong here, you can delete it.</p>` +
     cta("Unlock", "closeSheet(true);vUnlock()") + `<button type="button" class="del" onclick="infDel()">Delete</button>` }); };
 window.infoOpen = id => {
   const i = id && (S.info || []).find(x => x.id === id); if (infoLocked(i)) return infoLockedOpen(i); const kp = i ? infoKind(i) : ["other", {}];
   inf = { id: i ? i.id : "", k: kp[0], v: Object.assign({}, kp[1] || {}), b: kp[0] === "other" && i ? infoFull(i) || "" : "", picked: !!i, show: {} };
-  sheet({ c: "info", dark: true, icon: KN[inf.k][1], tag: "Info · " + KN[inf.k][0].toLowerCase(), input: true, ph: infoF(inf.k).t[1], title: i ? i.t : "", focus: !i, body: "" });
+  sheet({ c: "info", dark: true, icon: KN[inf.k][1], tag: "Info – " + KN[inf.k][0].toLowerCase(), input: true, ph: infoF(inf.k).t[1], title: i ? i.t : "", focus: !i, body: "" });
   $("shTitle").addEventListener("input", () => { const w = $("vBank"); if (w) w.style.display = vBankRe.test($("shTitle").value) && (inf.k === "login" || inf.k === "account") ? "" : "none"; if (inf.picked) return; const g = HD_GUESS.test($("shTitle").value) ? "date" : (INFO_GUESS.find(([, r]) => r.test($("shTitle").value)) || ["other"])[0]; if (g !== inf.k) { inf.k = g; infDraw(); } });
   infDraw();
 };
-const infChips = () => Object.entries(INFO_TYPES).map(([k, t]) => [k, t.n, KN[k][1]]).concat(inf.id ? [] : [["date", "Date", "cal"]]).map(([k, n, i]) => `<button type="button" class="chip${k === inf.k ? " on" : ""}" style="background:${k === inf.k ? "" : "var(--card)"}" onclick="infKind('${k}')">${ic(i)}${esc(n)}</button>`).join("");
+const infChips = () => Object.entries(INFO_TYPES).map(([k, t]) => [k, t.n, KN[k][1]]).concat(inf.id ? [] : [["date", "Date", "cal"]]).map(([k, n, i]) => `<button type="button" class="chip${k === inf.k ? " on" : ""}" onclick="infKind('${k}')">${ic(i)}${esc(n)}</button>`).join("");
 function infDraw() {
-  if (inf.k === "date") { hdD = hdD && hdD.combo ? hdD : { id: "", d: "", rem: "mw", combo: 1 }; const tg = document.querySelector("#sheet .sh-tag"); if (tg) tg.innerHTML = ic("cal") + "Info · date"; $("shTitle").placeholder = "e.g. Car MOT"; return hdDraw(); }
+  if (inf.k === "date") { hdD = hdD && hdD.combo ? hdD : { id: "", d: "", rem: "mw", combo: 1 }; const tg = document.querySelector("#sheet .sh-tag"); if (tg) tg.innerHTML = ic("cal") + "Info – date"; $("shTitle").placeholder = "e.g. Car MOT"; return hdDraw(); }
   hdD = null;
-  const F = infoF(inf.k), tag = document.querySelector("#sheet .sh-tag"); if (tag) tag.innerHTML = ic(KN[inf.k][1]) + "Info · " + KN[inf.k][0].toLowerCase();
+  const F = infoF(inf.k), tag = document.querySelector("#sheet .sh-tag"); if (tag) tag.innerHTML = ic(KN[inf.k][1]) + "Info – " + KN[inf.k][0].toLowerCase();
   $("shTitle").placeholder = F.t[1];
   const row = f => { const v = inf.v[f.k] || "", isPw = f.k === "pw", tel = f.type === "tel" && telOf(v);
-    const act = !inf.id || !v ? "" : tel ? `<a class="act" href="tel:${esc(tel)}">Call</a>` : isPw ? `<button type="button" class="act" onclick="infPw('${f.k}')">${inf.show[f.k] ? "Hide" : "Show"}</button><button type="button" class="act" onclick="copyText(inf.v['${f.k}'],'Copied')">Copy</button>` : f.k === "nt" ? "" : `<button type="button" class="act" onclick="copyText(inf.v['${f.k}'],'Copied')">Copy</button>`;
+    const act = !inf.id || !v ? "" : tel ? "" : isPw ? `<button type="button" class="act" onclick="infPw('${f.k}')">${inf.show[f.k] ? "Hide" : "Show"}</button><button type="button" class="act" onclick="copyText(inf.v['${f.k}'],'Copied')">Copy</button>` : f.k === "nt" ? "" : `<button type="button" class="act" onclick="copyText(inf.v['${f.k}'],'Copied')">Copy</button>`;
     return `<label class="row"><span class="ic" style="background:var(--c-info-bg);color:var(--c-info)">${ic(isPw ? "lock" : f.type === "tel" ? "phone" : f.k === "em" || f.k === "us" ? "user" : f.k === "ad" || f.k === "pc" ? "pin" : f.k === "net" ? "wifi" : "note")}</span>${esc(f.s)}<input type="${isPw && !inf.show[f.k] && inf.id ? "password" : f.type || "text"}" value="${esc(v)}" placeholder="${/optional/i.test(f.l) ? "Optional" : ""}" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="infSet('${f.k}',this.value)"/>${act}</label>`; };
-  sheetBody(`<div class="tiles" style="background:none;padding:0">${infChips()}</div>` +
+  sheetBody(`<div class="fd-chips fd-k">${infChips()}</div>` +
     ((inf.k === "login" || inf.k === "account") ? `<div class="rs-note" id="vBank" style="margin-bottom:16px;${vBankRe.test(($("shTitle") || {}).value || "") ? "" : "display:none"}">${ic("info")}<span><b>This looks like a bank or email login</b><br>A password manager is safer for these. You can still save it here${vOn() ? ": it's encrypted either way" : ""}.</span></div>` : "") +
     (inf.k === "other" ? `<textarea class="fld" placeholder="Details" oninput="inf.b=this.value">${esc(inf.b)}</textarea>` : `<div class="rows">${F.f.map(row).join("")}</div>`) +
-    (vOn() && (inf.k === "other" || (VSEC[inf.k] || []).length) ? `<div class="hint" style="margin:-6px 4px 14px"><span class="vb" style="margin:0">${ic("lock")}${inf.k === "other" ? "These notes are" : (VSEC[inf.k] || []).includes("ac") ? "The account number is" : "The password is"} encrypted on this phone before it's saved</span></div>` : "") +
+    (vOn() && (inf.k === "other" || (VSEC[inf.k] || []).length) ? `<div class="hint" style="margin:6px 4px 16px"><span class="vb" style="margin:0">${ic("lock")}${inf.k === "other" ? "These notes are" : (VSEC[inf.k] || []).includes("ac") ? "The account number is" : "The password is"} encrypted on this phone before it's saved</span></div>` : "") +
     cta(inf.id ? "Save changes" : "Save to Info", "infSave()") + (inf.id ? `<button type="button" class="del" onclick="infDel()">Delete</button>` : ""));
 }
 window.infSet = (k, v) => { inf.v[k] = v; };
@@ -5345,7 +5362,7 @@ window.msgAct = (id, rid) => {
   const r = rid && (n.replies || []).find(x => x.id === rid), it = r || n, mine = (me() || {}).id, my = it.p === mine, p = person(it.p);
   const rowT = (icon, l, sub, fn) => `<button type="button" class="row" onclick="${fn}"><span class="ic" style="background:var(--c-msg-bg);color:var(--c-msg)">${ic(icon)}</span><span>${l}<small>${sub}</small></span></button>`;
   const rowB = (icon, l, fn, red) => `<button type="button" class="row${red ? " red" : ""}" onclick="${fn}"><span class="ic" style="${red ? "background:#fde8e6;color:var(--danger)" : "background:var(--c-msg-bg);color:var(--c-msg)"}">${ic(icon)}</span>${l}</button>`;
-  sheet({ c: "cal", icon: "chat", tag: (p ? p.n : (isFlat() ? "Flat" : isSolo() ? "Just me" : "Family")) + " · " + timeOf(it.ts), title: it.pic && it.t === PHOTO_T ? "Photo" : it.t.length > 60 ? it.t.slice(0, 60) + "…" : it.t, body:
+  sheet({ c: "cal", icon: "chat", tag: (p ? p.n : (isFlat() ? "Flat" : isSolo() ? "Just me" : "Family")) + " – " + timeOf(it.ts), title: it.pic && it.t === PHOTO_T ? "Photo" : it.t.length > 60 ? it.t.slice(0, 60) + "…" : it.t, body:
     (r ? "" : `<div class="rxbar">${RX.map(e => `<button type="button" class="${((n.rx || {})[e] || []).includes(mine) ? "on" : ""}" aria-label="React with ${e}" onclick="msgReact('${n.id}','${e}')">${e}</button>`).join("")}</div>`) +
     (it.pic ? `<img class="actpic" data-pic="${it.pic}" alt="Photo" onclick="picView('${it.pic}')"/>` : "") +
     `<div class="k">Turn into</div><div class="rows">${(smartOn("msg") || rulesOn()) && !(it.pic && it.t === PHOTO_T) ? rowT("spark", "Find actions", "Shopping, events and chores in one go", `aiNow('${n.id}','${rid}')`) : ""}${rowT("check", "Make a chore", it.pic ? "The photo goes with it" : "Opens a new chore", `msgTo('c','${n.id}','${rid}')`)}${rowT("cart", "Add to shopping", "Each line or comma becomes an item", `msgTo('s','${n.id}','${rid}')`)}${rowT("cal", "Add to calendar", "Picks up days and times like “Tues 3pm”", `msgTo('e','${n.id}','${rid}')`)}${rowT("bag", "Add to Home and other", "For things to buy that aren't food", `msgTo('h','${n.id}','${rid}')`)}${rowT("note", "Save to Info", "For codes, numbers and details to keep", `msgTo('i','${n.id}','${rid}')`)}</div><div class="k">Message</div>` +
@@ -5475,12 +5492,12 @@ function renderSettings() {
   const m = me(), mine = meId() && m, L = lock.get(), others = P().filter(p => !m || p.id !== m.id);
   const sy = sync.fid ? (navigator.onLine ? "Synced" : "Offline") : "";
   const sySub = sync.fid && sync.fam ? esc(sync.fam.name || (isFlat() ? "Your flat" : isSolo() ? "You" : "Your family")) + (invLive() ? ", code " + esc(sync.fam.code) : "") : sync.user && !sync.user.isAnonymous ? (isFlat() ? "Signed in, no flat yet" : isSolo() ? "Signed in, no home yet" : "Signed in, no family yet") : "Not set up";
-  const bday = p => p.uni && !isFlat() ? "At uni" + (p.dob ? " · birthday " + pd(p.dob).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "") : p.dob ? "Birthday " + pd(p.dob).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "Picture, colour, birthday";
+  const bday = p => p.uni && !isFlat() ? "At uni" + (p.dob ? " – birthday " + pd(p.dob).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "") : p.dob ? "Birthday " + pd(p.dob).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "Picture, colour, birthday";
   $("p-settings").innerHTML = pageHero("settings", { title: "Settings", sub: (m && mine ? "Signed in as " + esc(m.n) : "Choose who uses this phone") + ", " + (sync.fid ? (navigator.onLine ? "synced" : "offline") : "not syncing") }) +
     `<div class="rows sync-top">${srow("cloud", "shop", (isFlat() ? "Sync" : isSolo() ? "Sync" : "Family sync"), !/^https?:$/.test(location.protocol) ? "Preview" : sync.fid ? (navigator.onLine ? "On" : "Offline") : "Off", /^https?:$/.test(location.protocol) ? "setSync()" : "syncWhy()", !/^https?:$/.test(location.protocol) ? "Opened from your files, so it can't sync" : sySub.replace(/&amp;/g, "&"))}</div>` +
     `<div class="sgh">${isFlat() ? "Flatmates" : isSolo() ? "You" : (isFlat() ? "Flat" : isSolo() ? "Just me" : "Family")}</div><div class="rows fam-rows">${[...(m ? [m] : []), ...others].map(p => `<button type="button" class="row prow" onclick="pfOpen('${p.id}')">${av(p, 40)}<span class="tx"><b>${esc(p.n)}${m && p.id === m.id && mine ? ` <i class="you">You</i>` : ""}</b><small>${esc(bday(p))}</small></span><span class="go">${ic("chev")}</span></button>`).join("")}<button type="button" class="row prow add" onclick="pfAdd()"><span class="pa">${ic("plus")}</span><span class="tx"><b>Add someone</b></span></button></div>` + (isFlat() || isSolo() ? "" : gpRows()) +
     (m && mine ? "" : `<button type="button" class="notme" onclick="setMe()">Choose who uses this phone</button>`) +
-    `<div class="sgh">App settings</div><div class="rows">${srow("moon", "msg", "Appearance", themeName(), "setTheme()")}${srow("bell", "info", "Reminders", remOn() ? "On" : "Off", "setRem()")}${srow("finger", "shop", "App lock", L.on ? "On" : "Off", "setLock()", L.on ? "Fingerprint or face" : "")}${V.has ? srow("lock", "info", "Password protection", V.key ? "On" : "Locked", "setVault()", V.key ? "Encrypted on your phones" : "Tap to unlock this phone") : ""}${srow("star", "meal", "Pictures", pixOn() ? "On" : "Off", "setPix()")}${isSolo() ? srow("school", "msg", "Study planner", soloStudy() ? "On" : "Off", "setStudy()", soloStudy() ? "Timetable, deadlines and term dates" : "For students") : ""}${isSolo() && soloStudy() ? srow("school", "msg", "Term dates", sTerms() ? "On" : "Off", "termsOpen()") : ""}${isSolo() && !soloStudy() && awaySpaces().length ? srow("chat", "info", "Check-in", qShare() && qShare().ci ? (qShare().cf === "d" ? "Daily" : "Weekly") : "Off", "awayOpen()", "With " + esc((qShare() || awaySpaces()[0]).name || "your family")) : ""}${isFlat() || isSolo() ? "" : srow("school", "msg", "School terms", termEvs().length ? "On" : "Off", "setTerms()")}${srow("spark", "msg", "Smart actions", smartOn() ? "AI" : rulesOn() ? "On" : "Off", "setSmart()")}</div>` +
+    `<div class="sgh">App settings</div><div class="rows">${srow("moon", "msg", "Appearance", themeName(), "setTheme()")}${srow("bell", "info", "Reminders", remOn() ? "On" : "Off", "setRem()")}${srow("finger", "shop", "App lock", L.on ? "On" : "Off", "setLock()")}${V.has ? srow("lock", "info", "Password protection", V.key ? "On" : "Locked", "setVault()") : ""}${srow("star", "meal", "Pictures", pixOn() ? "On" : "Off", "setPix()")}${isSolo() ? srow("school", "msg", "Study planner", soloStudy() ? "On" : "Off", "setStudy()", soloStudy() ? "Timetable, deadlines and term dates" : "For students") : ""}${isSolo() && soloStudy() ? srow("school", "msg", "Term dates", sTerms() ? "On" : "Off", "termsOpen()") : ""}${isSolo() && !soloStudy() && awaySpaces().length ? srow("chat", "info", "Check-in", qShare() && qShare().ci ? (qShare().cf === "d" ? "Daily" : "Weekly") : "Off", "awayOpen()", "With " + esc((qShare() || awaySpaces()[0]).name || "your family")) : ""}${isFlat() || isSolo() ? "" : srow("school", "msg", "School terms", termEvs().length ? "On" : "Off", "setTerms()")}${srow("spark", "msg", "Smart actions", smartOn() ? "AI" : rulesOn() ? "On" : "Off", "setSmart()")}</div>` +
     `<div class="sgh">Your data</div><div class="rows">${srow("shield", "msg", "Your privacy", "", "setPriv()")}${srow("download", "msg", "Backup and restore", "", "setBk()")}${srow("refresh", "msg", "App version", "", "setVer()")}${srow("trash", "red", "Wipe all data", "", "setWipe()")}${srow("user", "red", "Delete my account", "", "setDelAcc()")}</div>`;
 }
 /* Your privacy: the privacy policy in plain words. Keep it in step with privacy.html */
@@ -5824,7 +5841,7 @@ function bkPreview() {
   const others = P().filter(p => p !== me()).map(p => p.n).filter(Boolean), oth = others.length ? others.slice(0, 3).join(" and ").replace(/ and (?=.* and )/, ", ") : "";
   const line = (t, k) => `<div>${t}</div><div class="n">${a[k]}</div><div class="n${b[k] < a[k] ? " lo" : ""}">${b[k]}</div>`;
   const kd = V.doc && V.doc.made ? " on " + bkDay(V.doc.made) : "";
-  setSheet("download", "Settings", "Restore this backup?", at ? "Saved " + new Date(at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + " · " + bkAge(at) : "Date not known", "");
+  setSheet("download", "Settings", "Restore this backup?", at ? "Saved " + new Date(at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + " – " + bkAge(at) : "Date not known", "");
   sheetBody(`<div class="ptip" style="margin-bottom:${locked.length ? 12 : 16}px"><span class="pi">${ic("people")}</span><span><b>This replaces everything${sync.fid ? ", for everyone" : ""}</b><small>${sync.fid ? (oth ? esc(oth) : (isFlat() ? "Everyone in the flat" : isSolo() ? "Everyone in you" : "Everyone in the family")) + " will see the backup's lists, calendar and chores straight away. " : ""}Anything added${day ? " since " + day : " since it was saved"} goes.</small></span></div>` +
     (locked.length ? bkTip("lock", locked.length === 1 ? "1 password can't be opened" : locked.length + " passwords can't be opened", `${locked.length === 1 ? "It was" : "They were"} scrambled with the family key you replaced${kd}. Corkboard will keep today's version${locked.length === 1 ? "" : "s"} instead.`) : "") +
     `<div class="k">What changes</div><div class="bk-cmp"><div class="h">&nbsp;</div><div class="h n">Now</div><div class="h n">Backup</div>${line("Shopping items", "shop")}${line("Calendar events", "ev")}${line("Chores", "ch")}${line("Planned dinners", "ml")}${line("Messages", "msg")}</div>` +
@@ -5922,9 +5939,9 @@ function runSearch() {
   const askRow = signedIn() ? `<div class="rows" style="margin-bottom:14px"><button type="button" class="row" onclick="askOpen(document.getElementById('shTitle').value)"><span class="ic" style="background:var(--c-cal-bg);color:var(--c-cal)">${IC_SPARK}</span><span>Ask Corkboard<small>${q ? "“" + esc(($("shTitle").value || "").trim().slice(0, 50)) + "”" : "e.g. When's the next bin day?"}</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button></div>` : "";
   if (!q) return out.innerHTML = askRow + `<p class="hint" style="margin-top:0">Events, shopping, meals, chores, info and messages.</p>`;
   const has = (...v) => v.some(x => typeof x === "string" && x.toLowerCase().includes(q)), rows = [];
-  (S.events || []).forEach(e => { if (has(e.t, e.n)) rows.push(["cal", e.t, "Event · " + shortDay(e.d), `srGo('cal','${e.d}')`]); });
+  (S.events || []).forEach(e => { if (has(e.t, e.n)) rows.push(["cal", e.t, "Event – " + shortDay(e.d), `srGo('cal','${e.d}')`]); });
   (S.shop || []).forEach(x => { if (has(x.t)) rows.push(["cart", x.t, "Shopping" + (x.d ? ", ticked" : ""), "srGo('shop')"]); });
-  Object.entries(S.meals || {}).forEach(([d, m]) => { if (has(m.t, m.i)) rows.push(["pot", m.t, "Dinner · " + shortDay(d), "srGo('meals')"]); });
+  Object.entries(S.meals || {}).forEach(([d, m]) => { if (has(m.t, m.i)) rows.push(["pot", m.t, "Dinner – " + shortDay(d), "srGo('meals')"]); });
   (S.chores || []).forEach(c => { if (has(c.t)) rows.push(["check", c.t, "Chore", "srGo('chores')"]); });
   (S.info || []).forEach(i => { if (has(i.t, i.b)) rows.push(["info", i.t, "Info", `srGo('info','','${i.id}')`]); });
   (S.notes || []).forEach(n => { if (has(n.t)) rows.push(["chat", n.t, "Message", "srGo('notes')"]); });
@@ -6030,10 +6047,10 @@ function notesMigrate() {
 }
 const noteTk = (on, fn) => `<button type="button" class="ntk${on ? " on" : ""}" aria-label="${on ? "Untick" : "Tick"}" onclick="event.stopPropagation();${fn}">${on ? ic("tick") : ""}</button>`;
 function noteCard(n, pin) {
-  const it = n.it || [], w = person(n.by), meta = (w ? esc(w.n) + " · " : "") + noteAgo(n.u || Date.now());
+  const it = n.it || [], w = person(n.by), meta = (w ? esc(w.n) + " – " : "") + noteAgo(n.u || Date.now());
   const body = n.ck ? it.slice(0, pin ? 3 : 5).map((x, i) => `<div class="nci${x.d ? " d" : ""}">${noteTk(x.d, `noteTick('${n.id}',${i})`)}<span>${esc(x.t)}</span></div>`).join("") + (it.length > (pin ? 3 : 5) ? `<div class="ncm">+${it.length - (pin ? 3 : 5)} more</div>` : "")
     : n.b ? `<p>${esc(n.b).replace(/\n/g, "<br>")}</p>` : "";
-  const foot = n.ck && it.length ? meta + " · " + noteDone(n) + " of " + it.length + " done" : meta + (!pin && n.home ? " · on Home" : "");
+  const foot = n.ck && it.length ? meta + " – " + noteDone(n) + " of " + it.length + " done" : meta + (!pin && n.home ? " – on Home" : "");
   return `<div class="nbc c-${noteCol(n)}${pin ? " pin" : ""}" role="button" tabindex="0" onclick="noteOpen('${n.id}')">${!pin ? `<button type="button" class="nhm${n.home ? "" : " off"}" aria-pressed="${!!n.home}" aria-label="${n.home ? "Take off Home" : "Pin to Home"}" onclick="event.stopPropagation();notePin('${n.id}')">${ic("tack")}</button>` : ""}<h4>${esc(n.t || "Note")}</h4>${body}<span class="nft">${foot}</span></div>`;
 }
 /* Home: the pinboard shows the newest notes marked to show on Home */
@@ -6081,7 +6098,7 @@ const ntKeep = () => { const b = $("ntB"), t = $("shTitle"); if (b) nt.b = b.val
 function ntDraw() {
   const kind = (k, icon, l) => `<button type="button" class="chip${nt.ck === k ? " on" : ""}" ${nt.ck === k ? "" : `style="background:var(--card)"`} onclick="ntKind(${k})">${ic(icon)}${l}</button>`;
   sheetBody((nt.warn ? `<div class="ptip" style="margin-bottom:14px"><span class="pi">${ic("lock")}</span><span><b>This looks like a password or card number</b><small>Notes aren't encrypted. Info keeps things like this scrambled on your phones.</small></span></div><button type="button" class="btn2" style="width:100%;margin:-2px 0 16px" onclick="ntToInfo()">${ic("lock")} Save it in Info instead</button>` : "") +
-    `<div class="tiles" style="background:none;padding:0">${kind(true, "list", "Tick list")}${kind(false, "lines", "Text")}</div>` +
+    `<div class="fd-chips fd-k">${kind(true, "list", "Tick list")}${kind(false, "lines", "Text")}</div>` +
     (nt.ck ? `<div class="rows nt-list">${nt.it.map((x, i) => `<div class="nt-it${x.d ? " d" : ""}">${noteTk(x.d, `ntTick(${i})`)}<span class="tx">${esc(x.t)}</span><button type="button" class="nt-x" aria-label="Remove" onclick="ntDel(${i})">${ic("x")}</button></div>`).join("")}` +
       `<label class="nt-it nt-add"><span class="ntk"></span><input id="ntIn" placeholder="Add an item" maxlength="80" enterkeyhint="done" onkeydown="if(event.key==='Enter'){event.preventDefault();ntAdd()}"/><button type="button" class="nt-plus" aria-label="Add" onclick="ntAdd()">${ic("plus")}</button></label></div>`
       : `<textarea class="fld" id="ntB" rows="5" maxlength="1500" placeholder="Write anything">${esc(nt.b || "")}</textarea>`) +
@@ -6226,7 +6243,7 @@ function gpBubbles(L, mine, nameOf, avOf, askHtml) {
 }
 const gpAskCard = (a, gid) => { const ans = a.ans || {}, G = guests().filter(g => !a.to || a.to === g.id);
   const st = gid ? (ans[gid] === "y" ? `<b class="ok">You said yes</b>` : ans[gid] === "n" ? `<b>You said you can't</b>` : "")
-    : G.map(g => `${esc(g.n)}: ${ans[g.id] === "y" ? `<b class="ok">Yes</b>` : ans[g.id] === "n" ? "<b>Can't</b>" : "waiting"}`).join(" · ");
+    : G.map(g => `${esc(g.n)}: ${ans[g.id] === "y" ? `<b class="ok">Yes</b>` : ans[g.id] === "n" ? "<b>Can't</b>" : "waiting"}`).join(" – ");
   return `<div class="gp-ask"><span class="ic">${ic("chat")}</span><div><b>${esc(a.t)}</b><small>${esc(gpName(a.by))} asked${a.when ? ", " + esc(a.when) : ""}</small>${gid && !ans[gid] ? `<div class="gp-yn"><button type="button" class="pill lime" onclick="gaAns('${a.id}','y')">Yes, I can</button><button type="button" class="pill" onclick="gaAns('${a.id}','n')">Sorry, can't</button></div>` : `<p>${st}</p>`}</div></div>`; };
 function renderGpChat() {
   const mine = meId(), asks = (S.asks || []).map(a => ({ ts: a.ts, ask: a, id: a.id }));
@@ -6360,7 +6377,7 @@ function rsAskDraw() {
       : rsPreview() ? `<div class="rs-note">${ic("info")}<span><b>Research can't run in this copy</b><br>This is the file opened from your phone, not the Corkboard app. Open Corkboard from your home screen to use it.<button type="button" class="link rs-ex" onclick="rsDemo()">See an example</button></span></div>`
       : rs.err ? `<div class="rs-note">${ic("info")}<span><b>${esc(rs.err)}</b><br>Sign in under Settings, Family sync, then try again.<button type="button" class="link rs-ex" onclick="closeSheet();go('settings')">Open Settings</button></span></div>` : "") +
     kHead("Must-haves", "pick any") + `<div class="tiles">${[...new Set([...(rs.mustOpts || []), ...rs.must])].map(t => chip(rs.must.includes(t), `rsMust(this.dataset.t)" data-t="${esc(t)}`, t)).join("")}<button type="button" class="chip addq" onclick="rsMustAdd()">+ Add</button></div>` +
-    kHead("Your own wishes", "brands, colours, anything") + `<div class="tiles rs-wish">${rs.prefs.map((w, i) => `<button type="button" class="chip pk" aria-label="Remove ${esc(w.k + " " + w.v)}" onclick="rsWishDel(${i})"><span class="rs-wk">${esc(w.k)}</span>${esc(w.v)}${ic("x")}</button>`).join("")}${RS_WISH.map(([k]) => `<button type="button" class="chip addq" onclick="rsWishAdd('${k}')">+ ${k}</button>`).join("")}</div>` +
+    kHead("Your own wishes", "brands, colours, anything") + `<div class="tiles rs-wish">${rs.prefs.map((w, i) => `<button type="button" class="chip pk" aria-label="Remove ${esc(w.k + " " + w.v)}" onclick="rsWishDel(${i})"><span class="rs-wk">${esc(w.k)}</span>${esc(w.v)}${ic("x")}</button>`).join("")}${RS_WISH.map(([k]) => `<button type="button" class="chip addq" onclick="rsWishAdd('${k}')">${k}</button>`).join("")}</div>` +
     `<div class="k">New or used</div>` + seg([["new", "New only"], ["either", "Either"], ["used", "Used is fine"]], rs.used, "rsUsed") +
     (rs.used !== "new" ? kHead("If it's used", "lowest condition you'd accept") + seg(Object.keys(GRADE).map(k => [k, k]), rs.grade, "rsGrade") + `<p class="hint" style="margin:8px 6px 14px">${esc(GRADE[rs.grade])}. Listings without clear photos are left out.</p>` : "") +
     (rs.notes ? `<div class="rows"><label class="row"><span class="ic">${ic("note")}</span><input type="text" class="rin" placeholder="Anything else? (optional)" value="${esc(rs.notes)}" oninput="rsSet('notes',this.value)"/></label></div>` : "") +
@@ -6414,7 +6431,7 @@ function rsDraw(id) {
     ((R.avoid || []).length ? `<div class="k">Worth avoiding</div><div class="rows">${R.avoid.map(a => `<div class="row"><span class="ic rs-warn">${ic("info")}</span><span>${esc(a.t)}<small>${esc(a.why)}</small></span></div>`).join("")}</div>` : "") +
     (eb && eb.items.length ? kHead("On eBay now", (eb.matched ? eb.matched + " of the picks, " : "") + eb.total + (R.brief.budget ? " under £" + R.brief.budget : " found")) + `<div class="rs-eb">${eb.items.slice(0, 10).map((z, k) => `<a class="rs-ebi" href="${esc(z.url)}" target="fhshop" rel="noopener"><span class="rs-ebp" style="background:${MEAL_TINT[(k + 2) % 5]}">${thingPic(x.t)}${rsPic(z.img, "")}</span><b>${esc(z.p)}${z.post === 0 ? " <i>free post</i>" : ""}</b><small>${z.m ? `<em class="rs-ebm">${esc(z.m)}</em>` : ""}${esc([z.cond.replace("Pre-owned", "Used"), z.auction ? "auction" : "", z.loc].filter(Boolean).join(", "))}</small></a>`).join("")}</div>` +
       `<a class="ghost-btn" href="https://www.ebay.co.uk/sch/i.html?_nkw=${encodeURIComponent(eb.q)}${R.brief.budget ? "&_udhi=" + encodeURIComponent(R.brief.budget) : ""}" target="fhshop" rel="noopener">${ic("search")}See all ${eb.total} on eBay</a>` : "") +
-    `<button type="button" class="ghost-btn" onclick="rsWatch('${id}')">${ic("bell")}${x.watch ? "Watching eBay prices · stop" : "Watch for a price drop"}</button>` +
+    `<button type="button" class="ghost-btn" onclick="rsWatch('${id}')">${ic("bell")}${x.watch ? "Watching eBay prices – stop" : "Watch for a price drop"}</button>` +
     cta("Ask a follow-up", `rsFollow('${id}')`) + `<button type="button" class="del" onclick="rsAgain('${id}')">Research again</button>` +
     `<p class="hint" style="text-align:center;margin:6px 8px 4px">Found from ${R.sources || "several"} ${R.sources === 1 ? "source" : "sources"}${eb ? " and eBay" : ""}. Prices can change, so check before you buy.</p>`);
   rs = null; rsCur = id; if (best && x.watch && !x.watch.best) { x.watch.best = best; persist(); }
@@ -6634,7 +6651,7 @@ function mpShow() {
 }
 window.mpBuy = i => { const x = mp.buy[i]; if (x.was) return; x.on = !x.on; const s = document.querySelector("#sheet .sh-body").scrollTop; mpShow(); document.querySelector("#sheet .sh-body").scrollTop = s; };
 window.mpView = d => { const r = mp.res.find(m => m.d === d); if (!r) return;
-  sheet({ c: "meal", icon: "pot", tag: "Meal plan · " + shortDay(d), title: r.t, sub: [r.mins ? r.mins + " mins" : "", r.why].filter(Boolean).join(", "), body:
+  sheet({ c: "meal", icon: "pot", tag: "Meal plan – " + shortDay(d), title: r.t, sub: [r.mins ? r.mins + " mins" : "", r.why].filter(Boolean).join(", "), body:
     kHead("Ingredients", (r.ing || []).length + " items") + `<div class="list">${(r.ing || []).map(t => `<div class="li"><span class="tx"><b>${esc(t)}</b></span></div>`).join("")}</div>` +
     kHead("Method") + `<div class="list ed-steps">${(r.steps || []).map((t, i) => `<div class="li ed-li"><span class="ed-n">${i + 1}</span><span class="tx"><b>${esc(t)}</b></span></div>`).join("")}</div>` +
     `<button type="button" class="del" onclick="mpShow()">Back to the week</button>` }); };
@@ -6785,7 +6802,7 @@ window.giftOpen = pid => { const p = person(pid); if (!p) return; Object.assign(
 function giftDraw() {
   const p = person(gf.p); if (!p) return closeSheet(); const bd = nextBday(p), n = bd ? dd(T(), bd) : null, into = intoOf(p), past = (p.gifts || []).slice(-3).map(g => g.t);
   sheet({ c: "shop", icon: "cake", tag: "Gift ideas", title: p.n + "'s birthday", sub: bd ? fmtDay(bd, { weekday: "short", day: "numeric", month: "short" }) + (n ? ", in " + (n < 14 ? n + (n === 1 ? " day" : " days") : Math.round(n / 7) + " weeks") : ", today") : "Add their birthday in Settings", body:
-    kHead(esc(p.n) + "'s into", into.length ? "" : "add a few things for better ideas") + `<div class="tiles rs-q">${into.map((t, i) => `<button type="button" class="chip pk" onclick="giftInto(${i})">${ic("tick")}${esc(t)}</button>`).join("")}<button type="button" class="chip" onclick="giftIntoAdd()">${ic("plus")}Add</button></div>` +
+    kHead(esc(p.n) + "'s into", into.length ? "" : "add a few things for better ideas") + `<div class="tiles rs-q">${into.map((t, i) => `<button type="button" class="chip pk" onclick="giftInto(${i})">${ic("tick")}${esc(t)}</button>`).join("")}<button type="button" class="chip" onclick="giftIntoAdd()">Add</button></div>` +
     `<div class="rows th-rows" style="margin-top:16px"><button type="button" class="row" onclick="giftBudget()"><span class="ic">${ic("card")}</span>Budget<span class="v">Up to £${gf.budget}</span><span class="chev">${ic("chev")}</span></button>` +
     `</div>` +
     kHead("From") + `<div class="tiles rs-q">${P().filter(x => x.id !== gf.p).map(x => asChip(x.n, gf.from.includes(x.id), `giftFromT('${x.id}')`)).join("")}</div>` +
@@ -6810,7 +6827,7 @@ window.giftAdd = (i, research) => { const p = person(gf.p), x = gf.ideas[i]; if 
 window.giftHide = () => { const p = person(gf.p); if (p) ls.set("fh2-gift-x-" + p.id, nextBday(p)); closeSheet(); render(); };
 /* a dinner planned by the AI keeps its method, so it can be opened later or saved to the recipe book */
 window.mlAiView = () => { const d = mlDay, m = (S.meals || {})[d]; if (!m || !m.ai) return;
-  sheet({ c: "meal", icon: "pot", tag: (d === T() ? "Tonight · " : "") + shortDay(d), title: m.t, sub: "Ingredients and method", body:
+  sheet({ c: "meal", icon: "pot", tag: (d === T() ? "Tonight – " : "") + shortDay(d), title: m.t, sub: "Ingredients and method", body:
     kHead("Ingredients", (m.ai.ing || []).length + " items") + `<div class="list">${(m.ai.ing || []).map(t => `<div class="li"><span class="tx"><b>${esc(t)}</b></span></div>`).join("")}</div>` +
     kHead("Method") + `<div class="list ed-steps">${(m.ai.steps || []).map((t, j) => `<div class="li ed-li"><span class="ed-n">${j + 1}</span><span class="tx"><b>${esc(t)}</b></span></div>`).join("")}</div>` +
     cta("Save to recipe book", "mlAiSave()") + `<button type="button" class="del" onclick="mlOpen(mlDayOf())">Back</button>` }); };
@@ -7171,7 +7188,7 @@ function sitDraw() {
     `<div class="hint" style="margin:8px 4px 16px">999 and NHS 111 are always on their page.</div>` +
     kHead("Bedtimes and routines") + `<textarea class="fld" id="sitRout" maxlength="400" placeholder="Bath at 7, one story, light on in the hall" oninput="sit.rout=this.value">${esc(sit.rout)}</textarea>` +
     kHead("Allergies and medicines") + `<textarea class="fld" id="sitAlg" maxlength="300" placeholder="Leave empty if there are none" oninput="sit.alg=this.value">${esc(sit.alg)}</textarea>` +
-    kHead("Link stops working") + `<div class="sit-exp">${SIT_EXP.map(([k, n]) => `<button type="button" class="chip${sit.exp === k ? " on" : ""}" onclick="sitExp('${k}')">${n}</button>`).join("")}</div>` +
+    kHead("Link stops working") + `<div class="sit-exp fd-chips fd-k">${SIT_EXP.map(([k, n]) => `<button type="button" class="chip${sit.exp === k ? " on" : ""}" onclick="sitExp('${k}')">${n}</button>`).join("")}</div>` +
     `<div class="ptip" style="margin-bottom:16px"><span class="pi">${ic("lock")}</span><span><b>Nothing else is shared</b><small>No calendar, messages, shopping or other passwords. Anyone with the link can see this page until it stops working, so only send it to your sitter.</small></span></div>` +
     cta("Make the link", "sitMake()"));
 }
@@ -7235,9 +7252,9 @@ function sitRender(el, b) {
   const row = (pi, t, s, btn) => `<div class="sr"><span class="pi">${pi}</span><span class="tx"><b>${esc(t)}</b>${s ? `<small>${esc(s)}</small>` : ""}</span>${btn || ""}</div>`;
   const call = ph => `<a class="gb" href="tel:${esc(ph)}" aria-label="Call">${ic("phone")}</a>`;
   window.sitCopy = () => { const p = b.wifi && b.wifi.pw; if (!p) return; (navigator.clipboard ? navigator.clipboard.writeText(p) : Promise.reject()).then(() => toast("Password copied")).catch(() => toast(p)); };
-  el.innerHTML = `<div class="s-hd"><span class="s-chip">${ic("clock")}Until ${esc(sitWhen(b.exp))}</span><h1>Hi ${esc(b.n)}, thanks for helping out</h1><p>${b.from ? "From " + esc(b.from) + " · " : ""}Corkboard</p></div>` +
+  el.innerHTML = `<div class="s-hd"><span class="s-chip">${ic("clock")}Until ${esc(sitWhen(b.exp))}</span><h1>Hi ${esc(b.n)}, thanks for helping out</h1><p>${b.from ? "From " + esc(b.from) + " – " : ""}Corkboard</p></div>` +
     (b.wifi ? `<div class="k">WiFi</div><div class="sc">${row(ic("wifi"), b.wifi.net, b.wifi.pw ? "Tap copy, then paste the password" : "No password", b.wifi.pw ? `<button type="button" class="gb" aria-label="Copy password" onclick="sitCopy()">${ic("copy")}</button>` : "")}</div>` : "") +
-    `<div class="k">If you need us</div><div class="sc">${(b.calls || []).map(c => row(esc((c.n || "?")[0].toUpperCase()), c.n, c.ph, call(c.ph))).join("")}${row(ic("help"), "Emergency", "999 · NHS 111 for advice", call("999"))}</div>` +
+    `<div class="k">If you need us</div><div class="sc">${(b.calls || []).map(c => row(esc((c.n || "?")[0].toUpperCase()), c.n, c.ph, call(c.ph))).join("")}${row(ic("help"), "Emergency", "999 – NHS 111 for advice", call("999"))}</div>` +
     (b.dinner || b.rout || b.alg !== undefined ? `<div class="k">Tonight</div><div class="sc">${b.dinner ? row(ic("pot"), "Dinner", b.dinner) : ""}${b.rout ? row(ic("moon"), "Bedtime and routine", b.rout) : ""}${row(ic("info"), "Allergies and medicines", b.alg || "None")}</div>` : "") +
     `<p class="s-ft">This page stops working ${esc(sitWhen(b.exp))}. It only shows what the family chose to share.</p>`;
 }
@@ -7255,20 +7272,20 @@ function hdChip(d) {
 const hdSorted = () => (S.hdates || []).slice().sort((a, b) => a.d < b.d ? -1 : 1);
 function hdatesHTML() {
   const L = hdSorted(); if (!L.length) return "";
-  return `<div class="ish hd-h"><span>Dates to remember</span></div><div class="ilist">${L.map(h => `<div class="irow" role="button" tabindex="0" onclick="hdOpen('${h.id}')"><span class="iav iwf">${ic(h.k || hdIcon(h.t))}</span><span class="tx"><b>${esc(h.t)}</b><small>${esc(pd(h.d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }))}${h.rem === "off" ? " · no reminder" : ""}</small></span>${hdChip(h.d)}</div>`).join("")}</div>`;
+  return `<div class="ish hd-h"><span>Dates to remember</span></div><div class="ilist">${L.map(h => `<div class="irow" role="button" tabindex="0" onclick="hdOpen('${h.id}')"><span class="iav iwf">${ic(h.k || hdIcon(h.t))}</span><span class="tx"><b>${esc(h.t)}</b><small>${esc(pd(h.d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }))}${h.rem === "off" ? " – no reminder" : ""}</small></span>${hdChip(h.d)}</div>`).join("")}</div>`;
 }
 let hdD = null;
 window.hdOpen = id => {
   const h = id && (S.hdates || []).find(x => x.id === id);
   hdD = { id: h ? h.id : "", d: h ? h.d : "", rem: h ? h.rem || "mw" : "mw" };
-  sheet({ c: "ink", dark: true, icon: "car", tag: "Info · date", input: true, ph: "e.g. Car MOT", title: h ? h.t : "", focus: !h, body: "" });
+  sheet({ c: "ink", dark: true, icon: "car", tag: "Info – date", input: true, ph: "e.g. Car MOT", title: h ? h.t : "", focus: !h, body: "" });
   hdDraw();
 };
 function hdDraw() {
   const t = ($("shTitle") || {}).value || "";
-  sheetBody((hdD.combo ? `<div class="tiles" style="background:none;padding:0">${infChips()}</div>` + kHead("Quick picks") : "") + (hdD.id ? "" : `<div class="tiles hd-picks" style="background:none;padding:0">${HD_PICKS.map(([n, i]) => `<button type="button" class="chip${t === n ? " on" : ""}" style="background:${t === n ? "" : "var(--card)"}" onclick="hdPick('${n}')">${ic(i)}${n}</button>`).join("")}</div>`) +
+  sheetBody((hdD.combo ? `<div class="fd-chips fd-k">${infChips()}</div>` + kHead("Quick picks") : "") + (hdD.id ? "" : `<div class="tiles hd-picks" style="background:none;padding:0">${HD_PICKS.map(([n, i]) => `<button type="button" class="chip${t === n ? " on" : ""}" onclick="hdPick('${n}')">${ic(i)}${n}</button>`).join("")}</div>`) +
     `<div class="rows"><label class="row"><span class="ic">${ic("cal")}</span>Due<input type="date" id="hdDate" value="${esc(hdD.d)}" onchange="hdD.d=this.value"/></label></div>` +
-    kHead("Remind everyone") + `<div class="sit-exp">${HD_REM.map(([k, n]) => `<button type="button" class="chip${hdD.rem === k ? " on" : ""}" onclick="hdRem('${k}')">${n}</button>`).join("")}</div>` +
+    kHead("Remind everyone") + `<div class="sit-exp fd-chips fd-k">${HD_REM.map(([k, n]) => `<button type="button" class="chip${hdD.rem === k ? " on" : ""}" onclick="hdRem('${k}')">${n}</button>`).join("")}</div>` +
     `<div class="hint" style="margin:-4px 4px 16px;line-height:1.6">Only the date is saved. Reminders come in the morning, if alerts are on in Settings → Reminders.</div>` +
     cta(hdD.id ? "Save changes" : hdD.combo ? "Save to Info" : "Add the date", "hdSave()") +
     (hdD.id ? `<button type="button" class="btn2" style="width:100%;margin-top:10px" onclick="hdNext()">${ic("repeat")} Done, next one in a year</button><button type="button" class="del" onclick="hdDel()">Delete</button>` : ""));
@@ -7306,7 +7323,7 @@ function tmDraw() {
     (tm.busy ? `<div class="ptip" style="margin-bottom:16px"><span class="pi">${ic("spark")}</span><span><b>Reading ${esc(A.name)}'s website…</b><small>This takes about 20 seconds</small></span></div>` :
       A.name && ai ? cta(have.length ? "Check for new dates" : "Find my term dates", "tmFind()") + `<div style="height:10px"></div>` : A.name ? `<div class="ptip" style="margin-bottom:16px"><span class="pi">${ic("spark")}</span><span><b>${smartOn() ? "Finding dates needs Family sync" : "Finding dates for you uses AI"}</b><small>${smartOn() ? "Sign in with Family sync, or add holidays yourself from the council's page." : "Turn on AI in Settings → Smart actions, or add holidays yourself from the council's page."}</small></span></div>` : "") +
     `<a class="btn2" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;text-decoration:none" href="${GOV_TERMS}" target="_blank" rel="noopener">${ic("search")} Check on GOV.UK</a>` +
-    `<button type="button" class="btn2" style="width:100%;margin-top:10px" onclick="tmInset()">${ic("plus")} Add an INSET day</button>` +
+    `<button type="button" class="btn2" style="width:100%;margin-top:10px" onclick="tmInset()">Add an INSET day</button>` +
     `<div class="hint" style="margin:14px 4px 0;line-height:1.6">Academies, church and private schools can set their own dates, and every school chooses its own INSET days. Check your school's letters and website.</div>`);
 }
 window.tmArea = () => askSheet({ c: "ink", icon: "pin", tag: "School terms", title: "Your postcode", ph: "e.g. NE1 4ST", sub: "Only used to find your council, through GOV.UK", ric: "pin", max: 9, btn: "Find my council", back: setTerms }, async v => {
@@ -7328,7 +7345,7 @@ function tmReview() {
   const R = tm.res;
   setSheet("school", "Calendar", "Check these dates", R.council, "");
   sheetBody(`<div class="ptip" style="margin-bottom:16px"><span class="pi">${ic("spark")}</span><span><b>Found by Corkboard's AI</b><small>Check them against the council's page before adding. ${esc(R.note)}</small></span></div>` +
-    kHead("School holidays") + `<div class="rows">${R.hols.map((h, i) => `<div class="row"><span class="ic">${ic("school")}</span><span>${esc(h.t)}<small>${esc(tmSpan(h))}${h.back ? " · back " + esc(tmDay(h.back)) : ""}</small></span><span class="v">${tog(!!tm.pick[i], `tmPick(${i},this.checked)`)}</span></div>`).join("")}</div>` +
+    kHead("School holidays") + `<div class="rows">${R.hols.map((h, i) => `<div class="row"><span class="ic">${ic("school")}</span><span>${esc(h.t)}<small>${esc(tmSpan(h))}${h.back ? " – back " + esc(tmDay(h.back)) : ""}</small></span><span class="v">${tog(!!tm.pick[i], `tmPick(${i},this.checked)`)}</span></div>`).join("")}</div>` +
     (R.url ? `<a class="btn2" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:12px 0 0;text-decoration:none" href="${esc(R.url)}" target="_blank" rel="noopener">${ic("search")} Open the council's page</a>` : "") +
     `<div style="height:16px"></div>` + cta("Add to the calendar", "tmAdd()") + `<button type="button" class="del" onclick="tm.res=null;setTerms()">Cancel</button>`);
 }
@@ -7402,8 +7419,8 @@ window.spaceMenu = btn => {
   const m = document.createElement("div"); m.id = "spMenu"; m.setAttribute("role", "menu");
   m.innerHTML = `<div class="spm-bg" onclick="spaceMenuClose()"></div><div class="spm">` +
     L.filter(s => s.kind !== "solo").map(s => row(s.kind === "flat" ? "flat" : "family", esc(s.name || (s.kind === "flat" ? "Your flat" : "Your family")), here(s) && page !== "study", here(s) ? (page === "study" ? "spaceMenuClose();go('home')" : "spaceMenuClose()") : `spaceMenuClose();spaceGo('${esc(s.fid)}')`)).join("") +
-    (() => { const solo = L.find(s => s.kind === "solo"), on = page === "study" || (solo && solo.fid === sync.fid) || isSolo(); return row(solo && !soloStudy() ? "solo" : "student", (solo && !soloStudy() ? "To-do, bills and my own lists" : qOpen().length ? esc(studySummary().replace(/ · private$/, "")) : solo ? "Study, to-do and my own lists" : "Study planner") + " · just for you", on, solo && solo.fid !== sync.fid ? `spaceMenuClose();spaceGo('${esc(solo.fid)}')` : isSolo() ? "spaceMenuClose();go('home')" : "spaceMenuClose();go('study')"); })() +
-    `<div class="spm-sep"></div><button type="button" role="menuitem" class="spm-add" onclick="spaceMenuClose();${can ? "spaceNew()" : "setSync()"}">${ic("plus")}${can ? "Start or join a space" : "Turn on sync to add a flat"}</button></div>`;
+    (() => { const solo = L.find(s => s.kind === "solo"), on = page === "study" || (solo && solo.fid === sync.fid) || isSolo(); return row(solo && !soloStudy() ? "solo" : "student", (solo && !soloStudy() ? "To-do, bills and my own lists" : qOpen().length ? esc(studySummary().replace(/ – private$/, "")) : solo ? "Study, to-do and my own lists" : "Study planner") + " – just for you", on, solo && solo.fid !== sync.fid ? `spaceMenuClose();spaceGo('${esc(solo.fid)}')` : isSolo() ? "spaceMenuClose();go('home')" : "spaceMenuClose();go('study')"); })() +
+    `<div class="spm-sep"></div><button type="button" role="menuitem" class="spm-add" onclick="spaceMenuClose();${can ? "spaceNew()" : "setSync()"}">${can ? "Start or join a space" : "Turn on sync to add a flat"}</button></div>`;
   document.body.appendChild(m);
   const r = btn.getBoundingClientRect(); m.querySelector(".spm").style.top = Math.round(r.bottom + 10) + "px"; m.querySelector(".spm").style.left = Math.round(Math.max(12, r.left - 4)) + "px";
 };
@@ -7417,13 +7434,13 @@ window.spaceSheet = () => {
   sheet({ c: "ink", dark: true, icon: "repeat", tag: "Your spaces", title: L.length > 1 ? "Switch to" : "Your spaces", sub: L.length > 1 ? "" : "Add a flat or house share to keep it separate from home", body:
     (L.length ? `<div class="rows">${L.map(row).join("")}</div>` : "") +
     `<div class="k">Just for you</div><div class="rows"><button type="button" class="row sp-row" onclick="closeSheet(true);go('study')"><span class="sp-ic" style="background:var(--ink);color:var(--lime)">${ic("note")}</span><span>Study<small>${esc(studySummary())}</small></span><span class="go">${ic("chev")}</span></button></div>` +
-    (can ? `<button type="button" class="ghost-btn srcb" onclick="spaceNew()">${ic("plus")}Start or join a space</button><button type="button" class="del" style="color:var(--mu)" onclick="spaceLeaveOpen()">Leave or delete ${esc(spName())}</button>` : `<p class="hint" style="margin:4px">Turn on family sync in Settings to add a flat.</p>`) });
+    (can ? `<button type="button" class="ghost-btn srcb" onclick="spaceNew()">Start or join a space</button><button type="button" class="del" style="color:var(--mu)" onclick="spaceLeaveOpen()">Leave or delete ${esc(spName())}</button>` : `<p class="hint" style="margin:4px">Turn on family sync in Settings to add a flat.</p>`) });
 };
 /* start a flat, or join one with a code */
 let spN = { sub: "flat" };
 window.spaceNew = () => { spN = { sub: "flat" }; sheet({ c: "ink", dark: true, icon: "home", tag: "New space", input: true, ph: "Name it, e.g. Flat 4B", title: "", focus: true, body: "" }); spaceNewDraw(); };
 function spaceNewDraw() {
-  sheetBody(kHead("What kind of place?") + `<div class="sit-exp">${Object.entries(SPACE_KINDS).map(([k, n]) => `<button type="button" class="chip${spN.sub === k ? " on" : ""}" onclick="spN.sub='${k}';spaceNewDraw()">${n}</button>`).join("")}</div>` +
+  sheetBody(kHead("What kind of place?") + `<div class="sit-exp fd-chips fd-k">${Object.entries(SPACE_KINDS).map(([k, n]) => `<button type="button" class="chip${spN.sub === k ? " on" : ""}" onclick="spN.sub='${k}';spaceNewDraw()">${n}</button>`).join("")}</div>` +
     `<div class="rows"><div class="row"><span class="ic">${ic("check")}</span><span>Cleaning rota<small>Chores for everyone in the flat</small></span></div><div class="row"><span class="ic">${ic("cart")}</span><span>Shared shopping<small>Loo roll, washing-up liquid, milk</small></span></div><div class="row"><span class="ic">${ic("chat")}</span><span>Flat chat<small>Separate from the family chat</small></span></div></div>` +
     `<div class="hint" style="margin:-4px 4px 16px;line-height:1.6">Flatmates only see the flat. Your family and your study stay separate.</div>` +
     cta("Start the flat", "spaceCreate()") + `<div class="k" style="margin-top:20px">Been sent a code?</div><div class="rows"><label class="row"><span class="ic">${ic("key")}</span><input class="rin" id="spCode" placeholder="Invite code" autocapitalize="characters" autocomplete="off"/></label></div>` +
@@ -7519,7 +7536,7 @@ const qCol = m => MODC[(m && m.c) || 0] || MODC[0];
 const qOpen = () => qLoad().items.filter(x => !x.done);
 function studySummary() {
   const t = T(), wk = addD(t, 7), L = qOpen(), n = L.filter(x => x.d && x.d <= wk && x.k !== "task").length;
-  return !L.length ? "Modules, deadlines and exams · private" : (n ? n + (n === 1 ? " deadline" : " deadlines") + " this week" : L.length + " to do") + " · private";
+  return !L.length ? "Modules, deadlines and exams – private" : (n ? n + (n === 1 ? " deadline" : " deadlines") + " this week" : L.length + " to do") + " – private";
 }
 function renderStudy() {
   qListen();
@@ -7528,10 +7545,10 @@ function renderStudy() {
   const leftWk = open.filter(x => x.d && x.d <= we).length, fr = done.length + leftWk ? done.length / (done.length + leftWk) : 1, CR = 2 * Math.PI * 34;
   const late = open.filter(x => x.d && x.d < t && x.k !== "exam"), soon = open.filter(x => x.d && x.d >= t && x.d <= addD(t, 1));
   const ring = `<div class="chr"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="10"/><circle cx="42" cy="42" r="34" fill="none" stroke="var(--lime)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${CR}" stroke-dashoffset="${CR * (1 - fr)}" transform="rotate(-90 42 42)"/></svg><span><b>${done.length}</b><small>done</small></span></div>`;
-  const hero = `<div class="chh">${ring}<div class="chh-t"><small>${qF ? esc((qMod(qF) || {}).n || "") : "This week" + (termWeek(t) ? " · " + esc(termWeek(t)) : "")}</small><b>${open.length ? open.length + " to do" : "All done"}</b><span>${late.length ? `<u class="bad">${late.length} overdue</u>, ` : soon.length ? `<u class="bad">${soon.length} due by tomorrow</u>, ` : ""}${done.length} done this week</span></div></div>`;
+  const hero = `<div class="chh">${ring}<div class="chh-t"><small>${qF ? esc((qMod(qF) || {}).n || "") : "This week" + (termWeek(t) ? " – " + esc(termWeek(t)) : "")}</small><b>${open.length ? open.length + " to do" : "All done"}</b><span>${late.length ? `<u class="bad">${late.length} overdue</u>, ` : soon.length ? `<u class="bad">${soon.length} due by tomorrow</u>, ` : ""}${done.length} done this week</span></div></div>`;
   const chips = q.mods.length ? `<div class="cfil">${`<button type="button" class="${qF ? "" : "on"}" onclick="qFilter('')">${ic("grid")}All<i>${q.items.filter(x => !x.done).length}</i></button>`}${q.mods.map(m => `<button type="button" class="${qF === m.id ? "on" : ""}" onclick="qFilter('${m.id}')"><span class="q-dot" style="background:${qCol(m)[0]}"></span>${esc(m.n)}<i>${q.items.filter(x => !x.done && x.mod === m.id).length}</i></button>`).join("")}<button type="button" onclick="qMods()">${ic("edit")}Modules</button></div>` : "";
   const chip = x => x.k === "task" && !x.d ? "" : x.d ? (x.d < t && x.k !== "exam" ? `<span class="hd-chip late">Overdue</span>` : hdChip(x.d).replace(/(In \d+ days|Today|Tomorrow)/, "$1")) : "";
-  const row = x => { const m = qMod(x.mod), c = qCol(m), sub = [m ? m.n : "", x.k === "exam" && x.m ? x.m : "", x.n || ""].filter(Boolean).join(" · ");
+  const row = x => { const m = qMod(x.mod), c = qCol(m), sub = [m ? m.n : "", x.k === "exam" && x.m ? x.m : "", x.n || ""].filter(Boolean).join(" – ");
     return `<div class="irow" role="button" tabindex="0" onclick="qOpenItem('${x.id}')"><span class="iav iwf" style="background:${c[0]}!important;color:${c[1]}!important">${ic(STK[x.k][1])}</span><span class="tx"><b>${esc(x.t)}</b><small>${esc(sub || STK[x.k][0])}</small></span>${chip(x)}${x.k !== "exam" ? `<button type="button" class="ctk q-tk" aria-label="Done: ${esc(x.t)}" onclick="event.stopPropagation();qDone('${x.id}')">${ic("tick")}</button>` : ""}</div>`; };
   const byD = (a, b) => (a.d || "9999") < (b.d || "9999") ? -1 : (a.d || "9999") > (b.d || "9999") ? 1 : 0;
   const sec = (title, L) => L.length ? `<div class="ish">${title}</div><div class="ilist">${L.sort(byD).map(row).join("")}</div>` : "";
@@ -7546,20 +7563,20 @@ function renderStudy() {
 window.qFilter = id => { qF = id; renderStudy(); };
 window.qWhy = () => sheet({ c: "ink", dark: true, icon: "lock", tag: "Study", title: "Only you can see this", sub: "Not your family, not your flatmates", body: `<div class="ptip"><span class="pi">${ic("lock")}</span><span><b>Kept on your account</b><small>Study is saved to your own account, not to a shared space. ${sync.user && !sync.user.isAnonymous ? "It follows you to any phone you sign in on." : "Sign in to keep it safe if you lose this phone."}</small></span></div>` + cta("Got it", "closeSheet()") });
 window.qDone = id => { const x = qLoad().items.find(i => i.id === id); if (!x) return; x.done = 1; x.doneAt = T(); qSave(); toast("Done: " + x.t, () => { x.done = 0; delete x.doneAt; qSave(); }); };
-window.qDoneList = () => { const ws = wkStart(T()), L = qLoad().items.filter(x => x.done && (x.doneAt || "") >= ws); sheet({ c: "ink", dark: true, icon: "check", tag: "Study", title: "Done this week", body: `<div class="list rcl">${L.map(x => `<div class="li si2 rci"><span class="tx"><b>${esc(x.t)}</b><small>${esc((qMod(x.mod) || {}).n || STK[x.k][0])}</small></span><button type="button" class="btn2 sm" onclick="qUndo('${x.id}')">Undo</button></div>`).join("")}</div>` + cta("Close", "closeSheet()") }); };
+window.qDoneList = () => { const ws = wkStart(T()), L = qLoad().items.filter(x => x.done && (x.doneAt || "") >= ws); sheet({ c: "ink", dark: true, icon: "check", tag: "Study", title: "Done this week", body: (L.length ? "" : `<div class="nothing" style="margin:0 0 16px">Nothing ticked off yet this week. Tick a deadline, exam or task and it shows here.</div>`) + (L.length ? `<div class="list rcl">${L.map(x => `<div class="li si2 rci"><span class="tx"><b>${esc(x.t)}</b><small>${esc((qMod(x.mod) || {}).n || STK[x.k][0])}</small></span><button type="button" class="btn2 sm" onclick="qUndo('${x.id}')">Undo</button></div>`).join("")}</div>` : "") + cta("Close", "closeSheet()") }); };
 window.qUndo = id => { const x = qLoad().items.find(i => i.id === id); if (x) { x.done = 0; delete x.doneAt; qSave(); } qDoneList(); };
 
 /* add or change one thing */
 window.qOpenItem = id => { tc = null;
   const x = id && qLoad().items.find(i => i.id === id);
   qEd = x ? JSON.parse(JSON.stringify(x)) : { id: "", t: "", k: "due", d: "", m: "", mod: qF || ((qLoad().mods[0] || {}).id || ""), n: "" };
-  sheet({ c: "ink", dark: true, icon: STK[qEd.k][1], tag: "Study · " + STK[qEd.k][0].toLowerCase(), input: true, ph: qEd.k === "exam" ? "e.g. Statistics 1" : qEd.k === "task" ? "e.g. Read chapter 4" : "e.g. Essay: memory and sleep", title: qEd.t, focus: !x, body: "" });
+  sheet({ c: "ink", dark: true, icon: STK[qEd.k][1], tag: "Study – " + STK[qEd.k][0].toLowerCase(), input: true, ph: qEd.k === "exam" ? "e.g. Statistics 1" : qEd.k === "task" ? "e.g. Read chapter 4" : "e.g. Essay: memory and sleep", title: qEd.t, focus: !x, body: "" });
   qDraw();
 };
 function qDraw() {
-  const q = qLoad(), e = qEd; const tg = document.querySelector("#sheet .sh-tag"); if (tg) tg.innerHTML = ic(STK[e.k][1]) + "Study · " + STK[e.k][0].toLowerCase();
-  sheetBody(`<div class="tiles" style="background:none;padding:0">${Object.entries(STK).map(([k, [n, i]]) => `<button type="button" class="chip${e.k === k ? " on" : ""}" style="background:${e.k === k ? "" : "var(--card)"}" onclick="qKind('${k}')">${ic(i)}${n}</button>`).join("")}</div>` +
-    (q.mods.length ? kHead("Module") + `<div class="sit-exp">${q.mods.map(m => `<button type="button" class="chip${e.mod === m.id ? " on" : ""}" onclick="qEdSet('mod','${m.id}')"><span class="q-dot" style="background:${qCol(m)[0]}"></span>${esc(m.n)}</button>`).join("")}<button type="button" class="chip" onclick="qMods(1)">${ic("plus")}New</button></div>` : `<button type="button" class="btn2" style="width:100%;margin-bottom:14px" onclick="qMods(1)">${ic("plus")} Add a module</button>`) +
+  const q = qLoad(), e = qEd; const tg = document.querySelector("#sheet .sh-tag"); if (tg) tg.innerHTML = ic(STK[e.k][1]) + "Study – " + STK[e.k][0].toLowerCase();
+  sheetBody(`<div class="fd-chips fd-k">${Object.entries(STK).map(([k, [n, i]]) => `<button type="button" class="chip${e.k === k ? " on" : ""}" onclick="qKind('${k}')">${ic(i)}${n}</button>`).join("")}</div>` +
+    (q.mods.length ? kHead("Module") + `<div class="sit-exp fd-chips fd-k">${q.mods.map(m => `<button type="button" class="chip${e.mod === m.id ? " on" : ""}" onclick="qEdSet('mod','${m.id}')"><span class="q-dot" style="background:${qCol(m)[0]}"></span>${esc(m.n)}</button>`).join("")}<button type="button" class="chip" onclick="qMods(1)">New</button></div>` : `<button type="button" class="btn2" style="width:100%;margin-bottom:14px" onclick="qMods(1)">Add a module</button>`) +
     `<div class="rows"><label class="row"><span class="ic">${ic("cal")}</span>${e.k === "exam" ? "Date" : e.k === "task" ? "Do by (optional)" : "Due"}<input type="date" id="qD" value="${esc(e.d)}" onchange="qEd.d=this.value"/></label>` +
     (e.k === "exam" ? `<label class="row"><span class="ic">${ic("clock")}</span>Time<input type="time" id="qM" value="${esc(e.m)}" onchange="qEd.m=this.value"/></label>` : "") +
     `<label class="row"><span class="ic">${ic("note")}</span><input class="rin" id="qN" placeholder="${e.k === "exam" ? "Where, e.g. Sports hall" : "Note, e.g. 2,000 words, upload to Moodle"}" value="${esc(e.n)}" maxlength="120" onchange="qEd.n=this.value"/></label></div>` +
@@ -7584,8 +7601,7 @@ window.qMods = back => { qBack = back ? 1 : 0; if (back) qGrab(); sheet({ c: "in
 function qModsDraw() {
   const q = qLoad();
   sheetBody((q.mods.length ? `<div class="rows">${q.mods.map(m => `<div class="row"><button type="button" class="q-sw" style="background:${qCol(m)[0]}" aria-label="Change colour" onclick="qModCol('${m.id}')"></button><input class="rin" value="${esc(m.n)}" maxlength="30" onchange="qModName('${m.id}',this.value)"/><button type="button" class="q-x" aria-label="Remove ${esc(m.n)}" onclick="qModDel('${m.id}')">${ic("x")}</button></div>`).join("")}</div>` : "") +
-    `<div class="rows"><label class="row"><span class="ic">${ic("plus")}</span><input class="rin" id="qNew" placeholder="Add a module, e.g. Statistics" maxlength="30" onkeydown="if(event.key==='Enter')qModAdd()"/></label></div>` +
-    `<button type="button" class="btn2" style="width:100%;margin-bottom:14px" onclick="qModAdd()">Add module</button>` +
+    `<div class="addbar">${ic("plus")}<input id="qNew" placeholder="Add a module, e.g. Statistics" maxlength="30" enterkeyhint="done" onkeydown="if(event.key==='Enter'){qModAdd();event.preventDefault()}"/><button type="button" class="send" aria-label="Add module" onclick="qModAdd()">${ic("tick")}</button></div>` +
     cta(qBack && (qEd || tc) ? "Back to " + (tc && !qEd ? "the class" : qEd.id ? "the item" : "adding") : "Done", qBack && (qEd || tc) ? "qBackTo()" : "closeSheet()"));
 }
 window.qModAdd = () => { const v = noEmoji(($("qNew") || {}).value || "").trim().slice(0, 30); if (!v) return $("qNew").focus(); const q = qLoad(), m = { id: uid(), n: v, c: q.mods.length % MODC.length }; q.mods.push(m); if (qEd && !qEd.mod) qEd.mod = m.id; qSave(); qModsDraw(); setTimeout(() => { const e = $("qNew"); if (e) e.focus(); }, 30); };
@@ -7607,11 +7623,11 @@ function renderRota() {
   const mine = open.filter(c => { const n = turnNow(c); return n && m && n.id === m.id || (!turnNow(c) && choreWho(c).length > 1 && m && choreWho(c).some(p => p.id === m.id)); }).sort(byDue);
   const others = open.filter(c => !mine.includes(c) && choreWho(c).length).sort(byDue), anyone = open.filter(c => !choreWho(c).length).sort(byDue);
   const when = c => c.due ? (c.due < t ? "Overdue" : dd(t, c.due) === 0 ? "Today" : dd(t, c.due) === 1 ? "Tomorrow" : dayName(c.due, { weekday: "long" })) : (FREQ[c.r] || "");
-  const nx = c => { const n = turnNext(c); return n ? " · then " + n.n : ""; };
+  const nx = c => { const n = turnNext(c); return n ? " – then " + n.n : ""; };
   const chip = c => c.due ? (c.due < t ? `<span class="hd-chip late">Overdue</span>` : hdChip(c.due)) : "";
   const job = c => `<div class="rt-job"><button type="button" class="rt-jt" onclick="chOpen('${c.id}')"><b>${esc(c.t)}</b><small>${esc(when(c) + nx(c))}</small></button><button type="button" class="rt-done" onclick="chTick('${c.id}')">Mark done</button></div>`;
   const card = c => { const n = turnNow(c); return `<button type="button" class="rt-card" onclick="chOpen('${c.id}')">${n ? av(n, 44) : `<span class="ic3">${ic("check")}</span>`}<span class="rt-ct"><b>${esc(c.t)}</b><small>${n ? esc(n.n) + "'s turn" + esc(nx(c)) : esc(choreWho(c).map(p => p.n).join(", "))}</small></span>${chip(c)}</button>`; };
-  const any = c => `<button type="button" class="rt-card" onclick="chOpen('${c.id}')"><span class="ic3">${ic("check")}</span><span class="rt-ct"><b>${esc(c.t)}</b><small>${c.r === "n" ? "Whoever gets to it" : esc(FREQ[c.r] || "") + " · anyone"}</small></span>${chip(c)}</button>`;
+  const any = c => `<button type="button" class="rt-card" onclick="chOpen('${c.id}')"><span class="ic3">${ic("check")}</span><span class="rt-ct"><b>${esc(c.t)}</b><small>${c.r === "n" ? "Whoever gets to it" : esc(FREQ[c.r] || "") + " – anyone"}</small></span>${chip(c)}</button>`;
   $("p-chores").innerHTML = pageHero("chores", { right: roundBtn("home", "Away", "flAwayOpen()") }).replace(">Chores<", ">Flat rota<") +
     `<div class="rt-me"><small>${mine.length ? "Your turn this week" : "Your turn"}</small><h3>${mine.length ? mine.length + (mine.length === 1 ? " job" : " jobs") + (m ? ", " + esc(m.n) : "") : "Nothing for you right now"}</h3>${mine.map(job).join("")}${mine.length ? "" : `<p class="rt-none">${m && awayOn(m.id, t) ? "You're away, so your turns have moved on." : others.length ? "Everyone else is on it this week." : "Add the flat's jobs and switch on Take turns."}</p>`}</div>` + rotaFair() +
     (others.length ? `<div class="ish rt-h">Everyone else</div><div class="rt-cards">${others.map(card).join("")}</div>` : "") +
@@ -7650,7 +7666,7 @@ function renderBills() {
   const next = upcoming.find(b => b.due);
   const month = new Date().toLocaleDateString("en-GB", { month: "long" });
   const hero = `<div class="bl-hero"><small>${esc(month)}</small><b>${mineOwed ? (blMine() ? gbp(mineOwed) + " to pay" : "You owe " + gbp(mineOwed)) : upcoming.length ? "Nothing more this month" : "All paid up"}</b><span>${next ? esc(next.t) + " due " + (next.due < t ? "now" : dd(t, next.due) === 0 ? "today" : dd(t, next.due) === 1 ? "tomorrow" : "in " + dd(t, next.due) + " days") : L.length ? "Nothing due in the next month" : "Add rent and bills to keep track"}</span>${L.length && !blMine() ? `<div class="bl-sum"><span><b>${gbp(total)}</b><small>Flat total this month</small></span><span><b>${done.length} of ${L.length}</b><small>Bills paid</small></span></div>` : ""}</div>`;
-  const sub = b => { const bits = [BREP[b.rep || "m"][0]]; if (!blMine()) { const pay = person(b.payer); const owed = Object.keys(b.split || {}).filter(id => blShare(b, id) > 0), paidN = owed.filter(id => (b.paid || {})[id]).length; bits.push(pay ? (m && pay.id === m.id ? "you pay it" : pay.n + " pays it") : "split"); bits.push(paidN === owed.length ? "all settled" : paidN + " of " + owed.length + " paid"); } else if (b.paid && b.paid.me) bits.push("paid"); return bits.join(" · "); };
+  const sub = b => { const bits = [BREP[b.rep || "m"][0]]; if (!blMine()) { const pay = person(b.payer); const owed = Object.keys(b.split || {}).filter(id => blShare(b, id) > 0), paidN = owed.filter(id => (b.paid || {})[id]).length; bits.push(pay ? (m && pay.id === m.id ? "you pay it" : pay.n + " pays it") : "split"); bits.push(paidN === owed.length ? "all settled" : paidN + " of " + owed.length + " paid"); } else if (b.paid && b.paid.me) bits.push("paid"); return bits.join(" – "); };
   const each = b => blMine() ? (b.due ? fmtDay(b.due, { day: "numeric", month: "short" }) : "") : (m && blShare(b, m.id) ? "You: " + gbp(blShare(b, m.id)) : "");
   const row = b => `<button type="button" class="bl-row" onclick="blOpen('${b.id}')"><span class="ic3">${ic(BICON(b.t))}</span><span class="rt-ct"><b>${esc(b.t)}</b><small>${esc(sub(b))}</small></span><span class="bl-amt">${gbp(b.amt || 0)}<small>${esc(each(b))}</small></span></button>`;
   $("p-bills").innerHTML = pageHero("bills", {}).replace(">Bills<", blMine() ? ">My bills<" : ">Bills<") + hero + blFlags() +
@@ -7671,13 +7687,13 @@ window.blOpen = id => {
   const ps = blPeople().map(p => p.id);
   bl = b ? JSON.parse(JSON.stringify(b)) : { id: "", t: "", amt: 0, due: "", rep: "m", payer: (me() || {}).id || "", split: Object.fromEntries(ps.map(id => [id, 0])), even: true, paid: {} };
   bl.edit = false;
-  sheet({ c: "ink", dark: true, icon: BICON(bl.t || ""), tag: (blMine() ? "My bills" : esc((sync.fam && sync.fam.name) || "Flat")) + " · bill", input: true, ph: "e.g. Energy", title: bl.t, focus: !b, body: "" });
+  sheet({ c: "ink", dark: true, icon: BICON(bl.t || ""), tag: (blMine() ? "My bills" : esc((sync.fam && sync.fam.name) || "Flat")) + " – bill", input: true, ph: "e.g. Energy", title: bl.t, focus: !b, body: "" });
   blDraw();
 };
 function blView(b) {
   const m = me(), owed = Object.keys(b.split || {}).filter(id => blShare(b, id) > 0);
-  const tick = id => { const p = person(id), on = !!(b.paid || {})[id]; return `<div class="row">${p ? av(p, 32) : ""}<span style="margin-left:12px">${esc(p ? p.n : "Someone")}${m && id === m.id ? " (you)" : ""}<small>${gbp(blShare(b, id))}${b.payer === id ? " · pays the company" : ""}</small></span><button type="button" class="ctk bl-tk${on ? " pk" : ""}" aria-label="${on ? "Not paid" : "Paid"}" onclick="blPaid('${b.id}','${id}')">${ic("tick")}</button></div>`; };
-  sheet({ c: "ink", dark: true, icon: BICON(b.t), tag: BREP[b.rep || "m"][0] + (b.due ? " · due " + fmtDay(b.due, { day: "numeric", month: "short" }) : ""), title: b.t, sub: gbp(b.amt || 0) + (blMine() ? "" : " · " + (person(b.payer) ? (m && b.payer === m.id ? "you pay it" : person(b.payer).n + " pays it") : "split")), body:
+  const tick = id => { const p = person(id), on = !!(b.paid || {})[id]; return `<div class="row">${p ? av(p, 32) : ""}<span style="margin-left:12px">${esc(p ? p.n : "Someone")}${m && id === m.id ? " (you)" : ""}<small>${gbp(blShare(b, id))}${b.payer === id ? " – pays the company" : ""}</small></span><button type="button" class="ctk bl-tk${on ? " pk" : ""}" aria-label="${on ? "Not paid" : "Paid"}" onclick="blPaid('${b.id}','${id}')">${ic("tick")}</button></div>`; };
+  sheet({ c: "ink", dark: true, icon: BICON(b.t), tag: BREP[b.rep || "m"][0] + (b.due ? " – due " + fmtDay(b.due, { day: "numeric", month: "short" }) : ""), title: b.t, sub: gbp(b.amt || 0) + (blMine() ? "" : " – " + (person(b.payer) ? (m && b.payer === m.id ? "you pay it" : person(b.payer).n + " pays it") : "split")), body:
     (blMine() ? `<div class="rows"><div class="row"><span class="ic">${ic("check")}</span><span>Paid this time</span><button type="button" class="ctk bl-tk${b.paid && b.paid.me ? " pk" : ""}" onclick="blPaid('${b.id}','me')">${ic("tick")}</button></div></div>`
       : kHead("Who's paid") + `<div class="rows">${owed.map(tick).join("")}</div><div class="hint" style="margin:-4px 4px 16px;line-height:1.6">Tick when someone's paid their share. When everyone has, it moves on to the next ${BREP[b.rep || "m"][0].toLowerCase() === "once" ? "bill" : "one"} by itself.</div>`) +
     (() => { if (blMine() || !m || !b.payer || b.payer === m.id || (b.paid || {})[m.id] || !blShare(b, m.id)) return ""; return payBtn(b.payer, blShare(b, m.id), "Pay " + firstName(b.payer) + " " + gbp(blShare(b, m.id))); })() + (() => { if (blMine()) return ""; const late = owed.filter(id => !(b.paid || {})[id] && id !== b.payer && (!m || id !== m.id)); return late.length ? `<button type="button" class="btn2" style="width:100%;margin-bottom:10px" onclick="blNudge('${b.id}')">${ic("chat")} Nudge ${esc(andList(late.map(firstName)))}</button>` : ""; })() +
@@ -7691,8 +7707,8 @@ function blDraw() {
   if (bl.even) blEvenSplit();
   const sum = ps.reduce((a, p) => a + (bl.inc[p.id] ? bl.split[p.id] || 0 : 0), 0), off = !blMine() && bl.amt && sum !== bl.amt;
   sheetBody((bl.id ? "" : bl.snap ? blSnapNote() : blSnapBtn()) + `<div class="rows"><label class="row"><span class="ic">${ic("card")}</span>Total<span class="bl-money"><span>£</span><input id="blAmt" inputmode="decimal" placeholder="Add amount" value="${bl.amt ? (bl.amt / 100).toFixed(2) : ""}" style="width:${blW(bl.amt ? (bl.amt / 100).toFixed(2) : "Add amount")}" oninput="this.style.width=blW(this.value||'Add amount')" onchange="blAmt(this.value)"/></span></label><label class="row"><span class="ic">${ic("cal")}</span>Due<input type="date" id="blDue" value="${esc(bl.due)}" onchange="bl.due=this.value"/></label></div>` +
-    kHead("How often") + `<div class="sit-exp">${Object.entries(BREP).map(([k, [n]]) => `<button type="button" class="chip${bl.rep === k ? " on" : ""}" onclick="blSet('rep','${k}')">${n}</button>`).join("")}</div>` +
-    (blMine() ? "" : kHead("Who pays the company") + `<div class="sit-exp">${ps.map(p => `<button type="button" class="chip${bl.payer === p.id ? " on" : ""}" onclick="blSet('payer','${p.id}')">${esc(p.n)}</button>`).join("")}</div>` +
+    kHead("How often") + `<div class="sit-exp fd-chips fd-k">${Object.entries(BREP).map(([k, [n]]) => `<button type="button" class="chip${bl.rep === k ? " on" : ""}" onclick="blSet('rep','${k}')">${n}</button>`).join("")}</div>` +
+    (blMine() ? "" : kHead("Who pays the company") + `<div class="sit-exp fd-chips fd-k">${ps.map(p => `<button type="button" class="chip${bl.payer === p.id ? " on" : ""}" onclick="blSet('payer','${p.id}')">${esc(p.n)}</button>`).join("")}</div>` +
       kHead("Split between") + `<div class="rows">${ps.map(p => `<div class="row bl-sp${bl.inc[p.id] ? "" : " off"}"><button type="button" class="bl-in" onclick="blInc('${p.id}')" aria-label="${bl.inc[p.id] ? "Leave out" : "Include"} ${esc(p.n)}">${av(p, 32)}</button><span style="margin-left:12px">${esc(p.n)}</span>${bl.inc[p.id] ? `<span class="bl-money${bl.split[p.id] ? "" : " z"}"><span>£</span><input inputmode="decimal" aria-label="${esc(p.n)}'s share" value="${((bl.split[p.id] || 0) / 100).toFixed(2)}" style="width:${blW(((bl.split[p.id] || 0) / 100).toFixed(2))}" oninput="this.style.width=blW(this.value)" onchange="blShareSet('${p.id}',this.value)"/></span>` : `<small style="margin-left:auto">Not in this one</small>`}</div>`).join("")}</div>` +
       `<div class="hint" style="margin:-4px 4px 16px;line-height:1.6">${off ? `<b style="color:var(--danger)">Shares add up to ${gbp(sum)}, not ${gbp(bl.amt)}.</b> <button type="button" class="link" onclick="bl.even=true;blDraw()">Split evenly</button>` : bl.even ? "Split evenly. Tap an amount to change it, or a picture to leave someone out." : `Custom split. <button type="button" class="link" onclick="bl.even=true;blDraw()">Split evenly again</button>`}</div>`) +
     cta(bl.id ? "Save changes" : "Add the bill", "blSaveIt()") + (bl.id ? `<button type="button" class="del" onclick="blDel()">Delete bill</button>` : ""));
@@ -7752,7 +7768,7 @@ window.blSettle = () => {
   const L = blTransfers();
   const mid = (me() || {}).id, row = x => { const u = x.from === mid ? payUrl(person(x.to), x.p) : ""; return `<div class="mk-pay">${av(person(x.from) || {}, 32)}<span class="ar">→</span>${av(person(x.to) || {}, 32)}<span>${esc(firstName(x.from))} pays ${esc(firstName(x.to))}</span><b>${gbp(x.p)}</b>${u ? `<a class="pill ink sm" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Pay</a>` : ""}</div>`; };
   sheet({ c: "ink", dark: true, icon: "card", tag: "Bills", title: "Settle up", sub: L.length ? "The fewest payments to square everyone" : "Everyone's square", body:
-    (L.length ? L.map(row).join("") + `<div class="hint" style="margin:4px 4px 16px;line-height:1.6">After ${L.length === 1 ? "this" : "these " + L.length}, everyone's even. Tick each share on the bill when it's paid.</div>` + cta("Share in the flat chat", "blSettleShare()") : `<p class="hint" style="margin:4px">Nobody owes anyone for the bills right now.</p>` + cta("Done", "closeSheet()")) });
+    (L.length ? L.map(row).join("") + `<div class="hint" style="margin:4px 4px 16px;line-height:1.6">After ${L.length === 1 ? "this" : "these " + L.length}, everyone's even. Tick each share on the bill when it's paid.</div>` + cta("Share in the flat chat", "blSettleShare()") : `<p class="hint" style="margin:4px 4px 18px">Nobody owes anyone for the bills right now.</p>` + cta("Done", "closeSheet()")) });
 };
 window.blSettleShare = () => { const L = blTransfers(); if (!L.length) return closeSheet(); chatPost("To settle the bills: " + L.map(x => `${firstName(x.from)} pays ${firstName(x.to)} ${gbp(x.p)}`).join(", ") + ". Then we're all even 👍"); closeSheet(); toast("Posted in the flat chat"); };
 
@@ -7773,9 +7789,9 @@ function blNudgeDraw(fresh) {
   const b = (S.bills || []).find(x => x.id === ndg.id); if (!b) return;
   const mid = (me() || {}).id, who = Object.keys(b.split || {}).filter(id => blShare(b, id) > 0 && !(b.paid || {})[id] && id !== b.payer && id !== mid);
   const body = `<div class="k">Message</div><textarea class="fld mk-msg2" id="ndT" rows="3">${esc(blNudgeText())}</textarea>` +
-    `<div class="sit-exp">${[["f", "Friendly"], ["s", "Short"], ["r", "Just a reminder"]].map(([k, n]) => `<button type="button" class="chip${ndg.tone === k ? " on" : ""}" onclick="ndg.tone='${k}';blNudgeDraw()">${n}</button>`).join("")}</div>` +
+    `<div class="sit-exp fd-chips fd-k">${[["f", "Friendly"], ["s", "Short"], ["r", "Just a reminder"]].map(([k, n]) => `<button type="button" class="chip${ndg.tone === k ? " on" : ""}" onclick="ndg.tone='${k}';blNudgeDraw()">${n}</button>`).join("")}</div>` +
     `<div class="hint" style="margin:-4px 4px 16px;line-height:1.6">You can change the words. Only people who haven't paid are mentioned.</div>` + cta("Send to the flat chat", "blNudgeSend()");
-  if (fresh) sheet({ c: "ink", dark: true, icon: "chat", tag: esc(b.t) + (b.due ? " · due " + fmtDay(b.due, { weekday: "short" }) : ""), title: "Nudge " + esc(andList(who.map(firstName))), sub: "Posts in the flat chat", body });
+  if (fresh) sheet({ c: "ink", dark: true, icon: "chat", tag: esc(b.t) + (b.due ? " – due " + fmtDay(b.due, { weekday: "short" }) : ""), title: "Nudge " + esc(andList(who.map(firstName))), sub: "Posts in the flat chat", body });
   else sheetBody(body);
 }
 Object.defineProperty(window, "ndg", { get: () => ndg, configurable: true });
@@ -7842,7 +7858,7 @@ window.qHbGo = async o => {
   } catch (e) { asFail("ink", "spark", "Study", e, "qHandbook()", "closeSheet()"); }
 };
 function qHbDraw(fresh) {
-  const row = (x, i) => `<div class="li si2 rci${x.on ? "" : " off"}"><span class="tx"><b>${esc(x.t)}</b><small>${x.d ? esc(fmtDay(x.d, { weekday: "short", day: "numeric", month: "short" })) + (x.m ? " · " + esc(x.m) : "") : "Date to be confirmed"}${x.n ? " · " + esc(x.n) : ""}</small></span><button type="button" class="ctk${x.on ? " pk" : ""}" onclick="qHbTog(${i})">${ic("tick")}</button></div>`;
+  const row = (x, i) => `<div class="li si2 rci${x.on ? "" : " off"}"><span class="tx"><b>${esc(x.t)}</b><small>${x.d ? esc(fmtDay(x.d, { weekday: "short", day: "numeric", month: "short" })) + (x.m ? " – " + esc(x.m) : "") : "Date to be confirmed"}${x.n ? " – " + esc(x.n) : ""}</small></span><button type="button" class="ctk${x.on ? " pk" : ""}" onclick="qHbTog(${i})">${ic("tick")}</button></div>`;
   const grp = (k, h) => { const R = hbR.L.map((x, i) => [x, i]).filter(([x]) => x.k === k); return R.length ? `<div class="k">${h}</div><div class="list rcl">${R.map(([x, i]) => row(x, i)).join("")}</div>` : ""; };
   const n = hbR.L.filter(x => x.on).length;
   const body = `<div class="rs-note">${IC_SPARK}<span><b>Found ${hbR.L.length} ${hbR.L.length === 1 ? "date" : "dates"}</b><br>${hbR.mod ? "They go in " + esc(hbR.mod) + "." : ""} Ones without a date start unticked.</span></div>` + grp("due", "Deadlines") + grp("exam", "Exams") + (n ? cta("Add " + n + (n === 1 ? " thing" : " things"), "qHbAdd()") : cta("Done", "closeSheet()"));
@@ -7876,20 +7892,20 @@ function stDraw(fresh) {
   const body = `<div class="rs-note">${IC_SPARK}<span><b>Break it into steps</b><br>Worked back from the deadline. You can change dates later.</span></div><div class="mk-card">${stR.L.map(row).join("")}</div>` +
     (busy.length ? `<div class="mk-flag"><span class="pi">${ic("cal")}</span><span><b>Busy week</b><small>${esc(busy[0].t)} is due ${esc(fmtDay(busy[0].d, { weekday: "short", day: "numeric", month: "short" }))}${busy.length > 1 ? " and " + (busy.length - 1) + " more" : ""}. Start early?</small></span></div>` : "") +
     (n ? cta("Add " + n + (n === 1 ? " task" : " tasks"), "stAdd()") : cta("Done", "closeSheet()"));
-  if (fresh || !$("stBody")) sheet({ c: "ink", dark: true, icon: "note", tag: "Study · deadline", title: esc(s.t), sub: "Due " + fmtDay(s.d, { weekday: "short", day: "numeric", month: "short" }), body: `<div id="stBody">${body}</div>` }); else $("stBody").innerHTML = body;
+  if (fresh || !$("stBody")) sheet({ c: "ink", dark: true, icon: "note", tag: "Study – deadline", title: esc(s.t), sub: "Due " + fmtDay(s.d, { weekday: "short", day: "numeric", month: "short" }), body: `<div id="stBody">${body}</div>` }); else $("stBody").innerHTML = body;
 }
 Object.defineProperty(window, "stR", { get: () => stR, configurable: true });
-window.stAdd = () => { const q = qLoad(); let n = 0; stR.L.filter(x => x.on).forEach(x => { q.items.push({ id: uid(), t: x.t, k: "task", d: x.d, m: "", mod: stR.src.mod || "", n: (x.n ? x.n + " · " : "") + "for " + stR.src.t }); n++; }); closeSheet(); qSave(); toast("Added " + n + " steps"); };
+window.stAdd = () => { const q = qLoad(); let n = 0; stR.L.filter(x => x.on).forEach(x => { q.items.push({ id: uid(), t: x.t, k: "task", d: x.d, m: "", mod: stR.src.mod || "", n: (x.n ? x.n + " – " : "") + "for " + stR.src.t }); n++; }); closeSheet(); qSave(); toast("Added " + n + " steps"); };
 
 /* --- Home: one line when a flat bill or a study deadline needs you soon --- */
 function smartStrip() {
   const t = T(), m = me();
   if (isFlat() && m) {
     const b = (S.bills || []).filter(b => b.due && b.due <= addD(t, 3) && blShare(b, m.id) > 0 && !(b.paid || {})[m.id] && b.payer !== m.id).sort((a, b) => a.due < b.due ? -1 : 1)[0];
-    if (b) return `<div class="tdbin"><i class="dt" style="background:var(--peri)"></i><span class="tm">${b.due < t ? "Overdue" : dd(t, b.due) === 0 ? "Today" : dd(t, b.due) === 1 ? "Tomorrow" : esc(dayName(b.due, { weekday: "short" }))}</span><span class="tt">${esc(b.t)} · you owe ${gbp(blShare(b, m.id))}</span><button type="button" class="pill ink sm" onclick="blPaidQuick('${b.id}')">${ic("tick")}Paid</button></div>`;
+    if (b) return `<div class="tdbin"><i class="dt" style="background:var(--peri)"></i><span class="tm">${b.due < t ? "Overdue" : dd(t, b.due) === 0 ? "Today" : dd(t, b.due) === 1 ? "Tomorrow" : esc(dayName(b.due, { weekday: "short" }))}</span><span class="tt">${esc(b.t)} – you owe ${gbp(blShare(b, m.id))}</span><button type="button" class="pill ink sm" onclick="blPaidQuick('${b.id}')">${ic("tick")}Paid</button></div>`;
   }
   const now = new Date(), hm = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0"), nc = (qLoad().tt || []).length ? classesOn(t).filter(c => (c.e || c.s) > hm).sort((a, b) => a.s < b.s ? -1 : 1)[0] : null;
-  if (nc) { const mm = qMod(nc.mod); return `<button type="button" class="tdbin" style="width:100%;font:inherit;color:inherit;border:0;text-align:left;cursor:pointer" onclick="go('study')"><i class="dt" style="background:${qCol(mm)[0]}"></i><span class="tm">${nc.s <= hm ? "Now" : esc(nc.s)}</span><span class="tt">${esc(nc.k)} · ${esc((mm && mm.n) || nc.t || "")}${nc.room ? " · " + esc(nc.room) : ""}</span><span class="go" style="margin-left:auto">${ic("chev")}</span></button>`; }
+  if (nc) { const mm = qMod(nc.mod); return `<button type="button" class="tdbin" style="width:100%;font:inherit;color:inherit;border:0;text-align:left;cursor:pointer" onclick="go('study')"><i class="dt" style="background:${qCol(mm)[0]}"></i><span class="tm">${nc.s <= hm ? "Now" : esc(nc.s)}</span><span class="tt">${esc(nc.k)} – ${esc((mm && mm.n) || nc.t || "")}${nc.room ? " – " + esc(nc.room) : ""}</span><span class="go" style="margin-left:auto">${ic("chev")}</span></button>`; }
   const q = qLoad(), x = q.items.filter(x => !x.done && x.k !== "task" && x.d && x.d >= t && x.d <= addD(t, 2)).sort((a, b) => a.d < b.d ? -1 : 1)[0];
   if (x && (q.items.length && (page === "home"))) return `<button type="button" class="tdbin" style="width:100%;font:inherit;color:inherit;border:0;text-align:left;cursor:pointer" onclick="go('study')"><i class="dt q-dt"></i><span class="tm">${x.d === t ? "Today" : dd(t, x.d) === 1 ? "Tomorrow" : esc(dayName(x.d, { weekday: "short" }))}</span><span class="tt">${esc(x.t)}</span><span class="go" style="margin-left:auto">${ic("chev")}</span></button>`;
   return "";
@@ -7937,7 +7953,7 @@ function todoBar() {
   const chip = c => !c.due || c.due < t ? "" : hdChip(c.due);
   const row = c => { const s = sub(c);
     return `<div class="irow wk-r" role="button" tabindex="0" onclick="chOpen('${c.id}')"><span class="iav iwf">${ic(jobIcon(c))}</span><span class="tx"><b>${esc(c.t)}</b>${s ? `<small${s === "Overdue" ? ' class="late"' : ""}>${esc(s)}</small>` : ""}</span>${chip(c)}<button type="button" class="q-tk" aria-label="Done: ${esc(c.t)}" onclick="event.stopPropagation();chTick('${c.id}')">${ic("tick")}</button></div>`; };
-  return `<div class="wk-c">${kHead("This week's jobs", "", all)}<div class="ilist">${open.slice(0, 4).map(row).join("")}<button type="button" class="wk-add" onclick="chOpen('')">${ic("plus")}Add a job</button></div></div>`;
+  return `<div class="wk-c">${kHead("This week's jobs", "", all)}<div class="ilist">${open.slice(0, 4).map(row).join("")}<button type="button" class="wk-add" onclick="chOpen('')">Add a job</button></div></div>`;
 }
 
 function renderTodo() {
@@ -7973,10 +7989,10 @@ function termWeek(d) {
 function ttToday() {
   const t = T(), now = new Date(), hm = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
   const L = classesOn(t).sort((a, b) => a.s < b.s ? -1 : 1), next = L.find(c => (c.e || c.s) > hm);
-  const row = c => { const m = qMod(c.mod), col = qCol(m)[0]; return `<button type="button" class="tt-c" onclick="ttOpen('${c.id}')"><span class="tm">${esc(c.s)}<small>${esc(c.e || "")}</small></span><span class="bar" style="background:${col}"></span><span class="tx"><b>${esc((m && m.n) || c.t || c.k)}</b><small>${esc([c.k, c.room].filter(Boolean).join(" · "))}</small></span>${c === next ? `<span class="now">${c.s <= hm ? "Now" : "Next"}</span>` : ""}</button>`; };
+  const row = c => { const m = qMod(c.mod), col = qCol(m)[0]; return `<button type="button" class="tt-c" onclick="ttOpen('${c.id}')"><span class="tm">${esc(c.s)}<small>${esc(c.e || "")}</small></span><span class="bar" style="background:${col}"></span><span class="tx"><b>${esc((m && m.n) || c.t || c.k)}</b><small>${esc([c.k, c.room].filter(Boolean).join(" – "))}</small></span>${c === next ? `<span class="now">${c.s <= hm ? "Now" : "Next"}</span>` : ""}</button>`; };
   const day = dayName(t, { weekday: "long" });
   if (!ttList().length) return `<button type="button" class="pin-empty q-hb" onclick="ttOpen('')">${ic("cal")}<span><b>Add your timetable</b><small>Lectures, seminars and labs, every week in term</small></span></button>`;
-  return `<div class="tt-now"><div class="h"><span class="hd"><b>Today · ${esc(day)}</b>${L.length ? "" : `<p class="tt-free">${inBreak(t) ? "No classes: it's " + esc(termWeek(t) || "a break") + "." : "No classes today."}</p>`}</span><button type="button" class="tt-lk" onclick="ttWeek()">Timetable${ic("chev")}</button></div>${L.map(row).join("")}</div>`;
+  return `<div class="tt-now"><div class="h"><span class="hd"><b>Today – ${esc(day)}</b>${L.length ? "" : `<p class="tt-free">${inBreak(t) ? "No classes: it's " + esc(termWeek(t) || "a break") + "." : "No classes today."}</p>`}</span><button type="button" class="tt-lk" onclick="ttWeek()">Timetable${ic("chev")}</button></div>${L.map(row).join("")}</div>`;
 }
 /* the week, Monday to Friday (Saturday and Sunday if anything's on) */
 window.ttWeek = () => {
@@ -7984,26 +8000,26 @@ window.ttWeek = () => {
   const mins = s => { const [h, m] = String(s || "09:00").split(":").map(Number); return h * 60 + m; };
   let lo = Math.min(9 * 60, ...L.map(c => mins(c.s))), hi = Math.max(17 * 60, ...L.map(c => mins(c.e || c.s) + (c.e ? 0 : 60)));
   lo = Math.floor(lo / 60) * 60; hi = Math.ceil(hi / 60) * 60; const H = (hi - lo) / 60, PX = 40;
-  const ev = c => { const m = qMod(c.mod), [bg, fg] = qCol(m), top = (mins(c.s) - lo) / 60 * PX, h = Math.max(PX * .6, ((mins(c.e || c.s) + (c.e ? 0 : 60)) - mins(c.s)) / 60 * PX); return `<button type="button" class="ev" style="top:${top + 2}px;height:${h - 4}px;background:${bg};color:${fg}" onclick="ttOpen('${c.id}')">${esc((m && m.n) || c.t || c.k)}<small>${esc([c.k, c.room].filter(Boolean).join(" · "))}</small></button>`; };
+  const ev = c => { const m = qMod(c.mod), [bg, fg] = qCol(m), top = (mins(c.s) - lo) / 60 * PX, h = Math.max(PX * .6, ((mins(c.e || c.s) + (c.e ? 0 : 60)) - mins(c.s)) / 60 * PX); return `<button type="button" class="ev" style="top:${top + 2}px;height:${h - 4}px;background:${bg};color:${fg}" onclick="ttOpen('${c.id}')">${esc((m && m.n) || c.t || c.k)}<small>${esc([c.k, c.room].filter(Boolean).join(" – "))}</small></button>`; };
   const hours = Array.from({ length: H }, (_, i) => { const h = lo / 60 + i; return `<div class="t">${h % 12 || 12}</div>`; }).join("");
   const grid = `<div class="wk" style="grid-template-columns:28px repeat(${days},1fr)"><div></div>${TT_D.slice(0, days).map((d, i) => `<div class="d${i === today ? " on" : ""}">${d}</div>`).join("")}<div>${hours}</div>${TT_D.slice(0, days).map((d, i) => `<div class="col" style="height:${H * PX}px">${L.filter(c => c.day === i).map(ev).join("")}</div>`).join("")}</div>`;
   const tw = termWeek(T());
-  sheet({ c: "ink", dark: true, icon: "cal", tag: "Study · timetable", title: "Your week", sub: (tw ? tw + " · " : "") + (L.length ? "Repeats every week in term" : "Add your classes"), body: (L.length ? grid : `<p class="hint" style="margin:4px">Nothing yet. Add your lectures, seminars and labs.</p>`) + cta("Add a class", "ttOpen('')") });
+  sheet({ c: "ink", dark: true, icon: "cal", tag: "Study – timetable", title: "Your week", sub: (tw ? tw + " – " : "") + (L.length ? "Repeats every week in term" : "Add your classes"), body: (L.length ? grid : `<p class="hint" style="margin:4px 4px 18px">Nothing yet. Add your lectures, seminars and labs.</p>`) + cta("Add a class", "ttOpen('')") });
 };
 /* add or change a class */
 let tc = null;
 window.ttOpen = id => { qEd = null;
   const c = id && ttList().find(x => x.id === id);
   tc = c ? JSON.parse(JSON.stringify(c)) : { id: "", k: "Lecture", mod: (qLoad().mods[0] || {}).id || "", day: Math.min(dow(T()), 4), s: "10:00", e: "11:00", room: "", term: true, t: "" };
-  sheet({ c: "ink", dark: true, icon: "school", tag: "Study · " + (c ? "class" : "new class"), title: c ? esc(((qMod(c.mod) || {}).n) || c.t || c.k) : "Add a class", sub: c ? esc(TT_D[c.day] + " " + c.s + (c.e ? "–" + c.e : "")) : "Repeats every week", body: "" });
+  sheet({ c: "ink", dark: true, icon: "school", tag: "Study – " + (c ? "class" : "new class"), title: c ? esc(((qMod(c.mod) || {}).n) || c.t || c.k) : "Add a class", sub: c ? esc(TT_D[c.day] + " " + c.s + (c.e ? "–" + c.e : "")) : "Repeats every week", body: "" });
   ttDraw();
 };
 function ttDraw() {
   const q = qLoad(), c = tc;
-  sheetBody(`<div class="tiles" style="background:none;padding:0">${TT_K.map(k => `<button type="button" class="chip${c.k === k ? " on" : ""}" style="background:${c.k === k ? "" : "var(--card)"}" onclick="ttSet('k','${k}')">${k}</button>`).join("")}</div>` +
-    kHead("Module") + `<div class="sit-exp">${q.mods.map(m => `<button type="button" class="chip${c.mod === m.id ? " on" : ""}" onclick="ttSet('mod','${m.id}')"><span class="q-dot" style="background:${qCol(m)[0]}"></span>${esc(m.n)}</button>`).join("")}<button type="button" class="chip" onclick="ttGrab();qMods(1)">${ic("plus")}New</button></div>` +
+  sheetBody(`<div class="fd-chips fd-k">${TT_K.map(k => `<button type="button" class="chip${c.k === k ? " on" : ""}" onclick="ttSet('k','${k}')">${k}</button>`).join("")}</div>` +
+    kHead("Module") + `<div class="sit-exp fd-chips fd-k">${q.mods.map(m => `<button type="button" class="chip${c.mod === m.id ? " on" : ""}" onclick="ttSet('mod','${m.id}')"><span class="q-dot" style="background:${qCol(m)[0]}"></span>${esc(m.n)}</button>`).join("")}<button type="button" class="chip" onclick="ttGrab();qMods(1)">New</button></div>` +
     (q.mods.length ? "" : `<div class="rows"><label class="row"><span class="ic">${ic("note")}</span><input class="rin" id="ttT" placeholder="Or type the subject" value="${esc(c.t)}" maxlength="40"/></label></div>`) +
-    kHead("Day") + `<div class="sit-exp">${TT_D.map((d, i) => `<button type="button" class="chip${c.day === i ? " on" : ""}" onclick="ttSet('day',${i})">${d}</button>`).join("")}</div>` +
+    kHead("Day") + `<div class="sit-exp act-days">${TT_D.map((d, i) => `<button type="button" class="chip${c.day === i ? " on" : ""}" aria-label="${["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"][i]}" onclick="ttSet('day',${i})">${d[0]}</button>`).join("")}</div>` +
     `<div class="rows"><label class="row"><span class="ic">${ic("clock")}</span>Starts<input type="time" id="ttS" value="${esc(c.s)}"/></label><label class="row"><span class="ic">${ic("clock")}</span>Ends<input type="time" id="ttE" value="${esc(c.e)}"/></label><label class="row"><span class="ic">${ic("pin")}</span><input class="rin" id="ttR" placeholder="Room, e.g. Arts LT2" value="${esc(c.room)}" maxlength="40"/></label><div class="row"><span class="ic">${ic("repeat")}</span><span>Term time only<small>${sTerms() ? "Skips holidays and reading weeks" : "Add your term dates to skip holidays"}</small></span>${tog(c.term !== false, "ttSet('term',this.checked)")}</div></div>` +
     cta(c.id ? "Save changes" : "Add to timetable", "ttSave()") + (c.id ? `<button type="button" class="del" onclick="ttDel()">Delete class</button>` : ""));
 }
@@ -8025,7 +8041,7 @@ window.qBackTo = () => { if (tc && !qEd) { const c = tc; ttOpen(c.id || ""); tc 
 
 /* term dates for a college or university */
 let st = { kind: "university", name: "", busy: false, res: null, pick: {} };
-window.termsOpen = () => { const R = sTerms(); st = { kind: (R && R.kind) || "university", name: (R && R.name) || "", busy: false, res: null, pick: {} }; sheet({ c: "ink", dark: true, icon: "school", tag: "Study · term dates", title: "Term dates", sub: R ? esc(R.name) + (R.year ? " · " + esc(R.year) : "") : "From your college or university's own website", body: "" }); termsDraw(); };
+window.termsOpen = () => { const R = sTerms(); st = { kind: (R && R.kind) || "university", name: (R && R.name) || "", busy: false, res: null, pick: {} }; sheet({ c: "ink", dark: true, icon: "school", tag: "Study – term dates", title: "Term dates", sub: R ? esc(R.name) + (R.year ? " – " + esc(R.year) : "") : "From your college or university's own website", body: "" }); termsDraw(); };
 function termsDraw() {
   const R = sTerms();
   if (st.res) {
@@ -8033,7 +8049,7 @@ function termsDraw() {
     return sheetBody(`<div class="rs-note">${IC_SPARK}<span><b>Found ${esc(st.res.name)}'s dates${st.res.year ? " for " + esc(st.res.year) : ""}</b><br>${esc(st.res.note || "Check them against your course handbook: some courses start earlier.")}</span></div><div class="list rcl">${P.map(row).join("")}</div>` +
       (st.res.url ? `<p class="hint" style="margin:-4px 4px 14px">From <a href="${esc(st.res.url)}" target="_blank" rel="noopener noreferrer">${esc(st.res.url.replace(/^https?:\/\//, "").split("/")[0])}</a></p>` : "") + cta("Save term dates", "stSave()") + backBtn("stBack()"));
   }
-  sheetBody(`<div class="sit-exp">${[["university", "University"], ["college", "College"]].map(([k, n]) => `<button type="button" class="chip${st.kind === k ? " on" : ""}" onclick="stKind('${k}')">${n}</button>`).join("")}</div>` +
+  sheetBody(`<div class="sit-exp fd-chips fd-k">${[["university", "University"], ["college", "College"]].map(([k, n]) => `<button type="button" class="chip${st.kind === k ? " on" : ""}" onclick="stKind('${k}')">${n}</button>`).join("")}</div>` +
     `<div class="rows"><label class="row"><span class="ic">${ic("school")}</span><input class="rin" id="stN" placeholder="${st.kind === "college" ? "e.g. Newcastle College" : "e.g. Newcastle University"}" value="${esc(st.name)}" maxlength="80"/></label></div>` +
     (R && (R.parts || []).length ? `<div class="k">Saved</div><div class="list rcl">${R.parts.map(p => `<div class="li si2 rci"><span class="tx"><b>${esc(p.t)}</b><small>${esc(fmtDay(p.d, { day: "numeric", month: "short" }))} – ${esc(fmtDay(p.e, { day: "numeric", month: "short", year: "numeric" }))}</small></span></div>`).join("")}</div>` : "") +
     `<div class="hint" style="margin:-4px 4px 14px;line-height:1.6">${sync.fid ? "Found with AI from their own website, then you check them." : "Needs sync turned on, so it can use the AI search."}</div>` +
@@ -8133,7 +8149,7 @@ function calEvs() { return (S.events || []).concat(awayEvs(), typeof actEvs === 
 window.awayEvView = (id, d) => {
   const e = awayEvs().find(x => x.id === id); if (!e) return;
   const a = (sync.away || []).find(x => x.uid === e.aw) || {};
-  sheet({ c: "ink", dark: true, icon: "school", tag: esc(a.n || "Uni") + " · from Study", title: esc(e.t.replace(/^[^:]*:\s*/, "")), sub: esc(fmtDay(e.d)) + (e.m ? " at " + esc(fmt12(e.m)) : ""), body:
+  sheet({ c: "ink", dark: true, icon: "school", tag: esc(a.n || "Uni") + " – from Study", title: esc(e.t.replace(/^[^:]*:\s*/, "")), sub: esc(fmtDay(e.d)) + (e.m ? " at " + esc(fmt12(e.m)) : ""), body:
     (e.n ? `<div class="rows"><div class="row"><span class="ic">${ic("note")}</span><span>${esc(e.n)}<small>Module</small></span></div></div>` : "") +
     `<p class="hint" style="margin:4px 4px 16px;line-height:1.6">Shared from ${esc(a.n || "their")}'s Study. Only ${esc(a.n || "they")} can change or remove it.</p>` + cta("Done", "closeSheet()") });
 };
@@ -8143,7 +8159,7 @@ function awayHome() {
   const wk = Date.now() - 8 * 864e5;
   return (sync.away || []).filter(a => a.ci && a.ci.at > wk && CI[a.ci.m] && (!sync.user || a.uid !== sync.user.uid)).map(a => {
     const [l, em] = CI[a.ci.m], day = new Date(a.ci.at).toLocaleDateString("en-GB", { weekday: "long" });
-    return `<div class="mk-flag aw-ci"><span class="pi aw-em">${em}</span><span><b>${esc(a.n || "Check-in")}: ${esc(ciLab(a.ci.m, a.ci.f) || l)}</b><small>${a.ci.t ? "“" + esc(a.ci.t) + "” · " : ""}${esc(day)}</small></span></div>`;
+    return `<div class="mk-flag aw-ci"><span class="pi aw-em">${em}</span><span><b>${esc(a.n || "Check-in")}: ${esc(ciLab(a.ci.m, a.ci.f) || l)}</b><small>${a.ci.t ? "“" + esc(a.ci.t) + "” – " : ""}${esc(day)}</small></span></div>`;
   }).join("");
 }
 
@@ -8169,9 +8185,9 @@ window.awayOpen = () => {
 window.awayDraw = () => {
   const L = awaySpaces(), q = qLoad(), nT = q.terms ? (q.terms.parts || []).filter(p => p.k === "term").length : 0, nI = q.items.filter(x => !x.done && x.d && (x.k === "exam" || x.k === "due")).length;
   const r = (k, icon, l, sub) => `<div class="row"><span class="ic">${ic(icon)}</span><span>${l}<small>${sub}</small></span>${tog(aw[k], `aw.${k}=this.checked`)}</div>`;
-  sheetBody((L.length > 1 ? kHead("Share with") + `<div class="sit-exp">${L.map(s => `<button type="button" class="chip${aw.fid === s.fid ? " on" : ""}" onclick="aw.fid='${esc(s.fid)}';aw.name=${esc(JSON.stringify(s.name || "Your family"))};awayDraw()">${esc(s.name || "Family")}</button>`).join("")}</div>` : "") +
+  sheetBody((L.length > 1 ? kHead("Share with") + `<div class="sit-exp fd-chips fd-k">${L.map(s => `<button type="button" class="chip${aw.fid === s.fid ? " on" : ""}" onclick="aw.fid='${esc(s.fid)}';aw.name=${esc(JSON.stringify(s.name || "Your family"))};awayDraw()">${esc(s.name || "Family")}</button>`).join("")}</div>` : "") +
     (!isSolo() || soloStudy() ? `<div class="rows">${r("terms", "school", "Term dates", nT ? "When each term starts and ends" : "Add your term dates first")}${r("items", "note", "Exams and deadlines", nI ? nI + (nI === 1 ? " coming up" : " coming up") : "Just the date and name")}${r("ci", "chat", "Check-in", "A quick “how's it going”, if you want to")}</div>` : "") +
-    (aw.ci ? kHead("How often") + `<div class="sit-exp">${[["w", "Weekly"], ["d", "Daily"]].map(([k, l]) => `<button type="button" class="chip${aw.cf === k ? " on" : ""}" onclick="aw.cf='${k}';awayDraw()">${l}</button>`).join("")}</div>` +
+    (aw.ci ? kHead("How often") + `<div class="sit-exp fd-chips fd-k">${[["w", "Weekly"], ["d", "Daily"]].map(([k, l]) => `<button type="button" class="chip${aw.cf === k ? " on" : ""}" onclick="aw.cf='${k}';awayDraw()">${l}</button>`).join("")}</div>` +
       `<div class="rows"><div class="row"><span class="ic">${ic("bell")}</span><span>Let them know if I don't check in<small>${aw.cf === "d" ? "A gentle note to " + esc(aw.name) + " if you haven't by 2pm" : "A gentle note to " + esc(aw.name) + " if you haven't by Monday evening"}</small></span>${tog(aw.nu, "aw.nu=this.checked")}</div></div>` : "") +
     `<p class="hint" style="margin:-4px 4px 16px;line-height:1.6">${!isSolo() || soloStudy() ? "Your modules, tasks, notes and timetable stay private. " : "Only your check-in is shared, nothing else in Just me. "}Change this any time.</p>` +
     cta(qShare() ? "Save" : isSolo() && !soloStudy() ? "Start check-ins" : "Share with " + esc(aw.name), "awaySave()") + (qShare() ? `<button type="button" class="del" onclick="awayOff()">Stop sharing</button>` : ""));
@@ -8190,7 +8206,7 @@ window.ciOpen = k => {
 };
 window.ciDraw = () => {
   const q = qLoad(), keep = ($("ciT") || {}).value;
-  sheetBody(`<div class="sit-exp">${Object.entries(CI).map(([k, [, em]]) => `<button type="button" class="chip${ciPick === k ? " on" : ""}" onclick="ciPick='${k}';ciDraw()">${em} ${esc(ciLab(k, ciDaily() ? "d" : "w"))}</button>`).join("")}</div>` +
+  sheetBody(`<div class="sit-exp fd-chips fd-k">${Object.entries(CI).map(([k, [, em]]) => `<button type="button" class="chip${ciPick === k ? " on" : ""}" onclick="ciPick='${k}';ciDraw()">${em} ${esc(ciLab(k, ciDaily() ? "d" : "w"))}</button>`).join("")}</div>` +
     `<div class="rows"><label class="row"><span class="ic">${ic("chat")}</span><input class="rin" id="ciT" maxlength="140" placeholder="Anything to add? (optional)" value="${esc(keep != null ? keep : (q.ci && q.ci.t) || "")}"/></label></div>` +
     cta("Send check-in", "ciSend()"));
 };
@@ -8366,7 +8382,7 @@ function actEvs() {
   const t = T(), out = [];
   actList().forEach(a => { if (!a.d) return;
     const x = (a.skip || []).slice(); if (a.term && a.r !== "n") for (let i = -30; i < 400; i += 1) { const d = addD(t, i); if (actWeekday(d) === actWeekday(a.d) && actHol(d)) x.push(d); }
-    out.push({ id: "ac|" + a.id, t: actName(a) + (actWhoTxt(a) ? " · " + actWhoTxt(a) : ""), d: a.d, r: a.r === "f" ? "f" : a.r === "n" ? "n" : "w", x, m: a.m || "", m2: a.m2 || "", a: !a.m, n: a.place || "", y: "act", ps: a.ps || [], ro: 1, ac: a.id }); });
+    out.push({ id: "ac|" + a.id, t: actName(a) + (actWhoTxt(a) ? " – " + actWhoTxt(a) : ""), d: a.d, r: a.r === "f" ? "f" : a.r === "n" ? "n" : "w", x, m: a.m || "", m2: a.m2 || "", a: !a.m, n: a.place || "", y: "act", ps: a.ps || [], ro: 1, ac: a.id }); });
   return out;
 }
 const actWhen = a => { const n = actNext(a, T()); const w = a.r === "n" ? (n ? fmtDay(n, { weekday: "short", day: "numeric", month: "short" }) : "Done") : (a.r === "f" ? "Every other " : "") + ACT_DAYS[actWeekday(a.d)]; return w + (a.m ? " " + fmt12(a.m).replace(":00", "").replace(" ", "").toLowerCase() : ""); };
@@ -8381,11 +8397,11 @@ function renderActs() {
   const withNext = show.map(a => ({ a, n: actNext(a, t) })).sort((p, q) => (p.n || "9") < (q.n || "9") ? -1 : 1);
   const week = withNext.filter(x => x.n && x.n <= addD(t, 6)), later = withNext.filter(x => !x.n || x.n > addD(t, 6));
   const card = ({ a, n }) => { const k = actKind(a.k), due = actDueSoon(a), hol = a.term && a.r !== "n" && actHol(t) && n;
-    const sub = [actWhen(a), a.place].filter(Boolean).join(" · ");
-    return `<button type="button" class="li mcard act-card" onclick="actOpen('${a.id}')"><span class="thumb act-ph" style="background-color:var(--c-${ACT_TINT[a.k] || "info"}-bg);background-image:url('${actImg(actPk(a))}')"></span><span class="tx"><b>${esc(actName(a))}${actWhoTxt(a) ? ` · ${esc(actWhoTxt(a))}` : ""}</b><small>${esc(sub)}</small>${(a.kit || []).length ? `<small>Bring: ${esc(a.kit.join(", "))}</small>` : ""}${due ? `<small class="act-due">${esc(due.t || "Payment")} due ${esc(fmtDay(due.d, { day: "numeric", month: "short" }))}</small>` : ""}${hol ? `<small>School holidays, back ${esc(fmtDay(n, { weekday: "short", day: "numeric", month: "short" }))}</small>` : ""}</span><span class="go">${ic("chev")}</span></button>`; };
+    const sub = [actWhen(a), a.place].filter(Boolean).join(" – ");
+    return `<button type="button" class="li mcard act-card" onclick="actOpen('${a.id}')"><span class="thumb act-ph" style="background-color:var(--c-${ACT_TINT[a.k] || "info"}-bg);background-image:url('${actImg(actPk(a))}')"></span><span class="tx"><b>${esc(actName(a))}${actWhoTxt(a) ? ` – ${esc(actWhoTxt(a))}` : ""}</b><small>${esc(sub)}</small>${(a.kit || []).length ? `<small>Bring: ${esc(a.kit.join(", "))}</small>` : ""}${due ? `<small class="act-due">${esc(due.t || "Payment")} due ${esc(fmtDay(due.d, { day: "numeric", month: "short" }))}</small>` : ""}${hol ? `<small>School holidays, back ${esc(fmtDay(n, { weekday: "short", day: "numeric", month: "short" }))}</small>` : ""}</span><span class="go">${ic("chev")}</span></button>`; };
   const nx = withNext.find(x => x.n), upP = ptList ? ptList().filter(p => p.d >= t).sort((x, y) => x.d < y.d ? -1 : 1)[0] : null;
-  const nxTxt = nx ? "Next: " + actName(nx.a) + " · " + (nx.n === t ? "today" : nx.n === addD(t, 1) ? "tomorrow" : fmtDay(nx.n, { weekday: "short" })) + (nx.a.m ? " " + fmt12(nx.a.m).replace(/\s?([AP])M$/i, (m, x) => x.toLowerCase() + "m") : "") : "";
-  const hero = `<div class="sb-hero act-hero"><span class="art" aria-hidden="true">${ic("act")}${week.length ? `<em>${week.length}</em>` : ""}</span><div class="tx"><small>${L.length ? "This week" : "Activities"}</small><b>${!L.length ? "Nothing added yet" : week.length ? week.length + (week.length === 1 ? " activity" : " activities") : "Nothing this week"}</b><span>${nxTxt ? esc(nxTxt) : upP ? esc(upP.t) + " · " + esc(fmtDay(upP.d, { weekday: "short", day: "numeric", month: "short" })) : "Clubs, classes and hobbies, with kit reminders"}</span></div></div>`;
+  const nxTxt = nx ? "Next: " + actName(nx.a) + " – " + (nx.n === t ? "today" : nx.n === addD(t, 1) ? "tomorrow" : fmtDay(nx.n, { weekday: "short" })) + (nx.a.m ? " " + fmt12(nx.a.m).replace(/\s?([AP])M$/i, (m, x) => x.toLowerCase() + "m") : "") : "";
+  const hero = `<div class="sb-hero act-hero"><span class="art" aria-hidden="true">${ic("act")}${week.length ? `<em>${week.length}</em>` : ""}</span><div class="tx"><small>${L.length ? "This week" : "Activities"}</small><b>${!L.length ? "Nothing added yet" : week.length ? week.length + (week.length === 1 ? " activity" : " activities") : "Nothing this week"}</b><span>${nxTxt ? esc(nxTxt) : upP ? esc(upP.t) + " – " + esc(fmtDay(upP.d, { weekday: "short", day: "numeric", month: "short" })) : "Clubs, classes and hobbies, with kit reminders"}</span></div></div>`;
   $("p-acts").innerHTML = pageHero("acts", {}) + hero +
     (kidsAny && L.length && !isSolo() && !isFlat() ? `<div class="seg">${[["", "Everyone"], ["kids", "Kids"], ["adults", "Adults"]].map(([k, l]) => `<button type="button" class="${actF === k ? "on" : ""}" onclick="actFilter('${k}')">${l}</button>`).join("")}</div>` : "") +
     (!L.length ? `<div class="nothing">No activities yet. Tap + to add a club, class or hobby.</div>` :
@@ -8412,12 +8428,12 @@ function actDraw() {
   const x = ac, b = $("acBody"); if (!b) return;
   const keep = document.querySelector("#sheet .sh-body") ? document.querySelector("#sheet .sh-body").scrollTop : 0;
   const row = (icon, label, ctl) => `<label class="row"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic(icon)}</span>${label}${ctl}</label>`;
-  const kinds = `<div class="scrollx">${ACT_KINDS.map(([k, e, l]) => `<button type="button" class="chip${x.k === k ? " on" : ""}" onclick="actKindSet('${k}')">${e} ${esc(l)}</button>`).join("")}</div>`;
+  const kinds = `<div class="scrollx fd-row">${ACT_KINDS.map(([k, e, l]) => `<button type="button" class="chip${x.k === k ? " on" : ""}" onclick="actKindSet('${k}')">${e} ${esc(l)}</button>`).join("")}</div>`;
   const ppl = P(), who = ppl.length > 1 ? kHead("Who") + `<div class="who">${ppl.map(p => `<button type="button" class="${x.ps.includes(p.id) ? "on" : ""}" onclick="actWhoSet('${p.id}')">${av(p, 50)}${esc(p.n)}</button>`).join("")}</div>` : "";
   const day = x.d ? actWeekday(x.d) : -1;
   b.innerHTML = kinds + who +
-    kHead("When") + `<div class="sit-exp">${[["w", "Every week"], ["f", "Every other week"], ["n", "Just once"]].map(([k, l]) => `<button type="button" class="chip${x.r === k ? " on" : ""}" onclick="actSet('r','${k}')">${l}</button>`).join("")}</div>` +
-    (x.r !== "n" ? `<div class="sit-exp act-days">${ACT_DAYS.map((l, i) => `<button type="button" class="chip${day === i ? " on" : ""}" onclick="actDay(${i})">${l}</button>`).join("")}</div>` : "") +
+    kHead("When") + `<div class="fd-chips fd-k fd-c">${[["w", "Every week"], ["f", "Every other week"], ["n", "Just once"]].map(([k, l]) => `<button type="button" class="chip${x.r === k ? " on" : ""}" onclick="actSet('r','${k}')">${l}</button>`).join("")}</div>` +
+    (x.r !== "n" ? `<div class="sit-exp act-days">${ACT_DAYS.map((l, i) => `<button type="button" class="chip${day === i ? " on" : ""}" aria-label="${["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"][i]}" onclick="actDay(${i})">${l[0]}</button>`).join("")}</div>` : "") +
     `<div class="rows">` + (x.r === "n" ? row("cal", "Date", `<input type="date" value="${x.d}" onchange="actSet('d',this.value)"/>`) : x.d ? row("cal", "Starting", `<input type="date" value="${x.d}" onchange="actStart(this.value)"/>`) : "") +
     row("clock", "Starts at", `<input type="time" value="${x.m}" onchange="actSet('m',this.value)"/>`) + row("clock", "Ends at", `<input type="time" value="${x.m2}" onchange="actSet('m2',this.value)"/>`) +
     (x.r !== "n" && !isFlat() && !isSolo() ? row("school", "Not in school holidays", `<span class="tog"><input type="checkbox" ${x.term ? "checked" : ""} onchange="actSet('term',this.checked,1)"/><i></i></span>`) : "") + `</div>` +
@@ -8429,7 +8445,7 @@ function actDraw() {
     actPhotoBlock(x) +
     kHead("Payments") + `<div class="rows">${(x.due || []).map((p, i) => `<div class="row"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("card")}</span><span${p.paid ? ' class="pay-done"' : ""}>${esc(p.t || "Payment")}<small>${p.paid ? "Paid" : "Due " + esc(fmtDay(p.d, { weekday: "short", day: "numeric", month: "short" }))}</small></span><button type="button" class="pay-tk${p.paid ? " on" : ""}" aria-label="${p.paid ? "Mark as not paid" : "Mark as paid"}" onclick="actDuePaid(${i})">${ic("tick")}</button><button type="button" class="go act-x" aria-label="Remove" onclick="actDueDel(${i})">${ic("x")}</button></div>`).join("")}` +
       row("card", "Payment", `<input type="text" id="acDueT" placeholder="e.g. Term fee £42"/>`) + row("cal", "Due", `<input type="date" id="acDueD"/>`) + `</div>` +
-    `<button type="button" class="btn2 act-due-btn" onclick="actDueAdd()">${ic("plus")}Add payment</button>` +
+    `<button type="button" class="btn2 act-due-btn" onclick="actDueAdd()">Add payment</button>` +
     `<p class="hint" style="margin:-4px 4px 16px;line-height:1.5">A reminder only. Corkboard never takes or stores payments.</p>` +
     (x._id ? `<div class="rows"><button type="button" class="row" onclick="actSortIt('${x._id}')"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("spark")}</span><span>Sort it${PLUS_TAG}<small>Find a free time and message the group</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button></div>` : "") +
     cta(x._id ? "Save" : "Add activity", "actSave()") + (x._id ? `<button type="button" class="del" onclick="actDel()">Delete activity</button>` : "");
@@ -8477,7 +8493,7 @@ function intDraw() {
   const c = t => `<button type="button" class="chip${intPick.includes(t) ? " on" : ""}" onclick='intTog(${JSON.stringify(t)})'><span class="fkt">${esc(t)}</span></button>`;
   const own = intPick.filter(t => !INT_SPORT.includes(t) && !INT_OTHER.includes(t));
   $("intBody").innerHTML = kHead("Sports", "Pick any") + `<div class="fd-chips fd-k fd-c">${INT_SPORT.map(c).join("")}</div>` + kHead("Other things") + `<div class="fd-chips fd-k fd-c">${INT_OTHER.concat(own).map(c).join("")}</div>` +
-    `<div class="rows" style="margin-top:14px"><label class="row"><span class="ic">${ic("plus")}</span><input class="rin" id="intNew" maxlength="30" placeholder="Add your own"/></label></div>` +
+    `<div class="addbar" style="margin-top:14px">${ic("plus")}<input id="intNew" maxlength="30" placeholder="Add your own" enterkeyhint="done"/><button type="button" class="send" aria-label="Add" onclick="intAdd()">${ic("tick")}</button></div>` +
     `<p class="hint" style="margin:4px 4px 16px;line-height:1.6">Only used for suggestions in Activities. Change them any time.</p>` + cta("Save", "intSave()");
   const n = $("intNew"); n.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); intAdd(); } });
 }
@@ -8539,7 +8555,7 @@ setTimeout(() => { try { ptTidy(); } catch (e) {} }, 8000);
 function ptSection() {
   const t = T(), L = ptList().filter(p => p.d >= t).sort((a, b) => a.d < b.d ? -1 : 1);
   return (L.length ? kHead("Coming up") + `<div class="list">${L.map(p => { const th = ptTheme(p.theme), n = (p.cnt || {});
-    return `<button type="button" class="li mcard act-card" onclick="ptView('${p.id}')"><span class="thumb" style="background:${th[2]}">${th[3].slice(0, 2)}</span><span class="tx"><b>${esc(p.t)}</b><small>${esc(fmtDay(p.d, { weekday: "short", day: "numeric", month: "short" }))}${p.place ? " · " + esc(p.place) : ""}</small>${n.y !== undefined ? `<small>${n.y} coming${n.n ? ", " + n.n + " can't" : ""}${p.inv && p.inv > (n.y || 0) + (n.n || 0) ? ", " + (p.inv - (n.y || 0) - (n.n || 0)) + " not replied yet" : ""}</small>` : ""}</span><span class="go">${ic("chev")}</span></button>`; }).join("")}</div>` : "");
+    return `<button type="button" class="li mcard act-card" onclick="ptView('${p.id}')"><span class="thumb" style="background:${th[2]}">${th[3].slice(0, 2)}</span><span class="tx"><b>${esc(p.t)}</b><small>${esc(fmtDay(p.d, { weekday: "short", day: "numeric", month: "short" }))}${p.place ? " – " + esc(p.place) : ""}</small>${n.y !== undefined ? `<small>${n.y} coming${n.n ? ", " + n.n + " can't" : ""}${p.inv && p.inv > (n.y || 0) + (n.n || 0) ? ", " + (p.inv - (n.y || 0) - (n.n || 0)) + " not replied yet" : ""}</small>` : ""}</span><span class="go">${ic("chev")}</span></button>`; }).join("")}</div>` : "");
 }
 
 /* ---- plan an event ---- */
@@ -8567,7 +8583,7 @@ function ptDraw() {
   const row = (icon, label, ctl) => `<label class="row"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic(icon)}</span>${label}${ctl}</label>`;
   const ppl = P().slice().sort((a, b) => (b.kid ? 1 : 0) - (a.kid ? 1 : 0)), kind = x.kind, bday = kind === "bday";
   const looks = x.kids ? PT_KID_LOOKS : PT_ADULT_LOOKS;
-  b.innerHTML = kHead("What kind") + `<div class="fd-chips fd-k">${PT_KINDS.map(([k, e, l]) => `<button type="button" class="chip${kind === k ? " on" : ""}" onclick="ptKind('${k}')">${e}<span class="fkt">${esc(l)}</span></button>`).join("")}</div>` +
+  b.innerHTML = kHead("What kind") + `<div class="fd-chips fd-k fd-e">${PT_KINDS.map(([k, e, l]) => `<button type="button" class="chip${kind === k ? " on" : ""}" onclick="ptKind('${k}')">${e}<span class="fkt">${esc(l)}</span></button>`).join("")}</div>` +
     (!kind ? `<p class="hint" style="margin:0 4px 16px">Pick one to see the rest</p>` : (bday && ppl.length ? kHead("Whose birthday") + `<div class="who">${ppl.map(p => `<button type="button" class="${x.who === p.id ? "on" : ""}" onclick="ptSet('who','${x.who === p.id ? "" : p.id}')">${av(p, 50)}${esc(p.n)}</button>`).join("")}</div>` : "") +
     `<div class="rows">` + row("cal", "Date", `<input type="date" value="${x.d}" min="${T()}" onchange="ptSet('d',this.value)"/>`) + row("clock", "Starts at", `<input type="time" value="${x.m}" onchange="ptSet('m',this.value,1)"/>`) + row("clock", "Ends at", `<input type="time" value="${x.m2}" onchange="ptSet('m2',this.value,1)"/>`) + `</div>` +
     `<div class="rows">` + row("pin", "Where", `<input type="text" value="${esc(x.place)}" placeholder="${x.kids ? "e.g. Jump Inc, Gosforth" : "e.g. The Cluny, Ouseburn"}" oninput="pt.place=this.value"/>`) + row("note", "Note", `<input type="text" value="${esc(x.note)}" placeholder="${x.kids ? "e.g. Bring grippy socks" : kind === "meal" ? "e.g. Bring a bottle" : "e.g. Dress code: smart"}" oninput="pt.note=this.value"/>`) + `<button type="button" class="row" onclick="ptFindVenue()"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("globe")}</span><span>Find a venue${PLUS_TAG}<small>Corkboard searches the web for places near you</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button></div>` +
@@ -8580,7 +8596,7 @@ function ptDraw() {
     `<p class="hint" style="margin:-4px 4px 14px;line-height:1.5">${x.kids ? "Parents add their child's name" : "Guests add their name"}${x.diet ? " and any allergies" : ""}. Only your family sees the answers, and Corkboard deletes them the day after the event.</p>` +
     kHead("Payments") + `<div class="rows">${(x.due || []).map((p, i) => `<div class="row"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("card")}</span><span${p.paid ? ' class="pay-done"' : ""}>${esc(p.t || "Payment")}<small>${p.paid ? "Paid" : "Due " + esc(fmtDay(p.d, { weekday: "short", day: "numeric", month: "short" }))}</small></span><button type="button" class="pay-tk${p.paid ? " on" : ""}" aria-label="${p.paid ? "Mark as not paid" : "Mark as paid"}" onclick="ptDuePaid(${i})">${ic("tick")}</button><button type="button" class="go act-x" aria-label="Remove" onclick="ptDueDel(${i})">${ic("x")}</button></div>`).join("")}` +
       row("card", "Payment", `<input type="text" id="ptDueT" placeholder="e.g. Venue deposit £50"/>`) + row("cal", "Due", `<input type="date" id="ptDueD"/>`) + `</div>` +
-    `<button type="button" class="btn2 act-due-btn" onclick="ptDueAdd()">${ic("plus")}Add payment</button>` +
+    `<button type="button" class="btn2 act-due-btn" onclick="ptDueAdd()">Add payment</button>` +
     cta(x._id ? "Save" : "Make the invitation", "ptSave()") + (x._id ? `<button type="button" class="del" onclick="ptDel()">Delete event</button>` : ""));
   b.querySelectorAll("textarea.grow").forEach(taGrow);
   const s2 = document.querySelector("#sheet .sh-body"); if (s2) s2.scrollTop = keep;
@@ -8718,7 +8734,7 @@ Object.defineProperty(window, "ptUrlNow", { get: () => ptUrl, configurable: true
 window.ptShare = async id => { const p = ptList().find(x => x.id === id); if (!p) return; const txt = `You're invited to ${p.t}! Tap to reply:`;
   try { if (navigator.share) return await navigator.share({ title: p.t, text: txt, url: ptLink(p) }); } catch (e) { if (e && e.name === "AbortError") return; } copyText(txt + " " + ptLink(p), "Invitation copied"); };
 /* the invitation card, as other parents see it (also used on their page) */
-const ptCard = (b, kid) => { const th = ptTheme(b.theme), o = b.theme === "own" ? ptOwn(b.own) : null, pic = b.theme === "pic" && /^data:image\//.test(b.imgD || "") ? b.imgD : "", when = b.d ? fmtDay(b.d, { weekday: "long", day: "numeric", month: "long" }) + (b.m ? " · " + fmt12(b.m).replace(":00", "").replace(" ", "").toLowerCase() + (b.m2 ? "–" + fmt12(b.m2).replace(":00", "").replace(" ", "").toLowerCase() : "") : "") : "";
+const ptCard = (b, kid) => { const th = ptTheme(b.theme), o = b.theme === "own" ? ptOwn(b.own) : null, pic = b.theme === "pic" && /^data:image\//.test(b.imgD || "") ? b.imgD : "", when = b.d ? fmtDay(b.d, { weekday: "long", day: "numeric", month: "long" }) + (b.m ? " – " + fmt12(b.m).replace(":00", "").replace(" ", "").toLowerCase() + (b.m2 ? "–" + fmt12(b.m2).replace(":00", "").replace(" ", "").toLowerCase() : "") : "") : "";
   if (pic) { const [pbg, pfg] = ptCols(b); return `<div class="inv-card pt-card inv-pic" style="background:${pbg}"><img src="${pic}" alt="${esc(b.t || "Invitation")}"/><div class="inv-pinfo" style="color:${pfg};font-family:${ptFont(b.pf)}"><b>${esc(b.t || "")}</b><small>${esc(when)}</small>${b.place ? `<small>${ic("pin")}${esc(b.place)}</small>` : ""}${b.note ? `<small>${esc(b.note)}</small>` : ""}</div></div>`; }
   if (o) return `<div class="inv-card pt-card inv-mine"><div class="inv-top" style="background:linear-gradient(135deg,${o.c1},${o.c2})"><span class="inv-blocks">${esc(o.em)}</span><small>${esc(when)}</small><h3>${esc(o.h)}</h3><p>${esc(o.p)}</p>${b.place ? `<p class="inv-pl">${ic("pin")}${esc(b.place)}</p>` : ""}</div><div class="inv-bot"><span>${esc(b.note || o.foot)}</span></div></div>`;
   return `<div class="inv-card pt-card"><div class="inv-top" style="background:${th[2]}"><span class="inv-blocks">${th[3]}</span><small>${esc(when)}</small><h3>${esc(b.t)}</h3>${b.place ? `<p>${esc(b.place)}</p>` : ""}</div>${b.note ? `<div class="inv-bot"><span>${esc(b.note)}</span></div>` : ""}</div>`; };
@@ -8731,12 +8747,12 @@ async function ptReplies(p) {
 }
 window.ptView = async id => {
   const p = ptList().find(x => x.id === id); if (!p) return;
-  sheet({ c: "meal", icon: "spark", tag: "Event", title: p.t, sub: ptWhen(p) + (p.place ? " · " + p.place : ""), body: `<div class="rcp-wait"><div class="bar"><i style="width:60%"></i></div></div>` });
+  sheet({ c: "meal", icon: "spark", tag: "Event", title: p.t, sub: ptWhen(p) + (p.place ? " – " + p.place : ""), body: `<div class="rcp-wait"><div class="bar"><i style="width:60%"></i></div></div>` });
   let R = []; if (p.rid) { try { R = await ptReplies(p); } catch (e) { R = null; } }
   if (!$("sheet")) return;
   const y = (R || []).filter(r => r.y), n = (R || []).filter(r => !r.y), wait = p.inv ? Math.max(0, p.inv - (R || []).length) : null;
   p.cnt = { y: y.length, n: n.length }; persist();
-  const row = r => `<div class="li"><span class="tx"><b>${esc(r.c || "Someone")}</b><small>${[r.p ? "From " + esc(r.p) : "", r.f ? `<span class="${/nut|allerg|egg|dairy|gluten|celiac|coeliac|sesame|shellfish/i.test(r.f) ? "rf-warn" : ""}">${esc(r.f)}</span>` : ""].filter(Boolean).join(" · ")}${r.x ? (r.f || r.p ? "<br>" : "") + "“" + esc(r.x) + "”" : ""}</small></span><span class="rsvp ${r.y ? "ok" : "no"}">${r.y ? "Coming" : "Can't come"}</span></div>`;
+  const row = r => `<div class="li"><span class="tx"><b>${esc(r.c || "Someone")}</b><small>${[r.p ? "From " + esc(r.p) : "", r.f ? `<span class="${/nut|allerg|egg|dairy|gluten|celiac|coeliac|sesame|shellfish/i.test(r.f) ? "rf-warn" : ""}">${esc(r.f)}</span>` : ""].filter(Boolean).join(" – ")}${r.x ? (r.f || r.p ? "<br>" : "") + "“" + esc(r.x) + "”" : ""}</small></span><span class="rsvp ${r.y ? "ok" : "no"}">${r.y ? "Coming" : "Can't come"}</span></div>`;
   sheetBody((R === null ? `<div class="mk-flag" style="margin-bottom:16px"><span class="pi">${ic("cloud")}</span><span><b>Couldn't load the replies</b><small>Check you're online and open it again</small></span></div>` : "") +
     `<div class="rsvp-sum"><div><b>${y.length}</b><small>Coming</small></div><div><b>${n.length}</b><small>Can't come</small></div><div><b>${wait === null ? "–" : wait}</b><small>${wait === null ? "Invited: not set" : "Not replied"}</small></div></div>` +
     (R && R.length ? kHead("Replies", p.diet ? "food needs only your family sees" : "") + `<div class="list">${y.concat(n).map(row).join("")}</div>` : `<p class="hint" style="margin:0 4px 16px;line-height:1.6">No replies yet. Share the link and answers show up here as they come in.</p>`) +
@@ -8786,8 +8802,8 @@ function ptGuest(el, b, send, last, preview) {
   const draw = () => {
     el.innerHTML = `<div class="pt-hd">${ptCard(b)}</div>` +
       (b.from ? `<p class="pt-from">From ${esc(b.from)}${b.kid && b.kids !== false ? " (" + esc(b.kid) + "'s family)" : ""} via Corkboard</p>` : "") +
-      (done ? `<div class="sc pt-done"><div class="sr"><span class="pi">${ic("tick")}</span><span class="tx"><b>${g.y ? "Thanks, see you there!" : "Thanks for letting them know"}</b><small>${esc(g.c || "Your reply")} · ${g.y ? "Coming" : "Can't come"}${g.f ? " · " + esc(g.f) : ""}</small></span></div></div><button type="button" class="btn2 pt-chg" onclick="ptgChange()">Change my reply</button>` :
-      `<div class="k">${ad ? "Can you come?" : "Can they come?"}${by ? ` <span class="k-sub">· please reply by ${esc(by)}</span>` : ""}</div><div class="sit-exp"><button type="button" class="chip${g.y ? " on" : ""}" onclick="ptgSet('y',true)">${g.y ? ic("tick") : ""}Coming</button><button type="button" class="chip${!g.y ? " on" : ""}" onclick="ptgSet('y',false)">${!g.y ? ic("tick") : ""}Can't make it</button></div>` +
+      (done ? `<div class="sc pt-done"><div class="sr"><span class="pi">${ic("tick")}</span><span class="tx"><b>${g.y ? "Thanks, see you there!" : "Thanks for letting them know"}</b><small>${esc(g.c || "Your reply")} – ${g.y ? "Coming" : "Can't come"}${g.f ? " – " + esc(g.f) : ""}</small></span></div></div><button type="button" class="btn2 pt-chg" onclick="ptgChange()">Change my reply</button>` :
+      `<div class="k">${ad ? "Can you come?" : "Can they come?"}${by ? ` <span class="k-sub">– please reply by ${esc(by)}</span>` : ""}</div><div class="sit-exp"><button type="button" class="chip${g.y ? " on" : ""}" onclick="ptgSet('y',true)">${g.y ? ic("tick") : ""}Coming</button><button type="button" class="chip${!g.y ? " on" : ""}" onclick="ptgSet('y',false)">${!g.y ? ic("tick") : ""}Can't make it</button></div>` +
       `<div class="sc pt-f"><label class="sr"><span class="pi">${ic("user")}</span><input id="pgC" maxlength="40" placeholder="${ad ? "Your name" : "Child's name"}" value="${esc(g.c)}"/></label>${ad ? "" : `<label class="sr"><span class="pi">${ic("people")}</span><input id="pgP" maxlength="40" placeholder="Your name (optional)" value="${esc(g.p)}"/></label>`}` +
       (b.diet && g.y ? `<label class="sr"><span class="pi">${ic("fruit")}</span><input id="pgF" maxlength="120" placeholder="Any allergies or food needs?" value="${esc(g.f)}"/></label>` : "") +
       `<label class="sr"><span class="pi">${ic("chat")}</span><input id="pgX" maxlength="140" placeholder="A message (optional)" value="${esc(g.x)}"/></label></div>` +
@@ -8836,7 +8852,7 @@ window.findPick = (k, v, multi) => { fdKeep();
     fd[k] = fd[k].includes(v) ? fd[k].filter(x => x !== v) : fd[k].concat(v); } else fd[k] = v;
   findDraw(); };
 function findVenueForm(row) {
-  const x = fd, when = pt && pt.d ? fmtDay(pt.d, { weekday: "short", day: "numeric", month: "short" }) + (pt.m ? " · " + fmt12(pt.m) : "") : "";
+  const x = fd, when = pt && pt.d ? fmtDay(pt.d, { weekday: "short", day: "numeric", month: "short" }) + (pt.m ? " – " + fmt12(pt.m) : "") : "";
   const kids = !pt || ptKidsOf(pt);
   return kHead(kids ? "What kind of party" : "What kind of place", "Pick any") + fdChips("kinds", (kids ? FD_KINDS : FD_KINDS_AD).map(k => [k, k]), 1) +
     `<div class="rows">` + row("pin", "Area", `<input type="text" id="fdA" value="${esc(x.area)}" placeholder="e.g. Gosforth"/>`) +
@@ -8854,12 +8870,12 @@ function findDraw() {
   if (x.busy) { b.innerHTML = `<div class="rs-wait"><span class="rs-spin"></span><b>Corkboard is searching the web near ${esc(x.area)}…</b><small>This can take up to a minute</small></div>`; return; }
   if (x.res) return findRes();
   const venue = x.kind === "venue", ppl = P();
-  if (venue) { b.innerHTML = findVenueForm(row) + `<p class="hint fd-hint">${PLUS_TAG} Only type a town or area, not your address. Corkboard sends what you've picked here to search the web.</p>` + cta("Search the web", "findGo()");
+  if (venue) { b.innerHTML = findVenueForm(row) + `<p class="hint fd-hint">${PLUS_TAG} Only type a town or area, not your address. Corkboard sends what you've picked here to search the web.</p>` + cta("Search the web", "findGo()") + (pt ? backBtn("ptResume()") : "");
     return; }
   const one = x.one && ACT_KINDS.find(k => k[0] === x.one);
   b.innerHTML = (one ? `<div class="fd-ph" style="background-image:url('${actImg(one[0])}')"><span>${one[1]}</span></div>` + (FD_LOOK[one[0]] ? kHead("Looking for", "Pick any") + `<div class="fd-chips fd-k fd-c">${FD_LOOK[one[0]].map(l => `<button type="button" class="chip${x.look.includes(l) ? " on" : ""}" onclick="findPick('look','${esc(l)}',1)"><span class="fkt">${esc(l)}</span></button>`).join("")}</div>` : "") +
     kHead("Level") + `<div class="fd-chips fd-k fd-c">${FD_LVL.map(([k, l]) => `<button type="button" class="chip${x.lvl === k ? " on" : ""}" onclick="findSet('lvl','${k}')"><span class="fkt">${esc(l)}</span></button>`).join("")}</div>` :
-    venue ? "" : kHead("What kind", "Pick up to 3") + `<div class="fd-chips fd-k">${ACT_KINDS.filter(k => k[0] !== "other").map(([k, e, l]) => `<button type="button" class="chip${x.kinds.includes(l) ? " on" : ""}" onclick="findPick('kinds','${esc(l)}',1)">${e}<span class="fkt">${esc(l)}</span></button>`).join("")}<button type="button" class="chip" onclick="const e=$('fdQ');if(e){e.focus();e.scrollIntoView({block:'center'})}">⭐<span class="fkt">Something else</span></button></div>`) +
+    venue ? "" : kHead("What kind", "Pick up to 3") + `<div class="fd-chips fd-k fd-e">${ACT_KINDS.filter(k => k[0] !== "other").map(([k, e, l]) => `<button type="button" class="chip${x.kinds.includes(l) ? " on" : ""}" onclick="findPick('kinds','${esc(l)}',1)">${e}<span class="fkt">${esc(l)}</span></button>`).join("")}<button type="button" class="chip" onclick="const e=$('fdQ');if(e){e.focus();e.scrollIntoView({block:'center'})}">⭐<span class="fkt">Something else</span></button></div>`) +
     `<div class="rows">` + row("globe", venue ? "What" : "Also", `<input type="text" id="fdQ" value="${esc(x.q)}" placeholder="${venue ? "e.g. soft play party for 15 kids" : one ? "e.g. near a school" : "e.g. chess, coding"}" oninput="fd.q=this.value"/>`) +
     row("pin", "Area", `<input type="text" id="fdA" value="${esc(x.area)}" placeholder="e.g. Gosforth" oninput="fd.area=this.value"/>`) + `</div>` +
     (!venue && ppl.length > 1 ? kHead("Who's it for") + `<div class="who">${ppl.map(p => `<button type="button" class="${x.who === p.id ? "on" : ""}" onclick="findSet('who','${x.who === p.id ? "" : p.id}')">${av(p, 50)}${esc(p.n)}</button>`).join("")}</div>` : "") +
@@ -8919,7 +8935,7 @@ window.findAdd = i => {
   const txt = ((r.type || "") + " " + (r.what || "") + " " + r.name).toLowerCase();
   const kd = ACT_KINDS.find(k => fd.kinds.includes(k[2]) && k[2].toLowerCase().split(/ or |, /).some(n => txt.includes(n))) || (fd.kinds.length === 1 ? ACT_KINDS.find(k => k[2] === fd.kinds[0]) : null) || ACT_KINDS.find(k => k[0] !== "other" && txt.includes(k[0])), who = fd.who;
   actOpen();
-  Object.assign(ac, { k: kd ? kd[0] : "other", t: r.name.slice(0, 60), place: (r.where || "").slice(0, 80), link: /^https:\/\//.test(r.url) ? r.url.slice(0, 300) : "", note: [r.when, r.price].filter(Boolean).join(" · ").slice(0, 140) });
+  Object.assign(ac, { k: kd ? kd[0] : "other", t: r.name.slice(0, 60), place: (r.where || "").slice(0, 80), link: /^https:\/\//.test(r.url) ? r.url.slice(0, 300) : "", note: [r.when, r.price].filter(Boolean).join(" – ").slice(0, 140) });
   if (kd) { ac._kit = kd[3]; ac.kit = kd[3].split(/,\s*/); }
   if (who) ac.ps = [who];
   const p = person(who); if (p && p.kid && ac.r !== "n") ac.term = true;

@@ -270,7 +270,8 @@ test("a family member can make an invitation; strangers and other families can't
   await assertSucceeds(setDoc(doc(as("amy"), "rsvp", "PARTY000000000001"), rsvpDoc(days(30))));
   await assertFails(setDoc(doc(as("stranger"), "rsvp", "PARTY000000000002"), rsvpDoc(days(30))));
   await assertFails(setDoc(doc(as("pat"), "rsvp", "PARTY000000000003"), rsvpDoc(days(30))));
-  await assertFails(setDoc(doc(as("amy"), "rsvp", "PARTY000000000004"), rsvpDoc(days(300))));
+  await assertSucceeds(setDoc(doc(as("amy"), "rsvp", "PARTY000000000006"), rsvpDoc(days(300))));
+  await assertFails(setDoc(doc(as("amy"), "rsvp", "PARTY000000000004"), rsvpDoc(days(500))));
   await assertFails(setDoc(doc(as("amy"), "rsvp", "PARTY000000000005"), rsvpDoc(days(30), { names: "x" })));
 });
 test("anyone with the link can read a live invitation and reply once, but not read replies", async () => {
@@ -290,4 +291,18 @@ test("only the person who replied can change their reply, and the family can del
   await assertFails(setDoc(doc(nobody(), "rsvp", "LIVEPARTY00000001", "r", "reply1"), reply({ tok: "someoneelsetoken1234" })));
   await assertSucceeds(deleteDoc(doc(as("stephen"), "rsvp", "LIVEPARTY00000001", "r", "reply1")));
   await assertSucceeds(deleteDoc(doc(as("stephen"), "rsvp", "LIVEPARTY00000001")));
+});
+
+test("the family's own picture goes with a live invitation, and only the family can add it", async () => {
+  await env.withSecurityRulesDisabled(async c => { const db = c.firestore(); await setDoc(doc(db, "rsvp", "LIVEPARTY00000002"), rsvpDoc(days(10))); await setDoc(doc(db, "rsvp", "OLDPARTY000000002"), rsvpDoc(days(-1))); });
+  const pic = more => Object.assign({ iv: "a", ct: "b", at: 1 }, more || {});
+  await assertSucceeds(setDoc(doc(as("amy"), "rsvp", "LIVEPARTY00000002", "p", "img"), pic()));
+  await assertFails(setDoc(doc(as("stranger"), "rsvp", "LIVEPARTY00000002", "p", "img"), pic()));
+  await assertFails(setDoc(doc(nobody(), "rsvp", "LIVEPARTY00000002", "p", "img"), pic()));
+  await assertFails(setDoc(doc(as("amy"), "rsvp", "LIVEPARTY00000002", "p", "other"), pic()));
+  await assertFails(setDoc(doc(as("amy"), "rsvp", "LIVEPARTY00000002", "p", "img"), pic({ name: "plain text" })));
+  await assertSucceeds(getDoc(doc(nobody(), "rsvp", "LIVEPARTY00000002", "p", "img")));
+  await env.withSecurityRulesDisabled(async c => { await setDoc(doc(c.firestore(), "rsvp", "OLDPARTY000000002", "p", "img"), pic()); });
+  await assertFails(getDoc(doc(nobody(), "rsvp", "OLDPARTY000000002", "p", "img")));
+  await assertSucceeds(deleteDoc(doc(as("amy"), "rsvp", "LIVEPARTY00000002", "p", "img")));
 });

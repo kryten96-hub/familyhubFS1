@@ -66,7 +66,7 @@ async function ebaySearch(q, { max, used, grade, limit = 12 } = {}) {
 
 const FIND_TOOL = { name: "found", description: "Real local options found on the web for the family.", input_schema: { type: "object", properties: {
   summary: { type: "string", description: "One short sentence, e.g. 3 football clubs near Gosforth on Saturday mornings" },
-  items: { type: "array", minItems: 0, maxItems: 5, items: { type: "object", properties: {
+  items: { type: "array", minItems: 0, maxItems: 8, items: { type: "object", properties: {
     name: { type: "string", description: "The club, class or venue's own name" },
     what: { type: "string", description: "What it is, under 10 words, e.g. Under 9s football, all abilities" },
     when: { type: "string", description: "Day and time if known, e.g. Sat 9:30am, or empty" },
@@ -142,9 +142,11 @@ export default async (req) => {
       if (!st && (!q || !area)) return Response.json({ error: "Say what you're looking for and roughly where" }, { status: 400 });
       const msgs = st ? st.messages : [{ role: "user", content: venue
         ? `Find places in or near ${area}, UK to hold: ${q}${who ? " for " + who : ""}.\n${vb}${extra ? "\nAlso: " + extra : ""}\nOnly suggest places that fit the number of children, the age and the budget. If the date is given, prefer places that do parties on that day.`
-        : `Find ${q} near ${area}, UK${who ? " for " + who : ""}${when ? ", ideally " + when : ""}${extra ? ". " + extra : ""}.` }];
+        : (b.kinds && String(b.kinds).includes(",")
+          ? `Find clubs or classes near ${area}, UK${who ? " for " + who : ""} for each of these: ${String(b.kinds).slice(0, 120)}.${q.replace(String(b.kinds), "").replace(/^[.\s]+/, "") ? " Also: " + q.replace(String(b.kinds), "").replace(/^[.\s]+/, "") : ""}${when ? " Ideally " + when + "." : ""}${extra ? " " + extra + "." : ""} Give 2 options for each kind, and set type to the kind it is for.`
+          : `Find ${q} near ${area}, UK${who ? " for " + who : ""}${when ? ", ideally " + when : ""}${extra ? ". " + extra : ""}.`) }];
       let forced = !!(st && st.forced);
-      const sys = `You help a UK family find real, current local ${venue ? "party and event venues" : "clubs, classes and activities"}. Search the web. Only list places that really exist, using their own website or booking page, a council or national body listing (for example the FA, Swim England, British Gymnastics or a council leisure centre), never made-up details. Prefer places close to the area given. Give up to 5. If a price or time isn't published, leave it empty rather than guessing. Never include phone numbers. Write the summary as a short plain phrase, for example 5 venues near Gosforth. Use British English.`;
+      const sys = `You help a UK family find real, current local ${venue ? "party and event venues" : "clubs, classes and activities"}. Search the web. Only list places that really exist, using their own website or booking page, a council or national body listing (for example the FA, Swim England, British Gymnastics or a council leisure centre), never made-up details. Prefer places close to the area given. Give up to 6. If a price or time isn't published, leave it empty rather than guessing. Never include phone numbers. Write the summary as a short plain phrase, for example 5 venues near Gosforth. Use British English.`;
       for (let i = 0; i < 6; i++) {
         if (Date.now() - t0 > 14000) return Response.json({ done: false, state: { messages: msgs, forced } });
         const r = await ai({ model: RUN_MODEL, max_tokens: 2500, system: sys, messages: msgs,

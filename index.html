@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20270101003613">
+<meta name="app-build" content="20270101130947">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -1080,6 +1080,16 @@ div.sh-title.vlong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-or
 /* Shop online and Finish shop sit one above the other with a gap */
 #p-shop > .ghost-btn { margin-top: 14px; margin-bottom: 0;}
 #p-shop > .ghost-btn + .cta.still { margin-top: 14px !important;}
+/* Quick select: an even two-column grid, like the activity picker */
+.qpl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px;}
+.qpl .qp { width: 100%; min-width: 0; margin: 0; justify-content: flex-start; box-sizing: border-box;}
+.qpl .qp .qpt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; position: relative; top: 1px;}
+.qpl .qp svg.i { flex: none;}
+.qpl .qp.on { display: flex;}
+.qpl .qp.on .qm { width: 28px; padding: 0 0 0 12px; place-items: center;}
+.qpl .qp.on .qn { flex: 1; min-width: 0; justify-content: flex-start; padding: 0 10px 0 0;}
+.qpl .qp.on .qn i { flex: none; margin-left: auto;}
+.qpl .muted { grid-column: 1 / -1;}
 /* meals */
 :root .plan { color: var(--peri);}
 :root #p-meals .fav, :root #p-meals .star { color: var(--peri) !important;}
@@ -2347,6 +2357,44 @@ body.sit-mode > :not(#sit):not(#toast) { display: none !important;}
 .act-pha { display: flex; gap: 8px; margin-top: 12px;}
 .act-pha .btn2 { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0;}
 .hm-inf { margin-right: 14px;}
+.act-card .tx small.act-cr { display: flex; align-items: center; gap: 4px; font-size: 11.5px; color: var(--mu2); margin-top: 2px;}
+.act-cr svg.i { width: 12px; height: 12px; flex: none;}
+.act-pht { position: relative; overflow: hidden;}
+.act-phb { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 6px 4px; font-size: 10px; font-weight: 600; color: #fff; text-align: left; background: linear-gradient(transparent, rgba(0,0,0,.55)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+.row small a, .act-phc a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 2px;}
+.rows .row .ic.act-phs { background-color: transparent !important; background-size: cover !important; background-position: center !important;}
+.act-cred { margin: -6px 4px 16px;}
+.act-cred a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 2px;}
+.rows .row .ic.act-phs { overflow: hidden; padding: 0;}
+.act-phs img { width: 100%; height: 100%; object-fit: cover; display: block;}
+.act-hero .art { background: radial-gradient(120% 120% at 20% 10%, #8b8bff, #5454e6);}
+.act-hero .tx { padding-right: 0;}
+#p-acts .nothing + .k, #p-acts .list + .k { margin-top: 20px;}
+/* room for the card shadows inside the side-scroller, so they aren't cut off */
+.scrollx.act-sugs { gap: 12px; padding: 8px 16px 24px; margin: -8px -16px -24px;}
+.act-sugs + .rows { margin-top: 16px !important;}
+.act-sug { padding: 8px 8px 12px;}
+.act-sug .as-ph { display: block; height: 84px; border-radius: 14px; background-size: cover; background-position: center; margin-bottom: 8px;}
+.act-sug b, .act-sug small { padding: 0 6px;}
+.act-sug .as-ph { position: relative;}
+.as-find { position: absolute; top: 8px; left: 8px; display: inline-flex; align-items: center; gap: 4px; background: var(--lime); color: var(--ink); font-size: 11.5px; font-weight: 800; line-height: 1; padding: 5px 9px 4px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.18);}
+.as-find svg.i { width: 12px; height: 12px; stroke-width: 3; margin-top: -1px;}
+/* activity type picker: an even two-column grid of same-size pills */
+.fd-chips.fd-k, .fd-chips.fd-kv { display: grid; grid-template-columns: 1fr 1fr; gap: 8px;}
+.fd-chips.fd-k .chip, .fd-chips.fd-kv .chip { width: 100%; margin: 0; justify-content: flex-start; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 6px; padding-left: 14px; padding-right: 10px;}
+/* Kind pills match the Quick select pills */
+.fd-chips.fd-k .chip, .fd-chips.fd-kv .chip { height: 42px; border-radius: 99px; border: 0; background: var(--card); box-shadow: var(--shc); color: var(--tx); font-size: 14.5px; font-weight: 700; padding: 2px 12px 0 12px; line-height: 1;}
+.fd-chips.fd-k .chip.on, .fd-chips.fd-kv .chip.on { background: var(--ink); color: var(--lime);}
+:root[data-theme="dark"] .fd-chips.fd-k .chip.on, :root[data-theme="dark"] .fd-chips.fd-kv .chip.on { background: var(--lime); color: var(--ink);}
+.fd-chips .chip .fkt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+.fd-ph { position: relative; height: 128px; margin: 0 0 16px; border-radius: 22px; background: var(--lime) center/cover no-repeat; box-shadow: var(--shc);}
+.fd-ph span { position: absolute; left: 12px; bottom: 12px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 14px; background: var(--card); font-size: 22px; box-shadow: var(--shc);}
+.fd-chips.fd-c .chip { justify-content: center; text-align: center; padding-left: 10px; padding-right: 10px;}
+.act-phg { margin: 0 0 16px;}
+.act-pht { position: relative; overflow: hidden; background-color: var(--soft);}
+.act-pht .act-phb { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 8px 6px; font-size: 11.5px; font-weight: 700; color: #fff; text-align: left; background: linear-gradient(transparent, rgba(0,0,0,.62)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+.act-pht.on { box-shadow: 0 0 0 3px var(--lime), 0 0 0 5px var(--ink);}
+:root[data-theme="dark"] .act-pht.on { box-shadow: 0 0 0 3px var(--lime);}
 /* "Did you mean ...?" under the name box in pop-ups */
 .sheet .spell { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; padding: 6px 8px 6px 12px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 13.5px; font-weight: 600; box-shadow: 0 6px 14px rgba(0,0,0,.18);}
 .sheet .spell[hidden] { display: none;}
@@ -2511,6 +2559,7 @@ const IP = {
   plant: '<path d="M12 21v-8"/><path d="M12 13C12 8.5 8.5 6 5 6c0 4 2.8 7 7 7Z"/><path d="M12 11c0-3.5 2.5-6 6.5-6 0 3.8-2.6 6-6.5 6Z"/><path d="M8 21h8"/>',
   paw: '<circle cx="7" cy="10" r="1.8"/><circle cx="10.5" cy="6.2" r="1.8"/><circle cx="15" cy="6.6" r="1.8"/><circle cx="18" cy="10.6" r="1.8"/><path d="M8.5 17.5c0-2.6 1.6-5 3.8-5s3.9 2.4 3.9 5c0 1.6-1.3 2.6-3.9 2-2.6.6-3.8-.4-3.8-2Z"/>',
   img: '<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
   act: '<circle cx="15" cy="4" r="2.2"/><path d="M8 21l3-6 3 2v4M11 15l1.5-6.5M6 11l3-3 3.5.5 2.5 3 3 .5"/>',
   ball: '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6a9 9 0 0 1 0 12.8M18.4 5.6a9 9 0 0 0 0 12.8"/>',
   ext: '<path d="M14 3h7v7M21 3l-9 9"/><path d="M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/>',
@@ -2959,7 +3008,7 @@ window.loginShow = loginShow;
 /* + adds to the page you are on; on Home and Settings it opens Quick add */
 window.plus = () => {
   const firstFree = () => { for (let i = 0; i < 7; i++) { const d = addD(T(), i); if (!((S.meals || {})[d] || {}).t) return d; } return T(); };
-  ({ cal: () => evOpen("", cal.sel), shop: () => shop.mode === "h" ? (quickAdd(), qaKind("home")) : shOpen(""), meals: () => mlNew(firstFree()), chores: () => chOpen(""), bins: () => binOpen(""), memo: () => memoF === "info" ? infoOpen("") : noteOpen("", memoF === "home"), study: () => qOpenItem(""), bills: () => blOpen(""), info: () => infoOpen(""), notes: () => { const e = $("msgIn"); if (e) { e.focus(); scrollEnd(); } } }[page] || quickAdd)();
+  ({ cal: () => evOpen("", cal.sel), shop: () => shop.mode === "h" ? (quickAdd(), qaKind("home")) : shOpen(""), meals: () => mlNew(firstFree()), chores: () => chOpen(""), bins: () => binOpen(""), memo: () => memoF === "info" ? infoOpen("") : noteOpen("", memoF === "home"), study: () => qOpenItem(""), bills: () => blOpen(""), info: () => infoOpen(""), acts: () => actOpen(), notes: () => { const e = $("msgIn"); if (e) { e.focus(); scrollEnd(); } } }[page] || quickAdd)();
 };
 window.quickAdd = () => { qa = "shop"; sheet({ c: "ink", icon: "plus", tag: "Quick add", input: true, ph: "What do you need?", title: "", body: "" }); $("shTitle").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); qaGo(); } }); qaDraw(); };
 /* hide the bottom bar while scrolling down, bring it back when scrolling up */
@@ -3604,7 +3653,7 @@ const roundBtn = (icon, label, fn) => `<button type="button" class="round" aria-
 const HERO = { cal: ["cal", 0], shop: ["shop", 0], meals: ["meal", 0], chores: ["chore", 0], bins: ["bin", 1], info: ["info", 1], notes: ["msg", 0], settings: ["ink", 0] };
 /* o: tag, title (html), sub (html), right (buttons), ring, acts (pills), can (bin drawing) */
 function pageHero(k, o) {
-  const NAME = { cal: "Calendar", shop: "Shopping", meals: "Meals", chores: "Chores", bins: "Bins", info: (isFlat() ? "Flat Info" : isSolo() ? "My Info" : "Family Info"), notes: "Messages", settings: "Settings", memo: "Pinboard", study: "Study", bills: "Bills" };
+  const NAME = { cal: "Calendar", shop: "Shopping", meals: "Meals", chores: "Chores", bins: "Bins", info: (isFlat() ? "Flat Info" : isSolo() ? "My Info" : "Family Info"), notes: "Messages", settings: "Settings", memo: "Pinboard", acts: "Activities", study: "Study", bills: "Bills" };
   if (k === "chores" && typeof isSolo === "function" && isSolo()) NAME.chores = "To-do";
   if (k === "info" && typeof isFlat === "function") NAME.info = isFlat() ? "Flat Info" : isSolo() ? "My Info" : (isFlat() ? "Flat Info" : isSolo() ? "My Info" : "Family Info");
   const head = `<div class="v3h"><button type="button" class="bk" aria-label="Back" onclick="go('home')">${ic("chevL")}</button><h1>${NAME[k]}</h1><div class="acts">${o.right || ""}</div></div>`;
@@ -3980,12 +4029,12 @@ function shQSDraw() {
   const grid = `<div class="qsc scrollx">${CK.map((c, i) => { const on = aisleOn(c); return `<button type="button" class="${c === k ? "on" : ""}" onclick="shQSCat(${i})">${ic(AISLE_IC(c))}${esc(aisleShort(c))}${on ? `<i>${on}</i>` : ""}</button>`; }).join("")}</div>`;
   /* tap: on the list, then one more each tap; − takes one off (and off the list at one) */
   const tile = (p, pi) => { const q = listQty(p);
-    if (shop.qsEdit) return `<button type="button" class="qp rm" onclick="shQSTap(${ci},${pi})">${ic("x")}${esc(p)}</button>`;
-    return q ? `<span class="qp on"><button type="button" class="qm" aria-label="One fewer ${esc(p)}" onclick="shQSDec(${ci},${pi})">−</button><button type="button" class="qn" aria-label="${esc(p)}, ${q} on the list. Tap to add another" onclick="shQSInc(${ci},${pi})">${esc(p)}<i>×${q}</i></button></span>`
-      : `<button type="button" class="qp" onclick="shQSInc(${ci},${pi})">${ic("plus")}${esc(p)}</button>`; };
+    if (shop.qsEdit) return `<button type="button" class="qp rm" onclick="shQSTap(${ci},${pi})">${ic("x")}<span class="qpt">${esc(p)}</span></button>`;
+    return q ? `<span class="qp on"><button type="button" class="qm" aria-label="One fewer ${esc(p)}" onclick="shQSDec(${ci},${pi})">−</button><button type="button" class="qn" aria-label="${esc(p)}, ${q} on the list. Tap to add another" onclick="shQSInc(${ci},${pi})"><span class="qpt">${esc(p)}</span><i>×${q}</i></button></span>`
+      : `<button type="button" class="qp" onclick="shQSInc(${ci},${pi})">${ic("plus")}<span class="qpt">${esc(p)}</span></button>`; };
   const body = grid + `<div class="qpl">${QV(k).map(tile).join("") || `<span class="muted">Nothing in this aisle yet</span>`}</div>` +
     `<div class="addbar">${ic("plus")}<input id="qsIn" placeholder="Add a new ${esc(catLabel(k).toLowerCase())} item" enterkeyhint="done" onkeydown="if(event.key==='Enter'){shQSNew();event.preventDefault()}"/><button type="button" class="send" aria-label="Add" onclick="shQSNew()">${ic("tick")}</button></div>` +
-    `<button type="button" class="del" style="color:var(--mu)" onclick="shQSEdit()">${shop.qsEdit ? "Stop removing" : "Remove items from Quick select"}</button>` + cta(n ? "Done · " + n + " on your list" : "Done", "closeSheet()");
+    cta(n ? "Done · " + n + " on your list" : "Done", "closeSheet()") + `<button type="button" class="del" style="color:var(--mu)" onclick="shQSEdit()">${shop.qsEdit ? "Stop removing" : "Remove items"}</button>`;
   const sc = document.getElementById("sheet"), y = sc ? sc.scrollTop : 0;
   sheetBody(body); if (sc) sc.scrollTop = y;
 }
@@ -5414,7 +5463,7 @@ window.setPriv = () => {
     t("card", "No bank details", "Bills only keep what you type in. Pay-me links just open Monzo or PayPal. Corkboard never sees bank details or takes payments.") +
     t("x", "No ads or trackers", "Corkboard has no adverts, and no advertising or analytics trackers.") +
     t("spark", "AI only when you tap", "Smart features send what they need to Claude, by Anthropic, only when someone taps one. It isn't used to train AI, and Anthropic deletes it within 30 days.") +
-    t("star", "Photos", "Banner and meal pictures come from free photo sites (Pexels, TheMealDB, Wikipedia), which only see a normal web request. Your own banner photo is saved in " + (isSolo() ? "Just me" : who) + " and shrunk first.") +
+    t("star", "Photos", "Banner and meal pictures come from free photo sites (Pexels, Unsplash, TheMealDB, Wikipedia), which only see a normal web request. Your own banner photo is saved in " + (isSolo() ? "Just me" : who) + " and shrunk first.") +
     t("pin", "No tracking where you are", "Corkboard doesn't collect your location, contacts or browsing history.") +
     t("clock", "Babysitter links run out", "A sitter only sees what you pick. The link is scrambled and stops working when it expires.") +
     t("trash", "Delete it, any time", "Settings → Delete my account removes your sign-in, your Study planner and anything you shared, and takes you out of every space. You can delete a whole space from the Corkboard menu if you started it.") +
@@ -8255,7 +8304,7 @@ window.bnOwn = () => {
 const ACT_KINDS = [
   ["football", "⚽", "Football", "Boots, shin pads, water"], ["swimming", "🏊", "Swimming", "Costume, goggles, towel"], ["dance", "💃", "Dance", "Shoes, water"],
   ["gymnastics", "🤸", "Gymnastics", "Leotard, water"], ["martial", "🥋", "Martial arts", "Kit, belt, water"], ["music", "🎵", "Music lesson", "Instrument, music book"],
-  ["scouts", "⛺", "Scouts or Brownies", "Uniform"], ["drama", "🎭", "Drama", "Script, water"], ["art", "🎨", "Art or crafts", "Apron"],
+  ["scouts", "⛺", "Scouts", "Uniform"], ["drama", "🎭", "Drama", "Script, water"], ["art", "🎨", "Art or crafts", "Apron"],
   ["golf", "⛳", "Golf", "Clubs, shoes, waterproofs"], ["tennis", "🎾", "Tennis", "Racket, balls, water"], ["badminton", "🏸", "Badminton", "Racket, shuttles, water"],
   ["running", "🏃", "Running", "Trainers, water"], ["gym", "💪", "Gym or fitness", "Trainers, towel, water"], ["yoga", "🧘", "Yoga or pilates", "Mat, water"],
   ["rugby", "🏉", "Rugby", "Boots, gum shield"], ["cricket", "🏏", "Cricket", "Whites, pads"], ["climbing", "🧗", "Climbing", "Shoes, chalk"],
@@ -8301,15 +8350,18 @@ function renderActs() {
   const week = withNext.filter(x => x.n && x.n <= addD(t, 6)), later = withNext.filter(x => !x.n || x.n > addD(t, 6));
   const card = ({ a, n }) => { const k = actKind(a.k), due = actDueSoon(a), hol = a.term && a.r !== "n" && actHol(t) && n;
     const sub = [actWhen(a), a.place].filter(Boolean).join(" · ");
-    return `<button type="button" class="li mcard act-card" onclick="actOpen('${a.id}')">${a.ph && a.ph.id ? `<span class="thumb act-ph" style="background-image:url('${PX(a.ph.id, 200)}')"></span>` : `<span class="thumb" style="background:var(--c-${ACT_TINT[a.k] || "info"}-bg)">${k[1]}</span>`}<span class="tx"><b>${esc(actName(a))}${actWhoTxt(a) ? ` · ${esc(actWhoTxt(a))}` : ""}</b><small>${esc(sub)}</small>${(a.kit || []).length ? `<small>Bring: ${esc(a.kit.join(", "))}</small>` : ""}${due ? `<small class="act-due">${esc(due.t || "Payment")} due ${esc(fmtDay(due.d, { day: "numeric", month: "short" }))}</small>` : ""}${hol ? `<small>School holidays, back ${esc(fmtDay(n, { weekday: "short", day: "numeric", month: "short" }))}</small>` : ""}</span><span class="go">${ic("chev")}</span></button>`; };
-  $("p-acts").innerHTML = `<div class="v3h"><button type="button" class="bk" aria-label="Back" onclick="go('home')">${ic("chevL")}</button><h1>Activities</h1><div class="acts">${L.length ? `<button type="button" class="round" aria-label="Add an activity" onclick="actOpen()">${ic("plus")}</button>` : ""}</div></div>` +
+    return `<button type="button" class="li mcard act-card" onclick="actOpen('${a.id}')"><span class="thumb act-ph" style="background-color:var(--c-${ACT_TINT[a.k] || "info"}-bg);background-image:url('${actImg(actPk(a))}')"></span><span class="tx"><b>${esc(actName(a))}${actWhoTxt(a) ? ` · ${esc(actWhoTxt(a))}` : ""}</b><small>${esc(sub)}</small>${(a.kit || []).length ? `<small>Bring: ${esc(a.kit.join(", "))}</small>` : ""}${due ? `<small class="act-due">${esc(due.t || "Payment")} due ${esc(fmtDay(due.d, { day: "numeric", month: "short" }))}</small>` : ""}${hol ? `<small>School holidays, back ${esc(fmtDay(n, { weekday: "short", day: "numeric", month: "short" }))}</small>` : ""}</span><span class="go">${ic("chev")}</span></button>`; };
+  const nx = withNext.find(x => x.n), upP = ptList ? ptList().filter(p => p.d >= t).sort((x, y) => x.d < y.d ? -1 : 1)[0] : null;
+  const nxTxt = nx ? "Next: " + actName(nx.a) + " · " + (nx.n === t ? "today" : nx.n === addD(t, 1) ? "tomorrow" : fmtDay(nx.n, { weekday: "short" })) + (nx.a.m ? " " + fmt12(nx.a.m).replace(/\s?([AP])M$/i, (m, x) => x.toLowerCase() + "m") : "") : "";
+  const hero = `<div class="sb-hero act-hero"><span class="art" aria-hidden="true">${ic("act")}${week.length ? `<em>${week.length}</em>` : ""}</span><div class="tx"><small>${L.length ? "This week" : "Activities"}</small><b>${!L.length ? "Nothing added yet" : week.length ? week.length + (week.length === 1 ? " activity" : " activities") : "Nothing this week"}</b><span>${nxTxt ? esc(nxTxt) : upP ? esc(upP.t) + " · " + esc(fmtDay(upP.d, { weekday: "short", day: "numeric", month: "short" })) : "Clubs, classes and hobbies, with kit reminders"}</span></div></div>`;
+  $("p-acts").innerHTML = pageHero("acts", {}) + hero +
     (kidsAny && L.length && !isSolo() && !isFlat() ? `<div class="seg">${[["", "Everyone"], ["kids", "Kids"], ["adults", "Adults"]].map(([k, l]) => `<button type="button" class="${actF === k ? "on" : ""}" onclick="actFilter('${k}')">${l}</button>`).join("")}</div>` : "") +
-    (!L.length ? `<button type="button" class="pin-empty" onclick="actOpen()">${ic("act")}<span><b>Add an activity</b><small>${isSolo() ? "Your clubs, classes and hobbies, with kit reminders" : "Clubs, classes and hobbies, with kit reminders the night before"}</small></span></button>` :
-      (week.length ? kHead("This week", week.length + (week.length === 1 ? " activity" : " activities")) + `<div class="list">${week.map(card).join("")}</div>` : "") +
+    (!L.length ? `<div class="nothing">No activities yet. Tap + to add a club, class or hobby.</div>` :
+      (week.length ? kHead("This week") + `<div class="list">${week.map(card).join("")}</div>` : "") +
       (later.length ? kHead(week.length ? "Later" : "Activities") + `<div class="list">${later.map(card).join("")}</div>` : "") +
       (!show.length ? `<div class="nothing">Nothing here yet</div>` : "")) +
     actSugSection() + ptSection() +
-    `<div class="rows" style="margin-top:16px"><button type="button" class="row" onclick="findOpen()"><span class="ic">${ic("search")}</span><span>Find something new${PLUS_TAG}<small>${isSolo() || isFlat() ? "Clubs, classes and groups near you" : "Clubs and classes near you, for kids and adults"}</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button><button type="button" class="row" onclick="ptOpen()"><span class="ic">${ic("spark")}</span><span>Plan an event<small>Parties and get-togethers, with an invitation link</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button><button type="button" class="row" onclick="intOpen()"><span class="ic">${ic("star")}</span><span>Your interests<small>${esc(intSummary())}</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button></div>`;
+    `<div class="rows" style="margin-top:16px"><button type="button" class="row" onclick="findOpen()"><span class="ic">${ic("globe")}</span><span>Find something new${PLUS_TAG}<small>Corkboard searches the web for ${isSolo() || isFlat() ? "clubs, classes and groups" : "clubs and classes"} near you</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button><button type="button" class="row" onclick="ptOpen()"><span class="ic">${ic("spark")}</span><span>Plan an event<small>Parties and get-togethers, with an invitation link</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button><button type="button" class="row" onclick="intOpen()"><span class="ic">${ic("star")}</span><span>Your interests<small>${esc(intSummary())}</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button></div>`;
 }
 window.actFilter = k => { actF = k; renderActs(); };
 
@@ -8373,7 +8425,7 @@ window.actSave = () => {
   if (!ac.d) return toast(ac.r === "n" ? "Pick a date" : "Pick a day");
   if (!ac.ps.length && P().length) return toast("Pick who it's for");
   const o = { id: ac._id || uid(), t: name, k: ac.k || "other", ps: ac.ps, r: ac.r, d: ac.d, m: ac.m || "", m2: ac.m2 || "", place: String(ac.place || "").trim().slice(0, 80),
-    kit: String(ac._kit || "").split(",").map(s => s.trim()).filter(Boolean).slice(0, 12), due: (ac.due || []).slice(0, 12), ph: ac.ph && Number.isInteger(ac.ph.id) ? { id: ac.ph.id, by: String(ac.ph.by || "").slice(0, 60) } : null, link: String(ac.link || "").trim().slice(0, 300), term: !!ac.term, rk: !!ac.rk, skip: ac.skip || [], by: ac.by || meId(), at: ac.at || Date.now() };
+    kit: String(ac._kit || "").split(",").map(s => s.trim()).filter(Boolean).slice(0, 12), due: (ac.due || []).slice(0, 12), pk: actPkOk(ac.pk) ? ac.pk : "", link: String(ac.link || "").trim().slice(0, 300), term: !!ac.term, rk: !!ac.rk, skip: ac.skip || [], by: ac.by || meId(), at: ac.at || Date.now() };
   const L = actList(), i = L.findIndex(x => x.id === o.id); if (i >= 0) L[i] = o; else L.push(o);
   closeSheet(); save(); toast(i >= 0 ? "Activity saved" : name + " added"); render();
 };
@@ -8388,11 +8440,11 @@ const intMine = () => { const m = me(); return (m && m.likes) || []; };
 const intSummary = () => { const L = intMine(); return L.length ? L.slice(0, 3).join(", ") + (L.length > 3 ? " and " + (L.length - 3) + " more" : "") : "What you enjoy, for suggestions"; };
 let intPick = [];
 window.intOpen = () => { const m = me(); if (!m) return setMe(); intPick = (m.likes || []).slice();
-  sheet({ c: "ink", dark: true, icon: "star", tag: esc(m.n), title: "Your interests", sub: "Helps Corkboard suggest things you'll enjoy", body: `<div id="intBody"></div>` }); intDraw(); };
+  sheet({ c: "meal", icon: "star", tag: esc(m.n), title: "Your interests", sub: "Helps Corkboard suggest things you'll enjoy", body: `<div id="intBody"></div>` }); intDraw(); };
 function intDraw() {
-  const c = t => `<button type="button" class="chip${intPick.includes(t) ? " on" : ""}" onclick='intTog(${JSON.stringify(t)})'>${intPick.includes(t) ? ic("tick") : ""}${esc(t)}</button>`;
+  const c = t => `<button type="button" class="chip${intPick.includes(t) ? " on" : ""}" onclick='intTog(${JSON.stringify(t)})'><span class="fkt">${esc(t)}</span></button>`;
   const own = intPick.filter(t => !INT_SPORT.includes(t) && !INT_OTHER.includes(t));
-  $("intBody").innerHTML = kHead("Sports") + `<div class="sit-exp">${INT_SPORT.map(c).join("")}</div>` + kHead("Other things") + `<div class="sit-exp">${INT_OTHER.concat(own).map(c).join("")}</div>` +
+  $("intBody").innerHTML = kHead("Sports", "Pick any") + `<div class="fd-chips fd-k fd-c">${INT_SPORT.map(c).join("")}</div>` + kHead("Other things") + `<div class="fd-chips fd-k fd-c">${INT_OTHER.concat(own).map(c).join("")}</div>` +
     `<div class="rows" style="margin-top:14px"><label class="row"><span class="ic">${ic("plus")}</span><input class="rin" id="intNew" maxlength="30" placeholder="Add your own"/></label></div>` +
     `<p class="hint" style="margin:4px 4px 16px;line-height:1.6">Only used for suggestions in Activities. Change them any time.</p>` + cta("Save", "intSave()");
   const n = $("intNew"); n.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); intAdd(); } });
@@ -8405,31 +8457,19 @@ window.intSave = () => { const v = noEmoji(($("intNew") || {}).value || "").trim
 const ACT_PHQ = { football: "football pitch", swimming: "swimming pool lanes", dance: "ballet shoes", gymnastics: "gymnastics rings", martial: "karate belt", music: "piano keys", scouts: "campfire tent", drama: "theatre stage", art: "paint brushes",
   golf: "golf ball tee", tennis: "tennis ball court", badminton: "badminton shuttlecock", running: "running shoes track", gym: "dumbbells gym", yoga: "yoga mat", climbing: "climbing wall", rugby: "rugby ball", cricket: "cricket bat ball", cycling: "bicycle road", other: "hobby" };
 let acPh = null;
+/* a built-in photo for every kind of activity (chosen from Pexels, no logos or faces). Anyone can pick a different one from the same set */
+const actImg = k => "img/act/" + (ACT_KINDS.some(x => x[0] === k) ? k : "other") + ".jpg";
+const actPkOk = k => !!k && ACT_KINDS.some(x => x[0] === k);
+const actPk = a => actPkOk(a.pk) ? a.pk : a.k;
+const actPhOk = () => false;
 function actPhotoBlock(x) {
-  const pick = x.ph && x.ph.id;
-  let h = kHead("Photo", "Optional") + `<div class="rows"><button type="button" class="row" onclick="actPhOpen()">${pick ? `<span class="ic act-phs" style="background-image:url('${PX(x.ph.id, 120)}')"></span>` : `<span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("img")}</span>`}<span>${pick ? "Change the photo" : "Add a photo"}<small>${pick && x.ph.by ? "Photo by " + esc(x.ph.by) + " on Pexels" : "Free photos from Pexels, or keep the emoji"}</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button></div>`;
-  if (acPh) { const L = acPh.list;
-    h += `<div class="act-phq"><div class="rows"><label class="row"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("search")}</span><input type="text" id="acPhQ" value="${esc(acPh.q)}" placeholder="e.g. golf course" onkeydown="if(event.key==='Enter')actPhFind()"/></label></div>` +
-      (acPh.busy ? `<div class="rs-wait ml-wait"><span class="rs-spin"></span><b>Finding photos…</b></div>` : acPh.err ? `<div class="hint ml-ai-note">${esc(acPh.err)}. <button type="button" class="lnk" onclick="actPhFind()">Try again</button></div>` :
-        `<div class="act-phg">${L.map((p, i) => `<button type="button" class="act-pht${pick === p.id ? " on" : ""}" style="background-color:${p.c || "var(--card)"};background-image:url('${PX(p.id, 280)}')" aria-label="${esc(p.alt || "Photo")}" onclick="actPhPick(${i})"></button>`).join("")}</div>` +
-        (L.length ? `<p class="hint act-phc">Photos from Pexels. Tap one to use it.</p>` : `<div class="nothing">No photos for that. Try other words</div>`)) +
-      `<div class="act-pha"><button type="button" class="btn2" onclick="actPhFind()">${ic("search")}Search</button>${pick ? `<button type="button" class="btn2" onclick="actPhNone()">Use the emoji</button>` : ""}</div></div>`;
-  }
+  const cur = actPk(x), own = actPkOk(x.pk) && x.pk !== x.k;
+  let h = kHead("Photo", "Optional") + `<div class="rows"><button type="button" class="row" onclick="actPhOpen()"><span class="ic act-phs"><img src="${actImg(cur)}" alt=""/></span><span>${acPh ? "Close the photos" : "Choose a photo"}<small>${own ? "Using the " + esc((ACT_KINDS.find(k => k[0] === cur) || [])[2] || "") + " photo" : "Pick from Corkboard's photos"}</small></span><span class="v"><span class="chev">${ic(acPh ? "x" : "chev")}</span></span></button></div>`;
+  if (acPh) h += `<div class="act-phg">${ACT_KINDS.map(k => `<button type="button" class="act-pht${cur === k[0] ? " on" : ""}" style="background-image:url('${actImg(k[0])}')" aria-label="${esc(k[2])} photo" onclick="actPhPick('${k[0]}')"><span class="act-phb">${esc(k[2])}</span></button>`).join("")}</div>`;
   return h;
 }
-window.actPhOpen = () => { if (acPh) { acPh = null; return actDraw(); } acPh = { q: ACT_PHQ[ac.k] || (ac.t || "").toLowerCase() || "hobby", list: [], busy: false, err: "" }; actDraw(); actPhFind(); };
-window.actPhFind = async () => {
-  if (!acPh) return; const i = $("acPhQ"); if (i) acPh.q = noEmoji(i.value).trim().slice(0, 60); if (!acPh.q) return toast("Say what to search for");
-  if (!signedIn() || !/^https?:$/.test(location.protocol)) { acPh.err = "Sign in with your family account to search photos"; return actDraw(); }
-  acPh.busy = true; acPh.err = ""; actDraw();
-  try { const tok = await sync.user.getIdToken(), r = await fetch("/api/photos", { method: "POST", headers: await apiHeaders(tok), body: JSON.stringify({ q: acPh.q }) }), j = await r.json().catch(() => ({}));
-    if (!r.ok) throw { msg: j.error || (r.status === 404 ? "Photos aren't set up on this site yet" : "Photos didn't load this time") };
-    if (!acPh) return; acPh.list = (j.photos || []).filter(p => Number.isInteger(p.id)).slice(0, 12);
-  } catch (e) { if (acPh) acPh.err = (e && e.msg) || "Photos didn't load this time"; }
-  if (acPh) { acPh.busy = false; actDraw(); }
-};
-window.actPhPick = i => { const p = acPh && acPh.list[i]; if (!p) return; ac.ph = { id: p.id, by: p.by }; acPh = null; actDraw(); toast("Photo added. Save to keep it"); };
-window.actPhNone = () => { ac.ph = null; acPh = null; actDraw(); };
+window.actPhOpen = () => { acPh = acPh ? null : {}; actDraw(); };
+window.actPhPick = k => { if (!actPkOk(k)) return; ac.pk = k === ac.k ? "" : k; acPh = null; actDraw(); };
 /* ---------- Events and invitations: a party with a link other parents open in their browser ----------
    A party: { id, t, who person, d, m, m2, place, note, theme, by reply-by, diet ask about food?, inv how many invited,
    due [{ t, d }], rid link id, key, at }. The invitation is encrypted on this phone with a key that only travels in the link.
@@ -8485,7 +8525,7 @@ function ptDraw() {
   const kids = P().filter(p => p.kid), ppl = kids.length ? kids : P();
   b.innerHTML = (ppl.length > 1 || kids.length ? kHead("Whose party") + `<div class="who">${ppl.map(p => `<button type="button" class="${x.who === p.id ? "on" : ""}" onclick="ptSet('who','${x.who === p.id ? "" : p.id}')">${av(p, 50)}${esc(p.n)}</button>`).join("")}</div>` : "") +
     `<div class="rows">` + row("cal", "Date", `<input type="date" value="${x.d}" min="${T()}" onchange="ptSet('d',this.value)"/>`) + row("clock", "Starts at", `<input type="time" value="${x.m}" onchange="ptSet('m',this.value,1)"/>`) + row("clock", "Ends at", `<input type="time" value="${x.m2}" onchange="ptSet('m2',this.value,1)"/>`) + `</div>` +
-    `<div class="rows">` + row("pin", "Where", `<input type="text" value="${esc(x.place)}" placeholder="e.g. Jump Inc, Gosforth" oninput="pt.place=this.value"/>`) + row("note", "Note", `<input type="text" value="${esc(x.note)}" placeholder="e.g. Bring grippy socks" oninput="pt.note=this.value"/>`) + `<button type="button" class="row" onclick="ptFindVenue()"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("search")}</span><span>Find a venue${PLUS_TAG}<small>Corkboard searches for places near you</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button></div>` +
+    `<div class="rows">` + row("pin", "Where", `<input type="text" value="${esc(x.place)}" placeholder="e.g. Jump Inc, Gosforth" oninput="pt.place=this.value"/>`) + row("note", "Note", `<input type="text" value="${esc(x.note)}" placeholder="e.g. Bring grippy socks" oninput="pt.note=this.value"/>`) + `<button type="button" class="row" onclick="ptFindVenue()"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("globe")}</span><span>Find a venue${PLUS_TAG}<small>Corkboard searches the web for places near you</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button></div>` +
     kHead("Pick a look") + `<div class="inv-grid">${ptOwnTile(x)}${PT_THEMES.map(([k, n, bg, em]) => `<button type="button" class="inv-th${x.theme === k ? " on" : ""}" onclick="ptSet('theme','${k}')"><span class="inv-art" style="background:${bg}">${em}</span><b>${esc(n)}</b></button>`).join("")}</div>` +
     `<div id="ptBes">${ptBesBody(x)}</div>` +
     kHead("Replies") + `<div class="rows">` + row("cal", "Reply by", `<input type="date" value="${x.by}" ${x.d ? `max="${x.d}"` : ""} onchange="ptSet('by',this.value,1)"/>`) +
@@ -8659,18 +8699,28 @@ let fd = null;
 const FD_WHEN = [["", "Any time"], ["weekday evenings", "Weekday evenings"], ["Saturday", "Saturdays"], ["Sunday", "Sundays"], ["weekday daytime", "Weekday daytime"]];
 window.findOpen = (kind, q, whoId) => {
   const m = me(), kid = P().find(p => p.kid), venue = kind === "venue", k = venue && pt ? ptKid(pt) : null;
-  fd = { kind: kind || "club", q: q || "", who: venue ? "" : whoId || (actF === "kids" && kid ? kid.id : m ? m.id : ""), when: "", area: S.actArea || "", res: null, busy: false,
-    kinds: [], count: venue && pt && pt.inv ? String(pt.inv) : "", age: k ? ptTurns(k, pt.d) || rsAge(k) : "", budget: "", food: "", travel: "", extra: "" };
-  sheet({ c: "meal", icon: "spark", tag: venue ? "Find a venue" : "Find something new", title: venue ? "Where to hold it" : "What are you looking for?", sub: "Corkboard searches the web for real places near you", body: `<div id="fdBody"></div>` });
+  const isK = q && ACT_KINDS.some(k => k[2] === q);
+  const one = !venue && isK ? ACT_KINDS.find(k => k[2] === q) : null;
+  fd = { kind: kind || "club", one: one ? one[0] : "", look: [], lvl: "", q: isK ? "" : q || "", who: venue ? "" : whoId || (actF === "kids" && kid ? kid.id : m ? m.id : ""), when: "", area: S.actArea || "", res: null, busy: false,
+    kinds: isK ? [q] : [], count: venue && pt && pt.inv ? String(pt.inv) : "", age: k ? ptTurns(k, pt.d) || rsAge(k) : "", budget: "", food: "", travel: "", extra: "" };
+  sheet({ c: "meal", icon: "globe", tag: venue ? "Find a venue" : one ? "Find nearby" : "Find something new", title: venue ? "Where to hold it" : one ? one[2] : "Clubs and classes", sub: one ? (FD_SUB[one[0]] || "Clubs and classes") + " near you" : "Corkboard finds real places near you", body: `<div id="fdBody"></div>` });
   findDraw();
 };
+/* One activity: its own title, photo and questions */
+const FD_SUB = { football: "Teams and training", swimming: "Lessons and clubs", dance: "Dance classes", gymnastics: "Gym clubs and classes", martial: "Martial arts clubs", music: "Music teachers and lessons", scouts: "Scout and Guide groups", drama: "Drama groups and classes", art: "Art and craft classes", golf: "Golf clubs and lessons", tennis: "Tennis clubs and lessons", badminton: "Badminton clubs and sessions", running: "Running clubs", gym: "Gyms and classes", yoga: "Yoga and pilates classes", rugby: "Rugby clubs", cricket: "Cricket clubs", climbing: "Climbing walls and clubs", cycling: "Cycling clubs and lessons" };
+const FD_LOOK = { football: ["Team to join", "Training sessions", "Holiday camp"], swimming: ["Swimming lessons", "Stroke improvers", "Swimming club"], dance: ["Ballet", "Street dance", "Tap or modern"], gymnastics: ["Fun classes", "Trampolining", "Competitive squad"], martial: ["Karate", "Judo", "Taekwondo"], music: ["Piano", "Guitar", "Drums", "Singing"], scouts: ["Beavers, Cubs or Scouts", "Rainbows, Brownies or Guides"], drama: ["Weekly class", "Holiday workshop", "Shows"], art: ["Weekly class", "Pottery", "Holiday workshop"], golf: ["Lessons", "Junior section", "Driving range"], tennis: ["Lessons", "Club to join", "Holiday camp"], badminton: ["Lessons", "Club nights", "Casual play"], running: ["Running club", "Couch to 5K", "Junior parkrun"], gym: ["Gym membership", "Fitness classes", "Personal trainer"], yoga: ["Yoga", "Pilates", "Kids yoga"], rugby: ["Team to join", "Tag rugby", "Training sessions"], cricket: ["Team to join", "Junior training", "Nets"], climbing: ["Bouldering", "Kids club", "Taster session"], cycling: ["Cycling lessons", "Club rides", "Mountain biking"] };
+const FD_LVL = [["", "Any level"], ["complete beginner", "New to it"], ["some experience", "Done a bit"], ["experienced", "Experienced"]];
+window.findAny = () => { fdKeep(); const x = fd; findOpen("club", x.q, x.who); fd.area = x.area; fd.when = x.when; findDraw(); };
 const FD_KINDS = ["Soft play", "Trampolines", "Swimming", "Sports", "Crafts or pottery", "Animals or science", "Laser tag", "Bowling", "Hall hire", "Outdoors"];
 const FD_BUDGET = [["", "Any"], ["under £150", "Under £150"], ["£150 to £300", "£150–£300"], ["over £300", "£300+"]];
 const FD_FOOD = [["", "Doesn't matter"], ["included in the package", "Included"], ["we'll bring our own", "We'll bring our own"]];
 const FD_FAR = [["", "Anywhere nearby"], ["very close, under 10 minutes", "Close by"], ["up to 20 minutes' drive", "Up to 20 mins"]];
-const fdChips = (key, L, multi) => `<div class="fd-chips">${L.map(([k, l]) => { const on = multi ? fd[key].includes(k) : fd[key] === k; return `<button type="button" class="chip${on ? " on" : ""}" onclick="findPick('${key}','${esc(k)}',${multi ? 1 : 0})">${esc(l)}</button>`; }).join("")}</div>`;
+const fdChips = (key, L, multi) => `<div class="fd-chips${key === "kinds" ? " fd-kv fd-c" : ""}">${L.map(([k, l]) => { const on = multi ? fd[key].includes(k) : fd[key] === k; return `<button type="button" class="chip${on ? " on" : ""}" onclick="findPick('${key}','${esc(k)}',${multi ? 1 : 0})"><span class="fkt">${esc(l)}</span></button>`; }).join("")}</div>`;
 function fdKeep() { [["fdQ", "q"], ["fdA", "area"], ["fdN", "count"], ["fdG", "age"], ["fdX", "extra"]].forEach(([id, k]) => { const e = $(id); if (e) fd[k] = e.value; }); }
-window.findPick = (k, v, multi) => { fdKeep(); if (multi) fd[k] = fd[k].includes(v) ? fd[k].filter(x => x !== v) : fd[k].concat(v); else fd[k] = v; findDraw(); };
+window.findPick = (k, v, multi) => { fdKeep();
+  if (multi) { if (!fd[k].includes(v) && k === "kinds" && fd.kind !== "venue" && fd[k].length >= 3) return toast("Pick up to 3 at a time");
+    fd[k] = fd[k].includes(v) ? fd[k].filter(x => x !== v) : fd[k].concat(v); } else fd[k] = v;
+  findDraw(); };
 function findVenueForm(row) {
   const x = fd, when = pt && pt.d ? fmtDay(pt.d, { weekday: "short", day: "numeric", month: "short" }) + (pt.m ? " · " + fmt12(pt.m) : "") : "";
   return kHead("What kind of party", "Pick any") + fdChips("kinds", FD_KINDS.map(k => [k, k]), 1) +
@@ -8686,23 +8736,27 @@ function findVenueForm(row) {
 function findDraw() {
   const x = fd, b = $("fdBody"); if (!b) return;
   const row = (icon, label, ctl) => `<label class="row"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic(icon)}</span>${label}${ctl}</label>`;
-  if (x.busy) { b.innerHTML = `<div class="rs-wait"><span class="rs-spin"></span><b>Corkboard is searching near ${esc(x.area)}…</b><small>This can take up to a minute</small></div>`; return; }
+  if (x.busy) { b.innerHTML = `<div class="rs-wait"><span class="rs-spin"></span><b>Corkboard is searching the web near ${esc(x.area)}…</b><small>This can take up to a minute</small></div>`; return; }
   if (x.res) return findRes();
   const venue = x.kind === "venue", ppl = P();
-  if (venue) { b.innerHTML = findVenueForm(row) + `<p class="hint fd-hint">${PLUS_TAG} Only type a town or area, not your address. Corkboard sends what you've picked here to search the web.</p>` + cta("Search", "findGo()") + (pt ? `<button type="button" class="btn2 fd-back" onclick="ptResume()">${ic("chevL")}Back to the event</button>` : ""); return; }
-  b.innerHTML = (venue ? "" : `<div class="scrollx fd-k">${ACT_KINDS.filter(k => k[0] !== "other").map(([k, e, l]) => `<button type="button" class="chip${x.q === l ? " on" : ""}" onclick="findSet('q','${esc(l)}')">${e} ${esc(l)}</button>`).join("")}</div>`) +
-    `<div class="rows">` + row("search", "What", `<input type="text" id="fdQ" value="${esc(x.q)}" placeholder="${venue ? "e.g. soft play party for 15 kids" : "e.g. tennis lessons for beginners"}" oninput="fd.q=this.value"/>`) +
+  if (venue) { b.innerHTML = findVenueForm(row) + `<p class="hint fd-hint">${PLUS_TAG} Only type a town or area, not your address. Corkboard sends what you've picked here to search the web.</p>` + cta("Search the web", "findGo()") + (pt ? `<button type="button" class="btn2 fd-back" onclick="ptResume()">${ic("chevL")}Back to the event</button>` : ""); return; }
+  const one = x.one && ACT_KINDS.find(k => k[0] === x.one);
+  b.innerHTML = (one ? `<div class="fd-ph" style="background-image:url('${actImg(one[0])}')"><span>${one[1]}</span></div>` + (FD_LOOK[one[0]] ? kHead("Looking for", "Pick any") + `<div class="fd-chips fd-k fd-c">${FD_LOOK[one[0]].map(l => `<button type="button" class="chip${x.look.includes(l) ? " on" : ""}" onclick="findPick('look','${esc(l)}',1)"><span class="fkt">${esc(l)}</span></button>`).join("")}</div>` : "") +
+    kHead("Level") + `<div class="fd-chips fd-k fd-c">${FD_LVL.map(([k, l]) => `<button type="button" class="chip${x.lvl === k ? " on" : ""}" onclick="findSet('lvl','${k}')"><span class="fkt">${esc(l)}</span></button>`).join("")}</div>` :
+    venue ? "" : kHead("What kind", "Pick up to 3") + `<div class="fd-chips fd-k">${ACT_KINDS.filter(k => k[0] !== "other").map(([k, e, l]) => `<button type="button" class="chip${x.kinds.includes(l) ? " on" : ""}" onclick="findPick('kinds','${esc(l)}',1)">${e}<span class="fkt">${esc(l)}</span></button>`).join("")}<button type="button" class="chip" onclick="const e=$('fdQ');if(e){e.focus();e.scrollIntoView({block:'center'})}">⭐<span class="fkt">Something else</span></button></div>`) +
+    `<div class="rows">` + row("globe", venue ? "What" : "Also", `<input type="text" id="fdQ" value="${esc(x.q)}" placeholder="${venue ? "e.g. soft play party for 15 kids" : one ? "e.g. near a school" : "e.g. chess, coding"}" oninput="fd.q=this.value"/>`) +
     row("pin", "Area", `<input type="text" id="fdA" value="${esc(x.area)}" placeholder="e.g. Gosforth" oninput="fd.area=this.value"/>`) + `</div>` +
     (!venue && ppl.length > 1 ? kHead("Who's it for") + `<div class="who">${ppl.map(p => `<button type="button" class="${x.who === p.id ? "on" : ""}" onclick="findSet('who','${x.who === p.id ? "" : p.id}')">${av(p, 50)}${esc(p.n)}</button>`).join("")}</div>` : "") +
-    (!venue ? kHead("When suits") + `<div class="scrollx">${FD_WHEN.map(([k, l]) => `<button type="button" class="chip${x.when === k ? " on" : ""}" onclick="findSet('when','${k}')">${esc(l)}</button>`).join("")}</div>` : "") +
+    (!venue ? kHead("When suits") + `<div class="fd-chips fd-k fd-c">${FD_WHEN.map(([k, l]) => `<button type="button" class="chip${x.when === k ? " on" : ""}" onclick="findSet('when','${k}')"><span class="fkt">${esc(l)}</span></button>`).join("")}</div>` : "") +
     `<p class="hint fd-hint">${PLUS_TAG} Only type a town or area, not your address. Corkboard sends what you've picked here to search the web.</p>` +
-    cta("Search", "findGo()") + (venue && pt ? `<button type="button" class="btn2 fd-back" onclick="ptResume()">${ic("chevL")}Back to the event</button>` : "");
+    cta("Search the web", "findGo()") + (one ? `<button type="button" class="del" onclick="findAny()">Look for something else</button>` : "") + (venue && pt ? `<button type="button" class="btn2 fd-back" onclick="ptResume()">${ic("chevL")}Back to the event</button>` : "");
 }
 window.findSet = (k, v) => { fdKeep(); fd[k] = v; findDraw(); };
 window.findGo = async () => {
   fdKeep(); const x = fd, venue = x.kind === "venue";
   if (venue) x.q = x.kinds.length ? x.kinds.join(" or ") + " party venue" : "children's party venue";
-  const q = noEmoji(x.q || "").trim().slice(0, 80), area = noEmoji(x.area || "").trim().slice(0, 60);
+  const typed = venue ? "" : noEmoji(x.q || "").trim();
+  const q = venue ? noEmoji(x.q || "").trim().slice(0, 80) : (x.one ? [(ACT_KINDS.find(k => k[0] === x.one) || [])[2], x.look.join(" or "), x.lvl ? "for someone " + (x.lvl === "experienced" ? "experienced" : x.lvl === "some experience" ? "with some experience" : "who is a complete beginner") : "", typed] : [x.kinds.join(", "), typed]).filter(Boolean).join(". ").slice(0, 160), area = noEmoji(x.area || "").trim().slice(0, 60);
   if (!q) return toast(x.kind === "venue" ? "Say what kind of place" : "Pick or type what you're looking for");
   if (!area) { const a = $("fdA"); a && a.focus(); return toast("Add your town or area"); }
   if (/\b[a-z]{1,2}\d[a-z\d]?\s*\d[a-z]{2}\b/i.test(area) || /^\d+\s/.test(area)) return toast("Just the town or area, please. No postcode or house number");
@@ -8712,11 +8766,11 @@ window.findGo = async () => {
   const p = person(x.who), age = p && p.kid ? rsAge(p) : "";
   const who = p ? (p.kid ? (age ? "a " + age + " year old" : "a child") : "an adult") : "";
   const likes = p && (p.likes || []).length ? "They enjoy " + p.likes.slice(0, 6).join(", ") : "";
-  x.busy = true; x.area = area; x.q = q; findDraw();
+  x.busy = true; x.area = area; if (venue) x.q = q; findDraw();
   const vk = venue ? { kinds: x.kinds.join(", "), count: String(parseInt(x.count, 10) || ""), age: String(parseInt(x.age, 10) || ""), budget: x.budget, food: x.food, travel: x.travel,
     when: pt && pt.d ? fmtDay(pt.d, { weekday: "long", day: "numeric", month: "long" }) + (pt.m ? " " + fmt12(pt.m) : "") : "" } : {};
   const extra = venue ? noEmoji(x.extra || "").trim().slice(0, 300) : likes;
-  try { let r = await rsApi(Object.assign({ mode: "find", kind: x.kind, q, area, who: venue ? "" : who, when: x.when, extra }, vk));
+  try { let r = await rsApi(Object.assign({ mode: "find", kind: x.kind, q, kinds: venue ? undefined : x.kinds.join(", "), area, who: venue ? "" : who, when: x.when, extra }, vk));
     for (let i = 0; i < 5 && !r.done; i++) { if (!$("fdBody")) return; r = await rsApi({ mode: "find", state: r.state }); }
     if (!r.done) throw { msg: "The search took too long" };
     x.res = r.result || { items: [] };
@@ -8737,13 +8791,14 @@ function findRes() {
     <div class="fd-acts"><button type="button" class="btn2" onclick="findWeb(${i})">${ic("ext")}Website</button><button type="button" class="fd-use" onclick="findAdd(${i})">${ic(venue ? "tick" : "plus")}${venue ? "Use this" : "Add"}</button></div></div>`; };
   b.innerHTML = (L.length ? kHead(L.length + (venue ? (L.length === 1 ? " venue" : " venues") : (L.length === 1 ? " place" : " places")) + " near " + esc(x.area), venue ? "Best match first" : "") + L.map(it).join("") : `<div class="nothing">Nothing came back for that. Try a wider area or fewer choices</div>`) +
     `<div class="ptip fd-tip"><span class="pi">${ic("shield")}</span><span><b>Check before you ${venue ? "book" : "sign up"}</b><small>${venue ? "Prices, dates and what's included change, so check with the venue before you book." : "Check prices and times on their site. For children's clubs, ask if coaches are DBS checked and if the club is affiliated with its sport's national body."}</small></span></div>` +
-    `<button type="button" class="btn2 act-due-btn" onclick="fd.res=null;findDraw()">${ic("search")}Change the search</button>` + (venue && pt ? `<button type="button" class="btn2 act-due-btn" onclick="ptResume()">${ic("chevL")}Back to the event</button>` : "");
+    `<button type="button" class="btn2 act-due-btn" onclick="fd.res=null;findDraw()">${ic("globe")}Change the search</button>` + (venue && pt ? `<button type="button" class="btn2 act-due-btn" onclick="ptResume()">${ic("chevL")}Back to the event</button>` : "");
 }
 window.findWeb = i => { const r = ((fd && fd.res && fd.res.items) || [])[i]; if (r && /^https:\/\//.test(r.url)) window.open(r.url, "_blank", "noopener"); };
 window.findAdd = i => {
   const r = ((fd && fd.res && fd.res.items) || [])[i]; if (!r) return;
   if (fd.kind === "venue") { if (pt) { pt.place = (r.name + (r.where ? ", " + r.where : "")).slice(0, 80); ptResume(); } return; }
-  const kd = ACT_KINDS.find(k => k[2] === fd.q), who = fd.who;
+  const txt = ((r.type || "") + " " + (r.what || "") + " " + r.name).toLowerCase();
+  const kd = ACT_KINDS.find(k => fd.kinds.includes(k[2]) && k[2].toLowerCase().split(/ or |, /).some(n => txt.includes(n))) || (fd.kinds.length === 1 ? ACT_KINDS.find(k => k[2] === fd.kinds[0]) : null) || ACT_KINDS.find(k => k[0] !== "other" && txt.includes(k[0])), who = fd.who;
   actOpen();
   Object.assign(ac, { k: kd ? kd[0] : "other", t: r.name.slice(0, 60), place: (r.where || "").slice(0, 80), link: /^https:\/\//.test(r.url) ? r.url.slice(0, 300) : "", note: [r.when, r.price].filter(Boolean).join(" · ").slice(0, 140) });
   if (kd) { ac._kit = kd[3]; ac.kit = kd[3].split(/,\s*/); }
@@ -8826,9 +8881,10 @@ function actSugs() {
     const w = k.toLowerCase().split(/\s+/)[0]; if (L.some((a, i) => (a.ps || []).includes(p.id) && have[i].includes(w))) return; out.push({ p, l: k }); }));
   return out.slice(0, 8);
 }
+const actSugImg = l => { const w = String(l).toLowerCase(), k = ACT_KINDS.find(k => k[0] !== "other" && (w.includes(k[0]) || k[2].toLowerCase().split(/ or |, /).some(n => w.includes(n.toLowerCase()) || n.toLowerCase().includes(w)))); return actImg(k ? k[0] : "other"); };
 function actSugSection() {
   const L = actSugs(); if (!L.length) return "";
-  return kHead("You might like", "From your interests") + `<div class="scrollx act-sugs">${L.map((x, i) => `<button type="button" class="act-sug" onclick="actSugGo(${i})"><span class="as-ic">${ic("search")}</span><b>${esc(x.l)}</b><small>${P().length > 1 ? "For " + esc(x.p.n) : "Find nearby"}</small></button>`).join("")}</div>`;
+  return kHead("You might like", "From your interests") + `<div class="scrollx act-sugs">${L.map((x, i) => `<button type="button" class="act-sug" aria-label="Find ${esc(x.l)} near you" onclick="actSugGo(${i})"><span class="as-ph" style="background-image:url('${actSugImg(x.l)}')"><span class="as-find">${ic("globe")}Find nearby</span></span><b>${esc(x.l)}</b><small>${P().length > 1 ? "For " + esc(x.p.n) : "Find nearby"}</small></button>`).join("")}</div>`;
 }
 window.actSugGo = i => { const x = actSugs()[i]; if (!x) return; const k = ACT_KINDS.find(k => k[2].toLowerCase() === x.l.toLowerCase()); findOpen("club", k ? k[2] : x.l, x.p.id); };
 /* functions that buttons call straight from their onclick, so they must be reachable from the page */

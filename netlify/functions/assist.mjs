@@ -76,9 +76,12 @@ function build(b) {
   }
   if (b.mode === "bespoke") {
     const kids = b.kids !== 0, kind = S(b.kind, 40) || "party";
-    if (!kids) return { model: BIG, tool: "invite", content: `Design an invitation for a UK ${kind.toLowerCase()} for adults.\n${S(b.kid, 30) ? "For: " + S(b.kid, 30) + "\n" : ""}${S(b.likes, 160) ? "They're into: " + S(b.likes, 160) + "\n" : ""}Event: ${S(b.t, 80)}\nWhen: ${S(b.when, 60)}\nWhere: ${S(b.place, 80)}\n` +
+    const pv = b.prev && typeof b.prev === "object" ? b.prev : null;
+    const ask = (S(b.ask, 300) ? "\nWhat they'd like (follow it where you can, as long as it fits the rules below): " + S(b.ask, 300) : "") +
+      (pv ? `\nThis is the current design. Change only what they ask for and keep the rest: headline "${S(pv.h, 60)}", words "${S(pv.p, 280)}", footer "${S(pv.foot, 60)}", colours ${S(pv.c1, 7)} and ${S(pv.c2, 7)}, emoji ${S(pv.em, 12)}.` : "");
+    if (!kids) return { model: BIG, tool: "invite", content: `Design an invitation for a UK ${kind.toLowerCase()} for adults.\n${S(b.kid, 30) ? "For: " + S(b.kid, 30) + "\n" : ""}${S(b.likes, 160) ? "They're into: " + S(b.likes, 160) + "\n" : ""}Event: ${S(b.t, 80)}\nWhen: ${S(b.when, 60)}\nWhere: ${S(b.place, 80)}${ask}\n` +
       `Write warm, friendly wording in British English that fits the occasion (for an anniversary, gently celebratory; for a BBQ or party, relaxed). Keep the headline about the event itself. Never describe or recreate logos, mascots or characters, and never suggest the event is official or endorsed by any brand or company. Pick tasteful colours with white text readable on them.` };
-    return { model: BIG, tool: "invite", content: `Design a children's ${kind.toLowerCase() === "birthday" ? "party" : kind.toLowerCase()} invitation.\nChild: ${S(b.kid, 30) || "the birthday child"}${S(b.age, 3) ? ", turning " + S(b.age, 3) : ""}\n${S(b.likes, 160) ? "They're into: " + S(b.likes, 160) + "\n" : ""}Event: ${S(b.t, 80)}\nWhen: ${S(b.when, 60)}\nWhere: ${S(b.place, 80)}\n` +
+    return { model: BIG, tool: "invite", content: `Design a children's ${kind.toLowerCase() === "birthday" ? "party" : kind.toLowerCase()} invitation.\nChild: ${S(b.kid, 30) || "the birthday child"}${S(b.age, 3) ? ", turning " + S(b.age, 3) : ""}\n${S(b.likes, 160) ? "They're into: " + S(b.likes, 160) + "\n" : ""}Event: ${S(b.t, 80)}\nWhen: ${S(b.when, 60)}\nWhere: ${S(b.place, 80)}${ask}\n` +
       `Write warm, fun wording in British English that a parent would happily send. You can mention the child's interests by name in the words, but never describe or recreate logos, mascots or characters, and never suggest the event is official or endorsed by any brand, club or company. Keep it kind and suitable for young children. Pick bright colours with white text readable on them.` };
   }
   if (b.mode === "sortit") {

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20270101210327">
+<meta name="app-build" content="20270101215510">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -2441,6 +2441,15 @@ label.inv-th { cursor: pointer;}
 #p-acts .list > .act-card + .act-card { border-top: 0;}
 .act-card { align-items: center;}
 .act-card .thumb.act-ph { align-self: center; flex: none;}
+/* one rule for row icons: solid blue on pages (like Home and Settings), pale in pop-ups */
+:root [id^="p-"] .rows .row > .ic { background: var(--peri) !important; color: #fff !important; box-shadow: 0 6px 14px color-mix(in srgb, var(--peri) 30%, transparent);}
+:root [id^="p-"] .rows .row > .ic svg.i { color: #fff !important;}
+:root #sheet .rows .row > .ic, :root #sheet .ptip .pi { background: color-mix(in srgb, var(--peri) 12%, var(--card)) !important; color: var(--peri) !important; box-shadow: none !important;}
+:root #sheet .rows .row > .ic svg.i, :root #sheet .ptip .pi svg.i { color: var(--peri) !important;}
+:root[data-theme="dark"] #sheet .rows .row > .ic, :root[data-theme="dark"] #sheet .ptip .pi { background: color-mix(in srgb, var(--peri) 24%, var(--card)) !important; color: #b9b9ff !important;}
+:root[data-theme="dark"] #sheet .rows .row > .ic svg.i, :root[data-theme="dark"] #sheet .ptip .pi svg.i { color: #b9b9ff !important;}
+.scrollx.act-sugs + .k { margin-top: 24px;}
+:root #sheet .ptip .pi { background: var(--card) !important;}
 /* "Did you mean ...?" under the name box in pop-ups */
 .sheet .spell { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; padding: 6px 8px 6px 12px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 13.5px; font-weight: 600; box-shadow: 0 6px 14px rgba(0,0,0,.18);}
 .sheet .spell[hidden] { display: none;}

@@ -73,7 +73,12 @@ const FIND_TOOL = { name: "found", description: "Real local options found on the
     price: { type: "string", description: "Price as published, e.g. £4 a session, or empty if not shown" },
     where: { type: "string", description: "Area or address, short" },
     url: { type: "string", description: "Its own website or booking page, https" },
-    note: { type: "string", description: "One useful detail, under 12 words, e.g. Free first session" } }, required: ["name", "what", "when", "price", "where", "url", "note"] } } }, required: ["summary", "items"] } };
+    note: { type: "string", description: "One useful detail, under 12 words, e.g. Free first session. No phone numbers" },
+    type: { type: "string", description: "Short label, 1-2 words, e.g. Soft play, Trampolines, Pottery, Swimming, Hall hire" },
+    ages: { type: "string", description: "Ages it suits if published, e.g. 5-12, or empty" },
+    cap: { type: "string", description: "How many it holds if published, e.g. Up to 30 children, or empty" },
+    food: { type: "string", description: "yes if food is included in the package, no if not, or empty if unknown" },
+    why: { type: "string", description: "Why it fits what the family asked for, under 12 words" } }, required: ["name", "what", "when", "price", "where", "url", "note", "type", "ages", "cap", "food", "why"] } } }, required: ["summary", "items"] } };
 const STERMS_TOOL = { name: "sterms", description: "Term dates for a UK college or university, from its own website.", input_schema: { type: "object", properties: {
   found: { type: "boolean", description: "false if its own website doesn't give the dates" },
   name: { type: "string", description: "The college or university's name, as on its website" },
@@ -131,13 +136,15 @@ export default async (req) => {
     }
     if (b.mode === "find") {
       const st = b.state && Array.isArray(b.state.messages) ? b.state : null, venue = b.kind === "venue";
-      const q = String(b.q || "").slice(0, 80), area = String(b.area || "").slice(0, 60), who = String(b.who || "").slice(0, 60), when = String(b.when || "").slice(0, 40), extra = String(b.extra || "").slice(0, 120);
+      const q = String(b.q || "").slice(0, 80), area = String(b.area || "").slice(0, 60), who = String(b.who || "").slice(0, 60), when = String(b.when || "").slice(0, 60), extra = String(b.extra || "").slice(0, 300);
+      const vb = [b.kinds ? "Kinds of party they'd like: " + String(b.kinds).slice(0, 120) : "", b.count ? "Number of children: " + String(b.count).slice(0, 4) : "", b.age ? "Age of the birthday child: " + String(b.age).slice(0, 3) : "",
+        b.budget ? "Budget for the whole party: " + String(b.budget).slice(0, 30) : "", b.food ? "Food: " + String(b.food).slice(0, 40) : "", b.travel ? "How far they'll travel: " + String(b.travel).slice(0, 30) : "", when ? "Date: " + when : ""].filter(Boolean).join("\n");
       if (!st && (!q || !area)) return Response.json({ error: "Say what you're looking for and roughly where" }, { status: 400 });
       const msgs = st ? st.messages : [{ role: "user", content: venue
-        ? `Find places in or near ${area}, UK to hold: ${q}${who ? " for " + who : ""}${extra ? ". " + extra : ""}.`
+        ? `Find places in or near ${area}, UK to hold: ${q}${who ? " for " + who : ""}.\n${vb}${extra ? "\nAlso: " + extra : ""}\nOnly suggest places that fit the number of children, the age and the budget. If the date is given, prefer places that do parties on that day.`
         : `Find ${q} near ${area}, UK${who ? " for " + who : ""}${when ? ", ideally " + when : ""}${extra ? ". " + extra : ""}.` }];
       let forced = !!(st && st.forced);
-      const sys = `You help a UK family find real, current local ${venue ? "party and event venues" : "clubs, classes and activities"}. Search the web. Only list places that really exist, using their own website or booking page, a council or national body listing (for example the FA, Swim England, British Gymnastics or a council leisure centre), never made-up details. Prefer places close to the area given. Give up to 5. If a price or time isn't published, leave it empty rather than guessing. Use British English.`;
+      const sys = `You help a UK family find real, current local ${venue ? "party and event venues" : "clubs, classes and activities"}. Search the web. Only list places that really exist, using their own website or booking page, a council or national body listing (for example the FA, Swim England, British Gymnastics or a council leisure centre), never made-up details. Prefer places close to the area given. Give up to 5. If a price or time isn't published, leave it empty rather than guessing. Never include phone numbers. Write the summary as a short plain phrase, for example 5 venues near Gosforth. Use British English.`;
       for (let i = 0; i < 6; i++) {
         if (Date.now() - t0 > 14000) return Response.json({ done: false, state: { messages: msgs, forced } });
         const r = await ai({ model: RUN_MODEL, max_tokens: 2500, system: sys, messages: msgs,

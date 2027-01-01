@@ -164,6 +164,21 @@ async function runFamily(fam) {
     }
   }
 
+  // 3d. Activity and party payments: two days before one is due, in the morning
+  if (now >= at(today, MORNING_TIME) && now <= at(today, MORNING_UNTIL)) {
+    const dayOf = d => pd(d).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+    const kids = new Set((S.people || []).filter(p => p.kid).map(p => p.id));
+    const items = [];
+    for (const a of S.acts || []) for (const x of a.due || []) items.push({ k: "a" + a.id, t: a.t || "Activity", x, ps: a.ps || [] });
+    for (const p of S.parties || []) for (const x of p.due || []) items.push({ k: "p" + p.id, t: p.t || "Event", x, ps: [] });
+    for (const it of items) {
+      if (!it.x || !it.x.d || it.x.paid || dd(today, it.x.d) !== 2) continue;
+      const all = !it.ps.length || it.ps.some(id => kids.has(id));
+      queue("pay|" + it.k + "|" + it.x.d + "|" + String(it.x.t || "").slice(0, 30), ph => wants(ph, "acts") && (all || it.ps.includes(ph.p)),
+        `${it.x.t || "Payment"} due ${dayOf(it.x.d)}`, `For ${it.t}. Pay the club or venue directly.`, "acts");
+    }
+  }
+
   // 3c. Bills: two days before one is due, in the morning, to whoever still owes on it
   if (now >= at(today, MORNING_TIME) && now <= at(today, MORNING_UNTIL)) {
     const money = p => "£" + (p / 100).toFixed(2);

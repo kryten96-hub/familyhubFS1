@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20270101221832">
+<meta name="app-build" content="20270101230454">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -2453,6 +2453,10 @@ label.inv-th { cursor: pointer;}
 :root[data-theme="dark"] #sheet .rows .row > .ic svg.i, :root[data-theme="dark"] #sheet .ptip .pi svg.i { color: #b9b9ff !important;}
 .scrollx.act-sugs + .k { margin-top: 24px;}
 :root #sheet .ptip .pi { background: var(--card) !important;}
+/* Home: this week's jobs shows three, with a count so you know more are waiting */
+.wk-n { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 7px; margin-left: 8px; border-radius: 99px; background: var(--ink); color: var(--lime); font-size: 12.5px; font-weight: 800; vertical-align: 2px; box-sizing: border-box;}
+:root[data-theme="dark"] .wk-n { background: var(--lime); color: var(--ink);}
+.wk-more { display: block; width: 100%; border: 0; background: none; font: inherit; font-size: 13.5px; font-weight: 700; color: var(--mu); padding: 6px 0 2px; text-align: center;}
 /* "Did you mean ...?" under the name box in pop-ups */
 .sheet .spell { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; padding: 6px 8px 6px 12px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 13.5px; font-weight: 600; box-shadow: 0 6px 14px rgba(0,0,0,.18);}
 .sheet .spell[hidden] { display: none;}
@@ -3335,9 +3339,13 @@ async function mealPic(t) {
   return wikiPic(t + " food", t);
 }
 
+/* when no photo of a dinner can be found, a general food photo is used instead (img/meal1.jpg and so on) */
+const MEAL_PICS = [1, 2, 3, 4, 5, 6, 7].map(n => "img/meal" + n + ".jpg");
+/* the same dinner always gets the same stand-in photo, and different dinners get different ones */
+const mealGeneric = t => { let h = 0; for (const c of String(t || "").toLowerCase()) h = (h * 31 + c.charCodeAt(0)) >>> 0; return MEAL_PICS[h % MEAL_PICS.length]; };
 function pix(k, t) {
   if (!pixOn() || !t) return "";
-  const key = pixKey(k, t); if (key in PIX) return PIX[key] === "-" ? "" : PIX[key];
+  const key = pixKey(k, t); if (key in PIX) return PIX[key] === "-" ? "" : PIX[key] || (k === "meal" ? mealGeneric(t) : "");
   if (!pixBusy[key] && navigator.onLine !== false) {
     pixBusy[key] = 1;
     (k === "meal" ? mealPic(t) : k === "ev" ? evPicFind(t) : k === "th" ? thingPicFind(t) : wikiPic(t)).then(u => { PIX[key] = u || ""; pixSave(); if (u) { clearTimeout(pixT); pixT = setTimeout(() => { if (!document.querySelector("#sheet")) render(); }, 200); } }).catch(() => {});
@@ -3902,13 +3910,13 @@ window.thOpen = (id, fresh) => { const x = (S.things || []).find(y => y.id === i
   $("shTitle").addEventListener("change", () => { const v = noEmoji($("shTitle").value); if (v) { x.t = v.slice(0, 80); save(); } }); hoDraw(); };
 function hoDraw() {
   const x = (S.things || []).find(y => y.id === thCur.id); if (!x) return closeSheet();
-  const chip = (on, fn, t) => `<button type="button" class="chip${on ? " pk" : ""}" onclick="${fn}">${on ? ic("tick") : ""}${esc(t)}</button>`, ppl = P().filter(p => p.n);
+  const chip = (on, fn, t) => `<button type="button" class="chip${on ? " on" : ""}" onclick="${fn}"><span class="fkt">${esc(t)}</span></button>`, ppl = P().filter(p => p.n);
   const rooms = roomsOnly(), fr = x.for && person(x.for) ? x.for : "";
   sheetBody(pxTop("th", x.t) +
     `<div class="k">Who it's for</div><div class="who"><button type="button" class="${fr ? "" : "on"}" onclick="thFor('')"><span class="all">${ic("home")}</span>Home</button>${ppl.map(p => `<button type="button" class="${fr === p.id ? "on" : ""}" onclick="thFor('${p.id}')">${av(p, 50)}${esc(p.n)}</button>`).join("")}</div>` +
     (fr && !roomsOf(x).length && !thCur.roomOpen
       ? `<div class="rows th-rows th-room"><button type="button" class="row" onclick="thRoomOpen()"><span class="ic">${ic("home")}</span>Room<span class="v">Optional</span><span class="chev">${ic("chev")}</span></button></div>`
-      : kHead("Room", fr ? "optional, if it's for a room" : "optional, pick any that apply") + `<div class="tiles">${rooms.map((r, i) => chip(roomsOf(x).includes(r), `thRoom(${i})`, r)).join("")}<button type="button" class="chip addq" onclick="thNewRoom()">+ New</button></div>`) +
+      : kHead("Room", fr ? "optional, if it's for a room" : "optional, pick any that apply") + `<div class="fd-chips fd-k fd-c">${rooms.map((r, i) => chip(roomsOf(x).includes(r), `thRoom(${i})`, r)).join("")}<button type="button" class="chip addq" onclick="thNewRoom()">+ New</button></div>`) +
     `<div class="k">When</div><div class="seg">${Object.keys(WHEN).map(k => `<button type="button" class="${x.when === k ? "on" : ""}" onclick="hoSet('when','${x.when === k ? "" : k}')">${WHEN[k]}</button>`).join("")}</div>` +
     `<div class="rows th-rows"><label class="row"><span class="ic">${ic("note")}</span><input type="text" class="rin" id="thNote" placeholder="Size, colour or model" value="${esc(x.note || "")}" onchange="hoSet('note',this.value)"/></label>` +
     `<div class="row"><span class="ic">${ic("grid")}</span>How many<span class="step2" style="margin-left:auto">${(x.q || 1) <= 1 ? `<button type="button" aria-label="Remove ${esc(x.t)}" class="bin" onclick="thDel('${x.id}')">${ic("trash")}</button>` : `<button type="button" aria-label="Fewer" onclick="thQ(-1)">${ic("minus")}</button>`}<b>${x.q || 1}</b><button type="button" aria-label="More" onclick="thQ(1)">${ic("plus")}</button></span></div>` +
@@ -4801,7 +4809,7 @@ window.foodPrefs = () => { const F = FOOD(), ppl = P().filter(p => p.n), per = J
   if ((F.diet || []).length) ppl.forEach(p => { per[p.id] = [...new Set([...(per[p.id] || []), ...F.diet])]; });
   fpDraft = { diet: ppl.length ? [] : (F.diet || []).slice(), per, likes: (F.likes || []).slice(), avoid: (F.avoid || []).slice(), goals: (F.goals || []).slice(), who: "" }; fpDraw(); };
 function fpDraw() {
-  const d = fpDraft, cur = d.who ? (d.per[d.who] = d.per[d.who] || []) : P().some(p => p.n) ? [] : d.diet, chip = (arr, k, t) => `<button type="button" class="chip${arr.includes(k) ? " pk" : ""}" onclick="fpTog('${arr === cur ? "diet" : arr === d.likes ? "likes" : arr === d.goals ? "goals" : "avoid"}','${k}')">${arr.includes(k) ? ic("tick") : ""}${esc(t)}</button>`;
+  const d = fpDraft, cur = d.who ? (d.per[d.who] = d.per[d.who] || []) : P().some(p => p.n) ? [] : d.diet, chip = (arr, k, t) => `<button type="button" class="chip${arr.includes(k) ? " on" : ""}" onclick="fpTog('${arr === cur ? "diet" : arr === d.likes ? "likes" : arr === d.goals ? "goals" : "avoid"}','${k}')"><span class="fkt">${esc(t)}</span></button>`;
   const ppl = P().filter(p => p.n), nm = (person(d.who) || {}).n || "", dl = id => (d.per[id] || []).map(k => (DIETS.find(x => x[0] === k) || [k, k])[1]).join(", ");
   /* one row per person; the open row shows their diet choices */
   const ppl2 = `<div class="list fp-ppl">${ppl.map(p => { const on = d.who === p.id; return `<div class="fp-p${on ? " on" : ""}"><button type="button" class="li" aria-expanded="${on}" onclick="fpWho('${on ? "" : p.id}')">${av(p, 40)}<span class="tx"><b>${esc(p.n)}</b><small>${esc(dl(p.id) || "Eats anything")}</small></span><span class="cv">${ic("chev")}</span></button>${on ? `<div class="tiles fp-d">${DIETS.map(([k, t]) => chip(cur, k, t)).join("")}</div>` : ""}</div>`; }).join("")}</div>`;
@@ -6380,7 +6388,7 @@ async function rsAskMore() {
   if (rs) { rs.loading = false; if (rs.step === "ask") rsAskDraw(); }
 }
 function rsAskDraw() {
-  const ppl = P().filter(p => p.n), chev = `<span class="chev">${ic("chev")}</span>`, chip = (on, fn, t) => `<button type="button" class="chip${on ? " pk" : ""}" onclick="${fn}">${on ? ic("tick") : ""}${esc(t)}</button>`;
+  const ppl = P().filter(p => p.n), chev = `<span class="chev">${ic("chev")}</span>`, chip = (on, fn, t) => `<button type="button" class="chip${on ? " on" : ""}" onclick="${fn}"><span class="fkt">${esc(t)}</span></button>`;
   const seg = (a, on, fn) => `<div class="seg">${a.map(([k, l]) => `<button type="button" class="${k === on ? "on" : ""}" onclick="${fn}('${k}')">${l}</button>`).join("")}</div>`;
   const ai = rs.ai, ages = Array.from({ length: 18 }, (_, i) => String(i + 1)), bys = ["This week", "This month", "Before Christmas", "No rush"];
   if (!document.querySelector("#sheet .rs-ask")) sheet({ c: "shop", icon: "spark", tag: "Research", title: rs.item, sub: "Tell Corkboard what you need", body: "" });
@@ -6390,10 +6398,10 @@ function rsAskDraw() {
     `<label class="row"><span class="ic">${ic("cal")}</span>Needed by<select onchange="rsSet('by',this.value)">${bys.map(a => `<option${a === rs.by ? " selected" : ""}>${a}</option>`).join("")}</select>${chev}</label></div>` +
     (rs.loading ? `<div class="rs-note">${IC_SPARK}<span><b>Thinking of a few questions…</b><br>Corkboard asks different questions for different things.</span></div>`
       : ai && (ai.qs || []).length ? `<div class="rs-note">${IC_SPARK}<span><b>A few questions about ${esc(ai.about || "this")}</b><br>Corkboard asks different questions for different things.</span></div>` +
-        ai.qs.map(q => `<div class="k">${esc(q.q)}</div><div class="tiles rs-q">${q.opts.map(o => `<button type="button" class="chip${rs.ans[q.id] === o ? " pk" : ""}" data-q="${esc(q.id)}" data-o="${esc(o)}" onclick="rsAns(this.dataset.q,this.dataset.o)">${rs.ans[q.id] === o ? ic("tick") : ""}${esc(o)}</button>`).join("")}</div>`).join("")
+        ai.qs.map(q => `<div class="k">${esc(q.q)}</div><div class="fd-chips fd-k fd-c rs-q">${q.opts.map(o => `<button type="button" class="chip${rs.ans[q.id] === o ? " on" : ""}" data-q="${esc(q.id)}" data-o="${esc(o)}" onclick="rsAns(this.dataset.q,this.dataset.o)"><span class="fkt">${esc(o)}</span></button>`).join("")}</div>`).join("")
       : rsPreview() ? `<div class="rs-note">${ic("info")}<span><b>Research can't run in this copy</b><br>This is the file opened from your phone, not the Corkboard app. Open Corkboard from your home screen to use it.<button type="button" class="link rs-ex" onclick="rsDemo()">See an example</button></span></div>`
       : rs.err ? `<div class="rs-note">${ic("info")}<span><b>${esc(rs.err)}</b><br>Sign in under Settings, Family sync, then try again.<button type="button" class="link rs-ex" onclick="closeSheet();go('settings')">Open Settings</button></span></div>` : "") +
-    kHead("Must-haves", "pick any") + `<div class="tiles">${[...new Set([...(rs.mustOpts || []), ...rs.must])].map(t => chip(rs.must.includes(t), `rsMust(this.dataset.t)" data-t="${esc(t)}`, t)).join("")}<button type="button" class="chip addq" onclick="rsMustAdd()">+ Add</button></div>` +
+    kHead("Must-haves", "pick any") + `<div class="fd-chips fd-k fd-c">${[...new Set([...(rs.mustOpts || []), ...rs.must])].map(t => chip(rs.must.includes(t), `rsMust(this.dataset.t)" data-t="${esc(t)}`, t)).join("")}<button type="button" class="chip addq" onclick="rsMustAdd()">+ Add</button></div>` +
     kHead("Your own wishes", "brands, colours, anything") + `<div class="tiles rs-wish">${rs.prefs.map((w, i) => `<button type="button" class="chip pk" aria-label="Remove ${esc(w.k + " " + w.v)}" onclick="rsWishDel(${i})"><span class="rs-wk">${esc(w.k)}</span>${esc(w.v)}${ic("x")}</button>`).join("")}${RS_WISH.map(([k]) => `<button type="button" class="chip addq" onclick="rsWishAdd('${k}')">${k}</button>`).join("")}</div>` +
     `<div class="k">New or used</div>` + seg([["new", "New only"], ["either", "Either"], ["used", "Used is fine"]], rs.used, "rsUsed") +
     (rs.used !== "new" ? kHead("If it's used", "lowest condition you'd accept") + seg(Object.keys(GRADE).map(k => [k, k]), rs.grade, "rsGrade") + `<p class="hint" style="margin:8px 6px 14px">${esc(GRADE[rs.grade])}. Listings without clear photos are left out.</p>` : "") +
@@ -6611,7 +6619,7 @@ async function asApi(body, ms = 29000) {
 }
 const asWait = (c, icon, tag, title, msg, sub) => sheet({ c, icon, tag, title, sub: sub || "", body: `<div class="rs-wait"><span class="rs-spin"></span><b>${esc(msg)}</b><small>This takes about 10 seconds</small></div>` });
 const asFail = (c, icon, tag, e, again, back) => sheet({ c, icon, tag, title: "That didn't work", sub: (e && e.msg) || "Try again in a moment", body: (again ? cta("Try again", again) : "") + `<button type="button" class="del" onclick="${back || "closeSheet()"}">Back</button>` });
-const asChip = (t, on, fn) => `<button type="button" class="chip${on ? " pk" : ""}" onclick="${fn}">${on ? ic("tick") : ""}${esc(t)}</button>`;
+const asChip = (t, on, fn) => `<button type="button" class="chip${on ? " on" : ""}" onclick="${fn}"><span class="fkt">${esc(t)}</span></button>`;
 const asFood = () => { const F = FOOD(), lab = (L, k) => (L.find(x => x[0] === k) || [k, k])[1];
   return { diet: dietsAll().map(k => lab(DIETS, k)), likes: (F.likes || []).map(k => lab(LIKES, k)), avoid: (F.avoid || []).map(k => lab(AVOIDS, k)), no: (F.no || []).slice(0, 20), goals: (F.goals || []).map(k => lab(GOALS, k)) }; };
 const asPics = async (files, keep, max) => { for (const f of [...(files || [])].slice(0, max - keep.length)) { try { keep.push(await picShrink(f, 1600, .8)); } catch (e) { toast("Couldn't open that photo"); } } };
@@ -6629,9 +6637,9 @@ function mpDraw() {
   const days = [0, 1, 2, 3, 4, 5, 6].map(i => addD(mp.w, i)), M = S.meals || {};
   const dl = d => dayName(d, { weekday: "short" });
   sheet({ c: "meal", icon: "spark", tag: "Meal plan", title: "Plan " + (mp.w === wkStart(T()) ? "this week" : "the week"), sub: shortDay(mp.w) + " to " + shortDay(addD(mp.w, 6)), body:
-    kHead("Which nights", mp.nights.length + (mp.nights.length === 1 ? " night" : " nights")) + `<div class="tiles rs-q">${days.filter(d => d >= T()).map(d => (M[d] || {}).t ? `<span class="chip" style="opacity:.45" title="${esc(M[d].t)}">${dl(d)}</span>` : asChip(dl(d), mp.nights.includes(d), `mpNight('${d}')`)).join("")}</div>` +
-    (mp.nights.length ? kHead("Busy nights", "quick meals, under 30 mins") + `<div class="tiles rs-q">${mp.nights.map(d => asChip(dl(d), mp.busy.includes(d), `mpBusy('${d}')`)).join("")}</div>` : "") +
-    kHead("Where from") + `<div class="tiles rs-q">${[["book", "Mostly our recipes"], ["mix", "Mix in new ideas"], ["new", "All new"]].map(([k, l]) => asChip(l, mp.mix === k, `mpMix('${k}')`)).join("")}</div>` +
+    kHead("Which nights", mp.nights.length + (mp.nights.length === 1 ? " night" : " nights")) + `<div class="fd-chips fd-k fd-c rs-q">${days.filter(d => d >= T()).map(d => (M[d] || {}).t ? `<span class="chip" style="opacity:.45" title="${esc(M[d].t)}">${dl(d)}</span>` : asChip(dl(d), mp.nights.includes(d), `mpNight('${d}')`)).join("")}</div>` +
+    (mp.nights.length ? kHead("Busy nights", "quick meals, under 30 mins") + `<div class="fd-chips fd-k fd-c rs-q">${mp.nights.map(d => asChip(dl(d), mp.busy.includes(d), `mpBusy('${d}')`)).join("")}</div>` : "") +
+    kHead("Where from") + `<div class="fd-chips fd-k fd-c rs-q">${[["book", "Mostly our recipes"], ["mix", "Mix in new ideas"], ["new", "All new"]].map(([k, l]) => asChip(l, mp.mix === k, `mpMix('${k}')`)).join("")}</div>` +
     `<div class="rows th-rows" style="margin-top:16px"><label class="row"><span class="ic">${ic("fruit")}</span><input class="rin" placeholder="Anything to use up?" value="${esc(mp.useUp)}" oninput="mpSet(this.value)"/></label>` +
     `<div class="row"><span class="ic">${ic("people")}</span>Cooking for<span class="step2" style="margin-left:auto"><button type="button" aria-label="Fewer"${mp.n <= 1 ? " disabled" : ""} onclick="mpN(-1)">${ic("minus")}</button><b>${mp.n}</b><button type="button" aria-label="More" onclick="mpN(1)">${ic("plus")}</button></span></div></div>` +
     `<div class="rs-note">${IC_SPARK}<span>Uses your family's likes, dislikes and food needs from Meal preferences. Picks dinners that share ingredients, so less goes to waste.</span></div>` +
@@ -6747,7 +6755,7 @@ function askDraw(busy) {
     : A ? `<div class="rs-note" style="font-size:16px">${IC_SPARK}<span>${esc(A.a || "")}</span></div>` + (refs.length ? kHead("Found in") + `<div class="rows">${refs.join("")}</div>` : "")
     : "";
   sheet({ c: "cal", icon: "spark", tag: "Ask Corkboard", input: true, ph: "Ask anything about your family", title: ask.q, focus: !ask.q, body: body +
-    (busy ? "" : kHead(A ? "Ask something else" : "Try asking") + `<div class="tiles rs-q">${ex.map(t => `<button type="button" class="chip" data-q="${esc(t)}" onclick="askOpen(this.dataset.q)">${esc(t)}</button>`).join("")}</div>` +
+    (busy ? "" : kHead(A ? "Ask something else" : "Try asking") + `<div class="fd-chips fd-k fd-c rs-q">${ex.map(t => `<button type="button" class="chip" data-q="${esc(t)}" onclick="askOpen(this.dataset.q)">${esc(t)}</button>`).join("")}</div>` +
       (A ? "" : cta("Ask", "askGoAI()")) + `<div class="hint" style="line-height:1.6;margin-top:14px">Answers come only from your family's own Corkboard. What's saved in Info isn't sent, only its titles.</div>`) });
   const el = $("shTitle"); if (el) el.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); ask.q = el.value.trim(); askGoAI(); } });
 }
@@ -6765,8 +6773,8 @@ function frDraw() {
   const items = fr.have.length;
   sheet({ c: "meal", icon: "spark", tag: "What can I make?", title: items ? "Found in your kitchen" : "What can I make?", sub: items ? "Tap anything that's wrong to leave it out" : "Take a photo of the fridge or cupboard", body:
     (fr.pics.length ? "" : asTake("frFile", "Take a photo of the fridge", true) + `<div style="height:14px"></div>`) +
-    (items ? kHead("You've got", fr.have.filter(x => x.on).length + "") + `<div class="tiles rs-q">${fr.have.map((x, i) => asChip(x.t, x.on, `frTog('have',${i})`)).join("")}</div>` : "") +
-    (fr.usual.length ? kHead("Cupboard", "from your usual list") + `<div class="tiles rs-q">${fr.usual.map((x, i) => asChip(x.t, x.on, `frTog('usual',${i})`)).join("")}</div>` : "") +
+    (items ? kHead("You've got", fr.have.filter(x => x.on).length + "") + `<div class="fd-chips fd-k fd-c rs-q">${fr.have.map((x, i) => asChip(x.t, x.on, `frTog('have',${i})`)).join("")}</div>` : "") +
+    (fr.usual.length ? kHead("Cupboard", "from your usual list") + `<div class="fd-chips fd-k fd-c rs-q">${fr.usual.map((x, i) => asChip(x.t, x.on, `frTog('usual',${i})`)).join("")}</div>` : "") +
     `<div class="addbar ed-add">${ic("plus")}<input id="frAdd" placeholder="Add something else" enterkeyhint="done" onkeydown="if(event.key==='Enter'){frAdd();event.preventDefault()}"/><button type="button" class="send" aria-label="Add" onclick="frAdd()">${ic("tick")}</button></div>` +
     `<div class="rows th-rows"><button type="button" class="row" onclick="frMins()"><span class="ic">${ic("clock")}</span>Ready in<span class="v">Under ${fr.mins} mins</span><span class="chev">${ic("chev")}</span></button></div>` +
     (items || fr.usual.some(x => x.on) ? cta("Find dinners", "frGo()") : "") + (fr.pics.length ? `<button type="button" class="del" onclick="frOpen(fr_d())">Take another photo</button>` : backBtn(`mlNew('${fr.d}')`)) });
@@ -6819,10 +6827,10 @@ window.giftOpen = pid => { const p = person(pid); if (!p) return; Object.assign(
 function giftDraw() {
   const p = person(gf.p); if (!p) return closeSheet(); const bd = nextBday(p), n = bd ? dd(T(), bd) : null, into = intoOf(p), past = (p.gifts || []).slice(-3).map(g => g.t);
   sheet({ c: "shop", icon: "cake", tag: "Gift ideas", title: p.n + "'s birthday", sub: bd ? fmtDay(bd, { weekday: "short", day: "numeric", month: "short" }) + (n ? ", in " + (n < 14 ? n + (n === 1 ? " day" : " days") : Math.round(n / 7) + " weeks") : ", today") : "Add their birthday in Settings", body:
-    kHead(esc(p.n) + "'s into", into.length ? "" : "add a few things for better ideas") + `<div class="tiles rs-q">${into.map((t, i) => `<button type="button" class="chip pk" onclick="giftInto(${i})">${ic("tick")}${esc(t)}</button>`).join("")}<button type="button" class="chip" onclick="giftIntoAdd()">Add</button></div>` +
+    kHead(esc(p.n) + "'s into", into.length ? "" : "add a few things for better ideas") + `<div class="fd-chips fd-k fd-c rs-q">${into.map((t, i) => `<button type="button" class="chip pk" onclick="giftInto(${i})">${ic("tick")}${esc(t)}</button>`).join("")}<button type="button" class="chip" onclick="giftIntoAdd()">Add</button></div>` +
     `<div class="rows th-rows" style="margin-top:16px"><button type="button" class="row" onclick="giftBudget()"><span class="ic">${ic("card")}</span>Budget<span class="v">Up to £${gf.budget}</span><span class="chev">${ic("chev")}</span></button>` +
     `</div>` +
-    kHead("From") + `<div class="tiles rs-q">${P().filter(x => x.id !== gf.p).map(x => asChip(x.n, gf.from.includes(x.id), `giftFromT('${x.id}')`)).join("")}</div>` +
+    kHead("From") + `<div class="fd-chips fd-k fd-c rs-q">${P().filter(x => x.id !== gf.p).map(x => asChip(x.n, gf.from.includes(x.id), `giftFromT('${x.id}')`)).join("")}</div>` +
     (gf.ideas ? kHead("Ideas", "tap one to add it, ✦ to research it") + `<div class="list">${gf.ideas.map((x, i) => `<div class="li"><button type="button" class="tx" style="text-align:left;flex:1;min-width:0;padding:10px 4px 10px 14px" onclick="giftAdd(${i})"><b>${esc(x.t)}</b><small>${esc(x.why || "")}</small><small style="font-weight:700;color:var(--tx)">${esc(x.price || "")}</small></button><button type="button" class="ed-x" aria-label="Research ${esc(x.t)}" style="color:var(--peri);background:var(--c-cal-bg)" onclick="giftAdd(${i},1)">${IC_SPARK}</button></div>`).join("")}</div>` : "") +
     (past.length ? `<div class="rs-note">${IC_SPARK}<span>Given before: ${esc(past.join(", "))}. These ideas avoid repeats.</span></div>` : "") +
     cta(gf.ideas ? "More ideas" : "Get gift ideas", "giftGo()") + (bd && n <= 35 ? `<button type="button" class="del" style="color:var(--mu)" onclick="giftHide()">Hide this until next year</button>` : backBtn("closeSheet()")) });
@@ -7970,7 +7978,7 @@ function todoBar() {
   const chip = c => !c.due || c.due < t ? "" : hdChip(c.due);
   const row = c => { const s = sub(c);
     return `<div class="irow wk-r" role="button" tabindex="0" onclick="chOpen('${c.id}')"><span class="iav iwf">${ic(jobIcon(c))}</span><span class="tx"><b>${esc(c.t)}</b>${s ? `<small${s === "Overdue" ? ' class="late"' : ""}>${esc(s)}</small>` : ""}</span>${chip(c)}<button type="button" class="q-tk" aria-label="Done: ${esc(c.t)}" onclick="event.stopPropagation();chTick('${c.id}')">${ic("tick")}</button></div>`; };
-  return `<div class="wk-c">${kHead("This week's jobs", "", all)}<div class="ilist">${open.slice(0, 4).map(row).join("")}<button type="button" class="wk-add" onclick="chOpen('')">Add a job</button></div></div>`;
+  return `<div class="wk-c"><div class="k rc-k"><span>This week's jobs<span class="wk-n" aria-label="${open.length} to do">${open.length}</span></span>${all}</div><div class="ilist">${open.slice(0, 3).map(row).join("")}${open.length > 3 ? `<button type="button" class="wk-more" onclick="go('chores')">${open.length - 3} more this week</button>` : ""}<button type="button" class="wk-add" onclick="chOpen('')">Add a job</button></div></div>`;
 }
 
 function renderTodo() {

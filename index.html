@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20270101155138">
+<meta name="app-build" content="20270101164417">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -19,7 +19,7 @@
 <link rel="manifest" href="manifest.webmanifest"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Patrick+Hand&family=Fredoka:wght@500;600&family=Playfair+Display:wght@700&family=Pacifico&display=swap" rel="stylesheet"/>
 <style>
 /* =====================================================================
    Corkboard · styles
@@ -2395,6 +2395,30 @@ body.sit-mode > :not(#sit):not(#toast) { display: none !important;}
 .act-pht .act-phb { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 8px 6px; font-size: 11.5px; font-weight: 700; color: #fff; text-align: left; background: linear-gradient(transparent, rgba(0,0,0,.62)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
 .act-pht.on { box-shadow: 0 0 0 3px var(--lime), 0 0 0 5px var(--ink);}
 :root[data-theme="dark"] .act-pht.on { box-shadow: 0 0 0 3px var(--lime);}
+.so-msg textarea { resize: none; overflow: hidden; outline: none; min-height: 44px;}
+.so-msg:focus-within { box-shadow: inset 0 0 0 2px var(--lime);}
+.pt-own-prev { margin: 0 0 16px;}
+.pt-prev { padding-top: 64px;}
+.pt-prev-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; background: var(--ink); color: #fff; font-weight: 700; font-size: 14px;}
+.pt-prev-bar span { display: flex; align-items: center; gap: 8px;} .pt-prev-bar span .i { width: 18px; height: 18px; color: var(--lime);}
+.pt-prev-bar button { width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: #fff; display: grid; place-items: center;}
+.pt-prev-bar button .i { width: 18px; height: 18px;}
+#sit.pt-prev { padding-top: calc(72px + env(safe-area-inset-top)) !important;}
+.inv-pic { overflow: hidden; background: var(--card);}
+.inv-pic img { display: block; width: 100%; height: auto;}
+.inv-pic .inv-pinfo { display: grid; gap: 4px; padding: 14px 16px 16px;}
+.inv-pic .inv-pinfo b { font-size: 17px; font-weight: 800;}
+.inv-pic .inv-pinfo small { display: flex; align-items: center; gap: 6px; color: var(--mu); font-weight: 600; font-size: 13.5px;}
+.inv-pic .inv-pinfo small .i { width: 15px; height: 15px; flex: none;}
+label.inv-th { cursor: pointer;}
+.inv-pic .inv-pinfo small { color: inherit; opacity: .82;}
+.inv-pic .inv-pinfo b { font-weight: inherit; font-size: 20px; line-height: 1.25;}
+.inv-pic .inv-pinfo { font-weight: 700;}
+.pt-sw { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 18px; padding: 2px 4px;}
+.pt-swb { width: 40px; height: 40px; border-radius: 50%; border: 0; box-shadow: var(--shc), inset 0 0 0 1px rgba(0,0,0,.08); display: grid; place-items: center; color: #fff; padding: 0;}
+.pt-swb .i { width: 18px; height: 18px;}
+.pt-swb.on { outline: 2.5px solid var(--ink); outline-offset: 3px;}
+:root[data-theme="dark"] .pt-swb.on { outline-color: var(--lime);}
 /* "Did you mean ...?" under the name box in pop-ups */
 .sheet .spell { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; padding: 6px 8px 6px 12px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 13.5px; font-weight: 600; box-shadow: 0 6px 14px rgba(0,0,0,.18);}
 .sheet .spell[hidden] { display: none;}
@@ -2559,6 +2583,7 @@ const IP = {
   plant: '<path d="M12 21v-8"/><path d="M12 13C12 8.5 8.5 6 5 6c0 4 2.8 7 7 7Z"/><path d="M12 11c0-3.5 2.5-6 6.5-6 0 3.8-2.6 6-6.5 6Z"/><path d="M8 21h8"/>',
   paw: '<circle cx="7" cy="10" r="1.8"/><circle cx="10.5" cy="6.2" r="1.8"/><circle cx="15" cy="6.6" r="1.8"/><circle cx="18" cy="10.6" r="1.8"/><path d="M8.5 17.5c0-2.6 1.6-5 3.8-5s3.9 2.4 3.9 5c0 1.6-1.3 2.6-3.9 2-2.6.6-3.8-.4-3.8-2Z"/>',
   img: '<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
+  eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
   act: '<circle cx="15" cy="4" r="2.2"/><path d="M8 21l3-6 3 2v4M11 15l1.5-6.5M6 11l3-3 3.5.5 2.5 3 3 .5"/>',
   ball: '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6a9 9 0 0 1 0 12.8M18.4 5.6a9 9 0 0 0 0 12.8"/>',
@@ -3114,6 +3139,11 @@ const backBtn = fn => `<button type="button" class="del" onclick="${fn}">Back</b
 const IC_NEXT = `<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
 const cta = (label, fn) => `<button type="button" class="cta" onclick="${fn}">${esc(label)}<i>${/^next\b/i.test(label) ? IC_NEXT : ic(ctaIc(label))}</i></button>`;
 
+
+/* multi-line boxes grow as you type, so nothing hides behind a scroll */
+const taGrow = t => { if (!t || t.tagName !== "TEXTAREA" || t.classList.contains("fld")) return; t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight + 2, 320) + "px"; };
+document.addEventListener("input", e => taGrow(e.target), true);
+document.addEventListener("focusin", e => taGrow(e.target), true);
 /* ---------- 11. Home: one smart card at the top, shortcut tiles that never move ---------- */
 const tileGo = `<span class="t-go">${ic("arrow")}</span>`;
 const num = (n, s) => `<div class="t-n"><b>${n}</b><span>${esc(s)}</span></div>`;
@@ -8500,7 +8530,7 @@ const ptEvs = () => ptList().filter(p => p.d).map(p => ({ id: "pt|" + p.id, t: p
 async function ptTidy() {
   if (!sync.f || !sync.fid) return;
   for (const p of ptList()) { if (!p.rid || !p.d || p.d >= addD(T(), -1)) continue;
-    try { const rs = await sync.f.getDocs(sync.f.collection(sync.db, "rsvp", p.rid, "r")); for (const d of rs.docs) await sync.f.deleteDoc(d.ref); await sync.f.deleteDoc(sync.f.doc(sync.db, "rsvp", p.rid)); } catch (e) { continue; }
+    try { const rs = await sync.f.getDocs(sync.f.collection(sync.db, "rsvp", p.rid, "r")); for (const d of rs.docs) await sync.f.deleteDoc(d.ref); try { await sync.f.deleteDoc(sync.f.doc(sync.db, "rsvp", p.rid, "p", "img")); } catch (e) {} await sync.f.deleteDoc(sync.f.doc(sync.db, "rsvp", p.rid)); } catch (e) { continue; }
     delete p.rid; delete p.key; p.done = 1; save(); }
 }
 setTimeout(() => { try { ptTidy(); } catch (e) {} }, 8000);
@@ -8518,7 +8548,8 @@ window.ptOpen = id => {
   if (!sync.fid || !sync.f) return setSheet("spark", "Activities", "Plan an event", "Invitations need sync", `<div class="ptip"><span class="pi">${ic("cloud")}</span><span><b>Turn on sync first</b><small>The invitation page is kept online until the event, so it needs sync. Settings → ${isFlat() || isSolo() ? "Sync" : "Family sync"}.</small></span></div>`);
   const p = id ? ptList().find(x => x.id === id) : null, kid = P().find(x => x.kid);
   pt = p ? JSON.parse(JSON.stringify(p)) : { t: "", kind: "", kids: !!kid, who: kid ? kid.id : "", d: "", m: "", m2: "", place: "", note: "", theme: "", by: "", diet: true, inv: "", due: [] };
-  if (p) { pt.kind = ptKindOf(p); pt.kids = ptKidsOf(p); }
+  ptImgD = "";
+  if (p) { pt.kind = ptKindOf(p); pt.kids = ptKidsOf(p); if (p.theme === "pic") picGet("pt-" + p.id).then(d => { if (d && pt && pt._id === p.id) { ptImgD = d; ptDraw(); } }); }
   pt._id = p ? p.id : "";
   ptSheet(p, kid);
 };
@@ -8540,8 +8571,8 @@ function ptDraw() {
     (!kind ? `<p class="hint" style="margin:0 4px 16px">Pick one to see the rest</p>` : (bday && ppl.length ? kHead("Whose birthday") + `<div class="who">${ppl.map(p => `<button type="button" class="${x.who === p.id ? "on" : ""}" onclick="ptSet('who','${x.who === p.id ? "" : p.id}')">${av(p, 50)}${esc(p.n)}</button>`).join("")}</div>` : "") +
     `<div class="rows">` + row("cal", "Date", `<input type="date" value="${x.d}" min="${T()}" onchange="ptSet('d',this.value)"/>`) + row("clock", "Starts at", `<input type="time" value="${x.m}" onchange="ptSet('m',this.value,1)"/>`) + row("clock", "Ends at", `<input type="time" value="${x.m2}" onchange="ptSet('m2',this.value,1)"/>`) + `</div>` +
     `<div class="rows">` + row("pin", "Where", `<input type="text" value="${esc(x.place)}" placeholder="${x.kids ? "e.g. Jump Inc, Gosforth" : "e.g. The Cluny, Ouseburn"}" oninput="pt.place=this.value"/>`) + row("note", "Note", `<input type="text" value="${esc(x.note)}" placeholder="${x.kids ? "e.g. Bring grippy socks" : kind === "meal" ? "e.g. Bring a bottle" : "e.g. Dress code: smart"}" oninput="pt.note=this.value"/>`) + `<button type="button" class="row" onclick="ptFindVenue()"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("globe")}</span><span>Find a venue${PLUS_TAG}<small>Corkboard searches the web for places near you</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button></div>` +
-    kHead("Pick a look") + `<div class="inv-grid">${ptOwnTile(x)}${PT_THEMES.filter(t => looks.includes(t[0])).map(([k, n, bg, em]) => `<button type="button" class="inv-th${x.theme === k ? " on" : ""}" onclick="ptSet('theme','${k}')"><span class="inv-art" style="background:${bg}">${em}</span><b>${esc(n)}</b></button>`).join("")}</div>` +
-    `<div id="ptBes">${ptBesBody(x)}</div>` +
+    kHead("Pick a look") + `<div class="inv-grid">${ptOwnTile(x)}${ptPicTile(x)}${PT_THEMES.filter(t => looks.includes(t[0])).map(([k, n, bg, em]) => `<button type="button" class="inv-th${x.theme === k ? " on" : ""}" onclick="ptSet('theme','${k}')"><span class="inv-art" style="background:${bg}">${em}</span><b>${esc(n)}</b></button>`).join("")}</div>` +
+    `<div id="ptBes">${ptBesBody(x)}</div>` + (x.theme === "pic" ? ptPicBody(x) : "") +
     kHead("Replies") + `<div class="rows">` + row("cal", "Reply by", `<input type="date" value="${x.by}" ${x.d ? `max="${x.d}"` : ""} onchange="ptSet('by',this.value,1)"/>`) +
     row("people", "How many invited", `<input type="number" inputmode="numeric" min="1" max="60" value="${esc(String(x.inv || ""))}" placeholder="Optional" oninput="pt.inv=this.value"/>`) +
     row("people", "Guests are children", `<span class="tog"><input type="checkbox" ${x.kids ? "checked" : ""} onchange="ptKids(this.checked)"/><i></i></span>`) +
@@ -8551,6 +8582,7 @@ function ptDraw() {
       row("card", "Payment", `<input type="text" id="ptDueT" placeholder="e.g. Venue deposit £50"/>`) + row("cal", "Due", `<input type="date" id="ptDueD"/>`) + `</div>` +
     `<button type="button" class="btn2 act-due-btn" onclick="ptDueAdd()">${ic("plus")}Add payment</button>` +
     cta(x._id ? "Save" : "Make the invitation", "ptSave()") + (x._id ? `<button type="button" class="del" onclick="ptDel()">Delete event</button>` : ""));
+  b.querySelectorAll("textarea.grow").forEach(taGrow);
   const s2 = document.querySelector("#sheet .sh-body"); if (s2) s2.scrollTop = keep;
 }
 Object.defineProperty(window, "pt", { get: () => pt, configurable: true });
@@ -8572,37 +8604,85 @@ const ptTurns = (k, d) => { if (!k || !k.dob || !d) return ""; const y = +d.slic
   [y - 1, y, y + 1].forEach(Y => { const g = Math.abs(pd(Y + k.dob.slice(4)).getTime() - t); if (g < gap) { gap = g; best = Y; } });
   const a = best - +k.dob.slice(0, 4); return a > 0 && a < 19 ? String(a) : ""; };
 const ptKid = x => x.kind && x.kind !== "bday" ? null : person(x.who) || (P().find(p => p.kid) || null);
+/* your own picture: made in ChatGPT, Gemini or Canva, then chosen here. It's encrypted like the rest of the invitation */
+let ptImgD = "";
+/* the words under your own picture: a font and colours to go with it */
+const PT_FONTS = [["", "Clean", "var(--font)"], ["fun", "Playful", "'Fredoka',var(--font)"], ["hand", "Handwritten", "'Patrick Hand',var(--font)"], ["fancy", "Elegant", "'Playfair Display',Georgia,serif"], ["script", "Script", "'Pacifico',cursive"]];
+const PT_COLS = [["", "#ffffff", "#14152b", "White"], ["auto", "", "", "Match the picture"], ["ink", "#14152b", "#ffffff", "Navy"], ["lime", "#d4f36b", "#14152b", "Lime"], ["peri", "#6c6cff", "#ffffff", "Blue"], ["pink", "#ff6fa5", "#ffffff", "Pink"], ["gold", "#b08d57", "#ffffff", "Gold"], ["green", "#2f8f4e", "#ffffff", "Green"]];
+const ptFont = k => (PT_FONTS.find(f => f[0] === k) || PT_FONTS[0])[2];
+const ptHexOk = h => /^#[0-9a-f]{6}$/i.test(String(h || ""));
+const ptCols = b => { if (b.pc === "auto" && ptHexOk(b.pa)) { const n = parseInt(b.pa.slice(1), 16), L = (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)); return [b.pa, L > 150 ? "#14152b" : "#ffffff"]; }
+  const c = PT_COLS.find(x => x[0] === b.pc && x[1]) || PT_COLS[0]; return [c[1], c[2]]; };
+/* the main colour of a picture, for Match the picture */
+const ptAvg = d => new Promise(ok => { const im = new Image(); im.onload = () => { try { const c = document.createElement("canvas"); c.width = c.height = 24; const g = c.getContext("2d"); g.drawImage(im, 0, 0, 24, 24); const px = g.getImageData(0, 0, 24, 24).data; let r = 0, gg = 0, b = 0, n = 0;
+  for (let i = 0; i < px.length; i += 4) { const mx = Math.max(px[i], px[i + 1], px[i + 2]), mn = Math.min(px[i], px[i + 1], px[i + 2]); if (mx - mn < 40 || mx > 245) continue; r += px[i]; gg += px[i + 1]; b += px[i + 2]; n++; }
+  if (!n) return ok("#14152b"); const h = v => Math.round(v / n * 0.8).toString(16).padStart(2, "0"); ok("#" + h(r) + h(gg) + h(b)); } catch (e) { ok("#14152b"); } }; im.onerror = () => ok("#14152b"); im.src = d; });
+function ptPicTile(x) { return `<label class="inv-th inv-own${x.theme === "pic" ? " on" : ""}"><input type="file" accept="image/*" hidden onchange="ptPic(this)"/><span class="inv-art" style="background:${ptImgD ? `url('${ptImgD}') center/cover` : "var(--c-info-bg)"}">${ptImgD ? "" : `<span class="inv-sp">${ic("img")}</span>`}</span><b>Your own picture</b></label>`; }
+function ptPicBody(x) { return (ptImgD ? `<div class="pt-own-prev">${ptCard(Object.assign({}, x, { t: ($("shTitle") || {}).value || x.t || "", imgD: ptImgD }))}</div>` +
+    kHead("Writing", "Under the picture") + `<div class="fd-chips fd-k fd-c">${PT_FONTS.map(([k, l, f]) => `<button type="button" class="chip${(x.pf || "") === k ? " on" : ""}" style="font-family:${f}" onclick="ptSet('pf','${k}')"><span class="fkt">${esc(l)}</span></button>`).join("")}</div>` +
+    kHead("Colour") + `<div class="pt-sw">${PT_COLS.map(([k, bg, fg, l]) => { const c = k === "auto" ? [ptHexOk(x.pa) ? x.pa : "#888", ""] : [bg, fg]; return `<button type="button" class="pt-swb${(x.pc || "") === k ? " on" : ""}${k === "auto" ? " auto" : ""}" style="background:${c[0]}" aria-label="${esc(l)}" onclick="ptSet('pc','${k}')">${k === "auto" ? ic("img") : ""}</button>`; }).join("")}</div>` : "") +
+  `<p class="hint" style="margin:0 4px 16px;line-height:1.55">Make a picture in ChatGPT, Gemini or Canva, save it to your phone, then tap <b>Your own picture</b> to choose it. Leave your address and phone number out of the picture. The date, time and place show underneath it.</p>`; }
+window.ptPic = async inp => { const f = inp.files && inp.files[0]; inp.value = ""; if (!f) return;
+  try { ptImgD = await picShrink(f, 1000, .74); } catch (e) { return toast("Couldn't open that picture. Try another"); }
+  if (ptImgD.length > 600000) { ptImgD = ""; return toast("That picture is too big. Try a smaller one"); }
+  pt.pa = await ptAvg(ptImgD); if (!pt.pc) pt.pc = "auto";
+  pt.theme = "pic"; ptDraw(); const c = document.querySelector("#ptBody .pt-own-prev"); if (c) c.scrollIntoView({ block: "center", behavior: "smooth" }); };
 function ptOwnTile(x) { const o = ptOwn(x.own), k = ptKid(x);
-  return `<button type="button" class="inv-th inv-own${x.theme === "own" ? " on" : ""}" onclick="${o ? "ptSet('theme','own')" : "ptBespoke()"}"><span class="inv-art" style="background:${o ? `linear-gradient(135deg,${o.c1},${o.c2})` : "var(--c-info-bg)"}">${o ? o.em : `<span class="inv-sp">${ic("spark")}</span>`}</span><b>${x.kind === "bday" && k ? "Made for " + esc(k.n) : "Made for this"}</b>${PLUS_TAG}</button>`; }
-function ptBesBody(x) { const o = ptOwn(x.own);
-  if (x.theme !== "own" || !o) return "";
-  return `<div class="pt-own-prev">${ptCard(Object.assign({}, x, { t: ($("shTitle") || {}).value || x.t || "" }))}<button type="button" class="btn2 act-due-btn" onclick="ptBespoke(1)">${ic("spark")}Try another design</button></div>`; }
-window.ptBespoke = async () => {
+  return `<button type="button" class="inv-th inv-own${x.theme === "own" ? " on" : ""}" onclick="ptSet('theme','own')"><span class="inv-art" style="background:${o ? `linear-gradient(135deg,${o.c1},${o.c2})` : "var(--c-info-bg)"}">${o ? o.em : `<span class="inv-sp">${ic("spark")}</span>`}</span><b>${x.kind === "bday" && k ? "Made for " + esc(k.n) : "Made for this"}</b>${PLUS_TAG}</button>`; }
+/* the design box: what they'd like, then change it as many times as they want */
+const ptAskBox = (x, done) => `<div class="rows"><label class="row so-msg"><textarea id="ptAsk" class="grow" rows="2" maxlength="300" placeholder="${done ? "e.g. make it more colourful, add balloons, mention the bouncy castle" : x.kids ? "e.g. jungle animals, bright colours, make it fun" : "e.g. gold and cream, elegant, mention the dress code"}" oninput="pt.ask=this.value">${esc(x.ask || "")}</textarea></label></div>`;
+function ptBesBody(x) { const o = ptOwn(x.own), k = ptKid(x);
+  if (x.theme !== "own") return "";
+  const likes = k && x.kids ? (k.likes || []).join(", ") : "";
+  return (o ? `<div class="pt-own-prev">${ptCard(Object.assign({}, x, { t: ($("shTitle") || {}).value || x.t || "" }))}</div>` : "") +
+    (k && x.kids && !likes && !o ? kHead("What's " + esc(k.n) + " into?") + `<div class="rows"><label class="row so-msg"><textarea id="ptLikes" class="grow" rows="1" maxlength="160" placeholder="e.g. animals, Lego, swimming"></textarea></label></div>` : "") +
+    kHead(o ? "Change something" : "Anything you'd like", "Optional") + ptAskBox(x, !!o) +
+    `<button type="button" class="btn2 act-due-btn" onclick="ptBespoke(${o ? 1 : 0})">${ic("spark")}${o ? "Update the design" : "Design the invitation"}</button>` +
+    (o ? `<button type="button" class="del" onclick="pt.own=null;pt.ask='';ptDraw()">Start again</button>` : ""); }
+window.ptBespoke = async again => {
   const x = pt, k = ptKid(x), el = $("ptBes"); if (!el) return;
   if (!signedIn() || !/^https?:$/.test(location.protocol)) return toast("Sign in with your family account to use this");
   if (navigator.onLine === false) return toast("This needs the internet");
   if (!k && x.kind === "bday") return toast("Pick whose birthday it is first");
+  if (x.theme !== "own") { pt.theme = "own"; return ptDraw(); }
   const typed = noEmoji((($("ptLikes") || {}).value) || "").trim();
-  if (typed) { k.likes = [...new Set((k.likes || []).concat(typed.split(/,|\band\b/).map(w => w.trim()).filter(Boolean)))].slice(0, 12); save(); }
-  const likes = k ? (k.likes || []).join(", ") : "";
-  if (k && !likes) { pt.theme = "own"; el.innerHTML = `<div class="pt-likes">${kHead("What's " + esc(k.n) + " into?")}<div class="rows"><label class="row"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("star")}</span><input type="text" id="ptLikes" placeholder="e.g. dinosaurs, Lego, swimming"/></label></div><button type="button" class="btn2 act-due-btn" onclick="ptBespoke()">${ic("spark")}Design the invitation</button></div>`; setTimeout(() => { const i = $("ptLikes"); i && i.focus(); }, 50); return; }
-  el.innerHTML = `<div class="rs-wait ml-wait"><span class="rs-spin"></span><b>Corkboard is designing ${k ? esc(k.n) + "'s" : "your"} invitation…</b><small>This takes about 10 seconds</small></div>`;
+  if (typed && k) { k.likes = [...new Set((k.likes || []).concat(typed.split(/,|\band\b/).map(w => w.trim()).filter(w => w && w.length < 30)))].slice(0, 12); save(); }
+  const ask = noEmoji((($("ptAsk") || {}).value) || x.ask || "").trim().slice(0, 300); pt.ask = ask;
+  const likes = k && x.kids ? (k.likes || []).join(", ") : "", prev = again ? ptOwn(x.own) : null;
+  if (again && !ask) { const a = $("ptAsk"); a && a.focus(); return toast("Say what you'd like changed"); }
+  el.innerHTML = `<div class="rs-wait ml-wait"><span class="rs-spin"></span><b>Corkboard is ${prev ? "changing" : "designing"} ${k && x.kids ? esc(k.n) + "'s" : "your"} invitation…</b><small>This takes about 10 seconds</small></div>`;
   const when = x.d ? fmtDay(x.d, { weekday: "long", day: "numeric", month: "long" }) + (x.m ? " " + fmt12(x.m) : "") : "";
-  try { const j = await asApi({ mode: "bespoke", kind: (PT_KINDS.find(y => y[0] === x.kind) || [])[2] || "", kids: x.kids ? 1 : 0, kid: k ? k.n : "", age: k && x.kids ? ptTurns(k, x.d) : "", likes, t: ($("shTitle") || {}).value || x.t || "", when, place: x.place || "" });
+  try { const j = await asApi({ mode: "bespoke", kind: (PT_KINDS.find(y => y[0] === x.kind) || [])[2] || "", kids: x.kids ? 1 : 0, kid: k ? k.n : "", age: k && x.kids ? ptTurns(k, x.d) : "", likes, ask, prev, t: ($("shTitle") || {}).value || x.t || "", when, place: x.place || "" });
     const o = ptOwn(j); if (!o) throw { msg: "No design came back. Try again" };
-    if (!$("ptBes")) return; pt.own = o; pt.theme = "own"; ptDraw();
-  } catch (e) { const m = $("ptBes"); if (m) m.innerHTML = `<div class="hint ml-ai-note">${esc((e && e.msg) || "That didn't work this time")}. <button type="button" class="lnk" onclick="ptBespoke()">Try again</button></div>`; }
+    if (!$("ptBes")) return; pt.own = o; pt.theme = "own"; pt.ask = ""; ptDraw();
+    const c = document.querySelector("#ptBes .pt-own-prev"); if (c) c.scrollIntoView({ block: "center", behavior: "smooth" });
+  } catch (e) { const m = $("ptBes"); if (m) m.innerHTML = ptBesBody(pt) + `<div class="hint ml-ai-note">${esc((e && e.msg) || "That didn't work this time. Try again")}</div>`; }
 };
+/* what other parents see: the same page they open from the link, shown here first */
+const ptBody = p => { const m = me(), kid = person(p.who);
+  return { v: 1, t: p.t, kind: ptKindOf(p), kids: ptKidsOf(p), kid: kid && ptKidsOf(p) ? kid.n : "", from: m ? m.n : "", d: p.d, m: p.m, m2: p.m2, place: p.place, note: p.note, theme: p.theme || "plain", own: p.theme === "own" ? ptOwn(p.own) : null, pic: p.theme === "pic" ? 1 : 0, pf: p.pf || "", pc: p.pc || "", pa: p.pa || "", by: p.by, diet: !!p.diet }; };
+window.ptPreview = id => {
+  const p = id ? ptList().find(x => x.id === id) : Object.assign({}, pt, { t: (($("shTitle") || {}).value || pt.t || "").trim() || "Your event" }); if (!p) return;
+  const el = document.createElement("div"); el.id = "sit"; el.className = "pt-guest pt-prev"; document.body.appendChild(el); document.body.classList.add("sit-mode");
+  const bar = document.createElement("div"); bar.className = "pt-prev-bar"; bar.innerHTML = `<span>${ic("eye")}What guests see</span><button type="button" aria-label="Close" onclick="ptPreviewClose()">${ic("x")}</button>`;
+  const pb = ptBody(p); if (pb.pic) pb.imgD = id ? "" : ptImgD;
+  const show = () => { ptGuest(el, pb, async () => { throw { prev: 1 }; }, null, true); el.prepend(bar); };
+  if (pb.pic && id) picGet("pt-" + id).then(d => { pb.imgD = d || ""; if ($("sit") === el) show(); }); show(); el.scrollTop = 0; window.scrollTo(0, 0);
+};
+window.ptPreviewClose = () => { const el = $("sit"); if (el && el.classList.contains("pt-prev")) el.remove(); document.body.classList.remove("sit-mode"); };
 /* encrypt what other parents see and put it online */
-async function ptPublish(p) {
+async function ptPublish(p, img) {
   if (!p.key) p.key = b64u(crypto.getRandomValues(new Uint8Array(32)));
   if (!p.rid) p.rid = b64u(crypto.getRandomValues(new Uint8Array(16)));
-  const m = me(), kid = person(p.who);
-  const body = { v: 1, t: p.t, kind: ptKindOf(p), kids: ptKidsOf(p), kid: kid && ptKidsOf(p) ? kid.n : "", from: m ? m.n : "", d: p.d, m: p.m, m2: p.m2, place: p.place, note: p.note, theme: p.theme || "plain", own: p.theme === "own" ? ptOwn(p.own) : null, by: p.by, diet: !!p.diet };
+  const body = ptBody(p);
   const iv = crypto.getRandomValues(new Uint8Array(12)), k = await crypto.subtle.importKey("raw", ub64u(p.key), "AES-GCM", false, ["encrypt"]);
   const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k, new TextEncoder().encode(JSON.stringify(body))));
   const exp = new Date(p.d + "T23:59:00").getTime() + 864e5;
   await sync.f.setDoc(sync.f.doc(sync.db, "rsvp", p.rid), { fid: sync.fid, exp: sync.f.Timestamp.fromMillis(exp), iv: b64u(iv), ct: b64u(ct), at: Date.now() });
+  const pr = sync.f.doc(sync.db, "rsvp", p.rid, "p", "img");
+  if (img) { const iv2 = crypto.getRandomValues(new Uint8Array(12)), c2 = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv2 }, k, new TextEncoder().encode(img)));
+    await sync.f.setDoc(pr, { iv: b64u(iv2), ct: b64u(c2), at: Date.now() }); }
+  else if (p.theme !== "pic") { try { await sync.f.deleteDoc(pr); } catch (e) {} }
 }
 window.ptSave = async () => {
   const ti = $("shTitle"), name = noEmoji((ti && ti.value) || "").trim();
@@ -8611,15 +8691,17 @@ window.ptSave = async () => {
   if (pd(pt.d).getTime() - Date.now() > 395 * 864e5) return toast("Invitations can be made up to a year ahead. Add it to the calendar for now");
   if (!pt.kind) return toast("Pick what kind of event");
   const o = { id: pt._id || uid(), t: name.slice(0, 80), kind: ptKindOf(pt), kids: !!pt.kids, who: pt.kind === "bday" ? pt.who || "" : "", d: pt.d, m: pt.m || "", m2: pt.m2 || "", place: String(pt.place || "").trim().slice(0, 80), note: String(pt.note || "").trim().slice(0, 140),
-    theme: pt.theme === "own" && !ptOwn(pt.own) ? "plain" : pt.theme || "plain", own: ptOwn(pt.own), by: pt.by || "", diet: !!pt.diet, inv: Math.max(0, Math.min(60, parseInt(pt.inv, 10) || 0)) || "", due: (pt.due || []).slice(0, 8), rid: pt.rid, key: pt.key, cnt: pt.cnt, at: pt.at || Date.now() };
+    pf: PT_FONTS.some(f => f[0] === pt.pf) ? pt.pf || "" : "", pc: PT_COLS.some(c => c[0] === pt.pc) ? pt.pc || "" : "", pa: ptHexOk(pt.pa) ? pt.pa : "",
+    theme: pt.theme === "own" && !ptOwn(pt.own) ? "plain" : pt.theme === "pic" && !ptImgD ? "plain" : pt.theme || "plain", own: ptOwn(pt.own), by: pt.by || "", diet: !!pt.diet, inv: Math.max(0, Math.min(60, parseInt(pt.inv, 10) || 0)) || "", due: (pt.due || []).slice(0, 8), rid: pt.rid, key: pt.key, cnt: pt.cnt, at: pt.at || Date.now() };
   const btn = document.querySelector("#sheet .cta"); if (btn) btn.disabled = true;
-  try { await ptPublish(o); } catch (e) { if (btn) btn.disabled = false; return toast(/permission/i.test(String(e && e.message)) ? "Couldn't make the link. Check the new Firestore rules are published" : "Couldn't make the link. Check you're online"); }
+  if (o.theme === "pic") { try { await picPut("pt-" + o.id, ptImgD); } catch (e) { if (btn) btn.disabled = false; return toast("Couldn't save the picture. Check you're online"); } }
+  try { await ptPublish(o, o.theme === "pic" ? ptImgD : ""); } catch (e) { if (btn) btn.disabled = false; return toast(/permission/i.test(String(e && e.message)) ? "Couldn't make the link. Check the new Firestore rules are published" : "Couldn't make the link. Check you're online"); }
   const L = ptList(), i = L.findIndex(x => x.id === o.id); if (i >= 0) L[i] = o; else L.push(o);
   save(); if (i >= 0) { closeSheet(); toast("Saved. The invitation link shows the changes"); render(); } else ptShareSheet(o.id, true);
 };
 window.ptDel = async () => {
   const p = ptList().find(x => x.id === pt._id); if (!p) return;
-  if (p.rid) try { const rs = await sync.f.getDocs(sync.f.collection(sync.db, "rsvp", p.rid, "r")); for (const d of rs.docs) await sync.f.deleteDoc(d.ref); await sync.f.deleteDoc(sync.f.doc(sync.db, "rsvp", p.rid)); } catch (e) { return toast("Couldn't delete it. Check you're online"); }
+  if (p.rid) try { const rs = await sync.f.getDocs(sync.f.collection(sync.db, "rsvp", p.rid, "r")); for (const d of rs.docs) await sync.f.deleteDoc(d.ref); try { await sync.f.deleteDoc(sync.f.doc(sync.db, "rsvp", p.rid, "p", "img")); } catch (e) {} await sync.f.deleteDoc(sync.f.doc(sync.db, "rsvp", p.rid)); } catch (e) { return toast("Couldn't delete it. Check you're online"); }
   S.parties = ptList().filter(x => x.id !== p.id); closeSheet(); save(); render(); toast("Event and its replies deleted");
 };
 
@@ -8629,14 +8711,15 @@ window.ptShareSheet = (id, fresh) => {
   const p = ptList().find(x => x.id === id); if (!p || !p.rid) return;
   ptUrl = ptLink(p);
   setSheet("spark", "Event", fresh ? "Your invitation is ready" : "Invitation link", p.t, "");
-  sheetBody(ptCard(p) + cta("Share the invitation", "ptShare('" + p.id + "')") + `<button type="button" class="btn2" style="width:100%;margin-top:10px" onclick="copyText(window.ptUrlNow,'Link copied')">Copy the link</button>` +
+  sheetBody(ptCard(p.theme === "pic" ? Object.assign({}, p, { imgD: ptImgD }) : p) + cta("Share the invitation", "ptShare('" + p.id + "')") + `<button type="button" class="btn2" style="width:100%;margin-top:10px" onclick="copyText(window.ptUrlNow,'Link copied')">Copy the link</button>` + `<button type="button" class="btn2" style="width:100%;margin-top:10px" onclick="ptPreview('${p.id}')">${ic("eye")}See what guests see</button>` +
     `<p class="hint" style="margin:14px 4px 0;line-height:1.6">${ptKidsOf(p) ? "Drop it in the class WhatsApp group or send it by text." : "Send it in a WhatsApp group or by text."} It opens in their browser, with no app or account needed. Replies show up here as they come in.</p>`);
 };
 Object.defineProperty(window, "ptUrlNow", { get: () => ptUrl, configurable: true });
 window.ptShare = async id => { const p = ptList().find(x => x.id === id); if (!p) return; const txt = `You're invited to ${p.t}! Tap to reply:`;
   try { if (navigator.share) return await navigator.share({ title: p.t, text: txt, url: ptLink(p) }); } catch (e) { if (e && e.name === "AbortError") return; } copyText(txt + " " + ptLink(p), "Invitation copied"); };
 /* the invitation card, as other parents see it (also used on their page) */
-const ptCard = (b, kid) => { const th = ptTheme(b.theme), o = b.theme === "own" ? ptOwn(b.own) : null, when = b.d ? fmtDay(b.d, { weekday: "long", day: "numeric", month: "long" }) + (b.m ? " · " + fmt12(b.m).replace(":00", "").replace(" ", "").toLowerCase() + (b.m2 ? "–" + fmt12(b.m2).replace(":00", "").replace(" ", "").toLowerCase() : "") : "") : "";
+const ptCard = (b, kid) => { const th = ptTheme(b.theme), o = b.theme === "own" ? ptOwn(b.own) : null, pic = b.theme === "pic" && /^data:image\//.test(b.imgD || "") ? b.imgD : "", when = b.d ? fmtDay(b.d, { weekday: "long", day: "numeric", month: "long" }) + (b.m ? " · " + fmt12(b.m).replace(":00", "").replace(" ", "").toLowerCase() + (b.m2 ? "–" + fmt12(b.m2).replace(":00", "").replace(" ", "").toLowerCase() : "") : "") : "";
+  if (pic) { const [pbg, pfg] = ptCols(b); return `<div class="inv-card pt-card inv-pic" style="background:${pbg}"><img src="${pic}" alt="${esc(b.t || "Invitation")}"/><div class="inv-pinfo" style="color:${pfg};font-family:${ptFont(b.pf)}"><b>${esc(b.t || "")}</b><small>${esc(when)}</small>${b.place ? `<small>${ic("pin")}${esc(b.place)}</small>` : ""}${b.note ? `<small>${esc(b.note)}</small>` : ""}</div></div>`; }
   if (o) return `<div class="inv-card pt-card inv-mine"><div class="inv-top" style="background:linear-gradient(135deg,${o.c1},${o.c2})"><span class="inv-blocks">${esc(o.em)}</span><small>${esc(when)}</small><h3>${esc(o.h)}</h3><p>${esc(o.p)}</p>${b.place ? `<p class="inv-pl">${ic("pin")}${esc(b.place)}</p>` : ""}</div><div class="inv-bot"><span>${esc(b.note || o.foot)}</span></div></div>`;
   return `<div class="inv-card pt-card"><div class="inv-top" style="background:${th[2]}"><span class="inv-blocks">${th[3]}</span><small>${esc(when)}</small><h3>${esc(b.t)}</h3>${b.place ? `<p>${esc(b.place)}</p>` : ""}</div>${b.note ? `<div class="inv-bot"><span>${esc(b.note)}</span></div>` : ""}</div>`; };
 
@@ -8659,6 +8742,7 @@ window.ptView = async id => {
     (R && R.length ? kHead("Replies", p.diet ? "food needs only your family sees" : "") + `<div class="list">${y.concat(n).map(row).join("")}</div>` : `<p class="hint" style="margin:0 4px 16px;line-height:1.6">No replies yet. Share the link and answers show up here as they come in.</p>`) +
     ((p.due || []).length ? `<div class="rows" style="margin-top:14px">${p.due.map(d => `<div class="row"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("card")}</span><span>${esc(d.t || "Payment")}<small>Due ${esc(fmtDay(d.d, { weekday: "short", day: "numeric", month: "short" }))}</small></span></div>`).join("")}</div>` : "") +
     (p.rid ? cta("Share the invitation link", "ptShareSheet('" + p.id + "')") + (wait ? `<button type="button" class="btn2" style="width:100%;margin-top:10px" onclick="ptNudge('${p.id}')">Send a reminder to the group</button>` : "") : "") +
+    `<button type="button" class="btn2" style="width:100%;margin-top:10px" onclick="ptPreview('${p.id}')">${ic("eye")}See the invitation</button>` +
     `<button type="button" class="del" onclick="ptOpen('${p.id}')">Edit event</button>`);
 };
 window.ptNudge = async id => { const p = ptList().find(x => x.id === id); if (!p) return; const txt = `Just a reminder about ${p.t} on ${fmtDay(p.d, { weekday: "long", day: "numeric", month: "long" })}.${p.by ? " Please reply by " + fmtDay(p.by, { weekday: "long", day: "numeric", month: "long" }) + "." : ""} Tap to reply:`;
@@ -8685,6 +8769,7 @@ function ptBoot() {
       if (!snap || !snap.exists()) return msg("This invitation has finished", "The event may have been and gone, or the family cancelled the link.");
       const d = snap.data(), k = await crypto.subtle.importKey("raw", ub64u(key), "AES-GCM", false, ["decrypt", "encrypt"]);
       let b; try { b = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: ub64u(d.iv) }, k, ub64u(d.ct)))); } catch (e) { return msg("This link isn't complete", "Part of it may have been cut off. Ask for the invitation to be sent again."); }
+      if (b.pic) { try { const ps = await f.getDoc(f.doc(db, "rsvp", id, "p", "img")); if (ps.exists()) { const pd2 = ps.data(); b.imgD = new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: ub64u(pd2.iv) }, k, ub64u(pd2.ct))); if (!/^data:image\/(jpeg|png|webp);base64,/.test(b.imgD)) b.imgD = ""; } } catch (e) {} }
       ptGuest(el, b, async r => {
         const mine = JSON.parse(localStorage.getItem("cb-rsvp-" + id) || "null") || { rid: b64u(crypto.getRandomValues(new Uint8Array(12))), tok: b64u(crypto.getRandomValues(new Uint8Array(18))) };
         const iv = crypto.getRandomValues(new Uint8Array(12)), ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k, new TextEncoder().encode(JSON.stringify(r))));
@@ -8695,7 +8780,7 @@ function ptBoot() {
   })();
   return true;
 }
-function ptGuest(el, b, send, last) {
+function ptGuest(el, b, send, last, preview) {
   let g = last ? Object.assign({}, last) : { y: true, c: "", p: "", f: "", x: "" }, done = !!last;
   const ad = b.kids === false, by = b.by ? fmtDay(b.by, { weekday: "long", day: "numeric", month: "long" }) : "";
   const draw = () => {
@@ -8714,13 +8799,15 @@ function ptGuest(el, b, send, last) {
   window.ptgChange = () => { done = false; draw(); };
   window.ptgSend = async () => { grab(); if (!g.c) { const c = document.getElementById("pgC"); if (c) c.focus(); return toast(ad ? "Add your name" : "Add your child's name"); }
     const btn = el.querySelector(".pt-send"); if (btn) btn.disabled = true;
+    if (preview) { if (btn) btn.disabled = false; return toast("This is a preview. Guests' replies come to you"); }
     try { await send({ y: !!g.y, c: g.c.slice(0, 40), p: g.p.slice(0, 40), f: g.y && b.diet ? g.f.slice(0, 120) : "", x: g.x.slice(0, 140) }); done = true; draw(); }
     catch (e) { if (btn) btn.disabled = false; toast("Couldn't send it. Check you're online and try again"); } };
   draw();
 }
 /* ---- Find something new (PLUS): Corkboard searches the web for local clubs, classes and venues ---- */
 let fd = null;
-const FD_WHEN = [["", "Any time"], ["weekday evenings", "Weekday evenings"], ["Saturday", "Saturdays"], ["Sunday", "Sundays"], ["weekday daytime", "Weekday daytime"]];
+const FD_WHEN = [["", "Any time"], ["weekday evenings", "Weekday evenings"], ["weekday daytime", "Weekday daytime"], ["Saturday", "Saturdays"], ["Sunday", "Sundays"]];
+const fdWhen = x => Array.isArray(x.when) ? x.when : x.when ? [x.when] : [];
 window.findOpen = (kind, q, whoId) => {
   const m = me(), kid = P().find(p => p.kid), venue = kind === "venue", k = venue && pt ? ptKid(pt) : null;
   const isK = q && ACT_KINDS.some(k => k[2] === q);
@@ -8776,11 +8863,13 @@ function findDraw() {
     `<div class="rows">` + row("globe", venue ? "What" : "Also", `<input type="text" id="fdQ" value="${esc(x.q)}" placeholder="${venue ? "e.g. soft play party for 15 kids" : one ? "e.g. near a school" : "e.g. chess, coding"}" oninput="fd.q=this.value"/>`) +
     row("pin", "Area", `<input type="text" id="fdA" value="${esc(x.area)}" placeholder="e.g. Gosforth" oninput="fd.area=this.value"/>`) + `</div>` +
     (!venue && ppl.length > 1 ? kHead("Who's it for") + `<div class="who">${ppl.map(p => `<button type="button" class="${x.who === p.id ? "on" : ""}" onclick="findSet('who','${x.who === p.id ? "" : p.id}')">${av(p, 50)}${esc(p.n)}</button>`).join("")}</div>` : "") +
-    (!venue ? kHead("When suits") + `<div class="fd-chips fd-k fd-c">${FD_WHEN.map(([k, l]) => `<button type="button" class="chip${x.when === k ? " on" : ""}" onclick="findSet('when','${k}')"><span class="fkt">${esc(l)}</span></button>`).join("")}</div>` : "") +
+    (!venue ? kHead("When suits", "Pick any") + `<div class="fd-chips fd-k fd-c">${FD_WHEN.map(([k, l]) => `<button type="button" class="chip${(k ? fdWhen(x).includes(k) : !fdWhen(x).length) ? " on" : ""}" onclick="findWhen('${k}')"><span class="fkt">${esc(l)}</span></button>`).join("")}</div>` : "") +
     `<p class="hint fd-hint">${PLUS_TAG} Only type a town or area, not your address. Corkboard sends what you've picked here to search the web.</p>` +
     cta("Search the web", "findGo()") + (one ? `<button type="button" class="del" onclick="findAny()">Look for something else</button>` : "");
 }
 window.findSet = (k, v) => { fdKeep(); fd[k] = v; findDraw(); };
+/* When suits: pick as many as fit (Saturdays and Sundays for weekends); Any time clears the rest */
+window.findWhen = k => { fdKeep(); const w = fdWhen(fd); fd.when = !k ? [] : w.includes(k) ? w.filter(y => y !== k) : w.concat(k); findDraw(); };
 window.findGo = async () => {
   fdKeep(); const x = fd, venue = x.kind === "venue";
   const ek = pt ? ptKindOf(pt) : "bday", kl = ((PT_KINDS.find(k => k[0] === ek) || [])[2] || "party").toLowerCase(), vkids = !pt || ptKidsOf(pt);
@@ -8800,7 +8889,7 @@ window.findGo = async () => {
   const vk = venue ? { kids: vkids ? 1 : 0, kinds: x.kinds.join(", "), count: String(parseInt(x.count, 10) || ""), age: vkids ? String(parseInt(x.age, 10) || "") : "", budget: x.budget, food: x.food, travel: x.travel,
     when: pt && pt.d ? fmtDay(pt.d, { weekday: "long", day: "numeric", month: "long" }) + (pt.m ? " " + fmt12(pt.m) : "") : "" } : {};
   const extra = venue ? noEmoji(x.extra || "").trim().slice(0, 300) : likes;
-  try { let r = await rsApi(Object.assign({ mode: "find", kind: x.kind, q, kinds: venue ? undefined : x.kinds.join(", "), area, who: venue ? "" : who, when: x.when, extra }, vk));
+  try { let r = await rsApi(Object.assign({ mode: "find", kind: x.kind, q, kinds: venue ? undefined : x.kinds.join(", "), area, who: venue ? "" : who, when: fdWhen(x).join(" or "), extra }, vk));
     for (let i = 0; i < 5 && !r.done; i++) { if (!$("fdBody")) return; r = await rsApi({ mode: "find", state: r.state }); }
     if (!r.done) throw { msg: "The search took too long" };
     x.res = r.result || { items: [] };

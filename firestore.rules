@@ -61,7 +61,7 @@ service cloud.firestore {
       allow get: if resource.data.exp > request.time;
       allow create, update: if signedIn() && member(request.resource.data.fid) &&
         request.resource.data.keys().hasOnly(['fid', 'exp', 'iv', 'ct', 'at']) &&
-        request.resource.data.exp is timestamp && request.resource.data.exp > request.time && request.resource.data.exp < request.time + duration.value(200, 'd') &&
+        request.resource.data.exp is timestamp && request.resource.data.exp > request.time && request.resource.data.exp < request.time + duration.value(400, 'd') &&
         request.resource.data.ct is string && request.resource.data.ct.size() < 20000 &&
         (resource == null || resource.data.fid == request.resource.data.fid);
       allow delete: if signedIn() && member(resource.data.fid);
@@ -75,6 +75,14 @@ service cloud.firestore {
           request.resource.data.keys().hasOnly(['iv', 'ct', 'tok', 'at']) && request.resource.data.ct.size() < 4000 &&
           resource.data.tok == request.resource.data.tok;
         allow read, delete: if signedIn() && member(get(/databases/$(db)/documents/rsvp/$(id)).data.fid);
+      }
+      // the family's own picture for the invitation, encrypted with the same key as the invitation
+      match /p/{pid} {
+        allow get: if pid == 'img' && get(/databases/$(db)/documents/rsvp/$(id)).data.exp > request.time;
+        allow create, update: if pid == 'img' && signedIn() && member(get(/databases/$(db)/documents/rsvp/$(id)).data.fid) &&
+          request.resource.data.keys().hasOnly(['iv', 'ct', 'at']) &&
+          request.resource.data.ct is string && request.resource.data.ct.size() < 1000000;
+        allow delete: if signedIn() && member(get(/databases/$(db)/documents/rsvp/$(id)).data.fid);
       }
     }
 

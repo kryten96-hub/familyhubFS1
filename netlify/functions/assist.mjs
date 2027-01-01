@@ -31,9 +31,9 @@ const TOOLS = {
   gift: { name: "gifts", description: "Gift ideas.", input_schema: { type: "object", properties: { ideas: { type: "array", minItems: 3, maxItems: 5, items: { type: "object", properties: { t: { type: "string", description: "The gift, short" }, why: { type: "string", description: "Under 8 words" }, price: { type: "string", description: "Rough UK price, e.g. About £35" } }, required: ["t", "why", "price"] } } }, required: ["ideas"] } },
 };
 TOOLS.idea = { name: "ideas", description: "Dinner ideas for one night.", input_schema: { type: "object", properties: { ideas: { type: "array", minItems: 3, maxItems: 4, items: meal } }, required: ["ideas"] } };
-TOOLS.bespoke = { name: "invite", description: "A bespoke party invitation design.", input_schema: { type: "object", properties: {
-  h: { type: "string", description: "Headline, under 7 words, playful, e.g. Leo is levelling up to 9!" },
-  p: { type: "string", description: "Two short sentences inviting guests, mentioning the place and what's happening, in a voice that fits the child's interests" },
+TOOLS.bespoke = { name: "invite", description: "A bespoke invitation design.", input_schema: { type: "object", properties: {
+  h: { type: "string", description: "Headline, under 7 words, e.g. Leo is levelling up to 9! or Ten years of Kate and Sam" },
+  p: { type: "string", description: "Two short sentences inviting guests, mentioning the place and what's happening, in a voice that fits the occasion" },
   foot: { type: "string", description: "A short fun line for the bottom, under 8 words, e.g. Black and white kit welcome" },
   c1: { type: "string", description: "Main background colour, hex like #2e6b1a, matching the interests" }, c2: { type: "string", description: "Second colour for a gradient, hex" },
   em: { type: "string", description: "2 or 3 emoji that fit the interests, nothing else" } }, required: ["h", "p", "foot", "c1", "c2", "em"] } };
@@ -75,7 +75,10 @@ function build(b) {
       `Make them varied (different styles and cooking times), everyday home cooking with ingredients from a UK supermarket. UK names and measurements.` };
   }
   if (b.mode === "bespoke") {
-    return { model: BIG, tool: "invite", content: `Design a children's party invitation.\nChild: ${S(b.kid, 30) || "the birthday child"}${S(b.age, 3) ? ", turning " + S(b.age, 3) : ""}\nThey're into: ${S(b.likes, 160)}\nEvent: ${S(b.t, 80)}\nWhen: ${S(b.when, 60)}\nWhere: ${S(b.place, 80)}\n` +
+    const kids = b.kids !== 0, kind = S(b.kind, 40) || "party";
+    if (!kids) return { model: BIG, tool: "invite", content: `Design an invitation for a UK ${kind.toLowerCase()} for adults.\n${S(b.kid, 30) ? "For: " + S(b.kid, 30) + "\n" : ""}${S(b.likes, 160) ? "They're into: " + S(b.likes, 160) + "\n" : ""}Event: ${S(b.t, 80)}\nWhen: ${S(b.when, 60)}\nWhere: ${S(b.place, 80)}\n` +
+      `Write warm, friendly wording in British English that fits the occasion (for an anniversary, gently celebratory; for a BBQ or party, relaxed). Keep the headline about the event itself. Never describe or recreate logos, mascots or characters, and never suggest the event is official or endorsed by any brand or company. Pick tasteful colours with white text readable on them.` };
+    return { model: BIG, tool: "invite", content: `Design a children's ${kind.toLowerCase() === "birthday" ? "party" : kind.toLowerCase()} invitation.\nChild: ${S(b.kid, 30) || "the birthday child"}${S(b.age, 3) ? ", turning " + S(b.age, 3) : ""}\n${S(b.likes, 160) ? "They're into: " + S(b.likes, 160) + "\n" : ""}Event: ${S(b.t, 80)}\nWhen: ${S(b.when, 60)}\nWhere: ${S(b.place, 80)}\n` +
       `Write warm, fun wording in British English that a parent would happily send. You can mention the child's interests by name in the words, but never describe or recreate logos, mascots or characters, and never suggest the event is official or endorsed by any brand, club or company. Keep it kind and suitable for young children. Pick bright colours with white text readable on them.` };
   }
   if (b.mode === "sortit") {

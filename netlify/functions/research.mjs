@@ -137,11 +137,11 @@ export default async (req) => {
     if (b.mode === "find") {
       const st = b.state && Array.isArray(b.state.messages) ? b.state : null, venue = b.kind === "venue";
       const q = String(b.q || "").slice(0, 80), area = String(b.area || "").slice(0, 60), who = String(b.who || "").slice(0, 60), when = String(b.when || "").slice(0, 60), extra = String(b.extra || "").slice(0, 300);
-      const vb = [b.kinds ? "Kinds of party they'd like: " + String(b.kinds).slice(0, 120) : "", b.count ? "Number of children: " + String(b.count).slice(0, 4) : "", b.age ? "Age of the birthday child: " + String(b.age).slice(0, 3) : "",
-        b.budget ? "Budget for the whole party: " + String(b.budget).slice(0, 30) : "", b.food ? "Food: " + String(b.food).slice(0, 40) : "", b.travel ? "How far they'll travel: " + String(b.travel).slice(0, 30) : "", when ? "Date: " + when : ""].filter(Boolean).join("\n");
+      const vb = [b.kinds ? "Kinds of place they'd like: " + String(b.kinds).slice(0, 120) : "", b.count ? (b.kids === 0 ? "Number of guests: " : "Number of children: ") + String(b.count).slice(0, 4) : "", b.age && b.kids !== 0 ? "Age of the birthday child: " + String(b.age).slice(0, 3) : "",
+        b.budget ? "Budget for the whole event: " + String(b.budget).slice(0, 30) : "", b.food ? "Food: " + String(b.food).slice(0, 40) : "", b.travel ? "How far they'll travel: " + String(b.travel).slice(0, 30) : "", when ? "Date: " + when : ""].filter(Boolean).join("\n");
       if (!st && (!q || !area)) return Response.json({ error: "Say what you're looking for and roughly where" }, { status: 400 });
       const msgs = st ? st.messages : [{ role: "user", content: venue
-        ? `Find places in or near ${area}, UK to hold: ${q}${who ? " for " + who : ""}.\n${vb}${extra ? "\nAlso: " + extra : ""}\nOnly suggest places that fit the number of children, the age and the budget. If the date is given, prefer places that do parties on that day.`
+        ? `Find places in or near ${area}, UK to hold: ${q}${who ? " for " + who : ""}.\n${vb}${extra ? "\nAlso: " + extra : ""}\n${b.kids === 0 ? "The guests are adults. Only suggest places that fit the number of guests and the budget." : "Only suggest places that fit the number of children, the age and the budget."} If the date is given, prefer places that are open for events on that day.`
         : (b.kinds && String(b.kinds).includes(",")
           ? `Find clubs or classes near ${area}, UK${who ? " for " + who : ""} for each of these: ${String(b.kinds).slice(0, 120)}.${q.replace(String(b.kinds), "").replace(/^[.\s]+/, "") ? " Also: " + q.replace(String(b.kinds), "").replace(/^[.\s]+/, "") : ""}${when ? " Ideally " + when + "." : ""}${extra ? " " + extra + "." : ""} Give 2 options for each kind, and set type to the kind it is for.`
           : `Find ${q} near ${area}, UK${who ? " for " + who : ""}${when ? ", ideally " + when : ""}${extra ? ". " + extra : ""}.`) }];

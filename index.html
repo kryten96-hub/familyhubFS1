@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20270102093827">
+<meta name="app-build" content="20270102125103">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -3490,7 +3490,7 @@ function renderCal() {
     const first = pd(m), gs = wkStart(m), cells = [];
     for (let i = 0; i < 42; i++) { const d = addD(gs, i); if (i >= 35 && d.slice(0, 7) !== m.slice(0, 7)) break; cells.push(d); }
     body = `<div class="month"><div class="strip-nav"><b>${esc(first.toLocaleDateString(undefined, { month: "long", year: "numeric" }))}</b><div><button type="button" aria-label="Previous month" onclick="calMonth(-1)">${ic("chevL")}</button><button type="button" aria-label="Next month" onclick="calMonth(1)">${ic("chev")}</button></div></div>` +
-      `<div class="mgrid">${(["M", "T", "W", "T", "F", "S", "S"]).map(x => `<div class="h">${x}</div>`).join("")}${cells.map((d, ci) => { const sp = calEvs().filter(visible).map(e => ({ e, o: occurs(e, d) })).find(x => x.o && x.o.end !== x.o.start), rc = sp ? ` rng${d === sp.o.start || ci % 7 === 0 ? " rs" : ""}${d === sp.o.end || ci % 7 === 6 ? " re" : ""}" style="--rc:${evCol(sp.e)}` : ""; return `<button type="button" class="${d.slice(0, 7) !== m.slice(0, 7) ? "out" : ""}${d === t ? " today" : ""}${d === cal.sel ? " on" : ""}${rc}" onclick="calPick('${d}')"><span>${pd(d).getDate()}</span><i>${dots(d).map(c => `<u style="background:${c}"></u>`).join("")}</i></button>`; }).join("")}</div></div>` +
+      `<div class="mgrid">${(["M", "T", "W", "T", "F", "S", "S"]).map(x => `<div class="h">${x}</div>`).join("")}${cells.map((d, ci) => { const sp = calEvs().filter(visible).map(e => ({ e, o: occurs(e, d) })).filter(x => x.o && x.o.end !== x.o.start).sort((a, b) => (dd(b.o.start, b.o.end) - dd(a.o.start, a.o.end)) || (a.o.start < b.o.start ? -1 : 1))[0], rc = sp ? ` rng${d === sp.o.start || ci % 7 === 0 ? " rs" : ""}${d === sp.o.end || ci % 7 === 6 ? " re" : ""}" style="--rc:${evCol(sp.e)}` : ""; return `<button type="button" class="${d.slice(0, 7) !== m.slice(0, 7) ? "out" : ""}${d === t ? " today" : ""}${d === cal.sel ? " on" : ""}${rc}" onclick="calPick('${d}')"><span>${pd(d).getDate()}</span><i>${dots(d).map(c => `<u style="background:${c}"></u>`).join("")}</i></button>`; }).join("")}</div></div>` +
       (`<div class="dayhead"><b>${cal.sel === t ? "Today – " : cal.sel === addD(t, 1) ? "Tomorrow – " : ""}${esc(fmtDay(cal.sel, { weekday: "short", day: "numeric", month: "short" }))}</b></div>${dayCards(cal.sel)}`);
   } else if (cal.view === "list") {
     const seen = new Set();

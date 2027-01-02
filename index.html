@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20270102161235">
+<meta name="app-build" content="20270102163926">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -4306,13 +4306,24 @@ function mlDraw() {
     `<div class="addbar">${ic("plus")}<input id="mlIn" placeholder="Add an ingredient" enterkeyhint="done" onkeydown="if(event.key==='Enter'){mlIng();event.preventDefault()}"/><button type="button" class="send" aria-label="Add" onclick="mlIng()">${ic("tick")}</button></div>` +
     `<div class="rows"><button type="button" class="row" onclick="rcpOpen()"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${IC_CAM}</span>Add from a recipe<span class="v"><span class="chev">${ic("chev")}</span></span></button><div class="row"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("star")}</span>In the recipe book${tog(isFav(m.t), "mlFav()")}</div>` +
     (isFav(m.t) && (recByName(m.t).steps || []).length ? `<button type="button" class="row" onclick="recView('${recByName(m.t).id}')"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("note")}</span>Open the recipe<span class="v"><span class="chev">${ic("chev")}</span></span></button>` : m.ai && (m.ai.steps || []).length ? `<button type="button" class="row" onclick="mlAiView()"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("note")}</span>Open the method<span class="v"><span class="chev">${ic("chev")}</span></span></button>` :
-      `<button type="button" class="row" onclick="recFindMeal()"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("search")}</span><span>Get a recipe<small>Ingredients and method for ${esc(m.t)}</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button>`) +
+      `<button type="button" class="row" onclick="mlMethod()"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("note")}</span><span>Add the method<small>Type it or paste it in</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button><button type="button" class="row" onclick="recFindMeal()"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("search")}</span><span>Get a recipe<small>Ingredients and method for ${esc(m.t)}</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button>`) +
     (mlDay <= T() ? `<div class="row ml-rate"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("pot")}</span>How was it?<span class="v"><button type="button" class="thb${m.r === 1 ? " on" : ""}" aria-label="Liked it" onclick="mlRate(1)">${THUMB}</button><button type="button" class="thb dn${m.r === -1 ? " on" : ""}" aria-label="Not again" onclick="mlRate(-1)">${THUMB}</button></span></div>` : "") +
     (L.list.length ? `<button type="button" class="row" onclick="mlEditIng()"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("edit")}</span>Edit ingredients<span class="v"><span class="chev">${ic("chev")}</span></span></button><button type="button" class="row" onclick="copyIng()"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${ic("copy")}</span>Copy the list<span class="v"><span class="chev">${ic("chev")}</span></span></button>` : "") + `</div>` +
     (off ? cta(on ? "Add the other " + off + " to shopping" : "Add all " + off + " to shopping", "mlAll()") : cta("Done", "closeSheet()")) +
     `<button type="button" class="del" onclick="mlDel('${mlDay}')">Remove dinner</button>`);
 }
 const mlCommit = m => { const L = mealList(m); if (L.sug) m.i = L.list.join(", "); };
+
+/* add the method to a dinner by hand: one step per line, or pasted as it is. Saved to the recipe book entry if there is one, otherwise with the dinner */
+window.mlMethod = () => { const d = mlDay, m = (S.meals || {})[d]; if (!m) return;
+  sheet({ c: "meal", icon: "note", tag: (d === T() ? "Tonight – " : "") + shortDay(d), title: m.t, sub: "Add the method", body:
+    `<textarea class="fld grow" id="mlMeth" rows="8" placeholder="Paste the method, or type one step per line"></textarea><div class="hint" style="margin:10px 4px 16px;line-height:1.6">Numbered steps are split up for you.</div>` + cta("Save the method", "mlMethodSave()") + backBtn("mlOpen(mlDay)") });
+  setTimeout(() => { const t = $("mlMeth"); if (t) t.focus(); }, 300); };
+window.mlMethodSave = () => { const d = mlDay, m = (S.meals || {})[d], raw = (($("mlMeth") || {}).value || "").trim(); if (!m) return; if (!raw) return toast("Add the method first");
+  let st = methodParse("Method\n" + raw); if (st.length < 2) st = raw.split(/\n+|(?<=[.!?])\s+(?=[A-Z])/).map(x => x.trim()).filter(x => x.length > 2);
+  st = st.slice(0, 40); const r = isFav(m.t) && recByName(m.t);
+  if (r) r.steps = st; else m.ai = { ing: mealList(m).list, steps: st, link: "" };
+  save(); toast("Method saved"); mlOpen(d); };
 /* ---------- Recipe reader: paste text, a recipe link or a photo → tick list → shopping ---------- */
 const FRAC = { "½": "0.5", "⅓": "0.33", "⅔": "0.67", "¼": "0.25", "¾": "0.75", "⅛": "0.125" };
 const UNIT = "kg|g|grams?|ml|millilitres?|l|litres?|liters?|tsp|teaspoons?|tblsp|tbsp|tablespoons?|dessert ?spoons?|cups?|oz|ounces?|lbs?|pounds?|pints?|pinch(?:es)?|handfuls?|cloves?|tins?|cans?|packs?|packets?|bags?|jars?|bunch(?:es)?|slices?|rashers?|sprigs?|sticks?|heads?|knobs?|dash(?:es)?|fillets?|sheets?|pots?|cartons?|bottles?";
@@ -4397,6 +4408,8 @@ window.rcpFetch = async (u0) => {
   const b = document.querySelector("#sheet .cta"); if (b) { b.disabled = true; b.firstChild.textContent = "Reading the recipe…"; }
   let j = {}, st = 0;
   try { const r = await fetch("/api/recipe?u=" + encodeURIComponent(v), { headers: await apiHeaders("", false) }); st = r.status; j = await r.json().catch(() => ({})); } catch (e) { st = 0; }
+  /* ingredients but no method (some sites keep the method on another tab): the AI finds the method in the page text */
+  if (st === 200 && (j.ing || []).length && !(j.steps || []).length && j.text && sync.user && !sync.user.isAnonymous) return rcpLinkAI(v, j.text, j);
   if (st === 200 && (j.ing || []).length) { rcpNm = j.name || ""; return rcpShow(ingParse(j.ing.join("\n")), "Recipe link", { steps: j.steps || [], serves: j.serves || "", link: v }); }
   /* the page has no tidy recipe data: Corkboard's AI reads the page's text instead */
   if (st === 422 && j.text && sync.user && !sync.user.isAnonymous) return rcpLinkAI(v, j.text);
@@ -4404,13 +4417,15 @@ window.rcpFetch = async (u0) => {
     "Open the page, copy the ingredients and method, then use Paste text.");
 };
 const rcpLinkFail = (t, s) => setSheet("pot", "Add from a recipe", t, s, cta("Paste text instead", "rcpPaste()") + backBtn("rcpLink()"));
-async function rcpLinkAI(v, text) {
-  setSheet("pot", "Add from a recipe", "Reading the page…", "This page doesn't list its recipe the usual way, so Corkboard's AI is reading it instead", `<div class="rs-wait"><span class="rs-spin"></span><b>Finding the ingredients and method</b><small>This takes about 10 seconds</small></div>`);
+async function rcpLinkAI(v, text, base) {
+  setSheet("pot", "Add from a recipe", base ? "Finding the method…" : "Reading the page…", base ? "The page shared its ingredients but not the method, so Corkboard's AI is reading the page for it" : "This page doesn't list its recipe the usual way, so Corkboard's AI is reading it instead", `<div class="rs-wait"><span class="rs-spin"></span><b>Finding the ingredients and method</b><small>This takes about 10 seconds</small></div>`);
   let j = {}, st = 0;
   try { const tok = await sync.user.getIdToken(), ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 29000);
     try { const r = await fetch("/api/recipe-scan", { method: "POST", signal: ctl.signal, headers: await apiHeaders(tok), body: JSON.stringify({ text }) }); st = r.status; j = await r.json().catch(() => ({})); } finally { clearTimeout(tm); }
   } catch (e) { st = 0; }
   if (st === 402) aiCreditOut();
+  /* keep the site's own ingredients; take the method from the AI if it found one */
+  if (base) { rcpNm = base.name || j.name || ""; rcpShow(ingParse(base.ing.join("\n")), "Recipe link", { steps: st === 200 ? j.steps || [] : [], serves: base.serves || j.serves || "", link: v }); if (st !== 200 || !(j.steps || []).length) toast("Couldn't find the method – you can add it on the dinner"); return; }
   if (st !== 200 || !(j.ing || []).length) return rcpLinkFail(st === 422 ? "Couldn't find a recipe on that page" : "Reading the page didn't work this time", "Open the page, copy the ingredients and method, then use Paste text.");
   rcpNm = j.name || ""; rcpShow(ingParse(j.ing.join("\n")), "Recipe link", { steps: j.steps || [], serves: j.serves || "", link: v });
   toast("Read by Corkboard's AI – worth a quick check");

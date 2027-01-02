@@ -160,7 +160,8 @@ async function runFamily(fam) {
       const left = dd(today, h.d), when = h.rem === "w" ? [7] : [30, 7];
       if (!when.includes(left)) continue;
       const day = pd(h.d).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
-      queue("hd|" + h.id + "|" + h.d + "|" + left, ph => wants(ph, "hdates"), String(h.t || "Home date"), left === 7 ? `Due in a week, on ${day}` : `Due in a month, on ${day}`, "info");
+      const shop = left === 30 && /insur|cover|broadband|contract|membership/i.test(h.t || "") && S.billsOn;
+      queue("hd|" + h.id + "|" + h.d + "|" + left, ph => wants(ph, "hdates") && (!h.who || !S.billsOn || ph.p === h.who), String(h.t || "Home date"), (left === 7 ? `Due in a week, on ${day}` : `Due in a month, on ${day}`) + (shop ? ". Time to shop around for a better deal." : ""), "info");
     }
   }
 
@@ -183,6 +184,20 @@ async function runFamily(fam) {
   if (now >= at(today, MORNING_TIME) && now <= at(today, MORNING_UNTIL)) {
     const money = p => "£" + (p / 100).toFixed(2);
     const dayOf = d => pd(d).toLocaleDateString("en-GB", { weekday: "long" });
+    // family bills (no split): a reminder to whoever looks after it, or everyone, at the time they picked.
+    // They roll on in the app once the date passes, so work out the next date here too
+    const addM = (d, m) => { const x = pd(d); x.setMonth(x.getMonth() + m); return x.toISOString().slice(0, 10); };
+    const REPM = { m: 1, q: 3, y: 12, n: 0 }, REMD = { d2: 2, w: 7, m: 30 };
+    for (const b of S.bills || []) {
+      if (!b || !b.due || (b.split && Object.keys(b.split).length) || b.rem === "off") continue;
+      let due = b.due; const m = REPM[b.rep || "m"] || 0;
+      for (let i = 0; m && due < today && i < 60; i++) due = addM(due, m);
+      const left = dd(today, due), want = REMD[b.rem || (b.rep === "y" ? "m" : "d2")] || 2;
+      if (left !== want) continue;
+      const shop = want === 30, day = pd(due).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+      queue("fbill|" + b.id + "|" + due, ph => wants(ph, "bills") && (!b.who || ph.p === b.who), String(b.t || "Bill"),
+        (b.amt ? money(b.amt) + " is due " : "Due ") + (want === 2 ? dayOf(due) : "on " + day) + "." + (shop ? " Time to shop around for a better deal." : ""), "bills");
+    }
     // shared bills in a flat: each person who hasn't ticked their share, plus the person who pays the company
     for (const b of S.bills || []) {
       if (!b || !b.due || dd(today, b.due) !== 2) continue;

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20270102163926">
+<meta name="app-build" content="20270102170646">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -1852,6 +1852,20 @@ html.is-guest #nav { display: none !important;}
 #p-meals .banner.b-shop { margin: 0 0 16px;}
 #sheet .sc-more + .cta, #sheet .sc-strip + .cta { margin-top: 16px;}
 #sheet .sc-more + .hint + .cta { margin-top: 16px;}
+/* the next page: camera or photos, side by side */
+.sc-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;}
+.sc-two .sc-more { margin-top: 0; font-size: 14px; white-space: nowrap;}
+#sheet .sc-two + .cta { margin-top: 16px;}
+#sheet .sc-note { margin: 6px 4px 0; line-height: 1.6; text-align: center;}
+/* the dashed spot where the next page goes */
+.sc-new { cursor: pointer;}
+.sc-new .sc-ph { width: 112px; height: 150px; border-radius: 12px; border: 2px dashed color-mix(in srgb, var(--peri) 45%, transparent); background: color-mix(in srgb, var(--peri) 6%, var(--card)); display: grid; place-items: center; color: var(--peri); margin: 0;}
+.sc-new .sc-ph svg { width: 26px; height: 26px;}
+#sheet .sc-strip + .sc-two { margin-top: 14px;}
+#sheet .sh-body > .sc-two:first-child { margin-top: 0;}
+/* the line under Take a photo | Choose photos: the same gap above and below everywhere */
+#sheet .sc-hint { margin: 12px 4px 11px; line-height: 1.6;}
+#sheet .sc-hint + .rows { margin-top: 0 !important;}
 /* ---------- Pinboard on Home ---------- */
 .pinb { margin: 0 0 16px;}
 .pins { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 6px;}
@@ -2533,6 +2547,8 @@ a.ghost-btn, a.ghost-btn:visited, a.pill, a.pill:visited { text-decoration: none
 /* already on the shopping list: still ticked, gently faded */
 .li.inl .tx, .li.inl .ithck, .li.inl .qc { opacity: .5;}
 .li.inl .ctk { opacity: .6;}
+/* Back sits the same distance below a card as below a button */
+#sheet .sh-body > :is(.rows, .list, .fd-chips, .addbar, .sc-two) + .del { margin-top: -10px;}
 
 </style>
 </head>
@@ -4660,7 +4676,7 @@ window.recF = k => { book.f = k; recBook(); };
 window.recAdd = () => {
   const row = (icon, t, sub, fn) => `<button type="button" class="row" onclick="${fn}"><span class="ic" style="background:var(--c-meal-bg);color:var(--c-meal)">${icon}</span><span>${t}<small>${sub}</small></span><span class="v"><span class="chev">${ic("chev")}</span></span></button>`;
   sheet({ c: "meal", icon: "star", tag: "Recipe book", title: "Add a recipe", sub: "Ingredients and method, ready for next time",
-    body: `<div class="rows">` + row(IC_CAM, "Scan a cookbook page", "Even when it runs over two pages", "recScanAI()") + row(ic("search"), "Find a recipe", "Search by name, with the method", "recFind('')") + row(ic("edit"), "Type it in", "Ingredients and steps", "recEdit('')") + row(IC_LINK, "Recipe link", "BBC Good Food and most recipe sites", "recFrom('link')") + row(ic("note"), "Paste text", "From a message, email or website", "recFrom('paste')") + `</div><div class="hint" style="line-height:1.6;margin-top:14px">Scanned pages are read by Corkboard's AI and not kept.</div><input type="file" id="rcpFile" accept="image/*" hidden onchange="rcpFile(this)"/>` + backBtn("recBook()") });
+    body: `<div class="rows">` + row(IC_CAM, "Scan a cookbook page", "Even when it runs over two pages", "recScanAI()") + row(ic("search"), "Find a recipe", "Search by name, with the method", "recFind('')") + row(ic("edit"), "Type it in", "Ingredients and steps", "recEdit('')") + row(IC_LINK, "Recipe link", "BBC Good Food and most recipe sites", "recFrom('link')") + row(ic("note"), "Paste text", "From a message, email or website", "recFrom('paste')") + `</div>` + backBtn("recBook()") + `<div class="hint sc-note">Scanned pages are read by Corkboard's AI and not kept.</div><input type="file" id="rcpFile" accept="image/*" hidden onchange="rcpFile(this)"/>` });
 };
 let bookMode = false;
 window.recFrom = how => { bookMode = true; mlDay = ""; if (how === "link") rcpLink(); else if (how === "paste") rcpPaste(); else rcpScan(); };
@@ -6669,15 +6685,21 @@ window.chGift = (id, only) => { const c = (S.chores || []).find(x => x.id === id
    Photos are sent once and not kept. Without the family account, or if scanning isn't set up, the free reader on the phone is used. */
 const sc = { pics: [], book: "", page: "", dinner: false };
 window.recScanAI = dinner => { sc.dinner = !!dinner; sc.pics = []; sc.book = ls.get("fh2-lastbook", ""); sc.page = ""; scDraw(); };
+/* the pages so far, a dashed spot for the next one, then camera or photos: the same on the first page and every one after */
+/* camera or photos, side by side: used wherever a photo can be added */
+const scTwo = (fn, multi) => `<div class="sc-two"><label class="sc-more">${IC_CAM}<span>Take a photo</span><input type="file" accept="image/*" capture="environment" hidden onchange="${fn}(this)"/></label><label class="sc-more">${ic("up")}<span>Choose photos</span><input type="file" accept="image/*"${multi ? " multiple" : ""} hidden onchange="${fn}(this)"/></label></div>`;
+function scPages(pics, fn, del, max) {
+  const n = pics.length, more = n < max;
+  return (n ? `<div class="sc-strip">` : "") + (n ? `${pics.map((p, i) => `<div class="sc-pg"><img src="${p}" alt="Page ${i + 1}"/><span>Page ${i + 1}</span><button type="button" class="ed-x" aria-label="Remove page ${i + 1}" onclick="${del}(${i})">${ic("x")}</button></div>`).join("")}</div>` : "") +
+    (more ? `<div class="sc-two"><label class="sc-more">${IC_CAM}<span>Take a photo</span><input type="file" accept="image/*" capture="environment" hidden onchange="${fn}(this)"/></label><label class="sc-more">${ic("up")}<span>Choose photos</span><input type="file" accept="image/*" multiple hidden onchange="${fn}(this)"/></label></div>` : "");
+}
 function scDraw() {
   const n = sc.pics.length, last = n >= 4;
-  const strip = n ? `<div class="sc-strip">${sc.pics.map((p, i) => `<div class="sc-pg"><img src="${p}" alt="Page ${i + 1}"/><span>Page ${i + 1}</span><button type="button" class="ed-x" aria-label="Remove page ${i + 1}" onclick="scDel(${i})">${ic("x")}</button></div>`).join("")}</div>` : "";
   sheet({ c: "meal", icon: "star", tag: "Recipe book", title: "Scan a cookbook page", sub: n ? (n === 1 ? "1 page" : n + " pages") + ". Add the next page if it carries on" : "Runs over more than one page? Add each one, up to 4",
-    body: strip + (last ? "" : (n ? `<label class="sc-more">${IC_CAM}<span>Add the next page</span><input type="file" accept="image/*" multiple hidden onchange="scFile(this)"/></label><div class="hint" style="margin:8px 4px 0;text-align:center">Take a photo or choose from your photos</div>` : `<label class="sc-take">${IC_CAM}<span>Take a photo</span><input type="file" accept="image/*" capture="environment" hidden onchange="scFile(this)"/></label>`)) +
-      (n ? "" : `<label class="sc-lib">${ic("up")}Choose from photos<input type="file" accept="image/*" multiple hidden onchange="scFile(this)"/></label><div class="hint" style="margin:12px 4px 0;line-height:1.6">Take each page flat and in good light. You can pick several pages at once from your photos.</div>`) +
+    body: scPages(sc.pics, "scFile", "scDel", 4) + (n ? "" : `<div class="hint sc-hint">Take each page flat and in good light. You can pick several pages at once from your photos.</div>`) +
       `<div class="rows th-rows" style="margin-top:16px"><label class="row"><span class="ic">${ic("star")}</span><input class="rin" id="scBook" placeholder="Cookbook (optional)" value="${esc(sc.book)}" oninput="scSet('book',this.value)"/></label>` +
       `<label class="row"><span class="ic">${ic("note")}</span><input class="rin" id="scPage" placeholder="Page number (optional)" inputmode="numeric" value="${esc(sc.page)}" oninput="scSet('page',this.value)"/></label></div>` +
-      (n ? cta("Read the recipe", "scGo()") : "") + `<div class="hint" style="line-height:1.6;margin-top:14px">The photos are read by Corkboard's AI and not kept. Scanned recipes stay with your family and aren't shared outside it.</div>` + backBtn(sc.dinner ? "rcpOpen()" : "recAdd()") });
+      (n ? cta("Read the recipe", "scGo()") : "") + backBtn(sc.dinner ? "rcpOpen()" : "recAdd()") + `<div class="hint sc-note">The photos are read by Corkboard's AI and not kept. Scanned recipes stay with your family and aren't shared outside it.</div>` });
 }
 window.scFile = async inp => {
   const F = [...(inp.files || [])].slice(0, 4 - sc.pics.length); inp.value = "";
@@ -6799,10 +6821,9 @@ window.ltOpen = () => { lt.pics = []; ltDraw(); };
 function ltDraw() {
   const n = lt.pics.length, row = (icon, t, sub) => `<div class="row"><span class="ic">${ic(icon)}</span><span>${t}<small>${sub}</small></span></div>`;
   sheet({ c: "cal", icon: "spark", tag: "Add", title: "Add from a photo", sub: n ? (n === 1 ? "1 page" : n + " pages") + (n < 4 ? ". Add the next page if it carries on" : "") : "Runs over more than one page? Add each one, up to 4", body:
-    (n ? `<div class="sc-strip">${lt.pics.map((p, i) => `<div class="sc-pg"><img src="${p}" alt="Page ${i + 1}"/><span>Page ${i + 1}</span><button type="button" class="ed-x" aria-label="Remove page ${i + 1}" onclick="ltDel(${i})">${ic("x")}</button></div>`).join("")}</div>` +
-      (n < 4 ? `<label class="sc-more">${IC_CAM}<span>Add the next page</span><input type="file" accept="image/*" multiple hidden onchange="ltFile(this)"/></label><div class="hint" style="margin:8px 4px 0;text-align:center">Take a photo or choose from your photos</div>` : "") + cta(n > 1 ? "Read all " + n + " pages" : "Read it", "ltGo()")
-      : asTake("ltFile", "Take a photo", true) + `<div class="hint" style="margin:12px 4px 0;line-height:1.6">Take each page flat and in good light. You can pick several pages at once from your photos.</div><div style="height:16px"></div>` + kHead("Works well with") + `<div class="rows">` + row("note", "School letters", "Trips, non-uniform days, payments") + row("cake", "Party invites", "Date, time, place and RSVP") + row("clock", "Appointment cards", "Dentist, doctor, hospital") + `</div>`) +
-    `<div class="hint" style="line-height:1.6;margin-top:14px">Read by Corkboard's AI. Photos aren't kept.</div>` + backBtn("closeSheet()") });
+    scPages(lt.pics, "ltFile", "ltDel", 4) + (n ? cta(n > 1 ? "Read all " + n + " pages" : "Read it", "ltGo()")
+      : `<div class="hint sc-hint">Take each page flat and in good light. You can pick several pages at once from your photos.</div>` + kHead("Works well with") + `<div class="rows">` + row("note", "School letters", "Trips, non-uniform days, payments") + row("cake", "Party invites", "Date, time, place and RSVP") + row("clock", "Appointment cards", "Dentist, doctor, hospital") + `</div>`) +
+    backBtn("closeSheet()") + `<div class="hint sc-note">Read by Corkboard's AI. Photos aren't kept.</div>` });
 }
 window.ltFile = async inp => { const f = inp.files; await asPics(f, lt.pics, 4); inp.value = ""; ltDraw(); };
 window.ltDel = i => { lt.pics.splice(i, 1); ltDraw(); };
@@ -6870,8 +6891,8 @@ const fr = { d: "", pics: [], have: [], usual: [], mins: 40, ideas: null, no: []
 window.frOpen = d => { Object.assign(fr, { d: d || T(), pics: [], have: [], ideas: null, no: [], usual: [...new Set(S.usual || [])].slice(0, 12).map(t => ({ t, on: true })) }); frDraw(); };
 function frDraw() {
   const items = fr.have.length;
-  sheet({ c: "meal", icon: "spark", tag: "What can I make?", title: items ? "Found in your kitchen" : "What can I make?", sub: items ? "Tap anything that's wrong to leave it out" : "Take a photo of the fridge or cupboard", body:
-    (fr.pics.length ? "" : asTake("frFile", "Take a photo of the fridge", true) + `<div style="height:14px"></div>`) +
+  sheet({ c: "meal", icon: "spark", tag: "What can I make?", title: items ? "Found in your kitchen" : "What can I make?", sub: items ? "Tap anything that's wrong to leave it out" : "Photos of the fridge or cupboard, or both", body:
+    (fr.pics.length ? "" : scTwo("frFile", true) + `<div style="height:16px"></div>`) +
     (items ? kHead("You've got", fr.have.filter(x => x.on).length + "") + `<div class="fd-chips fd-k fd-c rs-q">${fr.have.map((x, i) => asChip(x.t, x.on, `frTog('have',${i})`)).join("")}</div>` : "") +
     (fr.usual.length ? kHead("Cupboard", "from your usual list") + `<div class="fd-chips fd-k fd-c rs-q">${fr.usual.map((x, i) => asChip(x.t, x.on, `frTog('usual',${i})`)).join("")}</div>` : "") +
     `<div class="addbar ed-add">${ic("plus")}<input id="frAdd" placeholder="Add something else" enterkeyhint="done" onkeydown="if(event.key==='Enter'){frAdd();event.preventDefault()}"/><button type="button" class="send" aria-label="Add" onclick="frAdd()">${ic("tick")}</button></div>` +
@@ -7947,7 +7968,7 @@ window.blSnap = async inp => {
     bl.snap = 1; bl.even = true; blDraw();
   } catch (e) { asFail("ink", "spark", "Photo of a bill", e, "", "closeSheet()"); }
 };
-const blSnapBtn = () => `<label class="ghost-btn srcb bl-snap">${IC_CAM}Take a photo of the bill<input type="file" accept="image/*" capture="environment" hidden onchange="blSnap(this)"/></label>`;
+const blSnapBtn = () => scTwo("blSnap", true) + `<div class="hint sc-hint">Fill it in from a photo or screenshot of the bill, or type it below.</div>`;
 const blSnapNote = () => `<div class="rs-note">${IC_SPARK}<span><b>Read from your photo</b><br>Check the details. Account numbers are never kept.</span></div>`;
 
 /* --- who owes whom: the fewest payments to settle every unpaid share --- */

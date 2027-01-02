@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20270102085829">
+<meta name="app-build" content="20270102091857">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -1564,7 +1564,7 @@ button.ptip.vlock.isafe { margin: 8px 0 18px;}
 /* ---------- 38. Settings page: black and lime icons (v2) ---------- */
 :root #p-settings .rows .row .ic { background: var(--ink) !important; color: var(--lime) !important;}
 :root #p-settings .rows.sync-top .row .ic { background: var(--lime) !important; color: var(--ink) !important;}
-:root #p-settings .rows .row.red .ic { background: #e5484d !important; color: #fff !important; box-shadow: 0 6px 14px rgba(229, 72, 77, .28);}
+:root #p-settings .rows .row.red .ic { background: #e5484d !important; color: #fff !important; box-shadow: 0 6px 14px rgba(229, 72, 77, .18);}
 :root #p-settings .rows .row.red .ic svg.i { color: #fff !important;}
 :root #p-settings .rows.sync-top { background: var(--ink); color: #fff;}
 :root #p-settings .rows.sync-top .row small, :root #p-settings .rows.sync-top .row .go, :root #p-settings .rows.sync-top .row .val { color: rgba(255,255,255,.7) !important;}
@@ -1587,6 +1587,7 @@ button.ptip.vlock.isafe { margin: 8px 0 18px;}
 .bk-cmp .n { text-align: right; min-width: 64px; font-variant-numeric: tabular-nums;}
 .bk-cmp .lo { color: #d14343;}
 :root #p-settings .fam-rows .pa.sitp { background: var(--peri) !important; color: #fff !important;}
+:root #p-settings .rows.sync-top .row > .ic svg.i { color: var(--ink) !important;}
 /* ---------- 44. Sign-in page (v2) ---------- */
 #login { position: fixed; inset: 0; z-index: 300; overflow-y: auto; background: var(--page); display: flex; flex-direction: column; padding-bottom: calc(24px + env(safe-area-inset-bottom)); font-family: inherit;}
 #setup { position: fixed; inset: 0; z-index: 300; overflow-y: auto; background: var(--page); display: flex; flex-direction: column; padding-bottom: calc(24px + env(safe-area-inset-bottom)); font-family: inherit;}
@@ -2459,7 +2460,7 @@ label.inv-th { cursor: pointer;}
 :root[data-theme="dark"] .wk-n { background: var(--lime); color: var(--ink);}
 .wk-more { display: block; width: 100%; border: 0; background: none; font: inherit; font-size: 13.5px; font-weight: 700; color: var(--mu); padding: 6px 0 2px; text-align: center;}
 /* danger rows on pages: a solid red tile with a white icon, like the blue ones */
-:root [id^="p-"] .rows .row.red > .ic { background: var(--danger) !important; color: #fff !important; box-shadow: 0 6px 14px color-mix(in srgb, var(--danger) 28%, transparent);}
+:root [id^="p-"] .rows .row.red > .ic { background: var(--danger) !important; color: #fff !important; box-shadow: 0 6px 14px color-mix(in srgb, var(--danger) 18%, transparent);}
 /* Copy button in the Home and you menu */
 .hm-copy { width: auto; height: 30px; padding: 0 14px; border-radius: 15px; font: inherit; font-size: 12.5px; font-weight: 800; color: var(--tx);}
 /* family Bills: ring in the dark card, and the month as a timeline */

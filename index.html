@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20270102091857">
+<meta name="app-build" content="20270102093827">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -2491,6 +2491,13 @@ label.inv-th { cursor: pointer;}
 .bl-today span { background: var(--peri); color: #fff; font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 10px;}
 .bl-line + .ish { margin-top: 24px;}
 .bl-tl { padding: 12px 16px 12px 12px;}
+/* icons inside pill pickers: blue, and lime once the pill is picked */
+.fd-chips .chip > svg.i { color: var(--peri);}
+.fd-chips .chip.on > svg.i { color: var(--lime);}
+:root[data-theme="dark"] .fd-chips .chip > svg.i { color: #a9a9ff;}
+:root[data-theme="dark"] .fd-chips .chip.on > svg.i { color: var(--ink);}
+/* the same gap under every pop-up header: the body's own padding, nothing added by its first item */
+#sheet .sh-body > :first-child:not(.scrollx), #sheet .sh-body > :is([hidden], input[type="file"], style, script):first-child + :not(.scrollx) { margin-top: 0 !important;}
 /* "Did you mean ...?" under the name box in pop-ups */
 .sheet .spell { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; padding: 6px 8px 6px 12px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 13.5px; font-weight: 600; box-shadow: 0 6px 14px rgba(0,0,0,.18);}
 .sheet .spell[hidden] { display: none;}
@@ -3105,7 +3112,7 @@ window.loginShow = loginShow;
 /* + adds to the page you are on; on Home and Settings it opens Quick add */
 window.plus = () => {
   const firstFree = () => { for (let i = 0; i < 7; i++) { const d = addD(T(), i); if (!((S.meals || {})[d] || {}).t) return d; } return T(); };
-  ({ cal: () => evOpen("", cal.sel), shop: () => shop.mode === "h" ? (quickAdd(), qaKind("home")) : shOpen(""), meals: () => mlNew(firstFree()), chores: () => chOpen(""), bins: () => binOpen(""), memo: () => memoF === "info" ? infoOpen("") : noteOpen("", memoF === "home"), study: () => qOpenItem(""), bills: () => blOpen(""), info: () => infoOpen(""), acts: () => actOpen(), notes: () => { const e = $("msgIn"); if (e) { e.focus(); scrollEnd(); } } }[page] || quickAdd)();
+  ({ cal: () => evOpen("", cal.sel), shop: () => shop.mode === "h" ? (quickAdd(), qaKind("home")) : shOpen(""), meals: () => mlNew(firstFree()), chores: () => chOpen(""), bins: () => binOpen(""), memo: () => memoF === "info" ? infoOpen("") : noteOpen("", memoF === "home"), study: () => qOpenItem(""), bills: () => blFam() && blTab === "ren" ? hdOpen("") : blOpen(""), info: () => infoOpen(""), acts: () => actOpen(), notes: () => { const e = $("msgIn"); if (e) { e.focus(); scrollEnd(); } } }[page] || quickAdd)();
 };
 window.quickAdd = () => { qa = "shop"; sheet({ c: "ink", icon: "plus", tag: "Quick add", input: true, ph: "What do you need?", title: "", body: "" }); $("shTitle").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); qaGo(); } }); qaDraw(); };
 /* hide the bottom bar while scrolling down, bring it back when scrolling up */
@@ -7805,12 +7812,10 @@ function renderFamBills() {
   const tabs = `<div class="seg">${[["bills", "Bills"], ["ren", "Renewals"]].map(([k, l]) => `<button type="button" class="${blTab === k ? "on" : ""}" onclick="blTabSet('${k}')">${l}</button>`).join("")}</div>`;
   $("p-bills").innerHTML = pageHero("bills", {}) + hero + tabs + (ren
     ? (H.length ? `<div class="rt-cards">${H.map(rrow).join("")}</div>` : "") +
-      `<button type="button" class="pin-empty" style="margin-top:${H.length ? 10 : 0}px" onclick="hdOpen('')">${ic("shield")}<span><b>Add a renewal</b><small>Insurance, MOT, passports, the TV licence</small></span></button>` +
-      (H.length ? `<p class="hint" style="margin:16px 4px 0;line-height:1.6">A month before a renewal, whoever looks after it gets a reminder to shop around.</p>` : "")
+      `<p class="hint" style="margin:${H.length ? 16 : 0}px 4px 0;line-height:1.6">${H.length ? "A month before a renewal, whoever looks after it gets a reminder to shop around." : "Tap + below to add one – insurance, the MOT, passports or the TV licence."}</p>`
     : blFlags() + (occ.length ? `<div class="ish rt-h">This month</div>` + blLine(occ, t, whoN) : "") +
       (live.filter(b => !inMonth.has(b.id)).length ? `<div class="ish rt-h">Later</div><div class="rt-cards">${live.filter(b => !inMonth.has(b.id)).map(row).join("")}</div>` : "") +
-      (!L.length ? `<button type="button" class="pin-empty" onclick="blOpen('')">${ic("card")}<span><b>Add a bill</b><small>Council tax, energy, phones</small></span></button>` : "") +
-      `<p class="hint" style="margin:16px 4px 0;line-height:1.6">Corkboard only keeps track of what you type in. No bank details, no payments.</p>`);
+      `<p class="hint" style="margin:${L.length ? 16 : 0}px 4px 0;line-height:1.6">${L.length ? "" : "Tap + below to add one – council tax, energy or phones. "}Corkboard only keeps track of what you type in. No bank details, no payments.</p>`);
 }
 /* one bill: paid ticks, then edit */
 let bl = null;

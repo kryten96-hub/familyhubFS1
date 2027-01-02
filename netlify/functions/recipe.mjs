@@ -1,7 +1,7 @@
 // Family Hub: reads the ingredients list from a recipe page.
 // Most recipe sites publish a tidy list for search engines (schema.org "Recipe" data). Browsers
 // stop the app reading other websites directly, so it asks this small Netlify function instead.
-// It only fetches public http(s) web pages, returns just the recipe name and ingredients, and keeps nothing.
+// It only fetches public http(s) web pages, returns just the recipe (or, if the page has no recipe data, its plain text), and keeps nothing.
 import { appOk, notApp } from "../lib/guard.mjs";
 const PRIVATE = /^(?:localhost|127\.|10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.|169\.254\.|0\.|\[?::1\]?$|\[?f[cd][0-9a-f]{2}:|metadata\.)/i;
 
@@ -60,7 +60,13 @@ export default async (req) => {
       if (r) { name = strip(r.name || ""); ing = [].concat(r.recipeIngredient || r.ingredients || []).map(strip).filter(Boolean); steps = stepsOf(r.recipeInstructions).filter((x) => x.length > 2).slice(0, 40); serves = strip([].concat(r.recipeYield || [])[0] || ""); break; }
     }
     if (!ing.length) ing = [...html.matchAll(/itemprop=["'](?:recipeIngredient|ingredients)["'][^>]*>([\s\S]*?)<\/(?:li|span|p|div)>/gi)].map((m) => strip(m[1])).filter(Boolean);
-    if (!ing.length) return Response.json({ error: "No recipe found" }, { status: 422 });
+    if (!html) return Response.json({ error: "blocked" }, { status: 422 });
+    /* no tidy recipe data: send back the page's readable text, so the app can ask the AI to find the recipe in it */
+    if (!ing.length) {
+      const body = (html.match(/<body[\s\S]*$/i) || [html])[0].replace(/<(script|style|noscript|svg|nav|header|footer|form|aside)[\s\S]*?<\/\1>/gi, " ").replace(/<\/(p|li|h\d|div|br|tr)>/gi, "\n").replace(/<br\s*\/?>/gi, "\n");
+      const text = body.split("\n").map(strip).filter((x) => x.length > 1).join("\n").slice(0, 15000);
+      return Response.json({ error: "No recipe found", text: text.length > 200 ? text : "" }, { status: 422 });
+    }
     return Response.json({ name, ing: ing.slice(0, 60), steps, serves }, { headers: { "cache-control": "public, max-age=86400" } });
   } catch {
     return Response.json({ error: "Page unavailable" }, { status: 502 });

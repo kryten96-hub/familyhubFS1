@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20270101230454">
+<meta name="app-build" content="20270102085829">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -1564,12 +1564,13 @@ button.ptip.vlock.isafe { margin: 8px 0 18px;}
 /* ---------- 38. Settings page: black and lime icons (v2) ---------- */
 :root #p-settings .rows .row .ic { background: var(--ink) !important; color: var(--lime) !important;}
 :root #p-settings .rows.sync-top .row .ic { background: var(--lime) !important; color: var(--ink) !important;}
-:root #p-settings .rows .row.red .ic { background: color-mix(in srgb, #e5484d 12%, var(--card)) !important; color: #e5484d !important;}
+:root #p-settings .rows .row.red .ic { background: #e5484d !important; color: #fff !important; box-shadow: 0 6px 14px rgba(229, 72, 77, .28);}
+:root #p-settings .rows .row.red .ic svg.i { color: #fff !important;}
 :root #p-settings .rows.sync-top { background: var(--ink); color: #fff;}
 :root #p-settings .rows.sync-top .row small, :root #p-settings .rows.sync-top .row .go, :root #p-settings .rows.sync-top .row .val { color: rgba(255,255,255,.7) !important;}
 :root[data-theme="dark"] #p-settings .rows .row .ic { background: var(--lime) !important; color: var(--ink) !important;}
 :root[data-theme="dark"] #p-settings .rows.sync-top { background: #23254a;}
-:root[data-theme="dark"] #p-settings .rows .row.red .ic { background: color-mix(in srgb, #e5484d 22%, var(--card)) !important; color: #ff8a8d !important;}
+:root[data-theme="dark"] #p-settings .rows .row.red .ic { background: #e5484d !important; color: #fff !important;}
 :root #p-settings .fam-rows .add .pa { background: var(--lime) !important; color: var(--ink) !important;}
 
 /* blue icon tiles everywhere, like Home (Family sync stays black and lime) */
@@ -2457,6 +2458,38 @@ label.inv-th { cursor: pointer;}
 .wk-n { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 7px; margin-left: 8px; border-radius: 99px; background: var(--ink); color: var(--lime); font-size: 12.5px; font-weight: 800; vertical-align: 2px; box-sizing: border-box;}
 :root[data-theme="dark"] .wk-n { background: var(--lime); color: var(--ink);}
 .wk-more { display: block; width: 100%; border: 0; background: none; font: inherit; font-size: 13.5px; font-weight: 700; color: var(--mu); padding: 6px 0 2px; text-align: center;}
+/* danger rows on pages: a solid red tile with a white icon, like the blue ones */
+:root [id^="p-"] .rows .row.red > .ic { background: var(--danger) !important; color: #fff !important; box-shadow: 0 6px 14px color-mix(in srgb, var(--danger) 28%, transparent);}
+/* Copy button in the Home and you menu */
+.hm-copy { width: auto; height: 30px; padding: 0 14px; border-radius: 15px; font: inherit; font-size: 12.5px; font-weight: 800; color: var(--tx);}
+/* family Bills: ring in the dark card, and the month as a timeline */
+.bl-hero.bl-hr { display: flex; align-items: center; gap: 16px;}
+.bl-ring { position: relative; width: 92px; height: 92px; flex: none;}
+.bl-ring svg { width: 92px; height: 92px; transform: rotate(-90deg);}
+.bl-ring circle { fill: none; stroke-width: 9; stroke-linecap: round;}
+.bl-ring .tr { stroke: rgba(255, 255, 255, .13);}
+.bl-ring .fl { stroke: var(--lime);}
+.bl-ring > span { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1;}
+.bl-ring > span b { font-size: 19px; font-weight: 800;}
+.bl-ring > span small { font-size: 11px; color: rgba(255, 255, 255, .6); font-weight: 600;}
+.bl-ht { min-width: 0;}
+.bl-ht > small { color: var(--lime); font-weight: 700; font-size: 12.5px;}
+.bl-ht > b { display: block; margin: 3px 0 1px; font-size: 25px; font-weight: 800; letter-spacing: -.02em;}
+.bl-ht > span { display: block; color: rgba(255, 255, 255, .62); font-size: 13px; font-weight: 600;}
+.bl-ht > .bl-nx { color: var(--lime); margin-top: 6px;}
+.bl-line { position: relative; display: flex; flex-direction: column; gap: 10px; padding-left: 0;}
+.bl-tl { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: var(--card); border: 0; border-radius: 20px; padding: 10px 14px 10px 10px; font: inherit; color: var(--tx); box-shadow: var(--sh, 0 4px 14px rgba(20,21,43,.06));}
+.bl-tl .rt-ct { flex: 1; min-width: 0;}
+.bl-db { width: 52px; height: 52px; flex: none; border-radius: 15px; background: var(--lime); color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1;}
+.bl-db small { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .02em;}
+.bl-db b { font-size: 17px; font-weight: 800; margin-top: 1px;}
+.bl-tl.past { opacity: .5; box-shadow: none;}
+.bl-tl.past .bl-db { background: color-mix(in srgb, var(--tx) 10%, var(--card)); color: var(--tx);}
+.bl-today { position: relative; display: flex; align-items: center; gap: 8px; margin: 2px 0; padding-left: 8px;}
+.bl-today::after { content: ""; flex: 1; border-top: 2px solid var(--peri);}
+.bl-today span { background: var(--peri); color: #fff; font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 10px;}
+.bl-line + .ish { margin-top: 24px;}
+.bl-tl { padding: 12px 16px 12px 12px;}
 /* "Did you mean ...?" under the name box in pop-ups */
 .sheet .spell { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; padding: 6px 8px 6px 12px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 13.5px; font-weight: 600; box-shadow: 0 6px 14px rgba(0,0,0,.18);}
 .sheet .spell[hidden] { display: none;}
@@ -3169,6 +3202,8 @@ window.closeSheet = quick => {
   el.id = ""; el.querySelectorAll("[id]").forEach(x => x.removeAttribute("id")); $("sheetDim").classList.remove("on");
   if (quick === true) el.remove(); else { el.classList.remove("on"); setTimeout(() => el.remove(), 300); if (history.state && history.state.sheet) history.back(); shBack(el); }
 };
+/* close the pop-up, then go somewhere once the browser has finished stepping back from it */
+window.closeThen = fn => { const h = history.state && history.state.sheet; if (h) addEventListener("popstate", () => setTimeout(fn, 0), { once: true }); closeSheet(); if (!h) fn(); };
 /* a sheet opened from another one (like Find a venue from an event) goes back to it when closed with the X or a swipe */
 const shBack = el => { const f = el && el._back; if (typeof f === "function") { el._back = null; setTimeout(() => { try { f(); } catch (e) {} }, 340); } };
 window.addEventListener("popstate", e => { const el = $("sheet"); if (el) { el.id = ""; $("sheetDim").classList.remove("on"); el.classList.remove("on"); setTimeout(() => el.remove(), 300); shBack(el); return; } const k = (e.state && e.state.page) || "home"; if (k !== page) go(k, true); });
@@ -3237,7 +3272,7 @@ function todayCard() {
 }
 /* sync status on Home: shows who is signed in and that changes are saving to the family */
 const syncState = () => !/^https?:$/.test(location.protocol) ? ["Preview copy", "warn"] : !sync.checked && navigator.onLine ? ["Connecting…", "busy"] : !sync.fid ? (sync.user && !sync.user.isAnonymous ? [(isFlat() ? "No flat yet" : isSolo() ? "No home yet" : "No family yet"), "off"] : ["Sign in to sync", "off"]) : !navigator.onLine ? ["Offline", "warn"] : sync.saving ? ["Saving…", "busy"] : ["Synced", "ok"];
-const syncPill = () => { const m = me(), [l, c] = syncState(); return `<button type="button" class="mebtn ${c}" id="spill" onclick="go('settings')" aria-label="Settings. ${esc(m ? m.n : "You")}: ${l}">${m ? av(m, 38) : `<span class="av0">${ic("user")}</span>`}<i></i><b>${l}</b></button>`; };
+const syncPill = () => { const m = me(), [l, c] = syncState(); return `<button type="button" class="mebtn ${c}" id="spill" onclick="homeMenu()" aria-label="Settings. ${esc(m ? m.n : "You")}: ${l}">${m ? av(m, 38) : `<span class="av0">${ic("user")}</span>`}<i></i><b>${l}</b></button>`; };
 function syncPillUpdate() { const e = $("spill"); if (!e) return; const [l, c] = syncState(); e.className = "mebtn " + c; e.querySelector("b").textContent = l; e.setAttribute("aria-label", (isFlat() ? "Sync: " : isSolo() ? "Sync: " : "Family sync: ") + l); }
 window.syncWhy = () => setSheet("cloud", (isFlat() ? "Sync" : isSolo() ? "Sync" : "Family sync"), "This is a preview copy", "Opened from your phone's files", `<div class="hint" style="line-height:1.6">This copy was opened from your phone's files, so it can't sign in or save to the family. Upload it to GitHub and open it from familyhubfs.netlify.app instead. It then picks up your sign-in and everything syncs as normal.</div>` + cta("OK", "closeSheet()"));
 window.addEventListener("online", syncPillUpdate); window.addEventListener("offline", syncPillUpdate);
@@ -3270,7 +3305,7 @@ function renderHome() {
       ${qtile("shop", "cart", "Shopping", "shop", left || "")}
       ${mealTile(meal)}
       ${qtile("chores", isFlat() ? "repeat" : "check", isFlat() ? "Rota" : "Chores", "chore", chores || "")}
-      ${isFlat() ? `<button type="button" class="qt q-info" onclick="goBills('flat')"><span class="qi">${ic("card")}</span><b>Bills</b>${(() => { const n = (S.bills || []).filter(b => !blAllPaid(b) && b.due && b.due <= addD(t, 7)).length; return n ? `<i>${n}</i>` : ""; })()}</button>` : qtile("info", "info", "Info", "info", "")}
+      ${isFlat() || famBills() ? `<button type="button" class="qt q-info" onclick="goBills()"><span class="qi">${ic("card")}</span><b>Bills</b>${(() => { const n = (S.bills || []).filter(b => (famBills() ? b.due >= t : !blAllPaid(b)) && b.due && b.due <= addD(t, 7)).length; return n ? `<i>${n}</i>` : ""; })()}</button>` : qtile("info", "info", "Info", "info", "")}
       ${qtile("acts", "act", "Activities", "meal", actToday() || "")}`}
     </div>
     <div class="grid hm">${isSolo() ? todoBar() : `
@@ -3279,6 +3314,16 @@ function renderHome() {
 }
 
 
+/* your picture, top right: Info and the WiFi password to copy, then your profile and Settings */
+window.homeMenu = () => {
+  const m = me(), mine = meId() && m;
+  const row = (i, t, sub, fn, extra) => `<button type="button" class="row" onclick="${fn}"><span class="ic">${ic(i)}</span><span>${esc(t)}${sub ? `<small>${esc(sub)}</small>` : ""}</span><span class="v">${extra || `<span class="chev">${ic("chev")}</span>`}</span></button>`;
+  const wifi = (S.info || []).map(i => [i, infoKind(i)]).filter(([, k]) => k[0] === "wifi").slice(0, 2);
+  const wrow = ([i, k]) => `<div class="row"><span class="ic">${ic("wifi")}</span><span>${esc((k[1] || {}).net || i.t || "WiFi")}<small>WiFi password</small></span><span class="v"><button type="button" class="hm-add hm-copy" onclick="infoCopy('${i.id}','pw')">Copy</button></span></div>`;
+  sheet({ c: "ink", dark: true, icon: "home", tag: esc(mine ? m.n : "Corkboard"), title: isSolo() ? "Just me" : "Home and you", sub: "Info, your profile and settings", body:
+    kHead("Home info") + `<div class="rows">${row("info", "Info", isFlat() ? "WiFi, contacts and codes for the flat" : "WiFi, contacts and codes", "closeThen(()=>go('info'))")}${wifi.map(wrow).join("")}</div>` +
+    kHead("You") + `<div class="rows">${mine ? row("user", "Your profile", "Picture, colour, birthday", `pfOpen('${m.id}')`) : row("user", "Choose who uses this phone", "", "setMe()")}${row("gear", "Settings", "Reminders, App lock and more", "closeThen(()=>go('settings'))")}</div>` });
+};
 /* the Meals tile, the same in every space */
 function mealTile(meal) { return (u => u ? `<button type="button" class="qt q-meal ph" onclick="go('meals')">${imgTag(u, "px")}<b>${esc(meal)}</b><small>Tonight</small></button>` : (meal ? `<button type="button" class="qt q-meal mt2" onclick="go('meals')"><span class="qi">${ic("pot")}</span><b>Meals</b><small>${esc(meal)}</small></button>` : qtile("meals", "pot", "Meals", "meal", meal ? "" : "!")))(meal ? pix("meal", meal) : ""); }
 /* ---------- Pictures: real photos found for free (meals: TheMealDB, then Wikipedia; events: Wikipedia). Cached on this phone only ---------- */
@@ -5522,7 +5567,7 @@ function renderSettings() {
     `<div class="rows sync-top">${srow("cloud", "shop", (isFlat() ? "Sync" : isSolo() ? "Sync" : "Family sync"), !/^https?:$/.test(location.protocol) ? "Preview" : sync.fid ? (navigator.onLine ? "On" : "Offline") : "Off", /^https?:$/.test(location.protocol) ? "setSync()" : "syncWhy()", !/^https?:$/.test(location.protocol) ? "Opened from your files, so it can't sync" : sySub.replace(/&amp;/g, "&"))}</div>` +
     `<div class="sgh">${isFlat() ? "Flatmates" : isSolo() ? "You" : (isFlat() ? "Flat" : isSolo() ? "Just me" : "Family")}</div><div class="rows fam-rows">${[...(m ? [m] : []), ...others].map(p => `<button type="button" class="row prow" onclick="pfOpen('${p.id}')">${av(p, 40)}<span class="tx"><b>${esc(p.n)}${m && p.id === m.id && mine ? ` <i class="you">You</i>` : ""}</b><small>${esc(bday(p))}</small></span><span class="go">${ic("chev")}</span></button>`).join("")}<button type="button" class="row prow add" onclick="pfAdd()"><span class="pa">${ic("plus")}</span><span class="tx"><b>Add someone</b></span></button></div>` + (isFlat() || isSolo() ? "" : gpRows()) +
     (m && mine ? "" : `<button type="button" class="notme" onclick="setMe()">Choose who uses this phone</button>`) +
-    `<div class="sgh">App settings</div><div class="rows">${srow("moon", "msg", "Appearance", themeName(), "setTheme()")}${srow("bell", "info", "Reminders", remOn() ? "On" : "Off", "setRem()")}${srow("finger", "shop", "App lock", L.on ? "On" : "Off", "setLock()")}${V.has ? srow("lock", "info", "Password protection", V.key ? "On" : "Locked", "setVault()") : ""}${srow("star", "meal", "Pictures", pixOn() ? "On" : "Off", "setPix()")}${isSolo() ? srow("school", "msg", "Study planner", soloStudy() ? "On" : "Off", "setStudy()", soloStudy() ? "Timetable, deadlines and term dates" : "For students") : ""}${isSolo() && soloStudy() ? srow("school", "msg", "Term dates", sTerms() ? "On" : "Off", "termsOpen()") : ""}${isSolo() && !soloStudy() && awaySpaces().length ? srow("chat", "info", "Check-in", qShare() && qShare().ci ? (qShare().cf === "d" ? "Daily" : "Weekly") : "Off", "awayOpen()", "With " + esc((qShare() || awaySpaces()[0]).name || "your family")) : ""}${isFlat() || isSolo() ? "" : srow("school", "msg", "School terms", termEvs().length ? "On" : "Off", "setTerms()")}${srow("spark", "msg", "Smart actions", smartOn() ? "AI" : rulesOn() ? "On" : "Off", "setSmart()")}</div>` +
+    `<div class="sgh">App settings</div><div class="rows">${srow("moon", "msg", "Appearance", themeName(), "setTheme()")}${srow("bell", "info", "Reminders", remOn() ? "On" : "Off", "setRem()")}${!isFlat() && !isSolo() ? srow("card", "info", "Bills", S.billsOn ? "On" : "Off", "setBills()") : ""}${srow("finger", "shop", "App lock", L.on ? "On" : "Off", "setLock()")}${V.has ? srow("lock", "info", "Password protection", V.key ? "On" : "Locked", "setVault()") : ""}${srow("star", "meal", "Pictures", pixOn() ? "On" : "Off", "setPix()")}${isSolo() ? srow("school", "msg", "Study planner", soloStudy() ? "On" : "Off", "setStudy()", soloStudy() ? "Timetable, deadlines and term dates" : "For students") : ""}${isSolo() && soloStudy() ? srow("school", "msg", "Term dates", sTerms() ? "On" : "Off", "termsOpen()") : ""}${isSolo() && !soloStudy() && awaySpaces().length ? srow("chat", "info", "Check-in", qShare() && qShare().ci ? (qShare().cf === "d" ? "Daily" : "Weekly") : "Off", "awayOpen()", "With " + esc((qShare() || awaySpaces()[0]).name || "your family")) : ""}${isFlat() || isSolo() ? "" : srow("school", "msg", "School terms", termEvs().length ? "On" : "Off", "setTerms()")}${srow("spark", "msg", "Smart actions", smartOn() ? "AI" : rulesOn() ? "On" : "Off", "setSmart()")}</div>` +
     `<div class="sgh">Your data</div><div class="rows">${srow("shield", "msg", "Your privacy", "", "setPriv()")}${srow("download", "msg", "Backup and restore", "", "setBk()")}${srow("refresh", "msg", "App version", "", "setVer()")}${srow("trash", "red", "Wipe all data", "", "setWipe()")}${srow("user", "red", "Delete my account", "", "setDelAcc()")}</div>`;
 }
 /* Your privacy: the privacy policy in plain words. Keep it in step with privacy.html */
@@ -5628,7 +5673,7 @@ function remDraw() {
   const r = (icon, c, l, sub, k) => `<div class="row"><span class="ic" style="background:var(--c-${c}-bg);color:var(--c-${c})">${ic(icon)}</span><span>${l}<small>${sub}</small></span>${tog(pr[k], `remPref('${k}',this.checked)`)}</div>`;
   sheetBody(`<div class="rows"><div class="row"><span class="ic" style="background:var(--c-info-bg);color:var(--c-info)">${ic("bell")}</span>Reminders on this phone${tog(on, "remSet(this.checked)")}</div></div>` +
     (blocked ? `<p class="err">Notifications are blocked for this site. Allow them in your browser settings.</p>` : !("Notification" in window) ? `<p class="err">This browser can't show reminders.</p>` : "") +
-    (on ? `<div class="k">Remind me about</div><div class="rows">${r("bin", "shop", "Bin night", "7pm the evening before", "bins")}${r("sun", "info", "Morning summary", "7am, today's events", "morning")}${r("chat", "msg", "New messages", "When someone else posts", "msgs")}${r("act", "meal", "Activities", "Kit the night before, payments 2 days ahead", "acts")}${isFlat() || isSolo() ? r("card", "info", "Bills", isFlat() ? "Two days before, if you haven't paid your share" : "Two days before one is due", "bills") : ""}${qShare() && qShare().ci ? r("chat", "msg", "Weekly check-in", "Sunday evening, if you haven't checked in", "checkin") : ""}${!isFlat() && !isSolo() ? r("school", "info", "Uni check-ins", "When someone away checks in", "checkin") : ""}</div>` : "") + cta("Done", "closeSheet()"));
+    (on ? `<div class="k">Remind me about</div><div class="rows">${r("bin", "shop", "Bin night", "7pm the evening before", "bins")}${r("sun", "info", "Morning summary", "7am, today's events", "morning")}${r("chat", "msg", "New messages", "When someone else posts", "msgs")}${r("act", "meal", "Activities", "Kit the night before, payments 2 days ahead", "acts")}${isFlat() || isSolo() || famBills() ? r("card", "info", "Bills", isFlat() ? "Two days before, if you haven't paid your share" : famBills() ? "The ones you look after, when you picked" : "Two days before one is due", "bills") : ""}${qShare() && qShare().ci ? r("chat", "msg", "Weekly check-in", "Sunday evening, if you haven't checked in", "checkin") : ""}${!isFlat() && !isSolo() ? r("school", "info", "Uni check-ins", "When someone away checks in", "checkin") : ""}</div>` : "") + cta("Done", "closeSheet()"));
 }
 window.remSet = async on => {
   if (on) {
@@ -5953,6 +5998,11 @@ window.wipeGo = () => {
 window.setVault = () => { if (!V.key) return vUnlock();
   setSheet("lock", "Settings", "Password protection", "Passwords, account numbers and Info notes are encrypted on your phones", `<div class="rows">` + srow("refresh", "info", "Make a new recovery code", "", "vNewCode()", "The old code stops working") + srow("people", "info", (isFlat() ? "Who's in this flat" : isSolo() ? "Who's in this home" : "Who's in this family"), "", "vMembers()", "See and remove accounts") + srow("lock", "info", (isFlat() ? "Change the flat key" : isSolo() ? "Change you key" : "Change the family key"), "", "vRotateAsk()", (isFlat() ? "If someone has left the flat" : isSolo() ? "If someone has left you" : "If someone has left the family")) + `</div><div class="hint" style="line-height:1.6;margin-top:12px">New family phones are unlocked by approving them from this phone, or with the recovery code. Corkboard never sees your family's key.</div>` + backBtn("closeSheet()")); };
 
+/* Family: switch Bills on or off for everyone (bills are kept either way) */
+window.setBills = () => { const on = !!S.billsOn;
+  setSheet("card", "Settings", "Bills", on ? "On" : "Off", `<p class="hint" style="margin:0 4px 16px;line-height:1.6">${on ? "Turning it off hides Bills for everyone and puts Info back on Home. Your bills and renewals are kept, so you can turn it back on later." : "Adds Bills to the family: what's due this month, who looks after each one, and renewals like insurance and the MOT, with a reminder to shop around."}</p>` + (on ? "" : `<p class="hint" style="margin:0 4px 16px;line-height:1.6">The Info tile on Home becomes Bills, and Info moves to the Pinboard. It's for everyone in the family.</p><p class="hint" style="margin:0 4px 16px;line-height:1.6">Corkboard only keeps what you type in. No bank details, no payments.</p>`) + cta(on ? "Turn off Bills" : "Turn on Bills", "billsSet(" + !on + ")"));
+};
+window.billsSet = on => { S.billsOn = !!on; save(); closeSheet(); if (!on && page === "bills") go("home"); render(); toast(on ? "Bills on – it's on Home" : "Bills off"); };
 /* Just me: switch the study planner on or off (it's kept either way) */
 window.setStudy = () => { const on = soloStudy();
   setSheet("school", "Settings", "Study planner", on ? "On" : "Off", `<p class="hint" style="margin:0 4px 16px;line-height:1.6">${on ? "Turning it off hides Study, the timetable and term dates from Just me. Anything you've added is kept, so you can turn it back on later." : "Adds Study to Just me: a private planner for modules, deadlines, exams, your timetable and term dates."}</p>` + cta(on ? "Turn off the study planner" : "Turn on the study planner", "studySet(" + (on ? 0 : 1) + ")")); };
@@ -6081,7 +6131,7 @@ function noteCard(n, pin) {
 /* Home: the pinboard shows the newest notes marked to show on Home */
 function pinboardHTML() {
   const L = notesSorted().filter(n => n.home), all = (S.memos || []).length;
-  return `<div class="pinb">${kHead("Pinboard", "", `<span class="nlks"><button type="button" class="hm-add" aria-label="Pin a note" onclick="pinQuick()">${ic("plus")}</button>${isSolo() || isFlat() ? `<button type="button" class="hm-all hm-inf" onclick="go('info')">Info</button>` : ""}<button type="button" class="hm-all" onclick="go('memo')">See all${ic("chev")}</button></span>`)}` +
+  return `<div class="pinb">${kHead("Pinboard", "", `<span class="nlks"><button type="button" class="hm-add" aria-label="Pin a note" onclick="pinQuick()">${ic("plus")}</button><button type="button" class="hm-all" onclick="go('memo')">See all${ic("chev")}</button></span>`)}` +
     (L.length ? `<div class="pins">${L.slice(0, 2).map((n, i) => noteCard(n, true).replace('class="nbc', `style="--tilt:${["-1.4", "1.1", "0.9", "-0.9"][i]}deg" class="nbc`)).join("")}</div>`
       : `<button type="button" class="pin-empty" onclick="pinQuick()">${ic("tack")}<span><b>${isSolo() ? "Pin a note to Home" : "Pin a note for everyone"}</b><small>“Back at 6”, “Window cleaner Tuesday”</small></span></button>`) + `</div>`;
 }
@@ -6400,7 +6450,7 @@ function rsAskDraw() {
       : ai && (ai.qs || []).length ? `<div class="rs-note">${IC_SPARK}<span><b>A few questions about ${esc(ai.about || "this")}</b><br>Corkboard asks different questions for different things.</span></div>` +
         ai.qs.map(q => `<div class="k">${esc(q.q)}</div><div class="fd-chips fd-k fd-c rs-q">${q.opts.map(o => `<button type="button" class="chip${rs.ans[q.id] === o ? " on" : ""}" data-q="${esc(q.id)}" data-o="${esc(o)}" onclick="rsAns(this.dataset.q,this.dataset.o)"><span class="fkt">${esc(o)}</span></button>`).join("")}</div>`).join("")
       : rsPreview() ? `<div class="rs-note">${ic("info")}<span><b>Research can't run in this copy</b><br>This is the file opened from your phone, not the Corkboard app. Open Corkboard from your home screen to use it.<button type="button" class="link rs-ex" onclick="rsDemo()">See an example</button></span></div>`
-      : rs.err ? `<div class="rs-note">${ic("info")}<span><b>${esc(rs.err)}</b><br>Sign in under Settings, Family sync, then try again.<button type="button" class="link rs-ex" onclick="closeSheet();go('settings')">Open Settings</button></span></div>` : "") +
+      : rs.err ? `<div class="rs-note">${ic("info")}<span><b>${esc(rs.err)}</b><br>Sign in under Settings, Family sync, then try again.<button type="button" class="link rs-ex" onclick="closeThen(()=>go('settings'))">Open Settings</button></span></div>` : "") +
     kHead("Must-haves", "pick any") + `<div class="fd-chips fd-k fd-c">${[...new Set([...(rs.mustOpts || []), ...rs.must])].map(t => chip(rs.must.includes(t), `rsMust(this.dataset.t)" data-t="${esc(t)}`, t)).join("")}<button type="button" class="chip addq" onclick="rsMustAdd()">+ Add</button></div>` +
     kHead("Your own wishes", "brands, colours, anything") + `<div class="tiles rs-wish">${rs.prefs.map((w, i) => `<button type="button" class="chip pk" aria-label="Remove ${esc(w.k + " " + w.v)}" onclick="rsWishDel(${i})"><span class="rs-wk">${esc(w.k)}</span>${esc(w.v)}${ic("x")}</button>`).join("")}${RS_WISH.map(([k]) => `<button type="button" class="chip addq" onclick="rsWishAdd('${k}')">${k}</button>`).join("")}</div>` +
     `<div class="k">New or used</div>` + seg([["new", "New only"], ["either", "Either"], ["used", "Used is fine"]], rs.used, "rsUsed") +
@@ -7284,11 +7334,12 @@ function sitRender(el, b) {
     `<p class="s-ft">This page stops working ${esc(sitWhen(b.exp))}. It only shows what the family chose to share.</p>`;
 }
 /* ---------- Home dates: MOT, insurance, passports and other renewals (dates only, never amounts) ---------- */
-const HD_PICKS = [["Car MOT", "car"], ["Car tax", "car"], ["Car insurance", "shield"], ["Home insurance", "shield"], ["Passport", "user"], ["TV licence", "tv"], ["Boiler service", "flame"], ["Breakdown cover", "car"]];
-const HD_REM = [["mw", "A month and a week before"], ["w", "A week before"], ["off", "No reminder"]];
+const HD_PICKS = [["Car MOT", "car"], ["Car tax", "car"], ["Car insurance", "shield"], ["Home insurance", "shield"], ["Passport", "user"], ["TV licence", "tv"], ["Boiler service", "flame"], ["Breakdown", "car"]];
+const HD_REM = [["mw", "A month before"], ["w", "A week before"], ["off", "No reminder"]];
 const hdIcon = t => (HD_PICKS.find(([n]) => new RegExp(n.split(" ").pop(), "i").test(t || "")) || [0, /passport|licen[cs]e/i.test(t) ? "user" : "home"])[1];
 const HD_GUESS = /\bmot\b|passport|boiler|car tax|tv licen[cs]e|breakdown|renewal|expir/i;
 const hdLeft = d => dd(T(), d);
+const hdRenews = t => /insur|cover|licen[cs]e|broadband|contract|membership/i.test(t || "");
 function hdChip(d) {
   const n = hdLeft(d), dt = pd(d), far = n > 300;
   const txt = n < 0 ? "Overdue" : n === 0 ? "Today" : n === 1 ? "Tomorrow" : n <= 31 ? "In " + n + " days" : n <= 70 ? "In " + Math.round(n / 7) + " weeks" : dt.toLocaleDateString("en-GB", far ? { month: "short", year: "numeric" } : { day: "numeric", month: "short" });
@@ -7297,36 +7348,39 @@ function hdChip(d) {
 const hdSorted = () => (S.hdates || []).slice().sort((a, b) => a.d < b.d ? -1 : 1);
 function hdatesHTML() {
   const L = hdSorted(); if (!L.length) return "";
+  if (famBills()) return `<div class="ish hd-h"><span>Dates to remember</span></div><div class="ilist"><div class="irow" role="button" tabindex="0" onclick="goBills('fam')"><span class="iav iwf">${ic("card")}</span><span class="tx"><b>In Bills, under Renewals</b><small>${L.length === 1 ? "1 date" : L.length + " dates"}, like ${esc(L[0].t)}</small></span></div></div>`;
   return `<div class="ish hd-h"><span>Dates to remember</span></div><div class="ilist">${L.map(h => `<div class="irow" role="button" tabindex="0" onclick="hdOpen('${h.id}')"><span class="iav iwf">${ic(h.k || hdIcon(h.t))}</span><span class="tx"><b>${esc(h.t)}</b><small>${esc(pd(h.d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }))}${h.rem === "off" ? " – no reminder" : ""}</small></span>${hdChip(h.d)}</div>`).join("")}</div>`;
 }
 let hdD = null;
 window.hdOpen = id => {
   const h = id && (S.hdates || []).find(x => x.id === id);
-  hdD = { id: h ? h.id : "", d: h ? h.d : "", rem: h ? h.rem || "mw" : "mw" };
-  sheet({ c: "ink", dark: true, icon: "car", tag: "Info – date", input: true, ph: "e.g. Car MOT", title: h ? h.t : "", focus: !h, body: "" });
+  hdD = { id: h ? h.id : "", d: h ? h.d : "", rem: h ? h.rem || "mw" : "mw", who: h ? h.who || "" : "" };
+  sheet({ c: "ink", dark: true, icon: page === "bills" ? "shield" : "car", tag: page === "bills" ? "Bills – renewal" : "Info – date", input: true, ph: page === "bills" ? "e.g. Car insurance" : "e.g. Car MOT", title: h ? h.t : "", focus: !h, body: "" });
   hdDraw();
 };
 function hdDraw() {
   const t = ($("shTitle") || {}).value || "";
-  sheetBody((hdD.combo ? `<div class="fd-chips fd-k">${infChips()}</div>` + kHead("Quick picks") : "") + (hdD.id ? "" : `<div class="tiles hd-picks" style="background:none;padding:0">${HD_PICKS.map(([n, i]) => `<button type="button" class="chip${t === n ? " on" : ""}" onclick="hdPick('${n}')">${ic(i)}${n}</button>`).join("")}</div>`) +
+  sheetBody((hdD.combo ? `<div class="fd-chips fd-k">${infChips()}</div>` + kHead("Quick picks") : "") + (hdD.id ? "" : kHead("Quick picks") + `<div class="fd-chips fd-k hd-picks">${HD_PICKS.map(([n, i]) => `<button type="button" class="chip${t === n ? " on" : ""}" onclick="hdPick('${n}')">${ic(i)}${n}</button>`).join("")}</div>`) +
     `<div class="rows"><label class="row"><span class="ic">${ic("cal")}</span>Due<input type="date" id="hdDate" value="${esc(hdD.d)}" onchange="hdD.d=this.value"/></label></div>` +
-    kHead("Remind everyone") + `<div class="sit-exp fd-chips fd-k">${HD_REM.map(([k, n]) => `<button type="button" class="chip${hdD.rem === k ? " on" : ""}" onclick="hdRem('${k}')">${n}</button>`).join("")}</div>` +
-    `<div class="hint" style="margin:-4px 4px 16px;line-height:1.6">Only the date is saved. Reminders come in the morning, if alerts are on in Settings → Reminders.</div>` +
+    (famBills() && P().length > 1 ? kHead("Who looks after it") + `<div class="sit-exp fd-chips fd-k">${P().map(p => `<button type="button" class="chip${hdD.who === p.id ? " on" : ""}" onclick="hdWho('${p.id}')">${esc(p.n)}</button>`).join("")}</div>` : "") +
+    kHead(hdD.who && famBills() ? "Remind " + esc(firstName(hdD.who)) : "Remind everyone") + `<div class="sit-exp fd-chips fd-k">${HD_REM.map(([k, n]) => `<button type="button" class="chip${hdD.rem === k ? " on" : ""}" onclick="hdRem('${k}')">${n}</button>`).join("")}</div>` +
+    `<div class="hint" style="margin:-4px 4px 16px;line-height:1.6">${hdD.rem === "mw" ? "A month before, then again a week before. " : ""}Only the date is saved. Reminders come in the morning, if alerts are on in Settings → Reminders.</div>` +
     cta(hdD.id ? "Save changes" : hdD.combo ? "Save to Info" : "Add the date", "hdSave()") +
     (hdD.id ? `<button type="button" class="btn2" style="width:100%;margin-top:10px" onclick="hdNext()">${ic("repeat")} Done, next one in a year</button><button type="button" class="del" onclick="hdDel()">Delete</button>` : ""));
 }
 window.hdPick = n => { $("shTitle").value = n; hdD.d = ($("hdDate") || {}).value || hdD.d; hdDraw(); };
+window.hdWho = id => { hdD.who = hdD.who === id ? "" : id; hdD.d = ($("hdDate") || {}).value || hdD.d; hdDraw(); };
 window.hdRem = k => { hdD.rem = k; hdD.d = ($("hdDate") || {}).value || hdD.d; hdDraw(); };
 window.hdSave = () => {
   const t = noEmoji($("shTitle").value).trim().slice(0, 40), d = ($("hdDate") || {}).value || hdD.d;
   if (!t) { $("shTitle").focus(); return toast("Name it first, like Car MOT"); }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return toast("Pick the date it's due");
   let h = hdD.id && (S.hdates || []).find(x => x.id === hdD.id);
-  if (h) Object.assign(h, { t, d, rem: hdD.rem, k: hdIcon(t) }); else (S.hdates = S.hdates || []).push({ id: uid(), t, d, rem: hdD.rem, k: hdIcon(t) });
-  closeSheet(); save(); toast(hdD.id ? "Date saved" : t + " added");
+  if (h) Object.assign(h, { t, d, rem: hdD.rem, k: hdIcon(t), who: hdD.who || "" }); else (S.hdates = S.hdates || []).push({ id: uid(), t, d, rem: hdD.rem, k: hdIcon(t), who: hdD.who || "" });
+  closeSheet(); save(); if (page === "bills") renderBills(); toast(hdD.id ? "Date saved" : t + " added");
 };
-window.hdNext = () => { const h = (S.hdates || []).find(x => x.id === hdD.id); if (!h) return; const o = h.d, n = pd(h.d); n.setFullYear(n.getFullYear() + 1); h.d = iso(n); closeSheet(); save(); toast(h.t + " moved to " + n.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }), () => { h.d = o; save(); }); };
-window.hdDel = () => { const at = (S.hdates || []).findIndex(x => x.id === hdD.id); if (at < 0) return; const [h] = S.hdates.splice(at, 1); closeSheet(); save(); toast("Deleted " + h.t, () => { S.hdates.splice(at, 0, h); save(); }); };
+window.hdNext = () => { const h = (S.hdates || []).find(x => x.id === hdD.id); if (!h) return; const o = h.d, n = pd(h.d); n.setFullYear(n.getFullYear() + 1); h.d = iso(n); closeSheet(); save(); if (page === "bills") renderBills(); toast(h.t + " moved to " + n.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }), () => { h.d = o; save(); }); };
+window.hdDel = () => { const at = (S.hdates || []).findIndex(x => x.id === hdD.id); if (at < 0) return; const [h] = S.hdates.splice(at, 1); closeSheet(); save(); if (page === "bills") renderBills(); toast("Deleted " + h.t, () => { S.hdates.splice(at, 0, h); save(); }); };
 Object.defineProperty(window, "hdD", { get: () => hdD, configurable: true });
 /* ---------- School terms: the council's school holidays, added to the calendar ----------
    Term dates are set by each council (GOV.UK's "School term and holiday dates" page sends you to yours).
@@ -7667,21 +7721,28 @@ const gbp = p => "£" + (Math.round(p) / 100).toLocaleString("en-GB", { minimumF
 const toP = v => { const n = parseFloat(String(v || "").replace(/[£,\s]/g, "")); return isFinite(n) && n >= 0 ? Math.round(n * 100) : NaN; };
 let blSrc = "flat";
 const blMine = () => blSrc === "me";
+/* Family bills: one list for the family, no splitting. Each bill has someone who looks after it, and rolls on by itself once its date passes */
+const blFam = () => blSrc === "fam";
+const famBills = () => !isFlat() && !isSolo() && !!S.billsOn;
+const blOne = () => blMine() || blFam();
+const BL_REM = [["d2", "Two days before"], ["w", "A week before"], ["m", "A month before"], ["off", "No reminder"]];
 const blList = () => blMine() ? (qLoad().bills = qLoad().bills || []) : (S.bills = S.bills || []);
 const blSave = () => blMine() ? qSave() : save();
 const blPeople = () => blMine() ? [] : P();
+const blDefRem = rep => rep === "y" ? "m" : "d2";
 const blNext = (d, rep) => { const x = pd(d); x.setMonth(x.getMonth() + BREP[rep][1]); return iso(x); };
 /* a bill that's fully paid and past its date rolls on to the next one by itself */
 function blRoll() {
   const t = T(); let ch = false;
-  blList().forEach(b => { if (b.rep === "n" || !b.due) return; while (b.due < t && blAllPaid(b)) { b.due = blNext(b.due, b.rep); b.paid = {}; ch = true; } });
+  blList().forEach(b => { if (b.rep === "n" || !b.due) return; while (b.due < t && (blFam() || blAllPaid(b))) { b.due = blNext(b.due, b.rep); b.paid = {}; ch = true; } });
   if (ch) blSave();
 }
 const blShare = (b, id) => b.split && b.split[id] != null ? b.split[id] : 0;
-const blAllPaid = b => blMine() ? !!(b.paid && b.paid.me) : Object.keys(b.split || {}).filter(id => blShare(b, id) > 0).every(id => (b.paid || {})[id]);
-window.goBills = src => { blSrc = src || (isFlat() ? "flat" : "me"); go("bills"); };
+const blAllPaid = b => blFam() ? !!(b.rep === "n" && b.due && b.due < T()) : blMine() ? !!(b.paid && b.paid.me) : Object.keys(b.split || {}).filter(id => blShare(b, id) > 0).every(id => (b.paid || {})[id]);
+window.goBills = src => { blSrc = src || (isFlat() ? "flat" : isSolo() ? "me" : "fam"); go("bills"); };
 function renderBills() {
-  if (!isFlat() && !blMine()) blSrc = "me";
+  if (!isFlat() && blSrc === "flat") blSrc = isSolo() ? "me" : "fam";
+  if (blFam()) return renderFamBills();
   blRoll();
   const t = T(), m = me(), L = blList().slice().sort((a, b) => (a.due || "9999") < (b.due || "9999") ? -1 : 1), soon = addD(t, 31);
   const endM = t.slice(0, 7) + "-31", inMonth = b => !b.due || b.due <= endM;
@@ -7701,6 +7762,55 @@ function renderBills() {
     (!L.length ? `<button type="button" class="pin-empty" onclick="blOpen('')">${ic("card")}<span><b>Add a bill</b><small>${blMine() ? "Rent, phone, subscriptions. Reminders before they're due" : "Rent, energy, WiFi. Split between the flat, and see who's paid"}</small></span></button>` : "") +
     `<p class="hint" style="margin:16px 4px 0;line-height:1.6">Corkboard only keeps track of what you type in. No bank details, no payments.</p>`;
 }
+/* Family bills: what's still to go out this month, then renewals (the home dates: MOT, insurance, passports) */
+let blTab = "bills";
+/* every time a bill falls in this month, including ones already gone (they roll on to next month once the date passes) */
+const blMonth = (L, mS, mE) => { const out = [];
+  L.forEach(b => { if (!b.due) return; const k = BREP[b.rep || "m"][1];
+    if (!k) { if (b.due >= mS && b.due <= mE) out.push({ b, d: b.due }); return; }
+    let x = pd(b.due); for (let i = 0; i < 40 && iso(x) > mE; i++) x.setMonth(x.getMonth() - k);
+    for (let i = 0; i < 40 && iso(x) >= mS; i++) { if (iso(x) <= mE) out.push({ b, d: iso(x) }); x.setMonth(x.getMonth() - k); } });
+  return out.sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0); };
+/* the dark card: a ring that fills as the month's bills go out */
+const blRing = (occ, t, month, next, when, n) => {
+  const tot = occ.reduce((a, o) => a + (o.b.amt || 0), 0), gone = occ.filter(o => o.d < t).reduce((a, o) => a + (o.b.amt || 0), 0), left = tot - gone;
+  const cnt = occ.length, goneN = occ.filter(o => o.d < t).length, f = tot ? gone / tot : cnt ? goneN / cnt : 0, C = 2 * Math.PI * 34;
+  const ring = `<span class="bl-ring"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" class="tr"/>${f > 0 ? `<circle cx="42" cy="42" r="34" class="fl" stroke-dasharray="${(C * f).toFixed(1)} ${C.toFixed(1)}"/>` : ""}</svg><span><b>${tot ? Math.round(f * 100) + "%" : goneN + "/" + cnt}</b><small>gone</small></span></span>`;
+  if (!n) return `<div class="bl-hero"><small>${esc(month)}</small><b>No bills yet</b><span>A reminder before each one is due</span></div>`;
+  return `<div class="bl-hero bl-hr">${ring}<span class="bl-ht"><small>${esc(month)}</small><b>${left ? gbp(left) + " to go" : cnt ? "All gone out" : "Nothing this month"}</b><span>${tot ? "of " + gbp(tot) + " this month" : cnt + (cnt === 1 ? " bill" : " bills") + " this month"}</span>${next ? `<span class="bl-nx">Next: ${esc(next.t)} ${when(next.due)}</span>` : ""}</span></div>`; };
+/* this month as a timeline: date blocks down the left, the ones gone faded, and a Today marker */
+const blLine = (occ, t, whoN) => { let h = "", mk = false;
+  const today = occ.some(o => o.d < t) ? `</div><div class="ish rt-h">From today</div><div class="bl-line">` : "";
+  occ.forEach(o => { if (!mk && o.d >= t) { h += today; mk = true; }
+    const x = pd(o.d), past = o.d < t, b = o.b;
+    h += `<button type="button" class="bl-tl${past ? " past" : ""}${o.d === t ? " now" : ""}" onclick="blOpen('${b.id}')"><span class="bl-db"><small>${x.toLocaleDateString("en-GB", { weekday: "short" })}</small><b>${x.getDate()}</b></span><span class="rt-ct"><b>${esc(b.t)}</b><small>${esc([past ? "Gone out" : BREP[b.rep || "m"][0], whoN(b.who)].filter(Boolean).join(" – "))}</small></span><span class="bl-amt">${b.amt ? gbp(b.amt) : ""}</span></button>`; });
+  return `<div class="bl-line">${h}</div>`.replace(/<div class="bl-line"><\/div>/g, ""); };
+window.blTabSet = k => { blTab = k; renderBills(); };
+function renderFamBills() {
+  blRoll();
+  const t = T(), L = blList().slice().sort((a, b) => (a.due || "9999") < (b.due || "9999") ? -1 : 1), soon = addD(t, 31), endM = t.slice(0, 7) + "-31";
+  const live = L.filter(b => !blAllPaid(b)), upcoming = live.filter(b => b.due && b.due <= soon), later = live.filter(b => !upcoming.includes(b));
+  const next = upcoming[0], mS = t.slice(0, 8) + "01", occ = blMonth(L, mS, endM), inMonth = new Set(occ.map(o => o.b.id));
+  const H = hdSorted(), nh = H.find(h => h.d >= t);
+  const month = new Date().toLocaleDateString("en-GB", { month: "long" });
+  const when = d => d === t ? "today" : dd(t, d) === 1 ? "tomorrow" : dd(t, d) <= 31 ? "in " + dd(t, d) + " days" : dd(t, d) <= 70 ? "in " + Math.round(dd(t, d) / 7) + " weeks" : "on " + fmtDay(d, { day: "numeric", month: "short" });
+  const ren = blTab === "ren";
+  const hero = ren
+    ? `<div class="bl-hero"><small>Renewals</small><b>${nh ? esc(nh.t) : "No renewals yet"}</b><span>${nh ? (hdRenews(nh.t) ? "Renews " : "Due ") + when(nh.d) : "A reminder a month before, to shop around"}</span></div>`
+    : blRing(occ, t, month, next, when, L.length);
+  const whoN = id => { const p = person(id); return p ? p.n : ""; };
+  const row = b => `<button type="button" class="bl-row" onclick="blOpen('${b.id}')"><span class="ic3">${ic(BICON(b.t))}</span><span class="rt-ct"><b>${esc(b.t)}</b><small>${esc([BREP[b.rep || "m"][0], whoN(b.who)].filter(Boolean).join(" – "))}</small></span><span class="bl-amt">${b.amt ? gbp(b.amt) : ""}<small>${b.due ? esc(fmtDay(b.due, { day: "numeric", month: "short" })) : ""}</small></span></button>`;
+  const rrow = h => `<button type="button" class="bl-row" onclick="hdOpen('${h.id}')"><span class="ic3">${ic(h.k || hdIcon(h.t))}</span><span class="rt-ct"><b>${esc(h.t)}</b><small>${esc([(hdRenews(h.t) ? "Renews " : "Due ") + fmtDay(h.d, { day: "numeric", month: "short" }), whoN(h.who)].filter(Boolean).join(" – "))}</small></span>${hdChip(h.d)}</button>`;
+  const tabs = `<div class="seg">${[["bills", "Bills"], ["ren", "Renewals"]].map(([k, l]) => `<button type="button" class="${blTab === k ? "on" : ""}" onclick="blTabSet('${k}')">${l}</button>`).join("")}</div>`;
+  $("p-bills").innerHTML = pageHero("bills", {}) + hero + tabs + (ren
+    ? (H.length ? `<div class="rt-cards">${H.map(rrow).join("")}</div>` : "") +
+      `<button type="button" class="pin-empty" style="margin-top:${H.length ? 10 : 0}px" onclick="hdOpen('')">${ic("shield")}<span><b>Add a renewal</b><small>Insurance, MOT, passports, the TV licence</small></span></button>` +
+      (H.length ? `<p class="hint" style="margin:16px 4px 0;line-height:1.6">A month before a renewal, whoever looks after it gets a reminder to shop around.</p>` : "")
+    : blFlags() + (occ.length ? `<div class="ish rt-h">This month</div>` + blLine(occ, t, whoN) : "") +
+      (live.filter(b => !inMonth.has(b.id)).length ? `<div class="ish rt-h">Later</div><div class="rt-cards">${live.filter(b => !inMonth.has(b.id)).map(row).join("")}</div>` : "") +
+      (!L.length ? `<button type="button" class="pin-empty" onclick="blOpen('')">${ic("card")}<span><b>Add a bill</b><small>Council tax, energy, phones</small></span></button>` : "") +
+      `<p class="hint" style="margin:16px 4px 0;line-height:1.6">Corkboard only keeps track of what you type in. No bank details, no payments.</p>`);
+}
 /* one bill: paid ticks, then edit */
 let bl = null;
 /* the money box is as wide as its number, so the £ sits right next to it */
@@ -7708,11 +7818,12 @@ let blCv = null;
 window.blW = v => { try { blCv = blCv || document.createElement("canvas").getContext("2d"); const f = getComputedStyle(document.body).fontFamily; blCv.font = "800 14.5px " + f; return Math.ceil(blCv.measureText(String(v || "0.00")).width + 1) + "px"; } catch (e) { return "3.2em"; } };
 window.blOpen = id => {
   const b = id && blList().find(x => x.id === id);
-  if (b && !bl?.edit) return blView(b);
+  if (b && !bl?.edit && !blFam()) return blView(b);
   const ps = blPeople().map(p => p.id);
-  bl = b ? JSON.parse(JSON.stringify(b)) : { id: "", t: "", amt: 0, due: "", rep: "m", payer: (me() || {}).id || "", split: Object.fromEntries(ps.map(id => [id, 0])), even: true, paid: {} };
+  bl = b ? JSON.parse(JSON.stringify(b)) : { id: "", t: "", amt: 0, due: "", rep: "m", payer: (me() || {}).id || "", split: Object.fromEntries(ps.map(id => [id, 0])), even: true, paid: {}, who: blFam() ? (me() || {}).id || "" : "" };
+  if (blFam()) { bl.split = {}; bl.rem = bl.rem || blDefRem(bl.rep); }
   bl.edit = false;
-  sheet({ c: "ink", dark: true, icon: BICON(bl.t || ""), tag: (blMine() ? "My bills" : esc((sync.fam && sync.fam.name) || "Flat")) + " – bill", input: true, ph: "e.g. Energy", title: bl.t, focus: !b, body: "" });
+  sheet({ c: "ink", dark: true, icon: BICON(bl.t || ""), tag: (blMine() ? "My bills" : blFam() ? "Bills" : esc((sync.fam && sync.fam.name) || "Flat")) + " – bill", input: true, ph: "e.g. Energy", title: bl.t, focus: !b, body: "" });
   blDraw();
 };
 function blView(b) {
@@ -7727,6 +7838,7 @@ function blView(b) {
 window.blPaid = (id, who) => { const b = blList().find(x => x.id === id); if (!b) return; b.paid = b.paid || {}; if (b.paid[who]) delete b.paid[who]; else b.paid[who] = T(); blSave(); blView(b); };
 function blEvenSplit() { const ids = Object.keys(bl.split).filter(id => bl.split[id] !== null && bl.inc?.[id] !== false); const n = ids.length; if (!n) return; const base = Math.floor(bl.amt / n), extra = bl.amt - base * n; ids.forEach((id, i) => { bl.split[id] = base + (i < extra ? 1 : 0); }); }
 function blDraw() {
+  if (blFam()) return blFamDraw();
   const ps = blPeople(); bl.inc = bl.inc || Object.fromEntries(ps.map(p => [p.id, bl.id ? blShare(bl, p.id) > 0 : true]));
   ps.forEach(p => { if (!(p.id in bl.split)) bl.split[p.id] = 0; if (!bl.inc[p.id]) bl.split[p.id] = 0; });
   if (bl.even) blEvenSplit();
@@ -7738,6 +7850,16 @@ function blDraw() {
       `<div class="hint" style="margin:-4px 4px 16px;line-height:1.6">${off ? `<b style="color:var(--danger)">Shares add up to ${gbp(sum)}, not ${gbp(bl.amt)}.</b> <button type="button" class="link" onclick="bl.even=true;blDraw()">Split evenly</button>` : bl.even ? "Split evenly. Tap an amount to change it, or a picture to leave someone out." : `Custom split. <button type="button" class="link" onclick="bl.even=true;blDraw()">Split evenly again</button>`}</div>`) +
     cta(bl.id ? "Save changes" : "Add the bill", "blSaveIt()") + (bl.id ? `<button type="button" class="del" onclick="blDel()">Delete bill</button>` : ""));
 }
+function blFamDraw() {
+  const v = bl.amt ? (bl.amt / 100).toFixed(2) : "";
+  sheetBody((bl.id ? "" : bl.snap ? blSnapNote() : blSnapBtn()) + `<div class="rows"><label class="row"><span class="ic">${ic("card")}</span>Amount<span class="bl-money"><span>£</span><input id="blAmt" inputmode="decimal" placeholder="Optional" value="${v}" style="width:${blW(v || "Optional")}" oninput="this.style.width=blW(this.value||'Optional')" onchange="blAmt(this.value)"/></span></label><label class="row"><span class="ic">${ic("cal")}</span>Due<input type="date" id="blDue" value="${esc(bl.due)}" onchange="bl.due=this.value"/></label></div>` +
+    kHead("How often") + `<div class="sit-exp fd-chips fd-k">${Object.entries(BREP).map(([k, [n]]) => `<button type="button" class="chip${bl.rep === k ? " on" : ""}" onclick="blRep('${k}')">${n}</button>`).join("")}</div>` +
+    (P().length > 1 ? kHead("Who looks after it") + `<div class="sit-exp fd-chips fd-k">${P().map(p => `<button type="button" class="chip${bl.who === p.id ? " on" : ""}" onclick="blSet('who',bl.who==='${p.id}'?'':'${p.id}')">${esc(p.n)}</button>`).join("")}</div>` : "") +
+    kHead(bl.who && P().length > 1 ? "Remind " + esc(firstName(bl.who)) : "Remind everyone") + `<div class="sit-exp fd-chips fd-k">${BL_REM.map(([k, n]) => `<button type="button" class="chip${bl.rem === k ? " on" : ""}" onclick="blSet('rem','${k}')">${n}</button>`).join("")}</div>` +
+    `<div class="hint" style="margin:-4px 4px 16px;line-height:1.6">${bl.rem === "m" ? "A month before gives time to shop around for a better deal. " : ""}The amount is optional. It only adds up the month on the Bills page.</div>` +
+    cta(bl.id ? "Save changes" : "Add the bill", "blSaveIt()") + (bl.id ? `<button type="button" class="del" onclick="blDel()">Delete bill</button>` : ""));
+}
+window.blRep = k => { blGrab(); const was = blDefRem(bl.rep); bl.rep = k; if (bl.rem === was) bl.rem = blDefRem(k); blDraw(); };
 Object.defineProperty(window, "bl", { get: () => bl, set: v => { bl = v; }, configurable: true });
 const blGrab = () => { const d = $("blDue"); if (d) bl.due = d.value; const a = $("blAmt"); if (a && a.value !== "") { const p = toP(a.value); if (!isNaN(p)) bl.amt = p; } };
 window.blAmt = v => { const p = toP(v); if (isNaN(p)) return toast("Type the amount, like 48.00"); bl.amt = p; blGrab(); blDraw(); };
@@ -7747,10 +7869,12 @@ window.blShareSet = (id, v) => { const p = toP(v); if (isNaN(p)) return toast("T
 window.blSaveIt = () => {
   blGrab(); const t = noEmoji(($("shTitle") || {}).value || "").trim().slice(0, 40);
   if (!t) { $("shTitle").focus(); return toast("Name the bill first, like Energy"); }
-  if (!bl.amt) return toast("Type the total");
+  if (!bl.amt && !blFam()) return toast("Type the total");
   if (bl.rep !== "n" && !/^\d{4}-\d{2}-\d{2}$/.test(bl.due || "")) return toast("Pick when it's next due");
-  const out = { id: bl.id || uid(), t, amt: bl.amt, due: bl.due || "", rep: bl.rep, paid: bl.paid || {} };
-  if (!blMine()) { const sp = {}; blPeople().forEach(p => { if (bl.inc[p.id] && bl.split[p.id] > 0) sp[p.id] = bl.split[p.id]; }); const sum = Object.values(sp).reduce((a, b) => a + b, 0); if (sum !== bl.amt) return toast("The shares need to add up to " + gbp(bl.amt)); out.split = sp; out.payer = bl.payer || ""; }
+  if (blFam() && !/^\d{4}-\d{2}-\d{2}$/.test(bl.due || "")) return toast("Pick when it's due");
+  const out = { id: bl.id || uid(), t, amt: bl.amt || 0, due: bl.due || "", rep: bl.rep, paid: bl.paid || {} };
+  if (blFam()) { out.who = bl.who || ""; out.rem = bl.rem || blDefRem(bl.rep); out.paid = {}; }
+  if (!blOne()) { const sp = {}; blPeople().forEach(p => { if (bl.inc[p.id] && bl.split[p.id] > 0) sp[p.id] = bl.split[p.id]; }); const sum = Object.values(sp).reduce((a, b) => a + b, 0); if (sum !== bl.amt) return toast("The shares need to add up to " + gbp(bl.amt)); out.split = sp; out.payer = bl.payer || ""; }
   const L = blList(), i = L.findIndex(x => x.id === out.id); if (i >= 0 && L[i].amt !== out.amt) { out.prev = L[i].amt; out.prevAt = T(); } if (i >= 0) L[i] = Object.assign(L[i], out); else L.push(out);
   const was = bl.id; closeSheet(); blSave(); if (page === "bills") renderBills(); toast(was ? "Bill saved" : t + " added");
 };

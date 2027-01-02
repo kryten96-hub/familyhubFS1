@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20270102154614">
+<meta name="app-build" content="20270102155759">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -4387,19 +4387,33 @@ window.rcpPaste = () => {
   setTimeout(() => { const t = $("rcpTx"); if (t) t.focus(); }, 300);
 };
 window.rcpLink = () => {
-  setSheet("out", "Add from a recipe", "Recipe link", "Paste the address of the recipe page", `<input class="fld" id="rcpUrl" type="url" inputmode="url" placeholder="https://www.bbcgoodfood.com/recipes/…" onkeydown="if(event.key==='Enter'){rcpFetch();event.preventDefault()}"/>` + cta("Get ingredients", "rcpFetch()") + `<div class="hint" style="line-height:1.6;margin-top:12px">The app reads the ingredients list the site publishes for search engines. A few sites block this. If yours does, copy the ingredients and use Paste text.</div>`);
+  setSheet("out", "Add from a recipe", "Recipe link", "Paste the address of the recipe page", `<input class="fld" id="rcpUrl" type="url" inputmode="url" placeholder="https://www.bbcgoodfood.com/recipes/…" onkeydown="if(event.key==='Enter'){rcpFetch();event.preventDefault()}"/>` + cta("Get ingredients", "rcpFetch()") + `<div class="hint" style="line-height:1.6;margin-top:12px">Works with most recipe sites and blogs. If a page doesn't list its recipe the usual way, Corkboard's AI reads it instead. A few sites block apps altogether; for those, copy the recipe and use Paste text.</div>`);
   setTimeout(() => { const t = $("rcpUrl"); if (t) t.focus(); }, 300);
 };
 window.rcpFetch = async (u0) => {
   const v = (typeof u0 === "string" ? u0 : $("rcpUrl").value || "").trim(); if (!/^https?:\/\/\S+\.\S+/.test(v)) { toast("Paste the full link, starting https://"); return $("rcpUrl") && $("rcpUrl").focus(); }
   if (!/^https?:$/.test(location.protocol)) return toast("Recipe links work in the app online, not in a preview copy");
   const b = document.querySelector("#sheet .cta"); if (b) { b.disabled = true; b.firstChild.textContent = "Reading the recipe…"; }
-  try {
-    const r = await fetch("/api/recipe?u=" + encodeURIComponent(v), { headers: await apiHeaders("", false) }), j = r.ok ? await r.json() : {};
-    if (!j.ing || !j.ing.length) throw 0;
-    rcpNm = j.name || ""; rcpShow(ingParse(j.ing.join("\n")), "Recipe link", { steps: j.steps || [], serves: j.serves || "", link: v });
-  } catch (e) { if (b) { b.disabled = false; b.firstChild.textContent = "Get ingredients"; } toast("Couldn't read that page. Try Paste text instead"); if (typeof u0 === "string") rcpPaste(); }
+  let j = {}, st = 0;
+  try { const r = await fetch("/api/recipe?u=" + encodeURIComponent(v), { headers: await apiHeaders("", false) }); st = r.status; j = await r.json().catch(() => ({})); } catch (e) { st = 0; }
+  if (st === 200 && (j.ing || []).length) { rcpNm = j.name || ""; return rcpShow(ingParse(j.ing.join("\n")), "Recipe link", { steps: j.steps || [], serves: j.serves || "", link: v }); }
+  /* the page has no tidy recipe data: Corkboard's AI reads the page's text instead */
+  if (st === 422 && j.text && sync.user && !sync.user.isAnonymous) return rcpLinkAI(v, j.text);
+  rcpLinkFail(j.error === "blocked" ? "That site doesn't let apps read its pages" : st === 422 ? "That page doesn't list its recipe in a way Corkboard can read" : "Couldn't reach that page just now",
+    "Open the page, copy the ingredients and method, then use Paste text.");
 };
+const rcpLinkFail = (t, s) => setSheet("pot", "Add from a recipe", t, s, cta("Paste text instead", "rcpPaste()") + backBtn("rcpLink()"));
+async function rcpLinkAI(v, text) {
+  setSheet("pot", "Add from a recipe", "Reading the page…", "This page doesn't list its recipe the usual way, so Corkboard's AI is reading it instead", `<div class="rs-wait"><span class="rs-spin"></span><b>Finding the ingredients and method</b><small>This takes about 10 seconds</small></div>`);
+  let j = {}, st = 0;
+  try { const tok = await sync.user.getIdToken(), ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 29000);
+    try { const r = await fetch("/api/recipe-scan", { method: "POST", signal: ctl.signal, headers: await apiHeaders(tok), body: JSON.stringify({ text }) }); st = r.status; j = await r.json().catch(() => ({})); } finally { clearTimeout(tm); }
+  } catch (e) { st = 0; }
+  if (st === 402) aiCreditOut();
+  if (st !== 200 || !(j.ing || []).length) return rcpLinkFail(st === 422 ? "Couldn't find a recipe on that page" : "Reading the page didn't work this time", "Open the page, copy the ingredients and method, then use Paste text.");
+  rcpNm = j.name || ""; rcpShow(ingParse(j.ing.join("\n")), "Recipe link", { steps: j.steps || [], serves: j.serves || "", link: v });
+  toast("Read by Corkboard's AI – worth a quick check");
+}
 window.rcpScan = () => { const f = $("rcpFile"); if (f) f.click(); };
 /* the text reader (Tesseract.js, free and open source) downloads once from jsDelivr, then runs on the phone */
 let tessP = null;
@@ -4417,9 +4431,11 @@ async function rcpImg(file) {
   try {
     const F = Array.isArray(file) ? file : [file], parts = [];
     for (let i = 0; i < F.length; i++) parts.push(await ocrText(F[i], "pot", "Add from a recipe", F.length > 1 ? "Reading page " + (i + 1) + " of " + F.length + "…" : ""));
-    const tx = parts.join("\n"), L = ingParse(tx, true); rcpNm = rcpTitle(parts[0] || tx);
+    const tx = parts.join("\n"), st = methodParse(tx), low = st.map(x => x.toLowerCase());
+    /* numbered method lines with no "Method" heading can look like ingredients ("1 Preheat the oven…"): keep them out */
+    const L = ingParse(tx, true).filter(x => { const n = (x.n || "").toLowerCase(); return n.length < 12 || !low.some(y => y.startsWith(n.slice(0, 14))); }); rcpNm = rcpTitle(parts[0] || tx);
     if (!L.length) { setSheet("pot", "Add from a recipe", "No ingredients found", "Try a closer, flatter photo in good light", cta("Try another photo", "rcpOpen();setTimeout(rcpScan,350)") + `<button type="button" class="del" style="color:var(--mu)" onclick="rcpPaste()">Paste text instead</button>`); return; }
-    rcpShow(L, "Scan", { steps: methodParse(tx) });
+    rcpShow(L, "Scan", { steps: st });
   } catch (e) { setSheet("pot", "Add from a recipe", "Couldn't read the photo", navigator.onLine ? "Something went wrong reading it" : "The reader needs the internet the first time", backBtn(mlDay ? "rcpOpen()" : "closeSheet()")); }
 }
 window.rcpFromText = t => { const L = ingParse(t, true); if (!L.length) return toast("No ingredients found. One per line works best"); rcpNm = rcpTitle(t); rcpShow(L, "Paste", { steps: methodParse(t) }); };
@@ -4590,14 +4606,18 @@ const weeksAgo = d => { const w = Math.round((pd(T()) - pd(d)) / 6048e5); return
 const longDate = d => pd(d).toLocaleDateString(undefined, { day: "numeric", month: "short" });
 /* the method from a pasted recipe or a photo: everything under a Method / Instructions heading */
 function methodParse(t) {
-  const L = String(t || "").split(/\r?\n/).map(x => x.trim()), i = L.findIndex(x => /^(?:method|instructions|directions|steps|preparation|how to make(?: it)?)\b[\s:.-]*$/i.test(x));
-  if (i < 0) return [];
+  const L = String(t || "").split(/\r?\n/).map(x => x.trim()), HEAD = /^(?:method|instructions|directions|steps|preparation|how to make(?: it)?)\b[\s:.-]*/i;
+  let i = L.findIndex(x => HEAD.test(x) && x.replace(HEAD, "").length < 3), first = "";
+  /* "Method: Heat the oven…" on one line */
+  if (i < 0) { i = L.findIndex(x => /^(?:method|instructions|directions)\s*[:.-]\s*\S/i.test(x)); if (i >= 0) first = L[i].replace(HEAD, "").trim(); }
+  /* no heading at all: start at the first numbered step that reads like a sentence */
+  if (i < 0) { const j = L.findIndex(x => /^(?:step\s*)?1[.):]?\s+[A-Za-z]/i.test(x) && x.length > 18); if (j < 0) return []; i = j - 1; }
   const out = [];
-  for (const x of L.slice(i + 1)) {
+  for (const x of (first ? [first] : []).concat(L.slice(i + 1))) {
     if (!x || /^\d+$/.test(x) || /^step\s*\d+[.:]?$/i.test(x)) continue;
     if (/^(?:notes?|tips?|nutrition|serving suggestions?|ingredients|recipe tips?|storage)\b/i.test(x)) break;
-    const s = x.replace(/^(?:step\s*)?\d+[.):]\s*|^[-•*]\s*/i, "");
-    if (out.length && /^[a-z]/.test(s) && !/[.!?]$/.test(out[out.length - 1])) out[out.length - 1] += " " + s; else out.push(s);
+    const num = /^(?:step\s*)?\d+[.):]?\s+/i.test(x), s = x.replace(/^(?:step\s*)?\d+[.):]?\s+|^[-•*]\s*/i, "");
+    if (out.length && !num && /^[a-z(]/.test(s) && !/[.!?]$/.test(out[out.length - 1])) out[out.length - 1] += " " + s; else out.push(s);
   }
   return out.filter(x => x.length > 2).slice(0, 40);
 }

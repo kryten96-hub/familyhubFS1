@@ -62,12 +62,11 @@ export default async (req) => {
     if (!ing.length) ing = [...html.matchAll(/itemprop=["'](?:recipeIngredient|ingredients)["'][^>]*>([\s\S]*?)<\/(?:li|span|p|div)>/gi)].map((m) => strip(m[1])).filter(Boolean);
     if (!html) return Response.json({ error: "blocked" }, { status: 422 });
     /* no tidy recipe data: send back the page's readable text, so the app can ask the AI to find the recipe in it */
-    if (!ing.length) {
-      const body = (html.match(/<body[\s\S]*$/i) || [html])[0].replace(/<(script|style|noscript|svg|nav|header|footer|form|aside)[\s\S]*?<\/\1>/gi, " ").replace(/<\/(p|li|h\d|div|br|tr)>/gi, "\n").replace(/<br\s*\/?>/gi, "\n");
-      const text = body.split("\n").map(strip).filter((x) => x.length > 1).join("\n").slice(0, 15000);
-      return Response.json({ error: "No recipe found", text: text.length > 200 ? text : "" }, { status: 422 });
-    }
-    return Response.json({ name, ing: ing.slice(0, 60), steps, serves }, { headers: { "cache-control": "public, max-age=86400" } });
+    const pageText = () => { const body = (html.match(/<body[\s\S]*$/i) || [html])[0].replace(/<(script|style|noscript|svg|nav|header|footer|form|aside)[\s\S]*?<\/\1>/gi, " ").replace(/<\/(p|li|h\d|div|br|tr)>/gi, "\n").replace(/<br\s*\/?>/gi, "\n");
+      const t = body.split("\n").map(strip).filter((x) => x.length > 1).join("\n").slice(0, 15000); return t.length > 200 ? t : ""; };
+    if (!ing.length) return Response.json({ error: "No recipe found", text: pageText() }, { status: 422 });
+    /* the ingredients came through but not the method (some sites leave it out, or keep it on another tab): send the page text too */
+    return Response.json({ name, ing: ing.slice(0, 60), steps, serves, text: steps.length ? "" : pageText() }, { headers: { "cache-control": "public, max-age=86400" } });
   } catch {
     return Response.json({ error: "Page unavailable" }, { status: 502 });
   }

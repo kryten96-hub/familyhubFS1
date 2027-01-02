@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="app-build" content="20270102125103">
+<meta name="app-build" content="20270102154614">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="description" content="Corkboard keeps your family calendar, shopping, meals, chores, notes and important information together."/>
 <title>Corkboard</title>
@@ -1850,6 +1850,7 @@ html.is-guest #nav { display: none !important;}
 
 /* Meals: shopping box sits above the week */
 #p-meals .banner.b-shop { margin: 0 0 16px;}
+#sheet .sc-more + .cta, #sheet .sc-strip + .cta { margin-top: 16px;}
 /* ---------- Pinboard on Home ---------- */
 .pinb { margin: 0 0 16px;}
 .pins { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 6px;}
@@ -4405,15 +4406,18 @@ let tessP = null;
 const tessLoad = () => tessP || (tessP = new Promise((ok, no) => { if (window.Tesseract) return ok(window.Tesseract); const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"; s.onload = () => ok(window.Tesseract); s.onerror = () => { tessP = null; no(); }; document.head.appendChild(s); }));
 window.rcpFile = inp => { const file = inp.files && inp.files[0]; inp.value = ""; if (file) rcpImg(file); };
 /* reads the words in a photo or screenshot, on the phone, with a progress bar */
-async function ocrText(file, icon, tag) {
-  setSheet(icon, tag, "Reading the photo…", "This takes a few seconds. The first time also downloads the reader", `<div class="rcp-wait"><div class="bar"><i id="rcpBar"></i></div><span id="rcpSt">Getting ready</span></div>`);
+async function ocrText(file, icon, tag, title) {
+  setSheet(icon, tag, title || "Reading the photo…", "This takes a few seconds. The first time also downloads the reader", `<div class="rcp-wait"><div class="bar"><i id="rcpBar"></i></div><span id="rcpSt">Getting ready</span></div>`);
   const T5 = await tessLoad(), img = await picShrink(file, 1800, .85);
   const w = await T5.createWorker("eng", 1, { logger: m => { const b = $("rcpBar"), s = $("rcpSt"); if (m.status === "recognizing text" && b) { b.style.width = Math.round(m.progress * 100) + "%"; if (s) s.textContent = "Reading the text"; } else if (s && m.status) s.textContent = "Getting ready"; } });
   try { const { data } = await w.recognize(img); return data.text || ""; } finally { w.terminate(); }
 }
+/* one photo, or several pages of one recipe: each page is read in turn and joined up in order */
 async function rcpImg(file) {
   try {
-    const tx = await ocrText(file, "pot", "Add from a recipe"), L = ingParse(tx, true); rcpNm = rcpTitle(tx);
+    const F = Array.isArray(file) ? file : [file], parts = [];
+    for (let i = 0; i < F.length; i++) parts.push(await ocrText(F[i], "pot", "Add from a recipe", F.length > 1 ? "Reading page " + (i + 1) + " of " + F.length + "…" : ""));
+    const tx = parts.join("\n"), L = ingParse(tx, true); rcpNm = rcpTitle(parts[0] || tx);
     if (!L.length) { setSheet("pot", "Add from a recipe", "No ingredients found", "Try a closer, flatter photo in good light", cta("Try another photo", "rcpOpen();setTimeout(rcpScan,350)") + `<button type="button" class="del" style="color:var(--mu)" onclick="rcpPaste()">Paste text instead</button>`); return; }
     rcpShow(L, "Scan", { steps: methodParse(tx) });
   } catch (e) { setSheet("pot", "Add from a recipe", "Couldn't read the photo", navigator.onLine ? "Something went wrong reading it" : "The reader needs the internet the first time", backBtn(mlDay ? "rcpOpen()" : "closeSheet()")); }
@@ -6631,9 +6635,9 @@ window.recScanAI = dinner => { sc.dinner = !!dinner; sc.pics = []; sc.book = ls.
 function scDraw() {
   const n = sc.pics.length, last = n >= 4;
   const strip = n ? `<div class="sc-strip">${sc.pics.map((p, i) => `<div class="sc-pg"><img src="${p}" alt="Page ${i + 1}"/><span>Page ${i + 1}</span><button type="button" class="ed-x" aria-label="Remove page ${i + 1}" onclick="scDel(${i})">${ic("x")}</button></div>`).join("")}</div>` : "";
-  sheet({ c: "meal", icon: "star", tag: "Recipe book", title: "Scan a cookbook page", sub: n ? (n === 1 ? "1 page" : n + " pages") + ". Add the next page if it carries on" : "Take a photo of the whole page, flat and in good light",
+  sheet({ c: "meal", icon: "star", tag: "Recipe book", title: "Scan a cookbook page", sub: n ? (n === 1 ? "1 page" : n + " pages") + ". Add the next page if it carries on" : "Runs over more than one page? Add each one, up to 4",
     body: strip + (last ? "" : `<label class="${n ? "sc-more" : "sc-take"}">${IC_CAM}<span>${n ? "Add the next page" : "Take a photo"}</span><input type="file" accept="image/*" capture="environment" hidden onchange="scFile(this)"/></label>`) +
-      (n ? "" : `<label class="sc-lib">${ic("up")}Choose from photos<input type="file" accept="image/*" multiple hidden onchange="scFile(this)"/></label>`) +
+      (n ? "" : `<label class="sc-lib">${ic("up")}Choose from photos<input type="file" accept="image/*" multiple hidden onchange="scFile(this)"/></label><div class="hint" style="margin:12px 4px 0;line-height:1.6">Take each page flat and in good light. You can pick several pages at once from your photos.</div>`) +
       `<div class="rows th-rows" style="margin-top:16px"><label class="row"><span class="ic">${ic("star")}</span><input class="rin" id="scBook" placeholder="Cookbook (optional)" value="${esc(sc.book)}" oninput="scSet('book',this.value)"/></label>` +
       `<label class="row"><span class="ic">${ic("note")}</span><input class="rin" id="scPage" placeholder="Page number (optional)" inputmode="numeric" value="${esc(sc.page)}" oninput="scSet('page',this.value)"/></label></div>` +
       (n ? cta("Read the recipe", "scGo()") : "") + `<div class="hint" style="line-height:1.6;margin-top:14px">The photos are read by Corkboard's AI and not kept. Scanned recipes stay with your family and aren't shared outside it.</div>` + backBtn(sc.dinner ? "rcpOpen()" : "recAdd()") });
@@ -6647,7 +6651,7 @@ window.scDel = i => { sc.pics.splice(i, 1); scDraw(); };
 window.scGo = async () => {
   if (!sc.pics.length) return;
   const book = noEmoji(sc.book || "").trim().slice(0, 60), page = (sc.page || "").trim().slice(0, 12); if (book) ls.set("fh2-lastbook", book);
-  const offline = () => { toast("Using the reader on this phone instead"); fetch(sc.pics[0]).then(r => r.blob()).then(b => { if (!sc.dinner) { bookMode = true; mlDay = ""; } else bookMode = false; rcpImg(b); }); };
+  const offline = () => { toast("Using the reader on this phone instead"); Promise.all(sc.pics.map(p => fetch(p).then(r => r.blob()))).then(B => { if (!sc.dinner) { bookMode = true; mlDay = ""; } else bookMode = false; rcpImg(B); }); };
   if (!sync.user || sync.user.isAnonymous) return offline();
   sheet({ c: "meal", icon: "star", tag: "Recipe book", title: "Reading the recipe…", sub: sc.pics.length > 1 ? sc.pics.length + " pages" : "1 page", body: `<div class="rs-wait"><span class="rs-spin"></span><b>Reading the ingredients and method</b><small>This takes about 10 seconds</small></div>` });
   let j, st = 0;
@@ -6757,13 +6761,13 @@ const lt = { pics: [] };
 window.ltOpen = () => { lt.pics = []; ltDraw(); };
 function ltDraw() {
   const n = lt.pics.length, row = (icon, t, sub) => `<div class="row"><span class="ic">${ic(icon)}</span><span>${t}<small>${sub}</small></span></div>`;
-  sheet({ c: "cal", icon: "spark", tag: "Add", title: "Add from a photo", sub: n ? (n === 1 ? "1 page" : n + " pages") : "Letters, invites, appointment cards", body:
+  sheet({ c: "cal", icon: "spark", tag: "Add", title: "Add from a photo", sub: n ? (n === 1 ? "1 page" : n + " pages") + (n < 4 ? ". Add the next page if it carries on" : "") : "Runs over more than one page? Add each one, up to 4", body:
     (n ? `<div class="sc-strip">${lt.pics.map((p, i) => `<div class="sc-pg"><img src="${p}" alt="Page ${i + 1}"/><span>Page ${i + 1}</span><button type="button" class="ed-x" aria-label="Remove page ${i + 1}" onclick="ltDel(${i})">${ic("x")}</button></div>`).join("")}</div>` +
-      (n < 3 ? `<label class="sc-more">${IC_CAM}<span>Add another page</span><input type="file" accept="image/*" capture="environment" hidden onchange="ltFile(this)"/></label>` : "") + cta("Read it", "ltGo()")
-      : asTake("ltFile", "Take a photo", true) + `<div style="height:16px"></div>` + kHead("Works well with") + `<div class="rows">` + row("note", "School letters", "Trips, non-uniform days, payments") + row("cake", "Party invites", "Date, time, place and RSVP") + row("clock", "Appointment cards", "Dentist, doctor, hospital") + `</div>`) +
-    `<div class="hint" style="line-height:1.6;margin-top:14px">Read by Corkboard's AI. The photo isn't kept.</div>` + backBtn("closeSheet()") });
+      (n < 4 ? `<label class="sc-more">${IC_CAM}<span>Add the next page</span><input type="file" accept="image/*" capture="environment" hidden onchange="ltFile(this)"/></label>` : "") + cta(n > 1 ? "Read all " + n + " pages" : "Read it", "ltGo()")
+      : asTake("ltFile", "Take a photo", true) + `<div class="hint" style="margin:12px 4px 0;line-height:1.6">Take each page flat and in good light. You can pick several pages at once from your photos.</div><div style="height:16px"></div>` + kHead("Works well with") + `<div class="rows">` + row("note", "School letters", "Trips, non-uniform days, payments") + row("cake", "Party invites", "Date, time, place and RSVP") + row("clock", "Appointment cards", "Dentist, doctor, hospital") + `</div>`) +
+    `<div class="hint" style="line-height:1.6;margin-top:14px">Read by Corkboard's AI. Photos aren't kept.</div>` + backBtn("closeSheet()") });
 }
-window.ltFile = async inp => { const f = inp.files; await asPics(f, lt.pics, 3); inp.value = ""; ltDraw(); };
+window.ltFile = async inp => { const f = inp.files; await asPics(f, lt.pics, 4); inp.value = ""; ltDraw(); };
 window.ltDel = i => { lt.pics.splice(i, 1); ltDraw(); };
 window.ltGo = async () => {
   asWait("cal", "spark", "Add", "Reading it…", "Finding dates, jobs and things to buy");
